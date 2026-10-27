@@ -125,9 +125,9 @@ class Registration {
 				exit;
 			}
 
-			// Redirect to the wizard is registration successful.
+			// Back to the dashboard once the connection succeeds.
 			if ( Param::get( 'page' ) === 'hubu-registration' ) {
-				return Helper::get_admin_url( 'wizard' );
+				return Helper::get_admin_url();
 			}
 
 			return Security::remove_query_arg_raw( [ 'hubu_connect', 'hubu_auth', 'nonce' ] );
@@ -179,15 +179,22 @@ class Registration {
 
 		$this->invalid = Helper::is_invalid_activation();
 
-		$url = '';
-		if ( $this->invalid ) {
-			$url = 'registration';
-		} elseif ( ! get_option( 'hubu_wizard_completed' ) ) {
-			$url = 'wizard';
-		}
-
-		Helper::redirect( Helper::get_admin_url( $url ) );
+		Helper::redirect( $this->welcome_url() );
 		exit;
+	}
+
+	/**
+	 * Where a first activation lands.
+	 *
+	 * Always the Hubu dashboard. There is no registration or wizard screen any
+	 * more, and a site without a Pro licence is the normal state of the free
+	 * plugin, so sending it to `hubu-registration` / `hubu-wizard` ended on
+	 * WordPress's "not allowed to access this page" error straight after install.
+	 *
+	 * @return string
+	 */
+	public function welcome_url() {
+		return Helper::get_admin_url();
 	}
 
 	/**
@@ -221,7 +228,7 @@ class Registration {
 			return;
 		}
 
-		$url = Admin_Helper::get_activate_url( Helper::get_admin_url( 'registration' ) );
+		$url = Admin_Helper::get_activate_url( Helper::get_admin_url() );
 
 		// Deliberately wp_redirect(): this leaves the site for hubu.pro's
 		// activation flow, which wp_safe_redirect() would rewrite back to the
@@ -248,7 +255,10 @@ class Registration {
 		// value is only ever compared against a fixed allowlist.
 		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Screen detection, see above.
 
-		if ( in_array( $page, [ 'hubu-registration', 'hubu-wizard' ], true ) || ! current_user_can( 'manage_options' ) ) {
+		// Bulk activation (plugins.php?activate-multi) must not hijack the screen.
+		$bulk = isset( $_GET['activate-multi'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only screen detection, see above.
+
+		if ( $bulk || in_array( $page, [ 'hubu', 'hubu-registration', 'hubu-wizard' ], true ) || ! current_user_can( 'manage_options' ) ) {
 			return false;
 		}
 

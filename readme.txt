@@ -4,7 +4,7 @@ Tags: user dashboard, login, registration, user profile, woocommerce my account
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -122,6 +122,10 @@ Phone fields preselect the visitor's country. By default the country is detected
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix: the screen shown right after the first activation ended on a "Sorry, you are not allowed to access this page" error. It now opens the Hubu dashboard.
+* Fix: login, registration and password-recovery validation, OTP code entry and the registration consent checkbox.
+
 = 1.0.0 =
 * First public release.
 * User Panel: front-end dashboard with configurable widgets, an arrangeable menu and role-based visibility.
@@ -132,6 +136,9 @@ Phone fields preselect the visitor's country. By default the country is detected
 * Translations: German, French, Spanish, Arabic, Turkish and Persian. A regional locale such as es_MX, de_AT or fr_CA reads the translation of its language.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Fixes an error on the first screen after activating the plugin.
 
 = 1.0.0 =
 First public release.

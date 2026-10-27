@@ -3,7 +3,7 @@
         'name' => 'updev/hubu',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'e17d26abfbc3a25a03c4cd6865a6d45b8c0e6a2d',
+        'reference' => '3b1027831415e08d01189a3ac216575be3f1341c',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -67,7 +67,7 @@
         'updev/hubu' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'e17d26abfbc3a25a03c4cd6865a6d45b8c0e6a2d',
+            'reference' => '3b1027831415e08d01189a3ac216575be3f1341c',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
