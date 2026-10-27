@@ -1,0 +1,159 @@
+/**
+ * UPF Hubu token contract.
+ *
+ * This file defines design tokens only. It must not contain component selectors,
+ * layout rules, or visual overrides that change the current UPF interface.
+ */
+
+$upf-hubu-font-family-base: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$upf-hubu-font-family-code: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+$upf-hubu-colors: (
+  "primary": #7367f0,
+  "secondary": #808390,
+  "success": #28c76f,
+  "danger": #ea5455,
+  "warning": #ff9f43,
+  "info": #00cfe8,
+  "dark": #4b4b4b,
+  "light": #f8f8f8
+);
+
+$upf-hubu-neutral-light: (
+  "canvas": #f8f7fa,
+  "surface": #ffffff,
+  "surface-soft": #fdfdfe,
+  "surface-muted": #f5f4f7,
+  "heading": #5d586c,
+  "body": #6f6b7d,
+  "muted": #a5a3ae,
+  "subtle": #b6b4c0,
+  "border": #dbdade,
+  "border-soft": #ecebef,
+  "divider": #f2f1f4,
+  "disabled-bg": #efeff1,
+  "disabled-border": #e6e5ea,
+  "disabled-text": #b6b4c0,
+  "overlay": rgba(47, 43, 61, 0.5)
+);
+
+$upf-hubu-neutral-dark: (
+  "canvas": #25293c,
+  "surface": #2f3349,
+  "surface-soft": #34384f,
+  "surface-muted": #3b4058,
+  "heading": #cfd3ec,
+  "body": #b6bee3,
+  "muted": #7983bb,
+  "subtle": #6d769f,
+  "border": #44485e,
+  "border-soft": #3f4359,
+  "divider": #393d53,
+  "disabled-bg": #3a3f56,
+  "disabled-border": #44485e,
+  "disabled-text": #7983bb,
+  "overlay": rgba(15, 18, 33, 0.64)
+);
+
+$upf-hubu-spacing: (
+  "0": 0,
+  "1": 0.25rem,
+  "2": 0.5rem,
+  "3": 1rem,
+  "4": 1.5rem,
+  "5": 3rem
+);
+
+$upf-hubu-radii: (
+  "sm": 0.25rem,
+  "base": 0.375rem,
+  "lg": 0.5rem,
+  "xl": 0.625rem,
+  "pill": 50rem
+);
+
+$upf-hubu-shadows: (
+  "xs": 0 1px 2px rgba(47, 43, 61, 0.08),
+  "sm": 0 2px 6px rgba(47, 43, 61, 0.10),
+  "base": 0 3px 12px rgba(47, 43, 61, 0.08),
+  "lg": 0 8px 20px rgba(47, 43, 61, 0.16),
+  "primary": 0 3px 8px rgba(115, 103, 240, 0.40),
+  "primary-soft": 0 2px 6px rgba(115, 103, 240, 0.22),
+  "danger": 0 2px 6px rgba(234, 84, 85, 0.28)
+);
+
+$upf-hubu-transitions: (
+  "fast": 120ms ease,
+  "base": 180ms ease,
+  "slow": 240ms ease
+);
+
+@mixin upf-hubu-token-vars {
+  --upf-hu-font-family-base: #{$upf-hubu-font-family-base};
+  --upf-hu-font-family-code: #{$upf-hubu-font-family-code};
+  --upf-hu-font-size-root: 16px;
+  --upf-hu-font-size-xs: 0.75rem;
+  --upf-hu-font-size-sm: 0.8125rem;
+  --upf-hu-font-size-base: 0.9375rem;
+  --upf-hu-font-size-md: 1rem;
+  --upf-hu-font-size-lg: 1.25rem;
+  --upf-hu-line-height-base: 1.47;
+  --upf-hu-font-weight-regular: 400;
+  --upf-hu-font-weight-medium: 500;
+  --upf-hu-font-weight-semibold: 600;
+
+  @each $name, $value in $upf-hubu-colors {
+    --upf-hu-#{$name}: #{$value};
+    --upf-hu-#{$name}-rgb: #{red($value)}, #{green($value)}, #{blue($value)};
+    --upf-hu-#{$name}-soft: rgba(#{red($value)}, #{green($value)}, #{blue($value)}, 0.16);
+    --upf-hu-#{$name}-ring: rgba(#{red($value)}, #{green($value)}, #{blue($value)}, 0.14);
+  }
+
+  @each $name, $value in $upf-hubu-neutral-light {
+    --upf-hu-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $upf-hubu-spacing {
+    --upf-hu-space-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $upf-hubu-radii {
+    --upf-hu-radius-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $upf-hubu-shadows {
+    --upf-hu-shadow-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $upf-hubu-transitions {
+    --upf-hu-transition-#{$name}: #{$value};
+  }
+
+  --upf-hu-control-height: 2.375rem;
+  --upf-hu-control-height-sm: 2rem;
+  --upf-hu-control-height-lg: 2.875rem;
+  --upf-hu-control-padding-y: 0.5rem;
+  --upf-hu-control-padding-x: 0.875rem;
+  --upf-hu-control-border-width: 1px;
+  --upf-hu-control-radius: var(--upf-hu-radius-base);
+  --upf-hu-control-focus-shadow: 0 0 0 3px var(--upf-hu-primary-ring);
+  --upf-hu-control-danger-shadow: 0 0 0 3px var(--upf-hu-danger-ring);
+  --upf-hu-panel-max-width: 1480px;
+  --upf-hu-sidebar-width: 244px;
+  --upf-hu-field-label-width: 250px;
+  --upf-hu-field-row-gap: 1.75rem;
+  --upf-hu-z-dropdown: 1000;
+  --upf-hu-z-sticky: 1020;
+  --upf-hu-z-modal: 1050;
+}
+
+@mixin upf-hubu-dark-token-vars {
+  @each $name, $value in $upf-hubu-neutral-dark {
+    --upf-hu-#{$name}: #{$value};
+  }
+
+  --upf-hu-dark: #282a42;
+  --upf-hu-dark-rgb: 40, 42, 66;
+  --upf-hu-light: #44485e;
+  --upf-hu-light-rgb: 68, 72, 94;
+}

@@ -1,0 +1,19 @@
+{
+    "name": "hubu/upf-framework",
+    "description": "wp option service for plugin and theme development",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Behnam Moradi",
+            "email": "behimoradi.bm@gmail.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "autoload" : {
+        "classmap": [
+            "classes/",
+            "fields/"
+        ]
+    },
+    "require": {}
+}

@@ -1,0 +1,697 @@
+/**
+ * UPF — locked (Pro) fields and the paid-tier showcase card.
+ *
+ * A locked row must read as "premium, not yours yet" at a glance and stay
+ * legible while doing it. At rest: a soft tint, a gradient rail on the inline
+ * start edge, a muted control and a badge at the label. On hover or keyboard
+ * focus: the control frosts over and the call to action arrives.
+ *
+ * Everything is built on the existing upf-hubu design tokens, so the dark
+ * theme comes for free through `[data-upf-theme=dark]`.
+ *
+ * No JavaScript. The reveal is :hover plus :focus-within, and the call to
+ * action is a real anchor, so it is reachable by keyboard and legible to a
+ * screen reader while the decorative control shape stays aria-hidden.
+ *
+ * Note on colour: both call-to-action buttons qualify their class with the
+ * `a` element. The shell stylesheet's `.upf.upf-options a { color: inherit }`
+ * sits at specificity (0,2,1) and silently beats a lone class selector, which
+ * left both buttons rendering their label in the surrounding text colour.
+ */
+
+.upf,
+.upf-hubu-scope {
+  --upf-pro-accent: var(--upf-hu-primary);
+  --upf-pro-accent-2: #9e95f5;
+  --upf-pro-accent-rgb: var(--upf-hu-primary-rgb);
+  /* Deeper than --upf-hu-primary on purpose: these carry white text, and the
+     brand violet does not. Measured against #fff, #5a4cd8 is 6.07:1 and
+     #6355e0 is 5.38:1, so both ends of the gradient clear WCAG AA for normal
+     text. The brand pair (#7367f0 → #9e95f5) came in at 4.26:1 and 2.60:1 —
+     the light end was close to unreadable, which is what prompted this. */
+  --upf-pro-grad-from: #5a4cd8;
+  --upf-pro-grad-to: #6355e0;
+  --upf-pro-on-grad: #ffffff;
+  --upf-pro-tint: rgba(var(--upf-hu-primary-rgb), 0.04);
+  --upf-pro-tint-strong: rgba(var(--upf-hu-primary-rgb), 0.08);
+  --upf-pro-veil: rgba(255, 255, 255, 0.55);
+  --upf-pro-gold: #f7d070;
+  --upf-pro-gold-deep: #d8a52f;
+  --upf-pro-card-bg: #221f31;
+  --upf-pro-card-bg-2: #2f2b45;
+}
+
+.upf[data-upf-theme='dark'],
+.upf.upf-hubu-dark,
+.upf-hubu-scope[data-upf-theme='dark'],
+.upf-hubu-scope.upf-hubu-dark {
+  --upf-pro-tint: rgba(var(--upf-hu-primary-rgb), 0.09);
+  --upf-pro-tint-strong: rgba(var(--upf-hu-primary-rgb), 0.15);
+  --upf-pro-veil: rgba(37, 41, 60, 0.6);
+}
+
+/* The "system" theme follows the operating system, exactly as the token
+   stylesheet does for the base palette. */
+@media (prefers-color-scheme: dark) {
+  .upf[data-upf-theme='system'],
+  .upf-hubu-scope[data-upf-theme='system'] {
+    --upf-pro-tint: rgba(var(--upf-hu-primary-rgb), 0.09);
+    --upf-pro-tint-strong: rgba(var(--upf-hu-primary-rgb), 0.15);
+    --upf-pro-veil: rgba(37, 41, 60, 0.6);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The badge.
+   --------------------------------------------------------------------------- */
+
+.upf-pro-lock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0 0 0 0.5rem;
+  padding: 0.1875rem 0.4375rem 0.1875rem 0.375rem;
+  border-radius: var(--upf-hu-radius-pill);
+  background-image: linear-gradient(135deg, var(--upf-pro-grad-from), var(--upf-pro-grad-to));
+  box-shadow: 0 0.125rem 0.375rem rgba(var(--upf-pro-accent-rgb), 0.35);
+  color: var(--upf-pro-on-grad);
+  font-size: 0.5625rem;
+  font-weight: var(--upf-hu-font-weight-semibold);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.upf-pro-lock-icon {
+  flex: none;
+  opacity: 0.9;
+}
+
+/* In the navigation and section headings the pill sits on its own baseline. */
+
+.upf-tab-item-badged > a,
+.upf-nav ul li.upf-tab-item-badged > a {
+  display: flex;
+  align-items: center;
+}
+
+.upf-pro-lock-badge-section {
+  margin-inline-start: auto;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.5rem;
+}
+
+/*
+ * In the tab strip: the padlock alone, in the deep brand violet, with no pill
+ * behind it. A filled badge repeating the word "Pro" down a dense list of
+ * short tab titles competes with them for the same glance, and the padlock
+ * already says everything. The word stays in the markup for the section
+ * heading and for assistive technology.
+ */
+.upf-nav .upf-pro-lock-badge-section {
+  padding: 0;
+  background: none;
+  background-image: none;
+  box-shadow: none;
+  color: var(--upf-pro-grad-from);
+}
+
+.upf-nav .upf-pro-lock-badge__label {
+  /* Not display:none — the word should still reach a screen reader. */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.upf-nav .upf-pro-lock-badge-section .upf-pro-lock-icon {
+  width: 0.6875rem;
+  height: 0.8125rem;
+  opacity: 1;
+}
+
+/* The active tab inverts to the brand colour, so the padlock has to come off
+   it rather than sink into it. */
+.upf-nav ul li a.upf-section-active .upf-pro-lock-badge-section,
+.upf-nav ul li.upf-tab-active > a .upf-pro-lock-badge-section {
+  color: currentColor;
+  opacity: 0.85;
+}
+
+.upf-section-title .upf-pro-lock-badge-section {
+  margin-inline-start: 0.625rem;
+  font-size: 0.5625rem;
+  vertical-align: 0.125rem;
+}
+
+/* ---------------------------------------------------------------------------
+   The divider that opens a block of locked fields, so the block does not
+   read as a continuation of the settings above it.
+   --------------------------------------------------------------------------- */
+
+.upf-field.upf-pro-lock-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--upf-hu-space-3);
+  color: var(--upf-hu-muted);
+  font-size: var(--upf-hu-font-size-xs);
+  font-weight: var(--upf-hu-font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.upf-field.upf-pro-lock-divider::after {
+  content: '';
+  flex: 1 1 auto;
+  height: 1px;
+  background-image: linear-gradient(90deg, rgba(var(--upf-pro-accent-rgb), 0.32), transparent);
+}
+
+/* `field()` appends a float clear to every field. In a flex row it is a
+   zero-size item that the row gap would still space out. */
+.upf-field.upf-pro-lock-divider > .clear {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   The locked row.
+   --------------------------------------------------------------------------- */
+
+.upf-field.upf-field-pro-locked {
+  position: relative;
+  background-image: linear-gradient(90deg, var(--upf-pro-tint), transparent 65%);
+  transition: background-color var(--upf-hu-transition-base);
+}
+
+.upf-field.upf-field-pro-locked::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 0.1875rem;
+  background-image: linear-gradient(180deg, var(--upf-pro-accent), var(--upf-pro-accent-2));
+  opacity: 0.65;
+  transition: opacity var(--upf-hu-transition-base);
+}
+
+.upf-field.upf-field-pro-locked:hover {
+  background-image: linear-gradient(90deg, var(--upf-pro-tint-strong), transparent 70%);
+}
+
+.upf-field.upf-field-pro-locked:hover::before,
+.upf-field.upf-field-pro-locked:focus-within::before {
+  opacity: 1;
+}
+
+.upf-field.upf-field-pro-locked .upf-title h4 {
+  color: var(--upf-hu-heading);
+}
+
+/* ---------------------------------------------------------------------------
+   The control: present, muted, inert.
+   --------------------------------------------------------------------------- */
+
+.upf-pro-lock {
+  position: relative;
+  isolation: isolate;
+}
+
+.upf-pro-lock__control {
+  /* A <fieldset> carries UA margin, padding and a border. Strip all three so
+     the locked control occupies exactly the space the live one would. */
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  /*
+   * Undimmed at rest. The row is there to be *read* — its label, its
+   * description and the shape of the control are the whole pitch — and a
+   * standing opacity filter made all three harder to read for no gain. The
+   * `disabled` attribute already greys the control the way the browser greys
+   * every disabled control, and the badge, the tint and the rail carry the
+   * rest. Dimming arrives on hover, below, where it has a job: pushing the
+   * control back so the call to action comes forward.
+   */
+  filter: none;
+  transition: filter var(--upf-hu-transition-base);
+  user-select: none;
+  /* The fieldset also carries `inert`, which handles pointer, keyboard and
+     assistive-technology reach. This is the fallback for browsers that do
+     not implement it: `disabled` alone would leave a field's anchor buttons
+     and a slider's div handle clickable. */
+  pointer-events: none;
+}
+
+.upf-pro-lock__veil {
+  position: absolute;
+  inset: -0.375rem -0.5rem;
+  z-index: 1;
+  border-radius: var(--upf-hu-radius-lg);
+  background-color: transparent;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--upf-hu-transition-base), background-color var(--upf-hu-transition-base);
+}
+
+/* No blur, and not so far that the description becomes unreadable — the
+   reader is engaging with the row at this point, not leaving it. Enough to
+   put the control behind the veil and the call to action in front of both. */
+.upf-pro-lock:hover .upf-pro-lock__control,
+.upf-pro-lock:focus-within .upf-pro-lock__control {
+  filter: grayscale(0.5) opacity(0.55);
+}
+
+.upf-pro-lock:hover .upf-pro-lock__veil,
+.upf-pro-lock:focus-within .upf-pro-lock__veil {
+  background-color: var(--upf-pro-veil);
+  opacity: 1;
+}
+
+@supports (backdrop-filter: saturate(0.75)) {
+  .upf-pro-lock:hover .upf-pro-lock__veil,
+  .upf-pro-lock:focus-within .upf-pro-lock__veil {
+    backdrop-filter: saturate(0.75);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   The call to action.
+   --------------------------------------------------------------------------- */
+
+.upf-pro-lock__cta {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  inset-inline-start: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--upf-hu-radius-pill);
+  background-image: linear-gradient(135deg, var(--upf-pro-grad-from), var(--upf-pro-grad-to));
+  box-shadow: 0 0.25rem 0.75rem rgba(var(--upf-pro-accent-rgb), 0.4);
+  color: var(--upf-pro-on-grad);
+  font-size: var(--upf-hu-font-size-xs);
+  font-weight: var(--upf-hu-font-weight-semibold);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-50%) translateY(0.25rem) scale(0.96);
+  transition: opacity var(--upf-hu-transition-base), transform var(--upf-hu-transition-base),
+    box-shadow var(--upf-hu-transition-base);
+}
+
+/*
+ * The shell stylesheet sets `.upf.upf-options a { color: inherit }` at
+ * specificity (0,2,1), which beats a lone `.upf-pro-lock__cta` at (0,1,0) —
+ * so the button text silently inherited the row's muted body colour instead
+ * of white, at roughly 1.9:1 against its own background. Qualifying the
+ * class with the `a` element matches that specificity and wins on source
+ * order, since this sheet is enqueued after the shell. Every link state is
+ * listed, or :visited would take the text back.
+ */
+.upf a.upf-pro-lock__cta,
+.upf a.upf-pro-lock__cta:link,
+.upf a.upf-pro-lock__cta:visited,
+.upf a.upf-pro-lock__cta:hover,
+.upf a.upf-pro-lock__cta:focus,
+.upf a.upf-pro-lock__cta:active,
+.upf-hubu-scope a.upf-pro-lock__cta,
+.upf-hubu-scope a.upf-pro-lock__cta:link,
+.upf-hubu-scope a.upf-pro-lock__cta:visited,
+.upf-hubu-scope a.upf-pro-lock__cta:hover,
+.upf-hubu-scope a.upf-pro-lock__cta:focus,
+.upf-hubu-scope a.upf-pro-lock__cta:active {
+  color: var(--upf-pro-on-grad);
+  text-decoration: none;
+}
+
+.upf-pro-lock:hover .upf-pro-lock__cta,
+.upf-pro-lock:focus-within .upf-pro-lock__cta {
+  opacity: 1;
+  transform: translateY(-50%) translateY(0) scale(1);
+}
+
+.upf-pro-lock__cta:hover,
+.upf-pro-lock__cta:focus {
+  box-shadow: 0 0.375rem 1rem rgba(var(--upf-pro-accent-rgb), 0.5);
+}
+
+.upf-pro-lock__cta:focus-visible {
+  outline: 2px solid var(--upf-pro-grad-from);
+  outline-offset: 2px;
+}
+
+/* No URL means no action, so there is nothing to hover for and nothing to
+   focus. It stays visible instead of hiding behind an interaction that can
+   never happen. */
+.upf-pro-lock__cta-static {
+  cursor: default;
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+/* ---------------------------------------------------------------------------
+   The showcase card — one per locked section.
+   --------------------------------------------------------------------------- */
+
+.upf-field-pro_teaser {
+  padding-block: var(--upf-hu-space-3);
+}
+
+.upf-pro-teaser {
+  position: relative;
+  display: flex;
+  gap: var(--upf-hu-space-4);
+  align-items: center;
+  overflow: hidden;
+  padding: var(--upf-hu-space-4);
+  border-radius: var(--upf-hu-radius-xl);
+  background-image: linear-gradient(135deg, var(--upf-pro-card-bg), var(--upf-pro-card-bg-2));
+  box-shadow: var(--upf-hu-shadow-lg);
+  color: #e8e7f2;
+}
+
+.upf-pro-teaser__glow {
+  position: absolute;
+  z-index: 0;
+  top: -40%;
+  inset-inline-end: -10%;
+  width: 26rem;
+  height: 26rem;
+  background-image: radial-gradient(
+    circle at center,
+    rgba(var(--upf-pro-accent-rgb), 0.42) 0%,
+    rgba(var(--upf-pro-accent-rgb), 0) 62%
+  );
+  pointer-events: none;
+}
+
+.upf-pro-teaser__body {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.upf-pro-teaser__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  margin-block-end: var(--upf-hu-space-2);
+  padding: 0.21875rem 0.5rem;
+  border-radius: var(--upf-hu-radius-pill);
+  background-color: rgba(247, 208, 112, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(247, 208, 112, 0.35);
+  color: var(--upf-pro-gold);
+  font-size: 0.5625rem;
+  font-weight: var(--upf-hu-font-weight-semibold);
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.upf-pro-teaser__heading {
+  margin: 0 0 var(--upf-hu-space-2);
+  color: #fff;
+  font-family: var(--upf-hu-font-family-base);
+  font-size: 1.1875rem;
+  font-weight: var(--upf-hu-font-weight-semibold);
+  line-height: 1.3;
+}
+
+.upf-pro-teaser__text {
+  margin: 0 0 var(--upf-hu-space-3);
+  max-width: 44rem;
+  color: rgba(232, 231, 242, 0.72);
+  font-size: var(--upf-hu-font-size-base);
+  line-height: 1.55;
+}
+
+.upf-pro-teaser__benefits {
+  display: grid;
+  gap: 0.4375rem var(--upf-hu-space-3);
+  grid-template-columns: repeat(auto-fit, minmax(13.75rem, 1fr));
+  margin: 0 0 var(--upf-hu-space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.upf-pro-teaser__benefits li {
+  position: relative;
+  margin: 0;
+  padding-inline-start: 1.375rem;
+  color: rgba(232, 231, 242, 0.86);
+  font-size: var(--upf-hu-font-size-sm);
+  line-height: 1.45;
+}
+
+.upf-pro-teaser__benefits li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.1875rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background-color: rgba(40, 199, 111, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(40, 199, 111, 0.5);
+}
+
+.upf-pro-teaser__benefits li::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0.28125rem;
+  top: 0.40625rem;
+  width: 0.1875rem;
+  height: 0.375rem;
+  border: solid var(--upf-hu-success);
+  border-width: 0 0.09375rem 0.09375rem 0;
+  transform: rotate(40deg);
+}
+
+.upf-pro-teaser__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--upf-hu-control-height);
+  padding: 0 var(--upf-hu-space-4);
+  border-radius: var(--upf-hu-radius-pill);
+  background-image: linear-gradient(135deg, var(--upf-pro-gold), var(--upf-pro-gold-deep));
+  box-shadow: 0 0.375rem 1rem rgba(216, 165, 47, 0.35);
+  color: #3d2c00;
+  font-size: var(--upf-hu-font-size-base);
+  font-weight: var(--upf-hu-font-weight-semibold);
+  line-height: 1;
+  text-decoration: none;
+  transition: box-shadow var(--upf-hu-transition-base), transform var(--upf-hu-transition-base);
+}
+
+/*
+ * Same specificity collision as the locked-field call to action: the shell's
+ * `.upf.upf-options a { color: inherit }` beat this class, so the button
+ * inherited the card's light body colour — #e8e7f2 on gold is 1.21:1, which
+ * is effectively invisible. #3d2c00 on the same gradient is 9.12:1 at the
+ * light end and 5.99:1 at the dark end.
+ */
+.upf a.upf-pro-teaser__cta,
+.upf a.upf-pro-teaser__cta:link,
+.upf a.upf-pro-teaser__cta:visited,
+.upf a.upf-pro-teaser__cta:hover,
+.upf a.upf-pro-teaser__cta:focus,
+.upf a.upf-pro-teaser__cta:active,
+.upf-hubu-scope a.upf-pro-teaser__cta,
+.upf-hubu-scope a.upf-pro-teaser__cta:link,
+.upf-hubu-scope a.upf-pro-teaser__cta:visited,
+.upf-hubu-scope a.upf-pro-teaser__cta:hover,
+.upf-hubu-scope a.upf-pro-teaser__cta:focus,
+.upf-hubu-scope a.upf-pro-teaser__cta:active {
+  color: #3d2c00;
+  text-decoration: none;
+}
+
+.upf-pro-teaser__cta:hover,
+.upf-pro-teaser__cta:focus {
+  box-shadow: 0 0.5rem 1.25rem rgba(216, 165, 47, 0.48);
+  transform: translateY(-1px);
+}
+
+.upf-pro-teaser__cta:focus-visible {
+  outline: 2px solid var(--upf-pro-gold);
+  outline-offset: 3px;
+}
+
+.upf-pro-teaser__note {
+  margin: var(--upf-hu-space-2) 0 0;
+  color: rgba(232, 231, 242, 0.5);
+  font-size: var(--upf-hu-font-size-xs);
+  line-height: 1.45;
+}
+
+.upf-pro-teaser__media {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 15rem;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+
+.upf-pro-teaser__media img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--upf-hu-radius-lg);
+  box-shadow: 0 0.625rem 1.75rem rgba(0, 0, 0, 0.35);
+}
+
+/* ---------------------------------------------------------------------------
+   Right to left.
+   --------------------------------------------------------------------------- */
+
+[dir='rtl'] .upf-pro-lock-badge {
+  margin: 0 0.5rem 0 0;
+  padding: 0.1875rem 0.375rem 0.1875rem 0.4375rem;
+}
+
+[dir='rtl'] .upf-pro-lock-badge-section,
+[dir='rtl'] .upf-section-title .upf-pro-lock-badge-section {
+  margin: 0;
+}
+
+[dir='rtl'] .upf-section-title .upf-pro-lock-badge-section {
+  margin-inline-start: 0.625rem;
+}
+
+/* Gradients have no logical direction. Flex reverses the rule to the other
+   side of the label, so the fade has to be reversed with it — otherwise it
+   is opaque far from the text and transparent beside it. */
+[dir='rtl'] .upf-field.upf-pro-lock-divider::after {
+  background-image: linear-gradient(270deg, rgba(var(--upf-pro-accent-rgb), 0.32), transparent);
+}
+
+/* ---------------------------------------------------------------------------
+   Narrow viewports.
+   --------------------------------------------------------------------------- */
+
+@media screen and (max-width: 782px) {
+  .upf-pro-teaser {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--upf-hu-space-3);
+  }
+
+  .upf-pro-teaser__media {
+    flex-basis: auto;
+    width: 100%;
+  }
+
+  .upf-pro-teaser__benefits {
+    grid-template-columns: 1fr;
+  }
+
+  /* There is no hover on a touch screen, so the call to action is simply
+     always there, on its own line. */
+  .upf-pro-lock__cta {
+    position: static;
+    display: flex;
+    width: -moz-fit-content;
+    width: fit-content;
+    margin-block-start: var(--upf-hu-space-2);
+    opacity: 1;
+    transform: none;
+  }
+
+  .upf-pro-lock:hover .upf-pro-lock__cta,
+  .upf-pro-lock:focus-within .upf-pro-lock__cta {
+    transform: none;
+  }
+
+  /* The veil is a hover affordance, and once the call to action is static it
+     cannot sit above the veil anyway — `z-index` does nothing on a static
+     element, so the veil would paint straight over the button. */
+  .upf-pro-lock__veil,
+  .upf-pro-lock:hover .upf-pro-lock__veil,
+  .upf-pro-lock:focus-within .upf-pro-lock__veil {
+    display: none;
+  }
+
+  /* No hover on a touch screen, so nothing should dim on it either. */
+  .upf-pro-lock:hover .upf-pro-lock__control,
+  .upf-pro-lock:focus-within .upf-pro-lock__control {
+    filter: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Accessibility preferences.
+   --------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .upf-field.upf-field-pro-locked,
+  .upf-field.upf-field-pro-locked::before,
+  .upf-pro-lock__control,
+  .upf-pro-lock__veil,
+  .upf-pro-lock__cta,
+  .upf-pro-teaser__cta {
+    transition: none;
+  }
+
+  /* No transform reset for .upf-pro-lock__cta here. This block sits after the
+     narrow-viewport one, so an override would beat that block's
+     `transform: none` and shove the (by then statically positioned) button up
+     over the text above it. Killing the transition is enough: the resting
+     transform only applies while the button is invisible anyway. */
+
+  .upf-pro-teaser__cta:hover,
+  .upf-pro-teaser__cta:focus {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .upf-pro-lock-badge,
+  .upf-pro-lock__cta,
+  .upf-pro-teaser__cta {
+    background: ButtonFace;
+    border: 1px solid ButtonText;
+    box-shadow: none;
+    color: ButtonText;
+    forced-color-adjust: none;
+  }
+
+  .upf-pro-lock__control {
+    filter: none;
+  }
+
+  .upf-pro-lock__veil {
+    display: none;
+  }
+
+  .upf-pro-teaser {
+    background: Canvas;
+    border: 1px solid CanvasText;
+    color: CanvasText;
+  }
+
+  .upf-pro-teaser__glow {
+    display: none;
+  }
+}
+
+/*
+ * At rest a locked control should look exactly like the live one in Pro. The
+ * disabled fieldset makes every descendant `:disabled`, and browsers and the
+ * Chosen library fade disabled selects (to 0.7 and 0.5), which read as a
+ * broken control rather than a preview. The colour swatch is restored in
+ * main.js, because wp-admin's disabled-button rule wipes its inline colour.
+ */
+.upf-pro-lock__control select:disabled,
+.upf-pro-lock__control .chosen-container.chosen-disabled {
+  opacity: 1 !important;
+}

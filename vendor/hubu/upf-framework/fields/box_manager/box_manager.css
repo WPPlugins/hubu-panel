@@ -1,0 +1,328 @@
+/**
+ * Field: box_manager
+ *
+ * A sortable list of manageable blocks. Every colour, radius and size comes
+ * from the upf-hubu token layer, so the field follows the panel skin instead
+ * of pinning its own palette.
+ */
+
+.upf-field-box_manager .upf-box-manager.is-empty {
+  padding: 16px;
+  border: 1px dashed var(--upf-hu-border);
+  border-radius: var(--upf-hu-radius-base);
+  color: var(--upf-hu-muted);
+  font-size: var(--upf-hu-font-size-sm);
+  text-align: center;
+}
+
+.upf-field-box_manager .upf-box-manager__title {
+  margin-bottom: 8px;
+  color: var(--upf-hu-muted);
+  font-size: var(--upf-hu-font-size-xs);
+  font-weight: var(--upf-hu-font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.upf-field-box_manager .upf-box-manager__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------------------------------------------------------------- row ---- */
+
+.upf-field-box_manager .upf-box-manager__row {
+  margin: 0;
+  background: var(--upf-hu-canvas);
+  border: 1px solid var(--upf-hu-border);
+  border-radius: var(--upf-hu-radius-base);
+  transition: border-color .15s, box-shadow .15s, opacity .15s;
+}
+
+.upf-field-box_manager .upf-box-manager__row.is-disabled {
+  background: var(--upf-hu-disabled-bg);
+  border-color: var(--upf-hu-disabled-border);
+}
+
+/* Dim the descriptive half only — the controls that re-enable the row must
+   stay legible, which is why this is not an opacity on the whole row. */
+.upf-field-box_manager .upf-box-manager__row.is-disabled .upf-box-manager__icon,
+.upf-field-box_manager .upf-box-manager__row.is-disabled .upf-box-manager__body-text {
+  opacity: .55;
+}
+
+.upf-field-box_manager .upf-box-manager__row.is-open {
+  border-color: var(--upf-hu-primary);
+  box-shadow: var(--upf-hu-control-focus-shadow);
+}
+
+.upf-field-box_manager .upf-box-manager__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+}
+
+/* -------------------------------------------------------------- handle ---- */
+
+.upf-field-box_manager .upf-box-manager__handle {
+  flex: 0 0 auto;
+  cursor: grab;
+  color: var(--upf-hu-muted);
+  opacity: .5;
+  transition: opacity .15s;
+}
+
+.upf-field-box_manager .upf-box-manager__handle:hover {
+  opacity: 1;
+}
+
+.upf-field-box_manager .upf-box-manager__row.is-dragging .upf-box-manager__handle {
+  cursor: grabbing;
+}
+
+/* -------------------------------------------------------------- toggle ---- */
+
+.upf-field-box_manager .upf-box-manager__toggle {
+  flex: 0 0 auto;
+  position: relative;
+  width: 40px;
+  height: 22px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: var(--upf-hu-radius-pill);
+  background-color: var(--upf-hu-disabled-border);
+  transition: background-color .15s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.upf-field-box_manager .upf-box-manager__toggle:focus-visible {
+  outline: 2px solid var(--upf-hu-primary);
+  outline-offset: 2px;
+}
+
+.upf-field-box_manager .upf-box-manager__toggle .upf--ball {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  background-color: #fff;
+  border-radius: 50%;
+  transition: left .15s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .2);
+}
+
+.upf-field-box_manager .upf-box-manager__toggle.upf--active {
+  background-color: var(--upf-hu-primary);
+}
+
+.upf-field-box_manager .upf-box-manager__toggle.upf--active .upf--ball {
+  left: 21px;
+}
+
+/* ---------------------------------------------------------------- text ---- */
+
+.upf-field-box_manager .upf-box-manager__icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--upf-hu-radius-sm);
+  background: var(--upf-hu-primary-soft);
+  color: var(--upf-hu-primary);
+  font-size: var(--upf-hu-font-size-sm);
+}
+
+.upf-field-box_manager .upf-box-manager__body-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.upf-field-box_manager .upf-box-manager__label {
+  color: var(--upf-hu-heading);
+  font-size: var(--upf-hu-font-size-base);
+  font-weight: var(--upf-hu-font-weight-medium);
+  line-height: var(--upf-hu-line-height-base);
+}
+
+.upf-field-box_manager .upf-box-manager__desc {
+  color: var(--upf-hu-muted);
+  font-size: var(--upf-hu-font-size-xs);
+  line-height: 1.4;
+}
+
+.upf-field-box_manager .upf-box-manager__badge,
+.upf-field-box_manager .upf-box-manager__group {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: var(--upf-hu-radius-pill);
+  font-size: var(--upf-hu-font-size-xs);
+  font-weight: var(--upf-hu-font-weight-regular);
+  vertical-align: middle;
+}
+
+.upf-field-box_manager .upf-box-manager__badge {
+  background: var(--upf-hu-info-soft);
+  color: var(--upf-hu-info);
+}
+
+.upf-field-box_manager .upf-box-manager__group {
+  background: var(--upf-hu-light-soft);
+  color: var(--upf-hu-muted);
+}
+
+/* ------------------------------------------------------------ controls ---- */
+
+.upf-field-box_manager .upf-box-manager__controls {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.upf-field-box_manager .upf-box-manager__width {
+  height: var(--upf-hu-control-height-sm);
+  max-width: 150px;
+  padding: 0 24px 0 8px;
+  border: var(--upf-hu-control-border-width) solid var(--upf-hu-border);
+  border-radius: var(--upf-hu-control-radius);
+  background-color: var(--upf-hu-canvas);
+  color: var(--upf-hu-body);
+  font-size: var(--upf-hu-font-size-sm);
+}
+
+.upf-field-box_manager .upf-box-manager__gear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--upf-hu-control-height-sm);
+  height: var(--upf-hu-control-height-sm);
+  padding: 0;
+  cursor: pointer;
+  border: var(--upf-hu-control-border-width) solid var(--upf-hu-border);
+  border-radius: var(--upf-hu-control-radius);
+  background: var(--upf-hu-canvas);
+  color: var(--upf-hu-muted);
+  transition: color .15s, border-color .15s, background-color .15s;
+}
+
+.upf-field-box_manager .upf-box-manager__gear:hover,
+.upf-field-box_manager .upf-box-manager__gear[aria-expanded="true"] {
+  border-color: var(--upf-hu-primary);
+  background: var(--upf-hu-primary-soft);
+  color: var(--upf-hu-primary);
+}
+
+.upf-field-box_manager .upf-box-manager__gear i {
+  transition: transform .2s;
+}
+
+.upf-field-box_manager .upf-box-manager__gear[aria-expanded="true"] i {
+  transform: rotate(60deg);
+}
+
+/* -------------------------------------------------------------- drawer ---- */
+
+.upf-field-box_manager .upf-box-manager__row.has-settings .upf-box-manager__body {
+  padding: 4px 12px 12px;
+  border-top: 1px solid var(--upf-hu-divider);
+}
+
+/* Collapsed in CSS rather than behind a class the script adds, matching how
+   the accordion field does it. Gating it on JavaScript meant every drawer was
+   open until DOM-ready, which flashed the whole list open on each page load —
+   and the options screen needs JavaScript for its tabs and switchers anyway,
+   so there is no no-script reading of it to protect. */
+.upf-field-box_manager .upf-box-manager__row.has-settings .upf-box-manager__body {
+  display: none;
+}
+
+.upf-field-box_manager .upf-box-manager__row.is-open .upf-box-manager__body {
+  display: block;
+}
+
+/* Nested fields sit in a narrow drawer, so drop the panel's wide label column
+   and let each field stack. */
+.upf-field-box_manager .upf-box-manager__body .upf-field {
+  padding: 10px 0;
+  border: 0;
+}
+
+.upf-field-box_manager .upf-box-manager__body .upf-field > .upf-title {
+  width: auto;
+  float: none;
+  padding: 0 0 4px;
+}
+
+.upf-field-box_manager .upf-box-manager__body .upf-field > .upf-fieldset {
+  width: auto;
+  float: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------ dragging ---- */
+
+.upf-field-box_manager .ui-sortable-placeholder {
+  visibility: visible !important;
+  height: 48px;
+  border: 1px dashed var(--upf-hu-primary);
+  border-radius: var(--upf-hu-radius-base);
+  background: var(--upf-hu-primary-soft);
+}
+
+.upf-field-box_manager .upf-box-manager__row.is-dragging {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .12);
+}
+
+/* ----------------------------------------------------------- responsive --- */
+
+@media screen and (max-width: 782px) {
+  .upf-field-box_manager .upf-box-manager__head {
+    flex-wrap: wrap;
+  }
+
+  .upf-field-box_manager .upf-box-manager__body-text {
+    flex-basis: 100%;
+    order: 3;
+  }
+
+  .upf-field-box_manager .upf-box-manager__controls {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .upf-field-box_manager .upf-box-manager__width {
+    max-width: 110px;
+  }
+}
+
+/* --------------------------------------------------------------- rtl ------ */
+
+.rtl .upf-field-box_manager .upf-box-manager__toggle .upf--ball {
+  left: auto;
+  right: 3px;
+  transition: right .15s;
+}
+
+.rtl .upf-field-box_manager .upf-box-manager__toggle.upf--active .upf--ball {
+  left: auto;
+  right: 21px;
+}
+
+.rtl .upf-field-box_manager .upf-box-manager__width {
+  padding: 0 8px 0 24px;
+}

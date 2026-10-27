@@ -1,0 +1,734 @@
+/**
+ *
+ * ---------------------------------------------------------
+ * UPF FRAMEWORK RTL CSS MAP
+ * ---------------------------------------------------------
+ *
+ * 01. Base
+ *     01. 01. Header
+ *     01. 02. Header Buttons
+ *     01. 03. Navigation
+ *     01. 04. Content
+ *     01. 05. Section
+ *     01. 06. Show All Settings
+ *     01. 07. Search Input
+ *     01. 08. Copyright
+ *     01. 09. Metabox
+ * 02. Fields
+ *     02. 01. Field: typography
+ *     02. 02. Field: checkbox, radio
+ *     02. 03. Field: switcher
+ *     02. 04. Field: upload
+ *     02. 05. Field: group
+ *     02. 06. Field: repeater
+ *     02. 07. Field: help
+ *     02. 08. Field: icon
+ *     02. 09. Field: gallery
+ *     02. 10. Field: sorter
+ *     02. 11. Field: tabbed
+ *     02. 12. Field: media
+ *     02. 13. Field: notice
+ *     02. 14. Field: border, spacing, dimensions
+ *     02. 15. Field: background
+ *     02. 16. Field: spinner
+ *     02. 17. Field: slider
+ *     02. 18. Field: button_set
+ *     02. 19. Field: link_color
+ *     02. 20. Field: color_group
+ *     02. 21. Field: palette
+ *     02. 22. Field: accordion
+ *     02. 23. Field: date
+ *     02. 24. Field: map
+ *     02. 25. Field: sortable
+ *     02. 26. Field: number
+ * 03. Taxonomy
+ * 04. Profile
+ * 05. Nav Menu
+ * 06. Modal
+ * 07. Customizer
+ * 08. Responsive
+ * 09. Others
+ *
+ * ---------------------------------------------------------
+ *
+ */
+
+/**
+ * 01. Base
+ */
+.upf-options{
+  margin-left: 20px;
+  margin-right: 0;
+}
+
+/**
+ * 01. 01. Header
+ */
+.upf-header{
+  h1{
+    float: right;
+  }
+
+  fieldset{
+    float: left;
+  }
+}
+
+/**
+ * 01. 02. Header Buttons
+ */
+.upf-buttons{
+  float: left;
+  direction: ltr;
+}
+
+.upf-header-left{
+  float: right;
+}
+
+.upf-header-right{
+  float: left;
+}
+
+/**
+ * 01. 03. Navigation
+ */
+.upf-nav{
+  float: right;
+
+  ul{
+    clear: right;
+
+    li{
+      .upf-active:after{
+        right: auto;
+        left: 0;
+        border-left-color: #fff;
+        border-right-color: transparent;
+      }
+
+      .upf-arrow:after{
+        content: "\f053";
+        right: auto;
+        left: 10px;
+      }
+
+      &.upf-tab-expanded .upf-arrow:after{
+        transform: rotate(-90deg);
+      }
+    }
+
+    ul{
+      li{
+        a{
+          padding-right: 25px;
+          padding-left: 15px;
+        }
+      }
+
+      &:before{
+        left: auto;
+        right: 15px;
+      }
+    }
+  }
+
+  .upf-tab-icon{
+    margin-left: 5px;
+    margin-right: 0;
+  }
+}
+
+.upf-nav-background{
+  left: auto;
+  right: 0;
+}
+
+/**
+ * 01. 04. Content
+ */
+.upf-content{
+  margin-left: 0;
+  margin-right: 225px;
+}
+
+/**
+ * 01. 05. Section
+ */
+.upf-sections{
+  float: right;
+}
+
+/**
+ * 01. 06. Show all options
+ */
+.upf-show-all .upf-content{
+  margin-right: 0;
+  overflow: hidden;
+}
+
+.upf-expand-all{
+  float: right;
+  right: auto;
+  left: 40px;
+  margin-right: 0;
+  margin-left: 4px;
+}
+
+/**
+ * 01. 07. Search Input
+ */
+.upf-search{
+  float: right;
+
+  input{
+    margin: 0 0 0 5px;
+  }
+}
+
+/**
+ * 01. 08. Copyright
+ */
+.upf-copyright{
+  float: right;
+}
+
+/**
+ * 01. 09. Metabox
+ */
+.upf-metabox{
+  margin: -6px -12px -12px -12px;
+
+  .upf-section-title{
+    padding: 20px;
+  }
+}
+
+.upf-section-title{
+
+  .upf-section-icon{
+    margin-left: 5px;
+    margin-right: 0;
+  }
+}
+
+/**
+ * 02. Fields
+ */
+.upf-field{
+
+  .upf-title{
+    float: right;
+  }
+
+  .upf-fieldset{
+    float: left;
+  }
+}
+
+.upf-pseudo-field{
+  padding: 0 0 0 5px !important;
+}
+
+/**
+ * 02. 01. Field: typography
+ */
+.upf-field-typography{
+
+  select{
+    margin: 0;
+    width: 100%;
+  }
+
+  .upf--blocks-inputs{
+    .upf--blocks{
+      flex-direction: row-reverse;
+    }
+  }
+
+  .upf--unit{
+    left: 4px;
+    right: auto;
+  }
+}
+
+/**
+ * 02. 02. Field: checkbox, radio
+ */
+.upf-field-checkbox,
+.upf-field-radio{
+
+  ul ul li{
+    margin-left: 0;
+    margin-right: 8px;
+
+    &:first-child{
+      margin-right: 0;
+    }
+  }
+
+  .upf--inline-list li{
+    margin-right: 0;
+    margin-left: 15px;
+  }
+
+  .upf--text{
+    margin-left: 0;
+    margin-right: 5px;
+  }
+}
+
+/**
+ * 02. 03. Field: switcher
+ */
+.upf-field-switcher{
+
+  .upf--switcher{
+    float: right;
+  }
+
+  .upf--label{
+    float: right;
+    margin-left: 0;
+    margin-right: 5px;
+  }
+}
+
+/**
+ * 02. 04. Field: upload
+ */
+.upf-field-upload{
+
+  .upf--remove,
+  .upf--button{
+    margin-left: 0;
+    margin-right: 5px;
+  }
+}
+
+/**
+ * 02. 05. Field: group
+ */
+.upf-field-group{
+
+  .upf-cloneable-title{
+    padding: 15px 10px 15px 65px;
+  }
+
+  .upf-cloneable-helper{
+    right: auto;
+    left: 10px;
+  }
+}
+
+/**
+ * 02. 06. Field: repeater
+ */
+.upf-field-repeater{
+
+  .upf-repeater-helper{
+    border-left: 0;
+    border-right: 1px solid #eee;
+  }
+}
+
+/**
+ * 02. 07. Field: help
+ */
+.upf-help{
+  right: auto;
+  left: 5px;
+}
+
+/**
+ * 02. 08. Field: icon
+ */
+.upf-field-icon{
+
+  .button{
+    margin-right: 0;
+    margin-left: 5px;
+  }
+
+  .upf-icon-preview i{
+    margin-right: 0;
+    margin-left: 5px;
+  }
+}
+
+/**
+ * 02. 09. Field: gallery
+ */
+.upf-field-gallery{
+
+  ul li{
+    margin-right: 0;
+    margin-left: 5px;
+  }
+
+  .button{
+    margin-right: 0;
+    margin-left: 5px;
+  }
+}
+
+/**
+ * 02. 11. Field: tabbed
+ */
+.upf-field-tabbed{
+
+  .upf-tabbed-nav{
+
+    .upf--icon{
+      padding-right: 0;
+      padding-left: 5px;
+    }
+
+    a{
+      margin-right: 0;
+      margin-left: 5px;
+    }
+  }
+}
+
+/**
+ * 02. 12. Field: media
+ */
+.upf-field-media{
+
+  .button{
+    margin-left: 0;
+    margin-right: 7px;
+  }
+
+  .hidden + .button{
+    margin-right: 0;
+  }
+}
+
+/**
+ * 02. 13. Field: notice
+ */
+.upf-notice{
+  border-left: none;
+  border-right-style: solid;
+  border-right-width: 4px;
+}
+
+/**
+ * 02. 14. Field: border, spacing, dimensions
+ */
+.upf-field-dimensions,
+.upf-field-spacing,
+.upf-field-border{
+
+  .upf--input,
+  .upf-fieldset{
+    direction: ltr;
+  }
+
+  .upf--inputs,
+  .upf--color{
+    float: right;
+  }
+
+  .upf--color{
+    margin-right: 4px;
+    direction: rtl;
+  }
+}
+
+/**
+ * 02. 15. Field: background
+ */
+.upf-field-background{
+
+  .upf--block{
+    float: right;
+  }
+
+  .upf--select,
+  .upf--media{
+    padding-right: 0;
+  }
+
+  .upf--title{
+    margin-right: 0;
+    margin-left: 5px;
+  }
+}
+
+/**
+ * 02. 16. Field: spinner
+ */
+.upf-field-spinner{
+
+  .upf--spin{
+    float: right;
+    direction: ltr;
+  }
+}
+
+/**
+ * 02. 17. Field: slider
+ */
+.upf-field-slider{
+
+  .upf-slider-ui{
+    direction: ltr;
+    margin-right: 0;
+    margin-left: 15px;
+  }
+
+  .upf--input{
+    direction: ltr;
+  }
+}
+
+/**
+ * 02. 18. Field: button_set
+ */
+.upf-field-button_set{
+
+  .upf--button-group{
+    float: right;
+  }
+}
+
+/**
+ * 02. 19. Field: link_color
+ */
+.upf-field-link_color{
+
+  .upf--left{
+    float: right;
+    margin-right: 0;
+    margin-left: 10px;
+  }
+}
+
+/**
+ * 02. 20. Field: color_group
+ */
+.upf-field-color_group{
+
+  .upf--left{
+    float: right;
+    margin-right: 0;
+    margin-left: 10px;
+  }
+}
+
+/**
+ * 02. 21. Field: palette
+ */
+.upf-field-palette{
+
+  .upf--palette{
+    margin-right: 0;
+    margin-left: 10px;
+  }
+}
+
+/**
+ * 02. 22. Field: accordion
+ */
+.upf-field-accordion{
+
+  .upf--icon{
+    margin-right: 0;
+    margin-left: 2px;
+  }
+}
+
+/**
+ * 02. 23. Field: date
+ */
+.upf-field-date{
+
+  .upf--to {
+    margin-left: 0;
+    margin-right: 7px;
+  }
+}
+
+/**
+ * 02. 24. Field: map
+ */
+.upf-field-map{
+
+  .upf--map-input:last-child {
+    padding-left: 0;
+    padding-right: 10px;
+  }
+}
+
+/**
+ * 02. 25. Field: sortable
+ */
+.upf-field-sortable{
+
+  .upf-sortable-helper{
+    border-left: none;
+    border-right: 1px solid #eee;
+  }
+}
+
+/**
+ * 02. 26. Field: number
+ */
+.upf-field-number{
+
+  .upf--wrap{
+    float: right;
+  }
+
+  .upf--unit{
+    left: 4px;
+    right: auto;
+  }
+}
+
+/**
+ * 03. Taxonomy
+ */
+.upf-taxonomy-add-fields{
+  margin-right: 0;
+  margin-left: 30px;
+
+  .upf-field > .upf-fieldset > .upf-help{
+    left: -5px;
+    right: auto;
+  }
+}
+
+.upf-taxonomy-edit-fields{
+  margin-right: 0;
+  margin-left: 35px;
+
+  .upf-field > .upf-fieldset > .upf-help{
+    right: auto;
+    left: -5px;
+  }
+}
+
+/**
+ * 04. Profile
+ */
+.upf-profile-options{
+
+  > h2 > .fa{
+    padding-right: 0;
+    padding-left: 7px;
+  }
+
+  > .upf-field{
+
+    > .upf-fieldset{
+
+      > .upf-help{
+        left: -5px;
+        right: auto;
+      }
+    }
+  }
+}
+
+/**
+ * 05. Nav Menu
+ */
+.upf-nav-menu-options{
+
+  > .upf-fields{
+    margin-left: 0;
+    margin-right: -10px;
+  }
+}
+
+.upf-nav-menu-title {
+  padding-left: 14px;
+  padding-right: 12px;
+}
+
+.upf-nav-menu-icon{
+  margin-right: 0;
+  margin-left: 5px;
+}
+
+/**
+ * 06. Modal
+ */
+.upf-modal-content{
+
+  .upf-field{
+    padding: 15px 15px 15px 30px;
+  }
+}
+
+.upf-modal-title{
+  padding: 0 16px 0 36px;
+}
+
+.upf-modal-close{
+  right: auto;
+  left: 0;
+}
+
+.upf-title-help-text{
+  left: auto;
+  right: 0;
+  text-align: right;
+}
+
+/**
+ * 07. Customizer
+ */
+.control-section{
+
+  .upf-field{
+
+    .upf-fieldset{
+      margin-right: 0;
+    }
+  }
+}
+
+/**
+ * 08. Responsive
+ */
+@media only screen and (max-width:1200px){
+  .upf-metabox .upf-field .upf-fieldset{
+    margin-left: 0;
+  }
+}
+
+@media only screen and (max-width:782px){
+  .upf .upf-fieldset,
+  .upf .upf-content{
+    margin-right: 0;
+  }
+}
+
+/**
+ * 09. Others
+ */
+.upf-field{
+
+  .upf--transparent-slider{
+    margin-left: 0;
+    margin-right: 2px;
+
+    .ui-slider-handle{
+      margin: 0 -11px;
+    }
+  }
+
+  .upf--transparent-offset{
+    background-position: center right;
+  }
+
+  .upf--transparent-text{
+    right: auto;
+    left: 10px;
+  }
+}

@@ -1,0 +1,658 @@
+/**
+ * UPF Hubu styling fields layer.
+ *
+ * This phase styles visual-theme controls only: color, palette, background,
+ * border, dimensions, spacing, and typography. It does not alter field markup
+ * or data handling.
+ */
+.upf.upf-options .upf-field-color_group,
+.upf.upf-options .upf-field-link_color,
+.upf.upf-options .upf-field-background,
+.upf.upf-options .upf-field-border,
+.upf.upf-options .upf-field-spacing,
+.upf.upf-options .upf-field-dimensions,
+.upf.upf-options .upf-field-typography,
+.upf.upf-options .upf-field-palette {
+  color: var(--upf-hu-body);
+  font-family: var(--upf-hu-font-family-base);
+}
+.upf.upf-options .upf-field-color_group .upf--title,
+.upf.upf-options .upf-field-link_color .upf--title,
+.upf.upf-options .upf-field-background .upf--title,
+.upf.upf-options .upf-field-border .upf--title,
+.upf.upf-options .upf-field-spacing .upf--title,
+.upf.upf-options .upf-field-dimensions .upf--title,
+.upf.upf-options .upf-field-typography .upf--title {
+  display: block;
+  margin: 0 0 7px;
+  color: var(--upf-hu-muted);
+  font-size: 11px;
+  font-weight: var(--upf-hu-font-weight-semibold);
+  line-height: 1.2;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.upf.upf-options .upf-field-color_group .upf--title small,
+.upf.upf-options .upf-field-link_color .upf--title small,
+.upf.upf-options .upf-field-background .upf--title small,
+.upf.upf-options .upf-field-border .upf--title small,
+.upf.upf-options .upf-field-spacing .upf--title small,
+.upf.upf-options .upf-field-dimensions .upf--title small,
+.upf.upf-options .upf-field-typography .upf--title small {
+  color: var(--upf-hu-subtle);
+  font-size: 10px;
+  font-weight: var(--upf-hu-font-weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.upf.upf-options .upf-field-color_group::after,
+.upf.upf-options .upf-field-link_color::after,
+.upf.upf-options .upf-field-background::after,
+.upf.upf-options .upf-field-border::after,
+.upf.upf-options .upf-field-spacing::after,
+.upf.upf-options .upf-field-dimensions::after {
+  display: table;
+  clear: both;
+  content: "";
+}
+.upf.upf-options .upf-field-color_group .upf--left,
+.upf.upf-options .upf-field-link_color .upf--left {
+  display: inline-flex;
+  float: none;
+  flex-direction: column;
+  min-width: 118px;
+  margin: 0 16px 14px 0;
+  vertical-align: top;
+}
+.upf.upf-options .upf-field-color > input.upf-color,
+.upf.upf-options .upf-field-color > input[type=text] {
+  width: 118px;
+  min-height: 36px;
+  max-width: 100%;
+  margin: 0;
+  padding: 7px 12px;
+  color: var(--upf-hu-body);
+  font-family: var(--upf-hu-font-family-base);
+  font-size: 14px;
+  line-height: 1.45;
+  border: 1px solid var(--upf-hu-border);
+  border-radius: var(--upf-hu-control-radius);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+  opacity: 1;
+  outline: 0;
+  transition: border-color var(--upf-hu-transition-fast), box-shadow var(--upf-hu-transition-fast);
+}
+.upf.upf-options .upf-field-color > input.upf-color:hover,
+.upf.upf-options .upf-field-color > input[type=text]:hover {
+  border-color: var(--upf-hu-subtle);
+}
+.upf.upf-options .upf-field-color > input.upf-color:focus,
+.upf.upf-options .upf-field-color > input[type=text]:focus {
+  border-color: var(--upf-hu-primary);
+  box-shadow: var(--upf-hu-control-focus-shadow);
+}
+.upf.upf-options .upf-field-color .wp-picker-container {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: max-content;
+  max-width: 100%;
+  min-height: 38px;
+}
+.upf.upf-options .upf-field-color .wp-picker-container.wp-picker-active {
+  z-index: var(--upf-hu-z-dropdown);
+}
+.upf.upf-options .upf-field-color .wp-color-result.button {
+  width: 44px;
+  height: 38px;
+  min-height: 38px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--upf-hu-border);
+  border-radius: var(--upf-hu-control-radius);
+  background-color: var(--upf-hu-surface);
+  box-shadow: none;
+  transition: border-color var(--upf-hu-transition-fast), box-shadow var(--upf-hu-transition-fast), transform var(--upf-hu-transition-fast);
+}
+.upf.upf-options .upf-field-color .wp-color-result.button:hover {
+  border-color: var(--upf-hu-primary);
+  box-shadow: var(--upf-hu-shadow-primary-soft);
+  transform: translateY(-1px);
+}
+.upf.upf-options .upf-field-color .wp-color-result.button::before {
+  border-radius: var(--upf-hu-control-radius) 0 0 var(--upf-hu-control-radius);
+}
+.upf.upf-options .upf-field-color .wp-color-result-text {
+  display: none;
+}
+.upf.upf-options .upf-field-color .wp-picker-input-wrap {
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.upf.upf-options .upf-field-color .wp-picker-open + .wp-picker-input-wrap {
+  display: inline-flex;
+}
+.upf.upf-options .upf-field-color .wp-picker-input-wrap label {
+  margin: 0;
+}
+.upf.upf-options .upf-field-color input[type=text].wp-color-picker {
+  width: 116px;
+  min-height: 36px;
+  margin: 0;
+  padding: 7px 12px;
+  color: var(--upf-hu-body);
+  font-family: var(--upf-hu-font-family-base);
+  font-size: 14px;
+  line-height: 1.45;
+  border-color: var(--upf-hu-border);
+  border-radius: var(--upf-hu-control-radius);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+}
+.upf.upf-options .upf-field-color input[type=text].wp-color-picker:focus {
+  border-color: var(--upf-hu-primary);
+  box-shadow: var(--upf-hu-control-focus-shadow);
+}
+.upf.upf-options .upf-field-color .button.wp-picker-clear,
+.upf.upf-options .upf-field-color .button.wp-picker-default {
+  min-height: 36px;
+  margin: 0;
+  padding: 7px 12px;
+  color: var(--upf-hu-body);
+  font-size: 13px;
+  font-weight: var(--upf-hu-font-weight-medium);
+  line-height: 1.4;
+  border-color: var(--upf-hu-border);
+  border-radius: var(--upf-hu-control-radius);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+}
+.upf.upf-options .upf-field-color .button.wp-picker-default {
+  background: var(--upf-hu-surface-muted);
+}
+.upf.upf-options .upf-field-color .button.wp-picker-clear:hover,
+.upf.upf-options .upf-field-color .button.wp-picker-default:hover,
+.upf.upf-options .upf-field-color .button.wp-picker-clear:focus,
+.upf.upf-options .upf-field-color .button.wp-picker-default:focus {
+  color: var(--upf-hu-primary);
+  border-color: var(--upf-hu-primary);
+  background: var(--upf-hu-primary-soft);
+  box-shadow: none;
+}
+.upf.upf-options .upf-field-color .wp-picker-holder {
+  position: relative;
+  z-index: var(--upf-hu-z-dropdown);
+  flex: 0 0 100%;
+  width: 255px;
+  max-width: 100%;
+  margin-top: 10px;
+}
+.upf.upf-options .upf-field-color .iris-picker,
+.upf.upf-options .upf-field-color .iris-picker *,
+.upf.upf-options .upf-field-color .iris-picker *::before,
+.upf.upf-options .upf-field-color .iris-picker *::after {
+  box-sizing: content-box;
+}
+.upf.upf-options .upf-field-color .iris-picker {
+  overflow: visible;
+  border-color: var(--upf-hu-border);
+  border-radius: var(--upf-hu-radius-lg);
+  box-shadow: var(--upf-hu-shadow-lg);
+}
+.upf.upf-options .upf-field-palette .upf-siblings.upf--palettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.upf.upf-options .upf-field-palette .upf--palette {
+  position: relative;
+  display: inline-flex;
+  width: 144px;
+  height: 62px;
+  margin: 0;
+  overflow: hidden;
+  border: 2px solid var(--upf-hu-border-soft);
+  border-radius: var(--upf-hu-radius-lg);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+  cursor: pointer;
+  transition: border-color var(--upf-hu-transition-fast), box-shadow var(--upf-hu-transition-fast), transform var(--upf-hu-transition-fast);
+  user-select: none;
+}
+.upf.upf-options .upf-field-palette .upf--palette:hover {
+  border-color: rgba(var(--upf-hu-primary-rgb), 0.52);
+  transform: translateY(-1px);
+}
+.upf.upf-options .upf-field-palette .upf--palette span {
+  display: block;
+  width: auto;
+  height: 100%;
+  flex: 1 1 0;
+  min-width: 0;
+  line-height: 62px;
+  text-indent: -999px;
+}
+.upf.upf-options .upf-field-palette .upf--palette::before {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  left: auto;
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  content: "\f00c";
+  font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", "FontAwesome", sans-serif;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1;
+  border-radius: 0 0 0 var(--upf-hu-radius-base);
+  background: var(--upf-hu-primary);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity var(--upf-hu-transition-fast), transform var(--upf-hu-transition-fast);
+}
+.upf.upf-options .upf-field-palette .upf--palette.upf--active {
+  border-color: var(--upf-hu-primary);
+  box-shadow: 0 0 0 3px var(--upf-hu-primary-ring);
+}
+.upf.upf-options .upf-field-palette .upf--palette.upf--active::before {
+  opacity: 1;
+  transform: translateY(0);
+}
+.upf.upf-options .upf-field-background > .upf-fieldset {
+  float: left;
+  width: calc(80% - 20px);
+  max-width: none;
+  margin-inline-start: 20px;
+  padding: 18px;
+  border: 1px solid var(--upf-hu-border);
+  border-radius: var(--upf-hu-radius-lg);
+  background: var(--upf-hu-surface-soft);
+  box-shadow: none;
+}
+.upf.upf-options .upf-field-background .upf-field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  background: transparent;
+  box-shadow: none;
+}
+.upf.upf-options .upf-field-background .upf--background-colors,
+.upf.upf-options .upf-field-background .upf--background-image,
+.upf.upf-options .upf-field-background .upf--background-attributes {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.upf.upf-options .upf-field-background .upf--background-attributes {
+  margin-bottom: 0;
+}
+.upf.upf-options .upf-field-background .upf--background-attributes .upf-field {
+  flex: 1 1 150px;
+}
+.upf.upf-options .upf-field-background .upf--background-attributes select,
+.upf.upf-options .upf-field-background select,
+.upf.upf-options .upf-field-background input[type=text] {
+  width: 100%;
+  min-height: 36px;
+  margin: 0;
+  padding: 7px 34px 7px 12px;
+  color: var(--upf-hu-body);
+  font-family: var(--upf-hu-font-family-base);
+  font-size: 14px;
+  line-height: 1.45;
+  border: 1px solid var(--upf-hu-border);
+  border-radius: var(--upf-hu-control-radius);
+  background-color: var(--upf-hu-surface);
+  box-shadow: none;
+  outline: 0;
+}
+.upf.upf-options .upf-field-background .upf--background-attributes select:focus,
+.upf.upf-options .upf-field-background select:focus,
+.upf.upf-options .upf-field-background input[type=text]:focus {
+  border-color: var(--upf-hu-primary);
+  box-shadow: var(--upf-hu-control-focus-shadow);
+}
+.upf.upf-options .upf-field-background .upf--attributes-hidden {
+  display: none;
+}
+.upf.upf-options .upf-field-border .upf--inputs,
+.upf.upf-options .upf-field-spacing .upf--inputs,
+.upf.upf-options .upf-field-dimensions .upf--inputs {
+  display: flex;
+  float: none;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.upf.upf-options .upf-field-border .upf--input,
+.upf.upf-options .upf-field-spacing .upf--input,
+.upf.upf-options .upf-field-dimensions .upf--input {
+  display: inline-flex;
+  align-items: stretch;
+  min-height: 36px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--upf-hu-border);
+  border-radius: var(--upf-hu-control-radius);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+  transition: border-color var(--upf-hu-transition-fast), box-shadow var(--upf-hu-transition-fast);
+}
+.upf.upf-options .upf-field-border .upf--input:focus-within,
+.upf.upf-options .upf-field-spacing .upf--input:focus-within,
+.upf.upf-options .upf-field-dimensions .upf--input:focus-within {
+  border-color: var(--upf-hu-primary);
+  box-shadow: var(--upf-hu-control-focus-shadow);
+}
+.upf.upf-options .upf-field-border .upf--input input,
+.upf.upf-options .upf-field-border .upf--input select,
+.upf.upf-options .upf-field-spacing .upf--input input,
+.upf.upf-options .upf-field-spacing .upf--input select,
+.upf.upf-options .upf-field-dimensions .upf--input input,
+.upf.upf-options .upf-field-dimensions .upf--input select {
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  min-height: 34px;
+  margin: 0;
+  padding: 7px 8px;
+  color: var(--upf-hu-body);
+  font-family: var(--upf-hu-font-family-base);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: 0;
+}
+.upf.upf-options .upf-field-border .upf--input select,
+.upf.upf-options .upf-field-spacing .upf--input select,
+.upf.upf-options .upf-field-dimensions .upf--input select {
+  min-width: 88px;
+  padding-right: 28px;
+  text-align: left;
+}
+.upf.upf-options .upf-field-border .upf--label,
+.upf.upf-options .upf-field-border .upf--icon,
+.upf.upf-options .upf-field-border .upf--unit,
+.upf.upf-options .upf-field-spacing .upf--label,
+.upf.upf-options .upf-field-spacing .upf--icon,
+.upf.upf-options .upf-field-spacing .upf--unit,
+.upf.upf-options .upf-field-dimensions .upf--label,
+.upf.upf-options .upf-field-dimensions .upf--icon,
+.upf.upf-options .upf-field-dimensions .upf--unit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 0 8px;
+  color: var(--upf-hu-muted);
+  font-size: 12px;
+  font-weight: var(--upf-hu-font-weight-medium);
+  line-height: 1;
+  border-right: 1px solid var(--upf-hu-border-soft);
+  background: var(--upf-hu-surface-muted);
+  user-select: none;
+}
+.upf.upf-options .upf-field-border .upf--unit,
+.upf.upf-options .upf-field-spacing .upf--unit,
+.upf.upf-options .upf-field-dimensions .upf--unit {
+  border-right: 0;
+  border-left: 1px solid var(--upf-hu-border-soft);
+}
+.upf.upf-options .upf-field-border .upf--is-unit,
+.upf.upf-options .upf-field-spacing .upf--is-unit,
+.upf.upf-options .upf-field-dimensions .upf--is-unit {
+  width: auto;
+  min-width: 70px;
+}
+.upf.upf-options .upf-field-border .upf--color,
+.upf.upf-options .upf-field-spacing .upf--color,
+.upf.upf-options .upf-field-dimensions .upf--color {
+  float: none;
+  margin-top: 0;
+}
+.upf.upf-options .upf-field-border .upf--color .upf-field-color,
+.upf.upf-options .upf-field-spacing .upf--color .upf-field-color,
+.upf.upf-options .upf-field-dimensions .upf--color .upf-field-color {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+}
+.upf.upf-options .upf-field-typography > .upf-fieldset {
+  float: left;
+  width: calc(80% - 20px);
+  max-width: none;
+  margin-inline-start: 20px;
+}
+.upf.upf-options .upf-field-typography .upf--typography {
+  width: 100%;
+  max-width: none;
+  overflow: hidden;
+  border: 1px solid var(--upf-hu-border);
+  border-radius: var(--upf-hu-radius-lg);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+}
+.upf.upf-options .upf-field-typography .upf--blocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px;
+}
+.upf.upf-options .upf-field-typography .upf--blocks + .upf--blocks {
+  padding-top: 0;
+}
+.upf.upf-options .upf-field-typography .upf--block {
+  flex: 1 1 170px;
+  max-width: 100%;
+  padding: 0;
+}
+.upf.upf-options .upf-field-typography .upf--block.upf--block-font-color {
+  display: block;
+  flex: 0 0 100%;
+  width: 100%;
+  padding: 0 18px 18px;
+  box-sizing: border-box;
+}
+.upf.upf-options .upf-field-typography .upf--block.upf--block-custom-style {
+  display: block;
+  flex: 0 0 100%;
+  width: 100%;
+  padding: 0 18px 18px;
+  box-sizing: border-box;
+}
+.upf.upf-options .upf-field-typography .upf--block.upf--block-font-color .upf-field-color {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.upf.upf-options .upf-field-typography .upf--input,
+.upf.upf-options .upf-field-typography .upf--input-wrap,
+.upf.upf-options .upf-field-typography select,
+.upf.upf-options .upf-field-typography textarea,
+.upf.upf-options .upf-field-typography input[type=text],
+.upf.upf-options .upf-field-typography input[type=number] {
+  min-width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+.upf.upf-options .upf-field-typography .upf--input-wrap {
+  position: relative;
+  display: flex;
+  min-height: 36px;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--upf-hu-border);
+  border-radius: var(--upf-hu-control-radius);
+  background: var(--upf-hu-surface);
+  transition: border-color var(--upf-hu-transition-fast), box-shadow var(--upf-hu-transition-fast);
+}
+.upf.upf-options .upf-field-typography .upf--input-wrap:focus-within {
+  border-color: var(--upf-hu-primary);
+  box-shadow: var(--upf-hu-control-focus-shadow);
+}
+.upf.upf-options .upf-field-typography .upf--input-wrap input {
+  min-height: 34px;
+  padding: 7px 42px 7px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: 0;
+}
+.upf.upf-options .upf-field-typography select,
+.upf.upf-options .upf-field-typography textarea,
+.upf.upf-options .upf-field-typography input[type=text],
+.upf.upf-options .upf-field-typography input[type=number] {
+  min-height: 36px;
+  padding: 7px 12px;
+  color: var(--upf-hu-body);
+  font-family: var(--upf-hu-font-family-base);
+  font-size: 14px;
+  line-height: 1.45;
+  border: 1px solid var(--upf-hu-border);
+  border-radius: var(--upf-hu-control-radius);
+  background-color: var(--upf-hu-surface);
+  box-shadow: none;
+  outline: 0;
+  transition: border-color var(--upf-hu-transition-fast), box-shadow var(--upf-hu-transition-fast);
+}
+.upf.upf-options .upf-field-typography select:focus,
+.upf.upf-options .upf-field-typography textarea:focus,
+.upf.upf-options .upf-field-typography input[type=text]:focus,
+.upf.upf-options .upf-field-typography input[type=number]:focus {
+  border-color: var(--upf-hu-primary);
+  box-shadow: var(--upf-hu-control-focus-shadow);
+}
+.upf.upf-options .upf-field-typography .chosen-container {
+  width: 100% !important;
+  font-family: var(--upf-hu-font-family-base);
+}
+.upf.upf-options .upf-field-typography .chosen-container-single .chosen-single,
+.upf.upf-options .upf-field-typography .chosen-container-multi .chosen-choices {
+  min-height: 36px;
+  padding: 5px 12px;
+  color: var(--upf-hu-body);
+  border-color: var(--upf-hu-border);
+  border-radius: var(--upf-hu-control-radius);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+}
+.upf.upf-options .upf-field-typography .chosen-container-active .chosen-single,
+.upf.upf-options .upf-field-typography .chosen-container-active .chosen-choices {
+  border-color: var(--upf-hu-primary);
+  box-shadow: var(--upf-hu-control-focus-shadow);
+}
+.upf.upf-options .upf-field-typography .chosen-container .chosen-drop {
+  border-color: var(--upf-hu-primary);
+  border-radius: 0 0 var(--upf-hu-radius-lg) var(--upf-hu-radius-lg);
+  box-shadow: var(--upf-hu-shadow-lg);
+}
+.upf.upf-options .upf-field-typography .upf--unit {
+  position: absolute;
+  z-index: 2;
+  top: 4px;
+  right: 4px;
+  bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  padding: 0 8px;
+  color: var(--upf-hu-muted);
+  font-size: 11px;
+  font-weight: var(--upf-hu-font-weight-medium);
+  line-height: 1;
+  border-radius: var(--upf-hu-radius-sm);
+  background: var(--upf-hu-surface-muted);
+  user-select: none;
+}
+.upf.upf-options .upf-field-typography .upf--block-preview {
+  position: relative;
+  flex-basis: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+.upf.upf-options .upf-field-typography .upf--preview {
+  min-height: 104px;
+  padding: 22px 20px;
+  color: var(--upf-hu-heading);
+  font-size: 30px;
+  font-weight: var(--upf-hu-font-weight-semibold);
+  line-height: 1.2;
+  border: 0;
+  border-top: 1px solid var(--upf-hu-border-soft);
+  border-radius: 0;
+  background: var(--upf-hu-surface);
+  user-select: none;
+  transition: color var(--upf-hu-transition-fast), background-color var(--upf-hu-transition-fast);
+}
+.upf.upf-options .upf-field-typography .upf--preview::before {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--upf-hu-muted);
+  content: "Preview";
+  font-size: 11px;
+  font-weight: var(--upf-hu-font-weight-semibold);
+  line-height: 1.2;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.upf.upf-options .upf-field-typography .upf--black-background {
+  color: #fff;
+  background-color: #2f3349;
+}
+.upf.upf-options .upf-field-typography .upf--toggle {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  color: var(--upf-hu-primary);
+  border-radius: var(--upf-hu-radius-base);
+  background: var(--upf-hu-primary-soft);
+}
+@media (max-width: 782px) {
+  .upf.upf-options .upf-field-background > .upf-fieldset,
+.upf.upf-options .upf-field-typography > .upf-fieldset {
+    float: none;
+    width: 100%;
+    max-width: none;
+    margin-inline-start: 0;
+  }
+  .upf.upf-options .upf-field-palette .upf--palette {
+    width: min(144px, 50% - 7px);
+  }
+  .upf.upf-options .upf-field-border .upf--input,
+.upf.upf-options .upf-field-spacing .upf--input,
+.upf.upf-options .upf-field-dimensions .upf--input {
+    flex: 1 1 112px;
+  }
+  .upf.upf-options .upf-field-typography .upf--block {
+    flex-basis: 100%;
+  }
+}

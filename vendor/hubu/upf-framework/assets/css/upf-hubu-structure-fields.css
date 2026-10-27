@@ -1,0 +1,851 @@
+/**
+ * UPF Hubu structure fields layer.
+ *
+ * This phase styles layout-builder controls only: tabbed, accordion,
+ * fieldset, group, repeater, sortable, sorter, backup, form builder, and
+ * group extension fields. It does not alter field markup, JavaScript hooks,
+ * or saved values.
+ */
+.upf.upf-options .upf-field-tabbed,
+.upf.upf-options .upf-field-accordion,
+.upf.upf-options .upf-field-fieldset,
+.upf.upf-options .upf-field-group,
+.upf.upf-options .upf-field-repeater,
+.upf.upf-options .upf-field-sortable,
+.upf.upf-options .upf-field-sorter,
+.upf.upf-options .upf-field-backup,
+.upf.upf-options .upf-field-form_builder,
+.upf.upf-options .upf-field-group_extend {
+  color: var(--upf-hu-body);
+  font-family: var(--upf-hu-font-family-base);
+}
+.upf.upf-options .upf-field-tabbed .upf-tabbed-nav {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  margin: 0 0 14px;
+  border-radius: var(--upf-hu-radius-lg);
+  background: var(--upf-hu-surface-muted);
+}
+.upf.upf-options .upf-field-tabbed .upf-tabbed-nav a {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  margin: 0;
+  color: var(--upf-hu-muted);
+  font-size: 14px;
+  font-weight: var(--upf-hu-font-weight-semibold);
+  line-height: 1.25;
+  text-decoration: none;
+  border: 0;
+  border-radius: var(--upf-hu-control-radius);
+  background: transparent;
+  box-shadow: none;
+  transition: color var(--upf-hu-transition-fast), background-color var(--upf-hu-transition-fast), box-shadow var(--upf-hu-transition-fast);
+}
+.upf.upf-options .upf-field-tabbed .upf-tabbed-nav a:hover,
+.upf.upf-options .upf-field-tabbed .upf-tabbed-nav a:focus {
+  color: var(--upf-hu-primary);
+  background: var(--upf-hu-primary-soft);
+  outline: 0;
+}
+.upf.upf-options .upf-field-tabbed .upf-tabbed-nav a.upf-tabbed-active {
+  color: var(--upf-hu-heading);
+  background: var(--upf-hu-surface);
+  box-shadow: var(--upf-hu-shadow-xs);
+}
+.upf.upf-options .upf-field-tabbed .upf-tabbed-nav .upf--icon {
+  padding: 0;
+  color: var(--upf-hu-primary);
+}
+.upf.upf-options .upf-field-tabbed .upf-tabbed-content {
+  overflow: hidden;
+  border: 1px solid var(--upf-hu-border);
+  border-radius: var(--upf-hu-radius-lg);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+}
+.upf.upf-options .upf-field-tabbed .upf-tabbed-content > .upf-field {
+  padding: 18px;
+}
+.upf.upf-options .upf-field-accordion .upf-accordion-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.upf.upf-options .upf-field-accordion .upf-accordion-item {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--upf-hu-border-soft);
+  border-radius: var(--upf-hu-radius-lg);
+  background: var(--upf-hu-surface);
+  box-shadow: var(--upf-hu-shadow-sm);
+  transition: box-shadow var(--upf-hu-transition-base), border-color var(--upf-hu-transition-base);
+}
+.upf.upf-options .upf-field-accordion .upf-accordion-item:has(.upf-accordion-open) {
+  border-color: rgba(var(--upf-hu-primary-rgb), 0.16);
+  box-shadow: var(--upf-hu-shadow-base);
+}
+.upf.upf-options .upf-field-accordion .upf-accordion-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0.731rem 1.1875rem;
+  margin: 0;
+  color: var(--upf-hu-muted);
+  font-size: var(--upf-hu-font-size-base);
+  font-weight: var(--upf-hu-font-weight-medium);
+  line-height: 1.35;
+  border: 0;
+  border-radius: var(--upf-hu-radius-lg);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--upf-hu-transition-fast), background-color var(--upf-hu-transition-fast), box-shadow var(--upf-hu-transition-fast);
+}
+.upf.upf-options .upf-field-accordion .upf-accordion-title:hover, .upf.upf-options .upf-field-accordion .upf-accordion-title:focus {
+  color: var(--upf-hu-heading);
+  background: var(--upf-hu-surface-soft);
+  outline: 0;
+}
+.upf.upf-options .upf-field-accordion .upf-accordion-title:has(+ .upf-accordion-open) {
+  color: var(--upf-hu-heading);
+  font-weight: var(--upf-hu-font-weight-semibold);
+  background: var(--upf-hu-primary-soft);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.upf.upf-options .upf-field-accordion .upf-accordion-title:has(+ .upf-accordion-open):hover, .upf.upf-options .upf-field-accordion .upf-accordion-title:has(+ .upf-accordion-open):focus {
+  color: var(--upf-hu-heading);
+  background: var(--upf-hu-primary-soft);
+}
+.upf.upf-options .upf-field-accordion .upf-accordion-title:has(+ .upf-accordion-open) .upf-accordion-title__leading .upf--icon {
+  color: var(--upf-hu-primary);
+}
+.upf.upf-options .upf-field-accordion .upf-accordion-title:has(+ .upf-accordion-open) .upf-accordion-icon {
+  color: var(--upf-hu-primary);
+  transform: rotate(180deg);
+}
+.upf.upf-options .upf-field-accordion .upf-accordion-title__leading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.25rem;
+  min-height: 1.25rem;
+}
+.upf.upf-options .upf-field-accordion .upf-accordion-title__leading .upf--icon {
+  width: 1.25rem;
+  margin: 0;
+  color: var(--upf-hu-muted);
+  font-size: 1rem;
+  line-height: 1;
+  text-align: center;
+  transition: color var(--upf-hu-transition-fast);
+}
+.upf.upf-options .upf-field-accordion .upf-accordion-title__label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.upf.upf-options .upf-field-accordion .upf-accordion-title .upf--icon,
+.upf.upf-options .upf-field-accordion .upf-accordion-icon {
+  width: 1.25rem;
+  margin: 0;
+  text-align: center;
+}
+.upf.upf-options .upf-field-accordion .upf-accordion-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-inline-start: auto;
+  color: var(--upf-hu-muted);
+  font-size: 0.875rem;
+  line-height: 1;
+  transition: transform var(--upf-hu-transition-base), color var(--upf-hu-transition-fast);
+}
+.upf.upf-options .upf-field-accordion .upf-accordion-content {
+  display: none;
+  padding: 0;
+  border: 0;
+  border-block-start: 1px solid var(--upf-hu-border-soft);
+  background: var(--upf-hu-surface);
+  border-end-start-radius: var(--upf-hu-radius-lg);
+  border-end-end-radius: var(--upf-hu-radius-lg);
+  box-shadow: none;
+}
+.upf.upf-options .upf-field-accordion .upf-accordion-content > .upf-field {
+  padding: 1.1875rem;
+}
+.upf.upf-options .upf-field-accordion .upf-accordion-open {
+  display: block;
+}
+.upf.upf-options .upf-field-fieldset .upf-fieldset-content {
+  overflow: hidden;
+  border: 1px solid var(--upf-hu-border);
+  border-radius: var(--upf-hu-radius-lg);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+}
+.upf.upf-options .upf-field-fieldset .upf-fieldset-content > .upf-field {
+  padding: 18px;
+}
+.upf.upf-options .upf-field-group .upf-cloneable-hidden {
+  display: none !important;
+}
+.upf.upf-options .upf-field-group .upf-cloneable-wrapper {
+  position: relative;
+}
+.upf.upf-options .upf-field-group .upf-cloneable-item {
+  position: relative;
+  display: block;
+  margin: 0 0 10px;
+  overflow: hidden;
+  border: 1px solid var(--upf-hu-border);
+  border-radius: var(--upf-hu-radius-lg);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+}
+.upf.upf-options .upf-field-group .upf-cloneable-title {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  padding: 14px 100px 14px 16px;
+  margin: 0;
+  color: var(--upf-hu-heading);
+  font-size: 14px;
+  font-weight: var(--upf-hu-font-weight-semibold);
+  line-height: 1.25;
+  border: 0;
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+  cursor: pointer;
+  user-select: none;
+}
+.upf.upf-options .upf-field-group .upf-cloneable-title:hover,
+.upf.upf-options .upf-field-group .upf-cloneable-title:focus {
+  color: var(--upf-hu-primary);
+  outline: 0;
+}
+.upf.upf-options .upf-field-group .upf-cloneable-content {
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--upf-hu-border-soft);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+}
+.upf.upf-options .upf-field-group .upf-cloneable-content > .upf-field {
+  padding: 18px;
+}
+.upf.upf-options .upf-field-group .upf-cloneable-helper {
+  position: absolute;
+  z-index: 2;
+  top: 9px;
+  right: 10px;
+  display: inline-flex;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 1;
+}
+.upf.upf-options .upf-field-group .upf-cloneable-helper i,
+.upf.upf-options .upf-field-group .upf-cloneable-header-icon {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--upf-hu-muted);
+  border-radius: var(--upf-hu-control-radius);
+  cursor: pointer;
+  transition: color var(--upf-hu-transition-fast), background-color var(--upf-hu-transition-fast);
+}
+.upf.upf-options .upf-field-group .upf-cloneable-helper i:hover {
+  color: var(--upf-hu-primary);
+  background: var(--upf-hu-primary-soft);
+}
+.upf.upf-options .upf-field-group .upf-cloneable-remove:hover {
+  color: var(--upf-hu-danger) !important;
+  background: var(--upf-hu-danger-soft) !important;
+}
+.upf.upf-options .upf-field-group .upf-cloneable-title-prefix,
+.upf.upf-options .upf-field-group .upf-cloneable-title-number {
+  margin-right: 5px;
+  color: var(--upf-hu-muted);
+}
+.upf.upf-options .upf-field-group .upf-cloneable-placeholder {
+  display: inline-block;
+  width: 100px;
+  height: 10px;
+  margin-top: 4px;
+  border-radius: var(--upf-hu-radius-pill);
+  background: var(--upf-hu-surface-muted);
+}
+.upf.upf-options .upf-field-group .upf-cloneable-alert {
+  display: none;
+  margin: 0 0 10px;
+  padding: 10px 14px;
+  color: var(--upf-hu-danger);
+  border: 1px solid rgba(var(--upf-hu-danger-rgb), 0.26);
+  border-radius: var(--upf-hu-control-radius);
+  background: var(--upf-hu-danger-soft);
+}
+.upf.upf-options .upf-field-group_extend .upf-cloneable-hidden,
+.upf.upf-options .upf-field-group_extend .upf-repeater-hidden,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-hidden,
+.upf.upf-options .upf-field-group_extend .upf-form-builder-hidden,
+.upf.upf-options .upf-field-group_extend .upf-template,
+.upf.upf-options .upf-field-group_extend [data-template] {
+  display: none !important;
+}
+.upf.upf-options .upf-field-group_extend .upf-cloneable-wrapper,
+.upf.upf-options .upf-field-group_extend .upf-repeater-wrapper,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-wrapper {
+  position: relative;
+}
+.upf.upf-options .upf-field-group_extend .upf-cloneable-item,
+.upf.upf-options .upf-field-group_extend .upf-repeater-item,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-item {
+  position: relative;
+  display: block;
+  margin: 0 0 10px;
+  overflow: hidden;
+  border: 1px solid var(--upf-hu-border);
+  border-radius: var(--upf-hu-radius-lg);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+  transition: border-color var(--upf-hu-transition-fast), box-shadow var(--upf-hu-transition-fast), transform var(--upf-hu-transition-fast);
+}
+.upf.upf-options .upf-field-group_extend .upf-cloneable-item:hover,
+.upf.upf-options .upf-field-group_extend .upf-repeater-item:hover,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-item:hover,
+.upf.upf-options .upf-field-group_extend .ui-sortable-helper {
+  border-color: var(--upf-hu-primary);
+  box-shadow: var(--upf-hu-shadow-primary-soft);
+}
+.upf.upf-options .upf-field-group_extend .upf-cloneable-title,
+.upf.upf-options .upf-field-group_extend .upf-repeater-title,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-title,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-header {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 104px 14px 16px;
+  margin: 0;
+  color: var(--upf-hu-heading);
+  font-size: 14px;
+  font-weight: var(--upf-hu-font-weight-semibold);
+  line-height: 1.25;
+  border: 0;
+  border-bottom: 1px solid var(--upf-hu-border-soft);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+  cursor: pointer;
+  user-select: none;
+}
+.upf.upf-options .upf-field-group_extend .upf-cloneable-content,
+.upf.upf-options .upf-field-group_extend .upf-repeater-content,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-content,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-body {
+  padding: 0;
+  background: var(--upf-hu-surface);
+}
+.upf.upf-options .upf-field-group_extend .upf-cloneable-content > .upf-field,
+.upf.upf-options .upf-field-group_extend .upf-repeater-content > .upf-field,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-content > .upf-field,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-body > .upf-field {
+  padding: 18px;
+}
+.upf.upf-options .upf-field-group_extend .upf-cloneable-helper,
+.upf.upf-options .upf-field-group_extend .upf-repeater-helper,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-helper,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-actions {
+  position: absolute;
+  z-index: 2;
+  top: 9px;
+  right: 10px;
+  display: inline-flex;
+  gap: 4px;
+}
+.upf.upf-options .upf-field-group_extend .upf-cloneable-helper i,
+.upf.upf-options .upf-field-group_extend .upf-repeater-helper i,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-helper i,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-actions i,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-actions a {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--upf-hu-muted);
+  text-decoration: none;
+  border-radius: var(--upf-hu-control-radius);
+  cursor: pointer;
+  transition: color var(--upf-hu-transition-fast), background-color var(--upf-hu-transition-fast);
+}
+.upf.upf-options .upf-field-group_extend .upf-cloneable-helper i:hover,
+.upf.upf-options .upf-field-group_extend .upf-repeater-helper i:hover,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-helper i:hover,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-actions i:hover,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-actions a:hover {
+  color: var(--upf-hu-primary);
+  background: var(--upf-hu-primary-soft);
+}
+.upf.upf-options .upf-field-group_extend .upf-cloneable-remove:hover,
+.upf.upf-options .upf-field-group_extend .upf-repeater-remove:hover,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-remove:hover,
+.upf.upf-options .upf-field-group_extend .upf--remove:hover,
+.upf.upf-options .upf-field-group_extend .upf-remove:hover {
+  color: var(--upf-hu-danger) !important;
+  background: var(--upf-hu-danger-soft) !important;
+}
+.upf.upf-options .upf-field-group_extend input[type=hidden],
+.upf.upf-options .upf-field-group_extend input[name*="[_id]"],
+.upf.upf-options .upf-field-group_extend input[name*="[_key]"],
+.upf.upf-options .upf-field-group_extend input[name*="[_group]"],
+.upf.upf-options .upf-field-group_extend input[name*="[_depend]"],
+.upf.upf-options .upf-field-group_extend input[name*="[_enable]"],
+.upf.upf-options .upf-field-group_extend input[name*="[_remove]"],
+.upf.upf-options .upf-field-group_extend input[name*="[_feature]"] {
+  display: none !important;
+}
+.upf.upf-options .upf-field-repeater .upf-repeater-hidden,
+.upf.upf-options .upf-field-sortable .upf-repeater-hidden {
+  display: none !important;
+}
+.upf.upf-options .upf-field-repeater .upf-repeater-wrapper,
+.upf.upf-options .upf-field-repeater .upf-sortable,
+.upf.upf-options .upf-field-sortable .upf-repeater-wrapper,
+.upf.upf-options .upf-field-sortable .upf-sortable {
+  position: relative;
+}
+.upf.upf-options .upf-field-repeater .upf-repeater-item,
+.upf.upf-options .upf-field-repeater .upf-sortable-item,
+.upf.upf-options .upf-field-sortable .upf-repeater-item,
+.upf.upf-options .upf-field-sortable .upf-sortable-item {
+  display: flex;
+  width: 100%;
+  margin: 0 0 10px;
+  overflow: hidden;
+  border: 1px solid var(--upf-hu-border);
+  border-radius: var(--upf-hu-radius-lg);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+}
+.upf.upf-options .upf-field-repeater .upf-repeater-content,
+.upf.upf-options .upf-field-repeater .upf-sortable-content,
+.upf.upf-options .upf-field-sortable .upf-repeater-content,
+.upf.upf-options .upf-field-sortable .upf-sortable-content {
+  display: block;
+  width: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  background: var(--upf-hu-surface);
+}
+.upf.upf-options .upf-field-repeater .upf-repeater-content > .upf-field,
+.upf.upf-options .upf-field-repeater .upf-sortable-content > .upf-field,
+.upf.upf-options .upf-field-sortable .upf-repeater-content > .upf-field,
+.upf.upf-options .upf-field-sortable .upf-sortable-content > .upf-field {
+  padding: 18px;
+}
+.upf.upf-options .upf-field-repeater .upf-repeater-helper,
+.upf.upf-options .upf-field-repeater .upf-sortable-helper,
+.upf.upf-options .upf-field-sortable .upf-repeater-helper,
+.upf.upf-options .upf-field-sortable .upf-sortable-helper {
+  display: flex;
+  width: 58px;
+  flex: 0 0 58px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-left: 1px solid var(--upf-hu-border-soft);
+  background: var(--upf-hu-surface-soft);
+}
+.upf.upf-options .upf-field-repeater .upf-repeater-helper-inner,
+.upf.upf-options .upf-field-sortable .upf-repeater-helper-inner {
+  display: inline-grid;
+  gap: 4px;
+  width: auto;
+}
+.upf.upf-options .upf-field-repeater .upf-repeater-helper i,
+.upf.upf-options .upf-field-repeater .upf-sortable-helper i,
+.upf.upf-options .upf-field-sortable .upf-repeater-helper i,
+.upf.upf-options .upf-field-sortable .upf-sortable-helper i {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--upf-hu-muted);
+  border-radius: var(--upf-hu-control-radius);
+  cursor: pointer;
+  transition: color var(--upf-hu-transition-fast), background-color var(--upf-hu-transition-fast);
+}
+.upf.upf-options .upf-field-repeater .upf-repeater-helper i:hover,
+.upf.upf-options .upf-field-repeater .upf-sortable-helper i:hover,
+.upf.upf-options .upf-field-sortable .upf-repeater-helper i:hover,
+.upf.upf-options .upf-field-sortable .upf-sortable-helper i:hover {
+  color: var(--upf-hu-primary);
+  background: var(--upf-hu-primary-soft);
+  opacity: 1;
+}
+.upf.upf-options .upf-field-repeater .upf-repeater-remove:hover,
+.upf.upf-options .upf-field-sortable .upf-repeater-remove:hover {
+  color: var(--upf-hu-danger) !important;
+  background: var(--upf-hu-danger-soft) !important;
+}
+.upf.upf-options .upf-field-repeater .upf-repeater-alert,
+.upf.upf-options .upf-field-sortable .upf-repeater-alert {
+  display: none;
+  margin: 0 0 10px;
+  padding: 10px 14px;
+  color: var(--upf-hu-danger);
+  border: 1px solid rgba(var(--upf-hu-danger-rgb), 0.26);
+  border-radius: var(--upf-hu-control-radius);
+  background: var(--upf-hu-danger-soft);
+}
+.upf.upf-options .upf-field-repeater .widget-placeholder,
+.upf.upf-options .upf-field-repeater .ui-sortable-placeholder,
+.upf.upf-options .upf-field-sortable .widget-placeholder,
+.upf.upf-options .upf-field-sortable .ui-sortable-placeholder {
+  height: 54px;
+  margin: 0 0 10px;
+  border: 1px dashed var(--upf-hu-primary);
+  border-radius: var(--upf-hu-radius-lg);
+  background: var(--upf-hu-primary-soft);
+}
+.upf.upf-options .upf-field-repeater .ui-sortable-helper,
+.upf.upf-options .upf-field-sortable .ui-sortable-helper {
+  overflow: hidden !important;
+  border-color: var(--upf-hu-primary) !important;
+  background: var(--upf-hu-surface) !important;
+  box-shadow: var(--upf-hu-shadow-lg);
+  opacity: 0.9;
+}
+.upf.upf-options .upf-field-sorter .upf-modules {
+  float: none;
+  display: inline-flex;
+  width: calc(50% - 8px);
+  min-width: 220px;
+  flex-direction: column;
+  margin: 0 12px 12px 0;
+  padding: 0;
+  vertical-align: top;
+  border: 1px solid var(--upf-hu-border-soft);
+  border-radius: var(--upf-hu-radius-lg);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+}
+.upf.upf-options .upf-field-sorter .upf-sorter-title {
+  padding: 10px 12px;
+  color: var(--upf-hu-muted);
+  font-size: 11px;
+  font-weight: var(--upf-hu-font-weight-semibold);
+  line-height: 1.2;
+  text-align: left;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  border: 0;
+  border-bottom: 1px solid var(--upf-hu-border-soft);
+  border-radius: var(--upf-hu-radius-lg) var(--upf-hu-radius-lg) 0 0;
+  background: var(--upf-hu-surface-muted);
+}
+.upf.upf-options .upf-field-sorter .upf-enabled,
+.upf.upf-options .upf-field-sorter .upf-disabled {
+  min-height: 74px;
+  padding: 10px;
+  margin: 0;
+  list-style: none;
+  border: 0;
+  background: var(--upf-hu-surface);
+}
+.upf.upf-options .upf-field-sorter .upf-enabled li,
+.upf.upf-options .upf-field-sorter .upf-disabled li {
+  position: relative;
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  padding: 9px 12px 9px 34px;
+  margin: 0 0 8px;
+  color: var(--upf-hu-body);
+  font-size: 14px;
+  font-weight: var(--upf-hu-font-weight-medium);
+  line-height: 1.25;
+  text-align: left;
+  border: 1px solid var(--upf-hu-border-soft);
+  border-radius: var(--upf-hu-control-radius);
+  background: var(--upf-hu-surface);
+  cursor: move;
+  transition: border-color var(--upf-hu-transition-fast), box-shadow var(--upf-hu-transition-fast), opacity var(--upf-hu-transition-fast);
+}
+.upf.upf-options .upf-field-sorter .upf-enabled li::before,
+.upf.upf-options .upf-field-sorter .upf-disabled li::before {
+  position: absolute;
+  left: 12px;
+  color: var(--upf-hu-muted);
+  content: "\f0c9";
+  font-family: "Font Awesome 6 Free", "Font Awesome 5 Free", "FontAwesome", sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+}
+.upf.upf-options .upf-field-sorter .upf-enabled li:hover,
+.upf.upf-options .upf-field-sorter .upf-disabled li:hover {
+  border-color: var(--upf-hu-primary);
+  box-shadow: var(--upf-hu-shadow-primary-soft);
+}
+.upf.upf-options .upf-field-sorter .upf-disabled li {
+  color: var(--upf-hu-muted);
+  opacity: 0.62;
+}
+.upf.upf-options .upf-field-sorter .ui-sortable-placeholder {
+  height: 38px;
+  margin: 0 0 8px;
+  border: 1px dashed var(--upf-hu-primary);
+  border-radius: var(--upf-hu-control-radius);
+  background: var(--upf-hu-primary-soft);
+}
+.upf.upf-options .upf-field-backup textarea {
+  width: 100%;
+  min-height: 180px;
+  margin: 0 0 10px;
+  padding: 14px;
+  color: var(--upf-hu-body);
+  font-family: var(--upf-hu-font-family-code);
+  font-size: 13px;
+  line-height: 1.55;
+  border: 1px solid var(--upf-hu-border);
+  border-radius: var(--upf-hu-radius-lg);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+  outline: 0;
+  resize: vertical;
+}
+.upf.upf-options .upf-field-backup textarea:focus {
+  border-color: var(--upf-hu-primary);
+  box-shadow: var(--upf-hu-control-focus-shadow);
+}
+.upf.upf-options .upf-field-backup hr {
+  height: 1px;
+  margin: 20px 0;
+  border: 0;
+  background: var(--upf-hu-border-soft);
+}
+.upf.upf-options .upf-field-backup .button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 8px 8px 0;
+  padding: 7px 14px;
+  color: var(--upf-hu-body);
+  font-family: var(--upf-hu-font-family-base);
+  font-size: 14px;
+  font-weight: var(--upf-hu-font-weight-medium);
+  line-height: 1.25;
+  border: 1px solid var(--upf-hu-border);
+  border-radius: var(--upf-hu-control-radius);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+}
+.upf.upf-options .upf-field-backup .button-primary {
+  color: #fff;
+  border-color: var(--upf-hu-primary);
+  background: var(--upf-hu-primary);
+  box-shadow: var(--upf-hu-shadow-primary-soft);
+}
+.upf.upf-options .upf-field-backup .upf-warning-primary {
+  color: var(--upf-hu-danger);
+  border-color: rgba(var(--upf-hu-danger-rgb), 0.36);
+  background: var(--upf-hu-danger-soft);
+}
+.upf.upf-options .upf-field-form_builder .upf-form-builder,
+.upf.upf-options .upf-field-form_builder .upf-form-builder-stage,
+.upf.upf-options .upf-field-form_builder .upf-form-builder-fields,
+.upf.upf-options .upf-field-form_builder .upf-form-builder-column {
+  position: relative;
+  max-width: 100%;
+  border: 1px solid var(--upf-hu-border);
+  border-radius: var(--upf-hu-radius-lg);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+}
+.upf.upf-options .upf-field-form_builder .upf-form-builder {
+  overflow: hidden;
+}
+.upf.upf-options .upf-field-form_builder .upf-form-builder-stage,
+.upf.upf-options .upf-field-form_builder .upf-form-builder-fields,
+.upf.upf-options .upf-field-form_builder .upf-form-builder-column {
+  min-height: 74px;
+  padding: 12px;
+  margin: 0 0 12px;
+  border-style: dashed;
+  background: var(--upf-hu-surface-soft);
+}
+.upf.upf-options .upf-field-form_builder .upf-form-builder-row,
+.upf.upf-options .upf-field-form_builder .upf-form-builder-field,
+.upf.upf-options .upf-field-form_builder .upf-form-builder-template {
+  position: relative;
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 44px 10px 14px;
+  margin: 0 0 10px;
+  color: var(--upf-hu-body);
+  font-size: 14px;
+  font-weight: var(--upf-hu-font-weight-medium);
+  line-height: 1.3;
+  border: 1px solid var(--upf-hu-border-soft);
+  border-radius: var(--upf-hu-control-radius);
+  background: var(--upf-hu-surface);
+  box-shadow: none;
+  cursor: move;
+  transition: border-color var(--upf-hu-transition-fast), box-shadow var(--upf-hu-transition-fast), transform var(--upf-hu-transition-fast);
+}
+.upf.upf-options .upf-field-form_builder .upf-form-builder-row:hover,
+.upf.upf-options .upf-field-form_builder .upf-form-builder-field:hover,
+.upf.upf-options .upf-field-form_builder .upf-form-builder-template:hover,
+.upf.upf-options .upf-field-form_builder .ui-sortable-helper {
+  border-color: var(--upf-hu-primary);
+  box-shadow: var(--upf-hu-shadow-primary-soft);
+  transform: translateY(-1px);
+}
+.upf.upf-options .upf-field-form_builder .ui-sortable-placeholder,
+.upf.upf-options .upf-field-form_builder .upf-form-builder-placeholder {
+  min-height: 46px;
+  margin: 0 0 10px;
+  border: 1px dashed var(--upf-hu-primary);
+  border-radius: var(--upf-hu-control-radius);
+  background: var(--upf-hu-primary-soft);
+}
+.upf.upf-options .upf-field-form_builder .upf-form-builder-hidden,
+.upf.upf-options .upf-field-form_builder .upf-template,
+.upf.upf-options .upf-field-form_builder [data-template] {
+  display: none !important;
+}
+.upf.upf-options .upf-field-form_builder input[type=hidden],
+.upf.upf-options .upf-field-form_builder input[name*="[_type]"] {
+  display: none !important;
+}
+.upf.upf-options .upf-field-form_builder .upf-form-builder-actions,
+.upf.upf-options .upf-field-form_builder .upf-form-builder-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--upf-hu-border-soft);
+  background: var(--upf-hu-surface);
+}
+.upf.upf-options .upf-field-form_builder .button,
+.upf.upf-options .upf-field-form_builder .upf-form-builder-add {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 14px;
+  margin: 0;
+  color: var(--upf-hu-primary);
+  font-family: var(--upf-hu-font-family-base);
+  font-size: 14px;
+  font-weight: var(--upf-hu-font-weight-medium);
+  line-height: 1.25;
+  text-decoration: none;
+  border: 1px dashed var(--upf-hu-primary);
+  border-radius: var(--upf-hu-control-radius);
+  background: transparent;
+  box-shadow: none;
+  text-shadow: none;
+}
+.upf.upf-options .upf-field-form_builder .button:hover,
+.upf.upf-options .upf-field-form_builder .button:focus,
+.upf.upf-options .upf-field-form_builder .upf-form-builder-add:hover,
+.upf.upf-options .upf-field-form_builder .upf-form-builder-add:focus {
+  color: #fff;
+  border-color: var(--upf-hu-primary);
+  background: var(--upf-hu-primary);
+  box-shadow: var(--upf-hu-shadow-primary-soft);
+  outline: 0;
+}
+.upf.upf-options .upf-field-form_builder .upf-form-builder-remove,
+.upf.upf-options .upf-field-form_builder .upf-form-builder-delete,
+.upf.upf-options .upf-field-form_builder .upf--remove,
+.upf.upf-options .upf-field-form_builder .upf-remove {
+  color: var(--upf-hu-danger);
+  border-color: rgba(var(--upf-hu-danger-rgb), 0.36);
+  background: var(--upf-hu-danger-soft);
+}
+.upf.upf-options .upf-field-group .upf-cloneable-add,
+.upf.upf-options .upf-field-repeater .upf-repeater-add,
+.upf.upf-options .upf-field-group_extend .upf-cloneable-add,
+.upf.upf-options .upf-field-group_extend .upf-repeater-add,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-add {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 14px;
+  margin: 0;
+  color: var(--upf-hu-primary);
+  font-family: var(--upf-hu-font-family-base);
+  font-size: 14px;
+  font-weight: var(--upf-hu-font-weight-medium);
+  line-height: 1.25;
+  text-decoration: none;
+  border: 1px dashed var(--upf-hu-primary);
+  border-radius: var(--upf-hu-control-radius);
+  background: transparent;
+  box-shadow: none;
+  text-shadow: none;
+}
+.upf.upf-options .upf-field-group .upf-cloneable-add:hover,
+.upf.upf-options .upf-field-repeater .upf-repeater-add:hover,
+.upf.upf-options .upf-field-group .upf-cloneable-add:focus,
+.upf.upf-options .upf-field-repeater .upf-repeater-add:focus,
+.upf.upf-options .upf-field-group_extend .upf-cloneable-add:hover,
+.upf.upf-options .upf-field-group_extend .upf-repeater-add:hover,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-add:hover,
+.upf.upf-options .upf-field-group_extend .upf-cloneable-add:focus,
+.upf.upf-options .upf-field-group_extend .upf-repeater-add:focus,
+.upf.upf-options .upf-field-group_extend .upf-group-extend-add:focus {
+  color: #fff;
+  border-color: var(--upf-hu-primary);
+  background: var(--upf-hu-primary);
+  box-shadow: var(--upf-hu-shadow-primary-soft);
+  outline: 0;
+}
+@media (max-width: 782px) {
+  .upf.upf-options .upf-field-sorter .upf-modules {
+    width: 100%;
+    min-width: 0;
+    margin-right: 0;
+  }
+  .upf.upf-options .upf-field-repeater .upf-repeater-item,
+.upf.upf-options .upf-field-sortable .upf-sortable-item {
+    flex-direction: column;
+  }
+  .upf.upf-options .upf-field-repeater .upf-repeater-helper,
+.upf.upf-options .upf-field-sortable .upf-sortable-helper {
+    width: 100%;
+    flex-basis: auto;
+    min-height: 46px;
+    border-top: 1px solid var(--upf-hu-border-soft);
+    border-left: 0;
+  }
+  .upf.upf-options .upf-field-repeater .upf-repeater-helper-inner {
+    display: inline-flex;
+  }
+}

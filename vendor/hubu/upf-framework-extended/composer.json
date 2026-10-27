@@ -1,0 +1,15 @@
+{
+    "name": "hubu/upf-framework-extended",
+    "description": "Extra features for upf framework",
+    "type": "library",
+    "minimum-stability": "stable",
+    "require": {
+        "hubu/upf-framework": "^1.0"
+    },
+    "autoload" : {
+        "classmap": [
+            "classes/",
+            "fields/"
+        ]
+    }
+}

@@ -1,0 +1,786 @@
+/**
+ * UPF Hubu atomic fields layer.
+ *
+ * This phase styles base controls only: text, textarea, number, select,
+ * checkbox, radio, switcher, button set, slider, and spinner fields. It does
+ * not alter field markup, JavaScript hooks, or saved values.
+ */
+
+.upf.upf-options {
+  .upf-field-text,
+  .upf-field-textarea,
+  .upf-field-number,
+  .upf-field-select,
+  .upf-field-radio,
+  .upf-field-checkbox,
+  .upf-field-switcher,
+  .upf-field-button_set,
+  .upf-field-slider,
+  .upf-field-spinner {
+    color: var(--upf-hu-body);
+    font-family: var(--upf-hu-font-family-base);
+  }
+
+  .upf-field-text input,
+  .upf-field-textarea textarea,
+  .upf-field-number input,
+  .upf-field-select select {
+    width: 100%;
+    max-width: 100%;
+    min-height: 36px;
+    margin: 0;
+    padding: 7px 12px;
+    color: var(--upf-hu-body);
+    font-family: var(--upf-hu-font-family-base);
+    font-size: 14px;
+    line-height: 1.45;
+    border: 1px solid var(--upf-hu-border);
+    border-radius: var(--upf-hu-control-radius);
+    background-color: var(--upf-hu-surface);
+    box-shadow: none;
+    outline: 0;
+    transition: border-color var(--upf-hu-transition-fast), box-shadow var(--upf-hu-transition-fast), background-color var(--upf-hu-transition-fast);
+  }
+
+  .upf-field-text input,
+  .upf-field-select select {
+    max-width: 320px;
+  }
+
+  .upf-field-textarea textarea {
+    min-height: 126px;
+    resize: vertical;
+  }
+
+  .upf-field-text input:hover,
+  .upf-field-textarea textarea:hover,
+  .upf-field-number input:hover,
+  .upf-field-select select:hover {
+    border-color: var(--upf-hu-subtle);
+  }
+
+  .upf-field-text input:focus,
+  .upf-field-textarea textarea:focus,
+  .upf-field-number input:focus,
+  .upf-field-select select:focus {
+    border-color: var(--upf-hu-primary);
+    box-shadow: var(--upf-hu-control-focus-shadow);
+  }
+
+  .upf-field-textarea .upf-shortcode-button {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    margin: 0 8px 10px 0;
+    padding: 7px 14px;
+    color: #fff;
+    font-family: var(--upf-hu-font-family-base);
+    font-size: 14px;
+    font-weight: var(--upf-hu-font-weight-medium);
+    line-height: 1.25;
+    border: 1px solid var(--upf-hu-primary);
+    border-radius: var(--upf-hu-control-radius);
+    background: var(--upf-hu-primary);
+    box-shadow: var(--upf-hu-shadow-primary-soft);
+    text-shadow: none;
+  }
+
+  .upf-field-number .upf--wrap {
+    position: relative;
+    float: none;
+    width: 118px;
+  }
+
+  .upf-field-number .upf--wrap input {
+    padding-inline: 12px;
+    text-align: center;
+  }
+
+  .upf-field-number .upf--wrap.upf--has-unit input {
+    padding-inline-end: 42px;
+  }
+
+  .upf-field-number .upf--unit {
+    position: absolute;
+    z-index: 1;
+    inset-block: 4px;
+    inset-inline-end: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    padding: 0 8px;
+    color: var(--upf-hu-muted);
+    font-size: 11px;
+    font-weight: var(--upf-hu-font-weight-medium);
+    line-height: 1;
+    border-radius: var(--upf-hu-radius-sm);
+    background: var(--upf-hu-surface-muted);
+    user-select: none;
+  }
+
+  .upf-field-select .upf-fieldset {
+    min-height: 36px;
+  }
+
+  .upf-field-select .upf-chosen,
+  .upf-field-select .upf-hide-select {
+    display: none !important;
+  }
+
+  .upf-field-select .chosen-container {
+    width: 100% !important;
+    max-width: 320px;
+    font-family: var(--upf-hu-font-family-base);
+    color: var(--upf-hu-body);
+  }
+
+  .upf-field-select .chosen-container-single .chosen-single,
+  .upf-field-select .chosen-container-multi .chosen-choices {
+    min-height: 38px;
+    padding: 0 38px 0 12px;
+    color: var(--upf-hu-body);
+    font-size: 14px;
+    line-height: 36px;
+    border: 1px solid var(--upf-hu-border);
+    border-radius: var(--upf-hu-control-radius);
+    background: var(--upf-hu-surface);
+    box-shadow: none;
+    transition: border-color var(--upf-hu-transition-fast), box-shadow var(--upf-hu-transition-fast), background-color var(--upf-hu-transition-fast);
+  }
+
+  .upf-field-select .chosen-container-single .chosen-single:hover,
+  .upf-field-select .chosen-container-multi .chosen-choices:hover {
+    border-color: var(--upf-hu-subtle);
+  }
+
+  .upf-field-select .chosen-container-active .chosen-single,
+  .upf-field-select .chosen-container-active .chosen-choices {
+    border-color: var(--upf-hu-primary);
+    box-shadow: var(--upf-hu-control-focus-shadow);
+  }
+
+  .upf-field-select .chosen-container-single .chosen-single span {
+    margin-right: 0;
+    color: var(--upf-hu-body);
+    font-size: 14px;
+    line-height: 36px;
+  }
+
+  .upf-field-select .chosen-container-single .chosen-single div {
+    width: 34px;
+  }
+
+  .upf-field-select .chosen-container-single .chosen-single div b {
+    display: none;
+  }
+
+  .upf-field-select .chosen-container-single .chosen-single div::before {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    width: 9px;
+    height: 9px;
+    border-right: 1.5px solid var(--upf-hu-muted);
+    border-bottom: 1.5px solid var(--upf-hu-muted);
+    content: "";
+    transform: translateY(-65%) rotate(45deg);
+    transition: border-color var(--upf-hu-transition-fast), transform var(--upf-hu-transition-fast);
+  }
+
+  .upf-field-select .chosen-container-active.chosen-with-drop .chosen-single div::before {
+    border-color: var(--upf-hu-primary);
+    transform: translateY(-35%) rotate(225deg);
+  }
+
+  .upf-field-select .chosen-container-multi .chosen-choices {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 38px;
+    padding: 5px 10px;
+    line-height: 1.25;
+  }
+
+  .upf-field-select .chosen-container-multi .chosen-choices li {
+    margin: 0;
+  }
+
+  .upf-field-select .chosen-container-multi .chosen-choices li.search-field {
+    display: inline-flex;
+    min-width: 48px;
+    flex: 1 1 48px;
+  }
+
+  .upf-field-select .chosen-container-multi .chosen-choices li.search-field input[type="text"] {
+    min-height: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    color: var(--upf-hu-body);
+    font-family: var(--upf-hu-font-family-base);
+    font-size: 13px;
+    line-height: 24px;
+  }
+
+  .upf-field-select .chosen-container-multi .chosen-choices li.search-choice {
+    display: inline-flex;
+    min-height: 24px;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 3px 24px 3px 8px;
+    color: var(--upf-hu-primary);
+    font-size: 13px;
+    font-weight: var(--upf-hu-font-weight-medium);
+    line-height: 1.25;
+    border: 0;
+    border-radius: var(--upf-hu-radius-sm);
+    background: var(--upf-hu-primary-soft);
+    box-shadow: none;
+  }
+
+  .upf-field-select .chosen-container-multi .chosen-choices li.search-choice:nth-child(3n+1) {
+    color: var(--upf-hu-primary);
+    background: var(--upf-hu-primary-soft);
+  }
+
+  .upf-field-select .chosen-container-multi .chosen-choices li.search-choice:nth-child(3n+2) {
+    color: var(--upf-hu-info);
+    background: var(--upf-hu-info-soft);
+  }
+
+  .upf-field-select .chosen-container-multi .chosen-choices li.search-choice:nth-child(3n) {
+    color: var(--upf-hu-success);
+    background: var(--upf-hu-success-soft);
+  }
+
+  .upf-field-select .chosen-container-multi .chosen-choices li.search-choice span {
+    color: currentColor;
+  }
+
+  .upf-field-select .chosen-container-multi .chosen-choices li.search-choice .search-choice-close {
+    top: 50%;
+    right: 7px;
+    width: 12px;
+    height: 12px;
+    background: none;
+    transform: translateY(-50%);
+  }
+
+  .upf-field-select .chosen-container-multi .chosen-choices li.search-choice .search-choice-close::before,
+  .upf-field-select .chosen-container-multi .chosen-choices li.search-choice .search-choice-close::after {
+    position: absolute;
+    top: 5px;
+    left: 1px;
+    width: 10px;
+    height: 1.5px;
+    border-radius: var(--upf-hu-radius-pill);
+    background: currentColor;
+    content: "";
+  }
+
+  .upf-field-select .chosen-container-multi .chosen-choices li.search-choice .search-choice-close::before {
+    transform: rotate(45deg);
+  }
+
+  .upf-field-select .chosen-container-multi .chosen-choices li.search-choice .search-choice-close::after {
+    transform: rotate(-45deg);
+  }
+
+  .upf-field-select .chosen-container .chosen-drop {
+    margin-top: 4px;
+    overflow: hidden;
+    border: 1px solid var(--upf-hu-primary);
+    border-radius: var(--upf-hu-control-radius);
+    background: var(--upf-hu-surface);
+    box-shadow: var(--upf-hu-shadow-lg);
+  }
+
+  .upf-field-select .chosen-container .chosen-search {
+    padding: 8px;
+  }
+
+  .upf-field-select .chosen-container .chosen-search input[type="text"] {
+    min-height: 34px;
+    padding: 6px 10px;
+    color: var(--upf-hu-body);
+    font-family: var(--upf-hu-font-family-base);
+    font-size: 13px;
+    border: 1px solid var(--upf-hu-border);
+    border-radius: var(--upf-hu-control-radius);
+    background: var(--upf-hu-surface);
+    box-shadow: none;
+  }
+
+  .upf-field-select .chosen-container .chosen-results {
+    max-height: 220px;
+    margin: 0;
+    padding: 0;
+    color: var(--upf-hu-body);
+  }
+
+  .upf-field-select .chosen-container .chosen-results li {
+    min-height: 35px;
+    padding: 9px 14px;
+    color: var(--upf-hu-body);
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  .upf-field-select .chosen-container .chosen-results li.highlighted {
+    color: #fff;
+    background: var(--upf-hu-primary);
+  }
+
+  .upf-field-select .chosen-container .chosen-results li.result-selected {
+    color: #fff;
+    background: var(--upf-hu-primary);
+  }
+
+  .upf-field-select .chosen-container .chosen-results li.disabled-result {
+    color: var(--upf-hu-subtle);
+    background: transparent;
+  }
+
+  .upf-field-radio ul,
+  .upf-field-checkbox ul {
+    max-height: 305px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  .upf-field-radio li,
+  .upf-field-checkbox li {
+    margin: 0 0 8px;
+  }
+
+  .upf-field-radio label,
+  .upf-field-checkbox label,
+  .upf-field-checkbox .upf-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--upf-hu-body);
+    font-size: 14px;
+    line-height: 1.45;
+    cursor: pointer;
+  }
+
+  .upf-field-radio input[type="radio"],
+  .upf-field-checkbox input[type="checkbox"] {
+    position: relative;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    margin: 0;
+    border: 1px solid var(--upf-hu-border);
+    background: var(--upf-hu-surface);
+    box-shadow: none;
+    cursor: pointer;
+    transition: border-color var(--upf-hu-transition-fast), background-color var(--upf-hu-transition-fast), box-shadow var(--upf-hu-transition-fast);
+  }
+
+  .upf-field-radio input[type="radio"] {
+    border-radius: 50%;
+  }
+
+  .upf-field-checkbox input[type="checkbox"] {
+    border-radius: var(--upf-hu-radius-sm);
+  }
+
+  .upf-field-radio input[type="radio"]:checked,
+  .upf-field-checkbox input[type="checkbox"]:checked,
+  .upf-field-checkbox input[type="checkbox"]:indeterminate {
+    border-color: var(--upf-hu-primary);
+    background-color: var(--upf-hu-primary);
+    box-shadow: var(--upf-hu-shadow-primary-soft);
+  }
+
+  .upf-field-radio input[type="radio"]:focus,
+  .upf-field-checkbox input[type="checkbox"]:focus {
+    border-color: var(--upf-hu-primary);
+    box-shadow: var(--upf-hu-control-focus-shadow);
+  }
+
+  .upf-field-checkbox input[type="checkbox"]:checked::before {
+    position: absolute;
+    top: 2px;
+    left: 5px;
+    width: 5px;
+    height: 9px;
+    margin: 0;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    content: "";
+    transform: rotate(45deg);
+  }
+
+  .upf-field-checkbox input[type="checkbox"]:indeterminate::before {
+    position: absolute;
+    top: 50%;
+    left: 4px;
+    width: 8px;
+    height: 2px;
+    margin: 0;
+    border: 0;
+    border-radius: var(--upf-hu-radius-pill);
+    background: #fff;
+    content: "";
+    transform: translateY(-50%);
+  }
+
+  .upf-field-radio input[type="radio"]:checked::before {
+    width: 8px;
+    height: 8px;
+    margin: 4px;
+    background-color: #fff;
+  }
+
+  .upf-field-radio .upf--inline-list li,
+  .upf-field-checkbox .upf--inline-list li {
+    display: inline-flex;
+    margin-right: 18px;
+  }
+
+  .upf-field-button_set .upf-fieldset {
+    display: flex;
+    justify-content: flex-start;
+    text-align: start;
+  }
+
+  .upf-field-button_set .upf--button-group {
+    display: inline-flex;
+    margin-inline: 0 auto;
+    overflow: hidden;
+    border: 1px solid var(--upf-hu-border);
+    border-radius: var(--upf-hu-control-radius);
+    background: var(--upf-hu-surface);
+  }
+
+  .upf-field-button_set .upf--button {
+    position: relative;
+    z-index: 1;
+    float: none;
+    min-width: 42px;
+    min-height: 36px;
+    padding: 8px 16px;
+    color: var(--upf-hu-body);
+    font-size: 14px;
+    font-weight: var(--upf-hu-font-weight-medium);
+    line-height: 1.25;
+    text-align: center;
+    border: 0;
+    border-right: 1px solid var(--upf-hu-border);
+    border-radius: 0;
+    background: var(--upf-hu-surface);
+    box-shadow: none;
+    cursor: pointer;
+    user-select: none;
+    transition: color var(--upf-hu-transition-fast), background-color var(--upf-hu-transition-fast);
+  }
+
+  .upf-field-button_set .upf--button:last-child {
+    border-right: 0;
+  }
+
+  .upf-field-button_set .upf--button:hover {
+    color: var(--upf-hu-primary);
+    background: var(--upf-hu-primary-soft);
+  }
+
+  .upf-field-button_set .upf--active,
+  .upf-field-button_set .upf--active:hover {
+    z-index: 2;
+    color: #fff;
+    border-color: var(--upf-hu-primary);
+    background: var(--upf-hu-primary);
+  }
+
+  .upf-field-button_set input {
+    display: none;
+  }
+
+  .upf-field-switcher .upf--switcher {
+    position: relative;
+    float: none;
+    width: 48px;
+    height: 26px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--upf-hu-radius-pill);
+    background: var(--upf-hu-disabled-bg);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--upf-hu-transition-fast), box-shadow var(--upf-hu-transition-fast);
+  }
+
+  .upf-field-switcher .upf--switcher.upf--active,
+  .upf-field-switcher .upf--active {
+    background: var(--upf-hu-primary);
+    box-shadow: var(--upf-hu-shadow-primary-soft);
+  }
+
+  .upf-field-switcher .upf--ball {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: var(--upf-hu-shadow-xs);
+    transition: transform var(--upf-hu-transition-fast);
+  }
+
+  .upf-field-switcher .upf--switcher.upf--active .upf--ball,
+  .upf-field-switcher .upf--active .upf--ball {
+    left: 26px !important;
+    margin-left: 0 !important;
+    transform: none !important;
+  }
+
+  .upf-field-switcher .upf--on,
+  .upf-field-switcher .upf--off {
+    display: none;
+  }
+
+  .upf-field-switcher .upf--label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    margin-left: 10px;
+    color: var(--upf-hu-body);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .upf-field-slider .upf--wrap {
+    display: flex;
+    max-width: 560px;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .upf-field-slider .upf-slider-ui {
+    position: relative;
+    flex: 1 1 auto;
+    height: 6px;
+    margin: 0;
+    border: 0;
+    border-radius: var(--upf-hu-radius-pill);
+    background: var(--upf-hu-disabled-bg);
+  }
+
+  .upf-field-slider .ui-slider-range {
+    height: 6px;
+    border: 0;
+    border-radius: var(--upf-hu-radius-pill);
+    background: var(--upf-hu-primary);
+  }
+
+  .upf-field-slider .ui-slider-handle {
+    position: absolute;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    margin-top: -9px;
+    margin-left: -9px;
+    border: 2px solid var(--upf-hu-primary);
+    border-radius: 50%;
+    background: var(--upf-hu-surface);
+    box-shadow: var(--upf-hu-shadow-primary-soft);
+    cursor: pointer;
+    outline: 0;
+  }
+
+  .upf-field-slider .upf--input,
+  .upf-field-spinner .upf--spin {
+    display: inline-flex;
+    align-items: stretch;
+    max-width: 100%;
+  }
+
+  .upf-field-slider input[type="number"],
+  .upf-field-spinner .ui-spinner input {
+    position: relative;
+    z-index: 1;
+    width: 64px;
+    min-height: 36px;
+    margin: 0;
+    padding: 7px 8px;
+    color: var(--upf-hu-body);
+    font-family: var(--upf-hu-font-family-base);
+    font-size: 14px;
+    line-height: 1.45;
+    text-align: center;
+    border: 1px solid var(--upf-hu-border);
+    border-radius: var(--upf-hu-control-radius);
+    background: var(--upf-hu-surface);
+    box-shadow: none;
+    outline: 0;
+  }
+
+  .upf-field-slider .upf--is-unit {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .upf-field-slider .upf--unit,
+  .upf-field-spinner .upf--unit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 10px;
+    color: var(--upf-hu-muted);
+    font-size: 12px;
+    line-height: 1;
+    border: 1px solid var(--upf-hu-border);
+    border-left: 0;
+    border-radius: 0 var(--upf-hu-control-radius) var(--upf-hu-control-radius) 0;
+    background: var(--upf-hu-surface-muted);
+    user-select: none;
+  }
+
+  .upf-field-spinner .ui-widget {
+    font-family: inherit;
+  }
+
+  .upf-field-spinner .ui-spinner {
+    display: inline-flex;
+    align-items: stretch;
+    max-width: 100%;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .upf-field-spinner .ui-spinner .ui-button {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    min-width: 30px;
+    flex: 0 0 30px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    color: var(--upf-hu-muted);
+    border: 1px solid var(--upf-hu-border);
+    background: var(--upf-hu-surface-muted);
+    cursor: pointer;
+  }
+
+  .upf-field-spinner .ui-spinner .ui-button:hover {
+    color: var(--upf-hu-primary);
+    background: var(--upf-hu-primary-soft);
+  }
+
+  .upf-field-spinner .ui-spinner .ui-button::before {
+    display: block;
+    color: currentColor;
+    font-size: 18px;
+    font-weight: var(--upf-hu-font-weight-medium);
+    line-height: 1;
+  }
+
+  .upf-field-spinner .ui-spinner-down {
+    order: 1;
+    border-right: 0 !important;
+    border-radius: var(--upf-hu-control-radius) 0 0 var(--upf-hu-control-radius);
+  }
+
+  .upf-field-spinner .ui-spinner-down::before {
+    content: "-";
+  }
+
+  .upf-field-spinner .ui-spinner-input {
+    order: 2;
+    flex: 0 0 64px;
+    min-width: 64px;
+    border-radius: 0;
+  }
+
+  .upf-field-spinner .upf--unit {
+    position: relative;
+    z-index: 1;
+    order: 3;
+    flex: 0 0 auto;
+    min-width: 0;
+    border-radius: 0;
+  }
+
+  .upf-field-spinner .ui-spinner-up {
+    order: 4;
+    border-left: 0 !important;
+    border-radius: 0 var(--upf-hu-control-radius) var(--upf-hu-control-radius) 0;
+  }
+
+  .upf-field-spinner .ui-spinner-up::before {
+    content: "+";
+  }
+
+  .upf-field-spinner .ui-button-text,
+  .upf-field-spinner .ui-button-icon,
+  .upf-field-spinner .ui-button-icon-space {
+    display: none;
+  }
+
+  @media (max-width: 782px) {
+    .upf-field-text input,
+    .upf-field-select select,
+    .upf-field-select .chosen-container,
+    .upf-field-slider .upf--wrap {
+      max-width: none;
+    }
+
+    .upf-field-slider .upf--wrap {
+      flex-wrap: wrap;
+    }
+  }
+}
+
+.upf .upf-field-switcher .upf--switcher {
+  position: relative;
+  float: none;
+  width: 48px;
+  height: 26px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--upf-hu-radius-pill);
+  background: var(--upf-hu-disabled-bg);
+}
+
+.upf .upf-field-switcher .upf--switcher.upf--active {
+  background: var(--upf-hu-primary);
+  box-shadow: var(--upf-hu-shadow-primary-soft);
+}
+
+.upf .upf-field-switcher .upf--switcher .upf--ball {
+  position: absolute;
+  top: 4px;
+  left: 4px !important;
+  width: 18px;
+  height: 18px;
+  margin-left: 0 !important;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--upf-hu-shadow-xs);
+  transform: none !important;
+}
+
+.upf .upf-field-switcher .upf--switcher.upf--active .upf--ball {
+  left: 26px !important;
+  margin-left: 0 !important;
+  transform: none !important;
+}

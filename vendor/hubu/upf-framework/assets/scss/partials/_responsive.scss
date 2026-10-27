@@ -1,0 +1,157 @@
+/**
+ * 12. Responsive
+ */
+@media only screen and (max-width:1200px){
+
+  .upf-metabox{
+
+    .upf-field{
+
+      .upf-title{
+        float: none;
+        width: 100%;
+        margin-bottom: 10px;
+      }
+
+      .upf-fieldset{
+        float: none;
+        width: 100%;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width:782px){
+
+  .upf-header-inner{
+    text-align: center;
+
+    h1{
+      width: 100%;
+      margin-bottom: 10px;
+    }
+  }
+
+  .upf-form-result{
+    float: none;
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+
+  .upf-search,
+  .upf-header-right,
+  .upf-header-left{
+    width: 100%;
+  }
+
+  .upf-search{
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .upf-footer{
+    text-align: center;
+  }
+
+  .upf-buttons{
+    float: none;
+  }
+
+  .upf-copyright{
+    float: none;
+    margin-top: 10px;
+  }
+
+  .upf-nav,
+  .upf-expand-all,
+  .upf-reset-section,
+  .upf-nav-background{
+    display: none !important;
+  }
+
+  .upf-nav-normal + .upf-content{
+    margin-left: 0;
+  }
+
+  .upf-section-title,
+  .upf-section{
+    display: block !important;
+  }
+
+  .upf-field{
+
+    .upf-title{
+      float: none;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .upf-fieldset{
+      float: none;
+      width: 100%;
+    }
+  }
+
+  .upf-field-color{
+
+    .button.wp-picker-clear{
+      padding: 0 8px;
+      line-height: 2.14285714;
+      min-height: 32px;
+    }
+  }
+
+  .upf-profile-options,
+  .upf-taxonomy-edit-fields{
+
+    > .upf-field{
+
+      > .upf-title{
+        float: none;
+        width: 100%;
+        margin-bottom: 10px;
+      }
+
+      > .upf-fieldset{
+        float: none;
+        width: 100%;
+      }
+    }
+  }
+
+  .upf-nav-menu-options{
+
+    > .upf-fields{
+      margin-left: -10px;
+      margin-right: -10px;
+
+      > .upf-field{
+        padding: 10px;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 782px) {
+
+  .upf-modal{
+
+    .upf-modal-inner{
+      width: 90%;
+    }
+  }
+}
+
+@media only screen and (max-height: 750px) {
+
+  .upf-modal{
+
+    .upf-modal-inner{
+      height: auto;
+    }
+
+    .upf-modal-content{
+      height: calc(100vh - 200px);
+    }
+  }
+}

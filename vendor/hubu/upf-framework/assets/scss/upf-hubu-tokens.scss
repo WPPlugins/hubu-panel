@@ -1,0 +1,28 @@
+/**
+ * UPF Hubu token stylesheet.
+ *
+ * This entry emits CSS custom properties only. It is intentionally separate
+ * from the existing UPF stylesheet until the asset-loading phase.
+ */
+
+@import "upf-hubu/tokens";
+
+.upf,
+.upf-hubu-scope {
+  @include upf-hubu-token-vars;
+}
+
+.upf[data-upf-theme="dark"],
+.upf.upf-hubu-dark,
+.upf-hubu-scope[data-upf-theme="dark"],
+.upf-hubu-scope.upf-hubu-dark {
+  @include upf-hubu-dark-token-vars;
+}
+
+@media (prefers-color-scheme: dark) {
+  .upf[data-upf-theme="system"],
+  .upf-hubu-scope[data-upf-theme="system"] {
+    @include upf-hubu-dark-token-vars;
+  }
+}
+

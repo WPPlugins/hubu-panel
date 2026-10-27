@@ -1,0 +1,310 @@
+/**
+ * UPF Hubu responsive and RTL layer.
+ *
+ * This layer contains viewport behavior and directional fixes only. It does
+ * not change field markup, persistence hooks, validation, or JavaScript
+ * behavior.
+ */
+
+.upf.upf-options {
+  overflow-wrap: anywhere;
+
+  .upf-header-inner,
+  .upf-wrapper,
+  .upf-footer,
+  .upf-field,
+  .upf-fieldset,
+  .upf-buttons,
+  .upf-nav ul li a {
+    min-width: 0;
+  }
+
+  .upf-title,
+  .upf-section-title h3,
+  .upf-field .upf-title h4,
+  .upf-field .upf-title .upf-subtitle,
+  .upf-nav ul li a {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+}
+
+@media only screen and (max-width: 1180px) {
+  .upf.upf-options {
+    .upf-container {
+      max-width: none;
+    }
+
+    .upf-wrapper {
+      min-height: 560px;
+    }
+
+    .upf-nav,
+    .upf-nav-normal {
+      width: 220px;
+      flex-basis: 220px;
+    }
+
+    .upf-section-title,
+    .upf-section-description,
+    .upf-section .upf-field,
+    .upf-footer {
+      padding-inline: 22px;
+    }
+  }
+}
+
+@media only screen and (max-width: 960px) {
+  .upf.upf-options {
+    .upf-header-inner {
+      align-items: stretch;
+    }
+
+    .upf-header-left {
+      flex: 1 1 100%;
+    }
+
+    .upf-header-right {
+      flex: 1 1 100%;
+      align-items: stretch;
+    }
+
+    .upf-search {
+      flex: 1 1 260px;
+    }
+
+    .upf-wrapper {
+      display: block;
+      min-height: 0;
+      overflow: visible;
+    }
+
+    .upf-nav,
+    .upf-nav-normal {
+      position: relative;
+      display: block !important;
+      width: 100%;
+      flex-basis: auto;
+      padding: 10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      border-inline-end: 0;
+      border-block-end: 1px solid var(--upf-hu-border-soft);
+      white-space: nowrap;
+      scrollbar-width: thin;
+    }
+
+    .upf-nav > ul {
+      display: inline-flex;
+      width: max-content;
+      min-width: 100%;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .upf-nav > ul::before,
+    .upf-nav ul ul {
+      display: none;
+    }
+
+    .upf-nav ul li {
+      display: inline-flex;
+    }
+
+    .upf-nav ul li a {
+      min-height: 38px;
+      padding-block: 9px;
+      padding-inline: 13px;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .upf-content,
+    .upf-nav-normal + .upf-content {
+      margin: 0;
+    }
+  }
+}
+
+@media only screen and (max-width: 782px) {
+  .upf.upf-options {
+    margin-inline-end: 8px;
+
+    .upf-header-left {
+      min-width: 0;
+    }
+
+    .upf-header-left::before {
+      width: 40px;
+      height: 40px;
+      flex-basis: 40px;
+      font-size: 18px;
+      border-radius: var(--upf-hu-radius-lg);
+    }
+
+    .upf-header-right {
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .upf-buttons {
+      display: inline-flex;
+      flex: 0 0 auto;
+      flex-wrap: nowrap;
+      gap: 8px;
+    }
+
+    .upf-buttons .button {
+      width: auto;
+      min-width: auto;
+      white-space: nowrap;
+    }
+
+    .upf-nav,
+    .upf-nav-normal {
+      display: block !important;
+    }
+
+    .upf-expand-all {
+      display: inline-flex !important;
+    }
+
+    .upf-reset-section {
+      display: inline-flex !important;
+    }
+
+    .upf-section-title,
+    .upf-section-description,
+    .upf-section .upf-field,
+    .upf-footer {
+      padding-inline: 16px;
+    }
+
+    .upf-section .upf-field {
+      display: block;
+    }
+
+    .upf-section .upf-field > .upf-title,
+    .upf-section .upf-field > .upf-fieldset {
+      width: 100%;
+      max-width: 100%;
+      margin-inline: 0;
+    }
+
+    .upf-section .upf-field > .upf-title {
+      margin-block-end: 12px;
+    }
+
+    .upf-footer .upf-buttons {
+      display: inline-flex;
+      margin-inline-start: 0;
+    }
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .upf.upf-options {
+    .upf-container {
+      max-width: none;
+    }
+
+    .upf-header-inner h1 {
+      font-size: 19px;
+    }
+
+    .upf-search {
+      min-width: 0;
+    }
+
+    .upf-nav ul li a {
+      max-width: 190px;
+      white-space: normal;
+    }
+
+    .upf-buttons {
+      display: inline-flex;
+    }
+  }
+}
+
+body.rtl .upf.upf-options,
+[dir="rtl"] .upf.upf-options {
+  direction: rtl;
+  text-align: start;
+
+  .upf-search::before {
+    inset-inline-start: auto;
+    inset-inline-end: 12px;
+  }
+
+  .upf-search input {
+    padding-inline: 14px 36px;
+  }
+
+  .upf-field-select select,
+  .upf-field-border select,
+  .upf-field-background select,
+  .upf-field-typography select {
+    background-position: 12px 50%;
+  }
+
+  .upf-field-select select,
+  .upf-field-border select,
+  .upf-field-background select,
+  .upf-field-typography select,
+  .upf-field-date > input,
+  .upf-field-date .upf-fieldset > input,
+  .upf-field-date label input,
+  .upf-field-datetime > input,
+  .upf-field-datetime .upf-fieldset > input,
+  .upf-field-datetime label input {
+    padding-inline: 12px 38px;
+  }
+
+  .upf-field-switcher .upf--switcher::before {
+    inset-inline-start: auto;
+    inset-inline-end: 4px;
+  }
+
+  .upf-field-switcher input:checked + .upf--switcher::before {
+    transform: translateX(-22px);
+  }
+
+  .upf-cloneable-helper,
+  .upf-repeater-helper,
+  .upf-group-extend-helper,
+  .upf-group-extend-actions,
+  .upf-field-media .upf-image-preview .upf--remove,
+  .upf-field-upload .upf-image-preview .upf--remove,
+  .upf-field-gallery .upf--remove,
+  .upf-field-image_select .upf--active::after {
+    right: auto;
+    left: 10px;
+  }
+
+  .upf-field-sorter .upf-enabled li,
+  .upf-field-sorter .upf-disabled li {
+    padding-inline: 12px 34px;
+    text-align: start;
+  }
+
+  .upf-field-sorter .upf-enabled li::before,
+  .upf-field-sorter .upf-disabled li::before {
+    left: auto;
+    right: 12px;
+  }
+
+  .upf-field-repeater .upf-repeater-helper,
+  .upf-field-sortable .upf-sortable-helper {
+    border-left: 0;
+    border-right: 1px solid var(--upf-hu-border-soft);
+  }
+
+  .upf-field-code_editor .CodeMirror-gutters {
+    border-right: 0;
+    border-left: 1px solid rgba(255, 255, 255, .08);
+  }
+}

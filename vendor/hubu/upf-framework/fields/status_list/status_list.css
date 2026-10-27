@@ -1,0 +1,95 @@
+/**
+ * Field: status_list — Hubu design-system styling.
+ *
+ * Token-only (--upf-hu-*), logical properties for RTL, namespaced modifiers.
+ */
+
+.upf--status-list {
+  padding: 1.5rem;
+  border-radius: var(--upf-hu-radius-base);
+  background: var(--upf-hu-surface);
+  box-shadow: var(--upf-hu-shadow-sm);
+}
+
+.upf--status-summary {
+  margin-block-end: 1rem;
+  color: var(--upf-hu-heading);
+  font-size: var(--upf-hu-font-size-md);
+  font-weight: var(--upf-hu-font-weight-medium);
+}
+
+.upf--status-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.upf--status-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+  border-block-end: 1px solid var(--upf-hu-divider);
+  line-height: 1.45;
+}
+
+.upf--status-row:last-child {
+  border-block-end: 0;
+}
+
+.upf--status-dot {
+  flex: 0 0 auto;
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: var(--upf-hu-radius-pill);
+  background: var(--upf-hu-secondary);
+}
+
+.upf--status-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  flex: 1 1 18rem;
+  min-inline-size: 0;
+}
+
+.upf--status-title {
+  color: var(--upf-hu-heading);
+  font-size: var(--upf-hu-font-size-sm);
+  font-weight: var(--upf-hu-font-weight-medium);
+}
+
+.upf--status-message {
+  color: var(--upf-hu-muted);
+  font-size: var(--upf-hu-font-size-xs);
+}
+
+.upf--status-action {
+  flex: 0 0 auto;
+  padding: 0.317rem 0.875rem;
+  border: 1px solid var(--upf-hu-primary);
+  border-radius: var(--upf-hu-radius-sm);
+  background: transparent;
+  color: var(--upf-hu-primary);
+  font-size: var(--upf-hu-font-size-xs);
+  font-weight: var(--upf-hu-font-weight-medium);
+  text-decoration: none;
+  transition: var(--upf-hu-transition-fast);
+}
+
+.upf--status-action:hover {
+  background: var(--upf-hu-primary);
+  color: var(--upf-hu-surface);
+}
+
+.upf--status-action:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 0.15rem var(--upf-hu-primary-ring);
+}
+
+.upf--status-row--success .upf--status-dot { background: var(--upf-hu-success); }
+.upf--status-row--warning .upf--status-dot { background: var(--upf-hu-warning); }
+.upf--status-row--danger  .upf--status-dot { background: var(--upf-hu-danger); }
+.upf--status-row--info    .upf--status-dot { background: var(--upf-hu-info); }
+.upf--status-row--primary .upf--status-dot { background: var(--upf-hu-primary); }

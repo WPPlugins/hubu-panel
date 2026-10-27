@@ -1,0 +1,291 @@
+/**
+ * UPF Hubu responsive and RTL layer.
+ *
+ * This layer contains viewport behavior and directional fixes only. It does
+ * not change field markup, persistence hooks, validation, or JavaScript
+ * behavior.
+ */
+.upf.upf-options {
+  overflow-wrap: anywhere;
+}
+.upf.upf-options .upf-header-inner,
+.upf.upf-options .upf-wrapper,
+.upf.upf-options .upf-footer,
+.upf.upf-options .upf-field,
+.upf.upf-options .upf-fieldset,
+.upf.upf-options .upf-buttons,
+.upf.upf-options .upf-nav ul li a {
+  min-width: 0;
+}
+.upf.upf-options .upf-title,
+.upf.upf-options .upf-section-title h3,
+.upf.upf-options .upf-field .upf-title h4,
+.upf.upf-options .upf-field .upf-title .upf-subtitle,
+.upf.upf-options .upf-nav ul li a {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+@media only screen and (max-width: 1180px) {
+  .upf.upf-options .upf-container {
+    max-width: none;
+  }
+  .upf.upf-options .upf-wrapper {
+    min-height: 560px;
+  }
+  .upf.upf-options .upf-nav,
+.upf.upf-options .upf-nav-normal {
+    width: 220px;
+    flex-basis: 220px;
+  }
+  .upf.upf-options .upf-section-title,
+.upf.upf-options .upf-section-description,
+.upf.upf-options .upf-section .upf-field,
+.upf.upf-options .upf-footer {
+    padding-inline: 22px;
+  }
+}
+@media only screen and (max-width: 960px) {
+  .upf.upf-options .upf-header-inner {
+    align-items: stretch;
+  }
+  .upf.upf-options .upf-header-left {
+    flex: 1 1 100%;
+  }
+  .upf.upf-options .upf-header-right {
+    flex: 1 1 100%;
+    align-items: stretch;
+  }
+  .upf.upf-options .upf-search {
+    flex: 1 1 260px;
+  }
+  .upf.upf-options .upf-wrapper {
+    display: block;
+    min-height: 0;
+    overflow: visible;
+  }
+  .upf.upf-options .upf-nav,
+.upf.upf-options .upf-nav-normal {
+    position: relative;
+    display: block !important;
+    width: 100%;
+    flex-basis: auto;
+    padding: 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--upf-hu-border-soft);
+    white-space: nowrap;
+    scrollbar-width: thin;
+  }
+  .upf.upf-options .upf-nav > ul {
+    display: inline-flex;
+    width: max-content;
+    min-width: 100%;
+    align-items: center;
+    gap: 6px;
+  }
+  .upf.upf-options .upf-nav > ul::before,
+.upf.upf-options .upf-nav ul ul {
+    display: none;
+  }
+  .upf.upf-options .upf-nav ul li {
+    display: inline-flex;
+  }
+  .upf.upf-options .upf-nav ul li a {
+    min-height: 38px;
+    padding-block: 9px;
+    padding-inline: 13px;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .upf.upf-options .upf-content,
+.upf.upf-options .upf-nav-normal + .upf-content {
+    margin: 0;
+  }
+}
+@media only screen and (max-width: 782px) {
+  .upf.upf-options {
+    margin-inline-end: 8px;
+  }
+  .upf.upf-options .upf-header-left {
+    min-width: 0;
+  }
+  .upf.upf-options .upf-header-left::before {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+    font-size: 18px;
+    border-radius: var(--upf-hu-radius-lg);
+  }
+  .upf.upf-options .upf-header-right {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .upf.upf-options .upf-buttons {
+    display: inline-flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .upf.upf-options .upf-buttons .button {
+    width: auto;
+    min-width: auto;
+    white-space: nowrap;
+  }
+  .upf.upf-options .upf-nav,
+.upf.upf-options .upf-nav-normal {
+    display: block !important;
+  }
+  .upf.upf-options .upf-expand-all {
+    display: inline-flex !important;
+  }
+  .upf.upf-options .upf-reset-section {
+    display: inline-flex !important;
+  }
+  .upf.upf-options .upf-section-title,
+.upf.upf-options .upf-section-description,
+.upf.upf-options .upf-section .upf-field,
+.upf.upf-options .upf-footer {
+    padding-inline: 16px;
+  }
+  .upf.upf-options .upf-section .upf-field {
+    display: block;
+  }
+  .upf.upf-options .upf-section .upf-field > .upf-title,
+.upf.upf-options .upf-section .upf-field > .upf-fieldset {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+  }
+  .upf.upf-options .upf-section .upf-field > .upf-title {
+    margin-block-end: 12px;
+  }
+  .upf.upf-options .upf-footer .upf-buttons {
+    display: inline-flex;
+    margin-inline-start: 0;
+  }
+}
+@media only screen and (max-width: 600px) {
+  .upf.upf-options .upf-container {
+    max-width: none;
+  }
+  .upf.upf-options .upf-header-inner h1 {
+    font-size: 19px;
+  }
+  .upf.upf-options .upf-search {
+    min-width: 0;
+  }
+  .upf.upf-options .upf-nav ul li a {
+    max-width: 190px;
+    white-space: normal;
+  }
+  .upf.upf-options .upf-buttons {
+    display: inline-flex;
+  }
+}
+body.rtl .upf.upf-options,
+[dir=rtl] .upf.upf-options {
+  direction: rtl;
+  text-align: start;
+}
+body.rtl .upf.upf-options .upf-search::before,
+[dir=rtl] .upf.upf-options .upf-search::before {
+  inset-inline-start: auto;
+  inset-inline-end: 12px;
+}
+body.rtl .upf.upf-options .upf-search input,
+[dir=rtl] .upf.upf-options .upf-search input {
+  padding-inline: 14px 36px;
+}
+body.rtl .upf.upf-options .upf-field-select select,
+body.rtl .upf.upf-options .upf-field-border select,
+body.rtl .upf.upf-options .upf-field-background select,
+body.rtl .upf.upf-options .upf-field-typography select,
+[dir=rtl] .upf.upf-options .upf-field-select select,
+[dir=rtl] .upf.upf-options .upf-field-border select,
+[dir=rtl] .upf.upf-options .upf-field-background select,
+[dir=rtl] .upf.upf-options .upf-field-typography select {
+  background-position: 12px 50%;
+}
+body.rtl .upf.upf-options .upf-field-select select,
+body.rtl .upf.upf-options .upf-field-border select,
+body.rtl .upf.upf-options .upf-field-background select,
+body.rtl .upf.upf-options .upf-field-typography select,
+body.rtl .upf.upf-options .upf-field-date > input,
+body.rtl .upf.upf-options .upf-field-date .upf-fieldset > input,
+body.rtl .upf.upf-options .upf-field-date label input,
+body.rtl .upf.upf-options .upf-field-datetime > input,
+body.rtl .upf.upf-options .upf-field-datetime .upf-fieldset > input,
+body.rtl .upf.upf-options .upf-field-datetime label input,
+[dir=rtl] .upf.upf-options .upf-field-select select,
+[dir=rtl] .upf.upf-options .upf-field-border select,
+[dir=rtl] .upf.upf-options .upf-field-background select,
+[dir=rtl] .upf.upf-options .upf-field-typography select,
+[dir=rtl] .upf.upf-options .upf-field-date > input,
+[dir=rtl] .upf.upf-options .upf-field-date .upf-fieldset > input,
+[dir=rtl] .upf.upf-options .upf-field-date label input,
+[dir=rtl] .upf.upf-options .upf-field-datetime > input,
+[dir=rtl] .upf.upf-options .upf-field-datetime .upf-fieldset > input,
+[dir=rtl] .upf.upf-options .upf-field-datetime label input {
+  padding-inline: 12px 38px;
+}
+body.rtl .upf.upf-options .upf-field-switcher .upf--switcher::before,
+[dir=rtl] .upf.upf-options .upf-field-switcher .upf--switcher::before {
+  inset-inline-start: auto;
+  inset-inline-end: 4px;
+}
+body.rtl .upf.upf-options .upf-field-switcher input:checked + .upf--switcher::before,
+[dir=rtl] .upf.upf-options .upf-field-switcher input:checked + .upf--switcher::before {
+  transform: translateX(-22px);
+}
+body.rtl .upf.upf-options .upf-cloneable-helper,
+body.rtl .upf.upf-options .upf-repeater-helper,
+body.rtl .upf.upf-options .upf-group-extend-helper,
+body.rtl .upf.upf-options .upf-group-extend-actions,
+body.rtl .upf.upf-options .upf-field-media .upf-image-preview .upf--remove,
+body.rtl .upf.upf-options .upf-field-upload .upf-image-preview .upf--remove,
+body.rtl .upf.upf-options .upf-field-gallery .upf--remove,
+body.rtl .upf.upf-options .upf-field-image_select .upf--active::after,
+[dir=rtl] .upf.upf-options .upf-cloneable-helper,
+[dir=rtl] .upf.upf-options .upf-repeater-helper,
+[dir=rtl] .upf.upf-options .upf-group-extend-helper,
+[dir=rtl] .upf.upf-options .upf-group-extend-actions,
+[dir=rtl] .upf.upf-options .upf-field-media .upf-image-preview .upf--remove,
+[dir=rtl] .upf.upf-options .upf-field-upload .upf-image-preview .upf--remove,
+[dir=rtl] .upf.upf-options .upf-field-gallery .upf--remove,
+[dir=rtl] .upf.upf-options .upf-field-image_select .upf--active::after {
+  right: auto;
+  left: 10px;
+}
+body.rtl .upf.upf-options .upf-field-sorter .upf-enabled li,
+body.rtl .upf.upf-options .upf-field-sorter .upf-disabled li,
+[dir=rtl] .upf.upf-options .upf-field-sorter .upf-enabled li,
+[dir=rtl] .upf.upf-options .upf-field-sorter .upf-disabled li {
+  padding-inline: 12px 34px;
+  text-align: start;
+}
+body.rtl .upf.upf-options .upf-field-sorter .upf-enabled li::before,
+body.rtl .upf.upf-options .upf-field-sorter .upf-disabled li::before,
+[dir=rtl] .upf.upf-options .upf-field-sorter .upf-enabled li::before,
+[dir=rtl] .upf.upf-options .upf-field-sorter .upf-disabled li::before {
+  left: auto;
+  right: 12px;
+}
+body.rtl .upf.upf-options .upf-field-repeater .upf-repeater-helper,
+body.rtl .upf.upf-options .upf-field-sortable .upf-sortable-helper,
+[dir=rtl] .upf.upf-options .upf-field-repeater .upf-repeater-helper,
+[dir=rtl] .upf.upf-options .upf-field-sortable .upf-sortable-helper {
+  border-left: 0;
+  border-right: 1px solid var(--upf-hu-border-soft);
+}
+body.rtl .upf.upf-options .upf-field-code_editor .CodeMirror-gutters,
+[dir=rtl] .upf.upf-options .upf-field-code_editor .CodeMirror-gutters {
+  border-right: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/*# sourceMappingURL=upf-hubu-responsive-rtl.css.map */

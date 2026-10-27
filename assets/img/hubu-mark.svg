@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" width="32" height="32" role="img" aria-label="Hubu">
+	<rect x="0" y="0" width="8" height="8" rx="2" fill="#7367F0" />
+	<rect x="10" y="0" width="8" height="8" rx="2" fill="#7367F0" />
+	<rect x="0" y="10" width="8" height="8" rx="2" fill="#7367F0" />
+	<circle cx="14" cy="14" r="4" fill="#7367F0" />
+</svg>

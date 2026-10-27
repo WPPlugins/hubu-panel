@@ -1,0 +1,78 @@
+/**
+ * Field: stat_tiles — Hubu design-system styling.
+ *
+ * Token-only (--upf-hu-*), logical properties for RTL, namespaced modifiers
+ * because bare `.is-{tone}` names are claimed by admin stylesheets.
+ */
+
+.upf--stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+}
+
+.upf--stat-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--upf-hu-radius-base);
+  background: var(--upf-hu-surface);
+  box-shadow: var(--upf-hu-shadow-sm);
+  color: inherit;
+  text-decoration: none;
+  transition: var(--upf-hu-transition-fast);
+}
+
+a.upf--stat-tile:hover {
+  box-shadow: var(--upf-hu-shadow-lg);
+  color: inherit;
+}
+
+a.upf--stat-tile:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 0.15rem var(--upf-hu-primary-ring);
+}
+
+.upf--stat-tile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--upf-hu-radius-base);
+  font-size: var(--upf-hu-font-size-lg);
+}
+
+.upf--stat-tile-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-inline-size: 0;
+}
+
+.upf--stat-tile-label {
+  color: var(--upf-hu-muted);
+  font-size: var(--upf-hu-font-size-xs);
+}
+
+.upf--stat-tile-value {
+  overflow: hidden;
+  color: var(--upf-hu-heading);
+  font-size: var(--upf-hu-font-size-md);
+  font-weight: var(--upf-hu-font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upf--stat-tile--primary   .upf--stat-tile-icon { background: var(--upf-hu-primary-soft);   color: var(--upf-hu-primary); }
+.upf--stat-tile--secondary .upf--stat-tile-icon { background: var(--upf-hu-secondary-soft); color: var(--upf-hu-secondary); }
+.upf--stat-tile--success   .upf--stat-tile-icon { background: var(--upf-hu-success-soft);   color: var(--upf-hu-success); }
+.upf--stat-tile--danger    .upf--stat-tile-icon { background: var(--upf-hu-danger-soft);    color: var(--upf-hu-danger); }
+.upf--stat-tile--warning   .upf--stat-tile-icon { background: var(--upf-hu-warning-soft);   color: var(--upf-hu-warning); }
+.upf--stat-tile--info      .upf--stat-tile-icon { background: var(--upf-hu-info-soft);      color: var(--upf-hu-info); }
+
+.upf--stat-tiles.is-empty {
+  display: none;
+}

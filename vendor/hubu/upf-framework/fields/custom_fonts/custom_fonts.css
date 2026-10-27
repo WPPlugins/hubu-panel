@@ -1,0 +1,115 @@
+/**
+ * Field: custom_fonts
+ *
+ * The row frame, the drag/clone/remove strip and the hidden template are the
+ * repeater's: the field's inner element carries `upf-field-repeater`, so all
+ * of that styling already applies and none of it is restated here.
+ *
+ * What is left is the part a font list needs and a generic repeater row does
+ * not: the five sub-fields laid out as one compact line instead of five
+ * stacked settings rows, and the preview strip the field's JS appends.
+ *
+ * Specificity note: the framework styles repeater sub-fields with
+ * `.upf.upf-options .upf-field-repeater .upf-repeater-content > .upf-field`
+ * (five class selectors), and this stylesheet is enqueued *before* that one,
+ * so a tie would lose. The row selectors below therefore name both
+ * `.upf-repeater-content` and `.upf-custom-fonts__row` — the same element,
+ * one class more than the rule being overridden, and no artificial doubling.
+ */
+
+.upf-field-custom_fonts .upf-custom-fonts__list {
+  display: block;
+}
+
+/* One line per face: name, weight, style — then the files below. */
+.upf.upf-options .upf-field-custom_fonts .upf-repeater-content.upf-custom-fonts__row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.4fr) minmax(140px, 0.8fr) minmax(120px, 0.7fr);
+  gap: 0 16px;
+  padding: 16px 18px 6px;
+  align-items: start;
+}
+
+/* The upload slots are wider than a select, so they take the full width. */
+.upf.upf-options .upf-field-custom_fonts .upf-repeater-content.upf-custom-fonts__row > .upf-field-upload {
+  grid-column: 1 / -1;
+}
+
+.upf.upf-options .upf-field-custom_fonts .upf-repeater-content.upf-custom-fonts__row > .upf-field {
+  float: none;
+  width: auto;
+  padding: 0 0 12px;
+  border: 0;
+  margin: 0;
+}
+
+.upf.upf-options .upf-field-custom_fonts .upf-repeater-content.upf-custom-fonts__row > .upf-field > .upf-title {
+  float: none;
+  width: auto;
+  padding: 0 0 5px;
+}
+
+.upf.upf-options .upf-field-custom_fonts .upf-repeater-content.upf-custom-fonts__row > .upf-field > .upf-title h4 {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+  opacity: 0.75;
+}
+
+.upf.upf-options .upf-field-custom_fonts .upf-repeater-content.upf-custom-fonts__row > .upf-field > .upf-fieldset {
+  float: none;
+  width: auto;
+  padding: 0;
+}
+
+.upf.upf-options .upf-field-custom_fonts .upf-repeater-content.upf-custom-fonts__row .upf-desc-text {
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 5px;
+  opacity: 0.7;
+}
+
+.upf.upf-options .upf-field-custom_fonts .upf-repeater-content.upf-custom-fonts__row input[type="text"],
+.upf.upf-options .upf-field-custom_fonts .upf-repeater-content.upf-custom-fonts__row select {
+  width: 100%;
+  max-width: none;
+}
+
+/* Preview strip — appended by the field's JS, one per row. */
+
+.upf-field-custom_fonts .upf-custom-fonts__preview {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 0 4px;
+  border-top: 1px dashed var(--upf-hu-border, #e4e6ef);
+}
+
+.upf-field-custom_fonts .upf-custom-fonts__preview-sample {
+  font-size: 20px;
+  line-height: 1.6;
+  opacity: 0.4;
+}
+
+.upf-field-custom_fonts .upf-custom-fonts__preview.is-ready .upf-custom-fonts__preview-sample {
+  opacity: 1;
+}
+
+.upf-field-custom_fonts .upf-custom-fonts__preview-note {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.upf-field-custom_fonts .upf-custom-fonts__add {
+  margin-top: 4px;
+}
+
+/* Narrow screens: one control per line rather than three cramped columns. */
+@media screen and (max-width: 782px) {
+  .upf.upf-options .upf-field-custom_fonts .upf-repeater-content.upf-custom-fonts__row {
+    grid-template-columns: 1fr;
+  }
+}

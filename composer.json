@@ -1,0 +1,112 @@
+{
+  "name": "updev/hubu",
+  "description": "Hubu is the most powerful way to make user dashboard on your website.",
+  "keywords": [
+    "wordpress",
+    "plugin"
+  ],
+  "homepage": "https://hubu.pro",
+  "type": "wordpress-plugin",
+  "license": "GPL-3.0-or-later",
+  "authors": [
+    {
+      "name": "Hubu",
+      "email": "up@hubu.pro"
+    }
+  ],
+  "require": {
+    "php": ">=8.0",
+    "donatj/phpuseragentparser": "^1.0",
+    "woocommerce/action-scheduler": "^3.2",
+    "mythemeshop/wordpress-helpers": "^1.1.22",
+    "gamajo/template-loader": "^1.3",
+    "hubu/upf-framework": "^1.0",
+    "hubu/upf-framework-extended": "^1.0",
+    "psr/container": "^2.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^9.5",
+    "squizlabs/php_codesniffer": "^3.13",
+    "wp-coding-standards/wpcs": "^3.4",
+    "phpcompatibility/phpcompatibility-wp": "^2.1",
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+  },
+  "autoload": {
+    "classmap": [
+      "includes/"
+    ],
+    "exclude-from-classmap": [
+      "**/_template/",
+      "**/tests/"
+    ],
+    "files": [
+      "vendor/woocommerce/action-scheduler/action-scheduler.php"
+    ]
+  },
+  "scripts": {
+    "test": "@php tests/run-unit.php",
+    "create-module": "@php bin/create-module.php",
+    "sync-pro-teasers": "@php bin/sync-pro-teasers.php",
+    "export-pro-teasers": "@php bin/export-pro-teasers.php",
+    "lint": "phpcs",
+    "lint:summary": "phpcs --report=summary",
+    "lint:errors": "phpcs --warning-severity=0",
+    "lint:fix": "phpcbf",
+    "audit:keys": "@php bin/audit-setting-keys.php"
+  },
+  "scripts-descriptions": {
+    "test": "Run the PHPUnit unit suite.",
+    "create-module": "Scaffold a new module from includes/modules/_template/ (usage: composer create-module <slug>).",
+    "sync-pro-teasers": "Check the Pro teaser config against hubu-panel-pro's real settings. --check exits non-zero when a teaser misrepresents Pro or the snapshot is stale; --strict also on coverage gaps; --write scaffolds what is missing.",
+    "export-pro-teasers": "Regenerate includes/admin/pro-teasers-snapshot.php from Pro's real settings screen, in the WordPress this plugin sits in (--socket=... for a Local site).",
+    "lint": "Check PHP against the WordPress Coding Standards (phpcs.xml.dist).",
+    "lint:summary": "Same as lint, but reports counts per file instead of every message.",
+    "lint:errors": "Report only errors, suppressing warnings. This is what CI gates on.",
+    "lint:fix": "Auto-fix everything PHPCBF can fix. Review the diff before committing.",
+    "audit:keys": "Audit every registered settings key against the naming rules (R3.6a-h) on a live site. Run it once with Hubu Pro active and once without: each version hides some of the other's fields. Exits non-zero on a violation that is not baselined."
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true,
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    },
+    "preferred-install": {
+      "hubu/*": "source",
+      "*": "dist"
+    }
+  },
+  "extra": {
+    "preferred-install-note": [
+      "First match wins, so the hubu/* line must stay above the wildcard.",
+      "hubu/* stays on 'source': those three are our own private repos, developed",
+      "in place inside vendor/ and shipped via commit -> tag -> push -> composer update,",
+      "which needs a real git checkout.",
+      "Everything else is 'dist'. With '*' => 'source' every package carried its full",
+      "git history: vendor/ reached 2.0 GB, with sebastian/code-unit alone at 114 MB",
+      "for a ~50 KB library. dist archives cut that to a few MB.",
+      "",
+      "This note used to live under 'config', where Composer rejects keys it does",
+      "not define. 'extra' is the documented home for arbitrary project data."
+    ]
+  },
+  "repositories": [
+    {
+      "type": "vcs",
+      "url": "git@github.com:wp-hubu/framework.git",
+      "no-api": true
+    },
+    {
+      "type": "vcs",
+      "url": "git@github.com:wp-hubu/framework-extended.git",
+      "no-api": true
+    },
+    {
+      "type": "vcs",
+      "url": "git@github.com:wp-hubu/license-client.git",
+      "no-api": true
+    }
+  ]
+}
