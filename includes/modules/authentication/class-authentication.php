@@ -24,6 +24,7 @@ use Hubu\Authentication\Application\User_Lookup_Service;
 use Hubu\Authentication\Auth_Form;
 use Hubu\Authentication\Domain\Session_Issuer_Interface;
 use Hubu\Authentication\Domain\User_Repository_Interface;
+use Hubu\Authentication\Frontend\Signed_In_Redirect;
 use Hubu\Authentication\Infrastructure\Wp_Session_Issuer;
 use Hubu\Core\Container;
 use Hubu\Authentication\Infrastructure\User_Repository;
@@ -197,6 +198,16 @@ class Authentication {
 			)
 		);
 
+		// The auth page's front-end edge. Takes the login handler because
+		// "where does a signed-in visitor go" must be the answer a completed
+		// sign-in gives, not a second opinion.
+		$this->container->set(
+			Signed_In_Redirect::class,
+			static fn ( Container $c ): Signed_In_Redirect => new Signed_In_Redirect(
+				$c->get( Login_Handler::class )
+			)
+		);
+
 		// The edge.
 		$this->container->set(
 			Auth_Rest_Controller::class,
@@ -234,6 +245,10 @@ class Authentication {
 		// WooCommerce module's allow_endpoints_on_hubu_pages()).
 		$this->filter( 'hubu/is_endpoint_base_page', 'mark_endpoint_base_page' );
 
+		// Guests turned away anywhere in Hubu sign in on this module's page.
+		// Real tag: hubu/auth/sign_in_page_url — Hooker::filter() does not prefix.
+		$this->filter( 'hubu/auth/sign_in_page_url', 'sign_in_page_url' );
+
 		// This module's notification templates. Real tag:
 		// hubu/notification/templates — Hooker::filter() does not prefix.
 		// The notification module collects this filter lazily (on first read,
@@ -253,6 +268,21 @@ class Authentication {
 	 */
 	public function mark_endpoint_base_page( $is_base ) {
 		return $is_base || Auth_Common::is_auth_page();
+	}
+
+	/**
+	 * Offer the auth page as the place guests sign in.
+	 *
+	 * Left alone when no auth page is configured, so the guest still reaches
+	 * a working form — WordPress's own.
+	 *
+	 * @param mixed $url The sign-in page so far.
+	 * @return mixed
+	 */
+	public function sign_in_page_url( $url ) {
+		$auth_url = Auth_Common::get_auth_url();
+
+		return '' === $auth_url ? $url : $auth_url;
 	}
 
 	/**
@@ -312,7 +342,21 @@ class Authentication {
 			// here would give the admin screens their own copy of the rules a
 			// site may have filtered.
 			$this->container->get( User_Profile_Fields::class );
+		} else {
+			$this->action( 'template_redirect', 'redirect_signed_in_visitor' );
 		}
+	}
+
+	/**
+	 * Send a signed-in visitor of the auth page on to their destination.
+	 *
+	 * Resolved here, on the hook, rather than at boot: the guard pulls in the
+	 * login handler's whole graph, which every other page view never needs.
+	 *
+	 * @return void
+	 */
+	public function redirect_signed_in_visitor(): void {
+		$this->container->get( Signed_In_Redirect::class )->maybe_redirect();
 	}
 	/**
 	 * Maybe enqueue frontend assets on authentication pages.

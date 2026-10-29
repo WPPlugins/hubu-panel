@@ -44,7 +44,12 @@ class Endpoint_Service {
 	 * The endpoints every install starts with (dashboard + account settings).
 	 *
 	 * Single source of truth: the Endpoints admin page uses this same list as
-	 * its UPF field default (see views/options/endpoint.php).
+	 * its UPF field default (see views/options/endpoint.php), and
+	 * {@see Core_Endpoint_Provider} registers it through the lifecycle.
+	 *
+	 * Each row carries `_plugin`, so a copy persisted by either path is owned by
+	 * the panel and cannot be lost to another provider's first write. `_remove`
+	 * is `no`: they can be switched off (`_enable`) but not deleted.
 	 *
 	 * @return array<int, array<string, mixed>>
 	 */
@@ -57,6 +62,7 @@ class Endpoint_Service {
 				'_remove'          => 'no',
 				'_enable'          => 'yes',
 				'_key'             => 'dashboard',
+				'_plugin'          => Core_Endpoint_Provider::OWNER,
 				'_show'            => 'content_position',
 				'label'            => esc_html__( 'Dashboard', 'hubu-panel' ),
 				'id'               => 'dashboard',
@@ -78,6 +84,7 @@ class Endpoint_Service {
 				'_remove'          => 'no',
 				'_enable'          => 'yes',
 				'_key'             => 'account',
+				'_plugin'          => Core_Endpoint_Provider::OWNER,
 				'_show'            => 'content_position',
 				'label'            => esc_html__( 'Account settings', 'hubu-panel' ),
 				'slug'             => 'account',

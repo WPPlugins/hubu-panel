@@ -145,6 +145,55 @@ final class Redirect_Target {
 	}
 
 	/**
+	 * The page this request addressed, as a target to come back to.
+	 *
+	 * What a guard hands to the sign-in page when it turns a guest away: the
+	 * WHOLE address — endpoint, sub-value and query string — so somebody who
+	 * opened `/panel/account/security/?tab=2` returns there, not to the panel's
+	 * front page. A fragment never reaches the server and cannot be kept.
+	 *
+	 * @since 1.0.2
+	 *
+	 * @return string An absolute URL on this site, or '' when there is none.
+	 */
+	public static function current(): string {
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only the path is used, rebuilt on this site's origin and judged by on_this_site().
+		$path = isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '';
+
+		return self::on_this_site( $path );
+	}
+
+	/**
+	 * A path of this site, as an absolute URL that passed validation.
+	 *
+	 * The path is a request path, so it already holds any directory the site
+	 * lives in: it goes on the site's ORIGIN, not on its home URL, or a site in
+	 * `/blog` would come back as `/blog/blog/…`. Anything that is not a plain
+	 * path — a full URL, or `//host` which a browser reads as one — is refused
+	 * rather than repaired.
+	 *
+	 * @since 1.0.2
+	 *
+	 * @param string $path A request path, starting with `/`.
+	 * @return string An absolute URL, or '' when the path is refused.
+	 */
+	public static function on_this_site( string $path ): string {
+		$home = wp_parse_url( home_url() );
+
+		if ( '' === $path || '/' !== $path[0] || 0 === strpos( $path, '//' ) || 0 === strpos( $path, '/\\' ) ) {
+			return '';
+		}
+
+		if ( ! is_array( $home ) || empty( $home['host'] ) ) {
+			return '';
+		}
+
+		$origin = ( $home['scheme'] ?? 'http' ) . '://' . $home['host'] . ( isset( $home['port'] ) ? ':' . $home['port'] : '' );
+
+		return (string) wp_validate_redirect( esc_url_raw( $origin . $path ), '' );
+	}
+
+	/**
 	 * The payload entry that carries the target to the next step.
 	 *
 	 * Empty when there is nothing to carry, so the key is ABSENT from the

@@ -75,7 +75,7 @@ defined( 'ABSPATH' ) || exit;
 <?php if ( Auth_Common::registration_is_open() ) : ?>
 <p class="text-center">
 	<span><?php esc_html_e( 'New on our site?', 'hubu-panel' ); ?></span>
-	<a href="<?php echo esc_url( Auth_Common::get_endpoint_url( 'register' ) ); ?>">
+	<a href="<?php echo esc_url( Auth_Common::carried_url( 'register' ) ); ?>">
 		<span><?php esc_html_e( 'Create an account', 'hubu-panel' ); ?></span>
 	</a>
 </p>

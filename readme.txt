@@ -4,7 +4,7 @@ Tags: user dashboard, login, registration, user profile, woocommerce my account
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -122,6 +122,11 @@ Phone fields preselect the visitor's country. By default the country is detected
 
 == Changelog ==
 
+= 1.0.2 =
+* Fix: on a first activation with WooCommerce or other modules active, the Dashboard and Account settings endpoints were missing from the user panel menu and the Endpoints screen. They are now always registered, shown first, cannot be deleted and can still be switched off. Sites that already lost them get them back on update.
+* Fix: a visitor who is not signed in and opens a panel page is now sent to the plugin's login page and, after signing in, returns to the exact page they asked for, including its endpoint and query string. Moving between the login, registration and password-recovery pages keeps that destination.
+* Fix: a signed-in user who opens the login or registration page is sent to the user panel (or the page they asked for) instead of seeing the form again. The reset-password page stays available.
+
 = 1.0.1 =
 * Fix: the screen shown right after the first activation ended on a "Sorry, you are not allowed to access this page" error. It now opens the Hubu dashboard.
 * Fix: login, registration and password-recovery validation, OTP code entry and the registration consent checkbox.
@@ -136,6 +141,9 @@ Phone fields preselect the visitor's country. By default the country is detected
 * Translations: German, French, Spanish, Arabic, Turkish and Persian. A regional locale such as es_MX, de_AT or fr_CA reads the translation of its language.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Restores the Dashboard and Account endpoints missing after a first activation, and returns visitors to the page they asked for after signing in.
 
 = 1.0.1 =
 Fixes an error on the first screen after activating the plugin.

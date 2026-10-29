@@ -11,7 +11,6 @@
 namespace Hubu\Authentication;
 
 use Hubu\Core\Redirect_Target;
-use Hubu\Helper;
 use Hubu\Template_Loader;
 use Hubu\Traits\Hooker;
 
@@ -64,7 +63,7 @@ class Template {
 				$template = $theme_file;
 			} else {
 				$base = array(
-					'url'         => get_permalink( Helper::get_settings( 'general.auth_page' ) ),
+					'url'         => Auth_Common::carried_url(),
 					'tabs'        => $this->query->get_query_vars(),
 					'current_tab' => $this->query->get_current_endpoint(),
 					'user'        => get_user_by( 'id', get_current_user_id() ),

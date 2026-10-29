@@ -59,6 +59,6 @@ defined( 'ABSPATH' ) || exit;
 	href="<?php echo esc_url( $auth->url ); ?>"> <?php esc_html_e( 'Take me to login', 'hubu-panel' ); ?> </a>
 <p class="text-center mb-0">
 	<?php esc_html_e( 'Didn\'t get the mail?', 'hubu-panel' ); ?>
-	<a href="<?php echo esc_url( Auth_Common::get_endpoint_url( 'forgot-password' ) ); ?>"> <?php esc_html_e( 'Request again', 'hubu-panel' ); ?> </a>
+	<a href="<?php echo esc_url( Auth_Common::carried_url( 'forgot-password' ) ); ?>"> <?php esc_html_e( 'Request again', 'hubu-panel' ); ?> </a>
 </p>
 <!-- / check email basic -->

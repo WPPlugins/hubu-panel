@@ -183,22 +183,64 @@ class Endpoint_Repository implements Endpoint_Repository_Interface {
 	 *
 	 * @param string               $owner     Owner id.
 	 * @param array<int, Endpoint> $endpoints Replacement endpoints.
+	 * @param bool                 $lead      Place them before every other row
+	 *                                        instead of after.
 	 *
 	 * @return void
 	 */
-	public function replace_owner( string $owner, array $endpoints ): void {
+	public function replace_owner( string $owner, array $endpoints, bool $lead = false ): void {
 		if ( '' === $owner ) {
 			return;
 		}
 
 		$option = $this->read();
-		$kept   = array_filter(
-			$option['endpoints'],
-			static fn( array $endpoint ): bool => (string) ( $endpoint['_plugin'] ?? '' ) !== $owner
+		$kept   = array_values(
+			array_filter(
+				$option['endpoints'],
+				static fn( array $endpoint ): bool => (string) ( $endpoint['_plugin'] ?? '' ) !== $owner
+			)
 		);
+		$rows   = Endpoint::to_rows( $endpoints );
 
-		$option['endpoints'] = array_merge( array_values( $kept ), Endpoint::to_rows( $endpoints ) );
+		$option['endpoints'] = $lead ? array_merge( $rows, $kept ) : array_merge( $kept, $rows );
 		$this->write( $option );
+	}
+
+	/**
+	 * Record an owner on stored rows that carry its keys but no owner.
+	 *
+	 * Rows persisted before their owner was recorded — the built-in dashboard
+	 * and account endpoints a save of the Endpoints screen wrote without
+	 * `_plugin` — are claimed in place, keeping the administrator's order and
+	 * edits. Registering the owner instead would add a second row per key.
+	 *
+	 * @param string             $owner Owner id.
+	 * @param array<int, string> $keys  The `_key`s the owner offers.
+	 *
+	 * @return bool True when storage changed.
+	 */
+	public function adopt( string $owner, array $keys ): bool {
+		if ( '' === $owner || [] === $keys ) {
+			return false;
+		}
+
+		$option  = $this->read();
+		$changed = false;
+
+		foreach ( $option['endpoints'] as $index => $endpoint ) {
+			if ( '' !== (string) ( $endpoint['_plugin'] ?? '' ) || ! in_array( (string) ( $endpoint['_key'] ?? '' ), $keys, true ) ) {
+				continue;
+			}
+
+			$option['endpoints'][ $index ]['_plugin'] = $owner;
+			$changed                                  = true;
+		}
+
+		if ( $changed ) {
+			$this->write( $option );
+		}
+
+		return $changed;
 	}
 
 	/**

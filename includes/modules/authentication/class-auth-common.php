@@ -12,6 +12,7 @@
 namespace Hubu\Authentication;
 
 use MyThemeShop\Helpers\Param;
+use Hubu\Core\Redirect_Target;
 use Hubu\Helper;
 use Hubu\Helpers\Endpoint_URL;
 
@@ -228,6 +229,25 @@ class Auth_Common {
 	 */
 	public static function get_endpoint_url( string $endpoint, string $value = '' ): string {
 		return Endpoint_URL::get( self::endpoint_slug( $endpoint ), $value, self::get_auth_url() );
+	}
+
+	/**
+	 * A link to another auth page that keeps this request's `redirect_to`.
+	 *
+	 * For the links between the auth pages — sign in, sign up, forgot
+	 * password — so a visitor who arrived to reach a particular page and
+	 * wandered to the sign-up form still lands on that page at the end. A link
+	 * built with get_endpoint_url() alone drops the destination on the way.
+	 *
+	 * @since 1.0.2
+	 *
+	 * @param string $endpoint Endpoint key, or '' for the sign-in page itself.
+	 * @return string Empty string when no auth page is configured.
+	 */
+	public static function carried_url( string $endpoint = '' ): string {
+		$url = '' === $endpoint ? self::get_auth_url() : self::get_endpoint_url( $endpoint );
+
+		return Redirect_Target::appended( $url, Redirect_Target::requested() );
 	}
 
 	/**

@@ -52,7 +52,9 @@ class Endpoint_Registry {
 	 */
 	public function providers(): array {
         // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- self::FILTER is 'hubu/panel/endpoint_providers' — prefixed at its declaration; phpcs cannot resolve a class constant.
-		$raw = $this->explicit ?? apply_filters( self::FILTER, [] );
+		// The panel's own provider seeds the filter rather than listening on it,
+		// so it is first in line and present whenever the lifecycle runs.
+		$raw = $this->explicit ?? apply_filters( self::FILTER, [ new Core_Endpoint_Provider() ] );
 
 		$map = [];
 		foreach ( (array) $raw as $provider ) {

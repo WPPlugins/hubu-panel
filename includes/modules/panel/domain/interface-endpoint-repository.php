@@ -59,10 +59,22 @@ interface Endpoint_Repository_Interface {
 	 *
 	 * @param string               $owner     Owner id.
 	 * @param array<int, Endpoint> $endpoints Replacement endpoints.
+	 * @param bool                 $lead      Place them before every other row
+	 *                                        instead of after.
 	 *
 	 * @return void
 	 */
-	public function replace_owner( string $owner, array $endpoints ): void;
+	public function replace_owner( string $owner, array $endpoints, bool $lead = false ): void;
+
+	/**
+	 * Record an owner on stored rows that carry its keys but no owner.
+	 *
+	 * @param string             $owner Owner id.
+	 * @param array<int, string> $keys  The `_key`s the owner offers.
+	 *
+	 * @return bool True when storage changed.
+	 */
+	public function adopt( string $owner, array $keys ): bool;
 
 	/**
 	 * Bring an owner's stored endpoints in line with the set it now offers,

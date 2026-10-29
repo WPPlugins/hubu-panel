@@ -56,5 +56,5 @@ defined( 'ABSPATH' ) || exit;
 <a class="btn btn-primary w-100 mb-3" href="index.html"> Take me to login </a>
 <p class="text-center mb-0">
 	Didn't get the mail?
-	<a href="<?php echo esc_url( Auth_Common::get_endpoint_url( 'forgot-password' ) ); ?>"> Request again </a>
+	<a href="<?php echo esc_url( Auth_Common::carried_url( 'forgot-password' ) ); ?>"> Request again </a>
 </p>

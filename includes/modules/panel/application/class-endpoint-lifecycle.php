@@ -107,7 +107,10 @@ class Endpoint_Lifecycle {
 			return;
 		}
 
-		$this->store->replace_owner( $owner, $endpoints );
+		// The panel's own endpoints open the menu: on a site whose other
+		// providers registered first, appending them would bury the dashboard
+		// below the WooCommerce pages.
+		$this->store->replace_owner( $owner, $endpoints, Core_Endpoint_Provider::OWNER === $owner );
 
 		/**
 		 * Fires after an owner's endpoints have been written to storage.
@@ -161,7 +164,14 @@ class Endpoint_Lifecycle {
 	 * @return void
 	 */
 	public function reconcile(): void {
-		$valid   = $this->registry->owners();
+		$valid = $this->registry->owners();
+
+		// Owners with no rows yet may still have rows stored without their
+		// marker; claim those before registering would add a second copy.
+		foreach ( array_diff( $valid, $this->store->present_owners() ) as $owner ) {
+			$this->adopt( $owner );
+		}
+
 		$present = $this->store->present_owners();
 
 		// Orphans: owners in storage with no active provider.
@@ -202,6 +212,26 @@ class Endpoint_Lifecycle {
 			/** This action is documented in this file, in register(). */
 			$this->emit( 'hubu/panel/endpoints/registered', $owner, $endpoints );
 
+			$this->schedule_flush();
+		}
+	}
+
+	/**
+	 * Claim the stored rows that carry an owner's keys but no owner.
+	 *
+	 * @param string $owner Owner id.
+	 *
+	 * @return void
+	 */
+	private function adopt( string $owner ): void {
+		$endpoints = $this->resolve( $owner );
+		if ( null === $endpoints ) {
+			return;
+		}
+
+		$keys = array_map( static fn( Endpoint $endpoint ): string => $endpoint->key(), $endpoints );
+
+		if ( $this->store->adopt( $owner, $keys ) ) {
 			$this->schedule_flush();
 		}
 	}

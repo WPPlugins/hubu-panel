@@ -14,6 +14,7 @@
 
 namespace Hubu\Panel\Application;
 
+use Hubu\Core\Sign_In_Url;
 use Hubu\Template_Loader;
 use Hubu\Traits\Hooker;
 
@@ -127,9 +128,11 @@ class Template_Router {
 		}
 
 		// The panel is a logged-in area; guests get PHP warnings and can
-		// see guest-comment data, so send them to the login page instead.
+		// see guest-comment data, so send them to sign in instead — and back
+		// to the exact page they asked for, endpoint and query string included.
 		if ( ! is_user_logged_in() ) {
-			wp_safe_redirect( $this->do_filter( 'panel/login_url', wp_login_url( Panel_Helper::get_panel_url() ) ) );
+			nocache_headers();
+			wp_safe_redirect( $this->do_filter( 'panel/login_url', Sign_In_Url::returning_here() ) );
 			exit;
 		}
 

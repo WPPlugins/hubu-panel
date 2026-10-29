@@ -25,7 +25,7 @@ defined( 'ABSPATH' ) || exit; ?>
 			class="form-label"><?php echo esc_html( $field->label ); ?>
 		</label>
 		<?php if ( $field->forgot ?? false ) : ?>
-			<a href="<?php echo esc_url( Auth_Common::get_endpoint_url( 'forgot-password' ) ); ?>" id="forgot-password-btn">
+			<a href="<?php echo esc_url( Auth_Common::carried_url( 'forgot-password' ) ); ?>" id="forgot-password-btn">
 				<small><?php esc_html_e( 'Forgot Password?', 'hubu-panel' ); ?></small>
 			</a>
 		<?php endif; ?>
