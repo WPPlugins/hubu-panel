@@ -8,7 +8,7 @@
  * must never be read as a success; `has_any_success()` is false for it just
  * like a receipt full of failures would be.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Domain\Dto
  * @author     Hubu <support@hubu.pro>

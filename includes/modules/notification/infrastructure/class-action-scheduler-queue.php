@@ -7,7 +7,7 @@
  * inline comments on enqueue(), cancel(), and Delivery_Log_Repository's
  * count_by_status() (H2) for each.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Infrastructure
  * @author     Hubu <support@hubu.pro>

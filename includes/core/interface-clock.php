@@ -14,7 +14,7 @@
  * fixes the storage format at UTC. `System_Clock` is production; tests inject
  * a frozen clock and assert expiry without sleeping.
  *
- * @since      1.10.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core
  * @author     Hubu <support@hubu.pro>

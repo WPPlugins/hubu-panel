@@ -7,7 +7,7 @@
  * on a site whose `gmt_offset` happens to be zero — see
  * {@see \Hubu\Core\Clock_Interface} for what that cost.
  *
- * @since      1.10.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core
  * @author     Hubu <support@hubu.pro>

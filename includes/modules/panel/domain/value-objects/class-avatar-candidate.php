@@ -6,7 +6,7 @@
  * file, expressed as pure data so the Application layer can judge it against
  * the policy without touching the filesystem.
  *
- * @since      1.8.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Domain\Value_Objects
  * @author     Hubu <support@hubu.pro>

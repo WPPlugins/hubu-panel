@@ -2,7 +2,7 @@
 /**
  * The WordPress helpers.
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Helpers
  * @author     Hubu <support@hubu.pro>
@@ -112,7 +112,7 @@ trait WordPress {
 	/**
 	 * Get Hubu Connect URL.
 	 *
-	 * @since 1.0.19
+	 * @since 1.0.0
 	 * @return string
 	 */
 	public static function get_connect_url() {
@@ -336,7 +336,7 @@ trait WordPress {
 	 * @param  string $iso8601 Duration which need to be converted to seconds.
 	 * @return string
 	 *
-	 * @since 1.0.21
+	 * @since 1.0.0
 	 */
 	public static function get_formatted_duration( $iso8601 ) {
 		$end = substr( $iso8601, -1 );

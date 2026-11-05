@@ -2,7 +2,7 @@
 /**
  * Pro feature teasers — configuration.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Admin
  * @author     Hubu <support@hubu.pro>

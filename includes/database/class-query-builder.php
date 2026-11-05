@@ -16,7 +16,7 @@
  * The builder returns rows (arrays); the repository maps them to DTOs/VOs
  * before they cross the Application boundary (guide R3.12).
  *
- * @since      1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Database
  * @author     Hubu <support@hubu.pro>

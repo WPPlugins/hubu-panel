@@ -2,7 +2,7 @@
 /**
  * The Authentication module admin functionality - Refactored Architecture.
  *
- * @since      2.0.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Authentication
  * @author     Hubu <support@hubu.pro>
@@ -74,7 +74,7 @@ class Admin extends Base {
 		/**
 		 * Fires after authentication settings section is registered.
 		 *
-		 * @since 2.0.0
+		 * @since 1.0.0
 		 */
 		do_action( 'hubu_auth_settings_registered' );
 	}
@@ -93,7 +93,7 @@ class Admin extends Base {
 		/**
 		 * Fires after auth page global option is updated.
 		 *
-		 * @since 2.0.0
+		 * @since 1.0.0
 		 * @param int $page_id The authentication page ID.
 		 */
 		do_action( 'hubu_auth_page_option_updated', $sanitized_page_id );
@@ -103,7 +103,7 @@ class Admin extends Base {
 	/**
 	 * Remove nginx notice via AJAX.
 	 *
-	 * @since 2.0.0
+	 * @since 1.0.0
 	 */
 	public function remove_nginx_notice(): void {
 		check_ajax_referer( 'hubu-ajax-nonce', 'security' );
@@ -114,7 +114,7 @@ class Admin extends Base {
 		/**
 		 * Fires after nginx notice is removed.
 		 *
-		 * @since 2.0.0
+		 * @since 1.0.0
 		 */
 		do_action( 'hubu_auth_nginx_notice_removed' );
 
@@ -125,7 +125,7 @@ class Admin extends Base {
 	 * Get nginx configuration notice for authentication pages.
 	 *
 	 * @return string The notice HTML or empty string.
-	 * @since 2.0.0
+	 * @since 1.0.0
 	 */
 	private function get_nginx_notice(): string {
 		// Check if we should show the notice

@@ -7,7 +7,7 @@
  * instantiates this yet, and no table is created until a later task wires
  * `maybe_install()` into the composition root.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Infrastructure
  * @author     Hubu <support@hubu.pro>

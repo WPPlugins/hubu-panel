@@ -3,7 +3,7 @@
 /**
  * The Authentication Module - Refactored Architecture.
  *
- * @since      2.0.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Authentication
  * @author     Hubu <support@hubu.pro>
@@ -103,7 +103,7 @@ class Authentication {
 		/**
 		 * Fires after authentication module is fully loaded.
 		 *
-		 * @since 2.0.0
+		 * @since 1.0.0
 		 */
 		$this->do_action( 'auth/module_loaded' );
 	}
@@ -473,7 +473,7 @@ class Authentication {
 		/**
 		 * Fires after REST API routes are registered.
 		 *
-		 * @since 2.0.0
+		 * @since 1.0.0
 		 * @param Auth_Rest_Controller $rest_controller The REST controller instance.
 		 */
 		do_action( 'hubu_auth_rest_api_init', $this->container->get( Auth_Rest_Controller::class ) );
@@ -494,7 +494,7 @@ class Authentication {
 		/**
 		 * Fires after user registration is processed.
 		 *
-		 * @since 2.0.0
+		 * @since 1.0.0
 		 * @param int $user_id The registered user ID.
 		 * @param bool $notification_enabled Whether notification was sent.
 		 */

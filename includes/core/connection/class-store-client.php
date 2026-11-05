@@ -2,7 +2,7 @@
 /**
  * Store_Client — the HTTP calls to hubu.pro.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core\Connection
  * @author     Hubu <support@hubu.pro>

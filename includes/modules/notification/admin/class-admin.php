@@ -13,7 +13,7 @@
  * infrastructure class doing an admin job. This class is the correction:
  * settings registration belongs here, not on the channel.
  *
- * @since      1.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Admin
  * @author     Hubu <support@hubu.pro>

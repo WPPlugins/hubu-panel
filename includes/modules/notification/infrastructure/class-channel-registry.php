@@ -7,7 +7,7 @@
  * Built-in channels are registered by the composition root before discovery
  * runs; see {@see self::discover()}.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Infrastructure
  * @author     Hubu <support@hubu.pro>

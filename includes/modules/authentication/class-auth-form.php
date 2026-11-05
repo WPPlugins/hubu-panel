@@ -2,7 +2,7 @@
 /**
  * Manage user register form fields.
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Authentication
  * @author     Hubu <support@hubu.pro>

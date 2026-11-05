@@ -7,7 +7,7 @@
  * executable (the processor re-encodes every upload), a server misconfiguration
  * should not be able to turn an uploads directory into a code path.
  *
- * @since      1.8.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Infrastructure
  * @author     Hubu <support@hubu.pro>

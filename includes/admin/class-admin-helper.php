@@ -4,7 +4,7 @@
  *
  * This file contains functions needed on the admin screens.
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Admin
  * @author     Hubu <support@hubu.pro>
@@ -202,7 +202,7 @@ class Admin_Helper {
 	/**
 	 * Check if page is set as Homepage.
 	 *
-	 * @since 1.0.42
+	 * @since 1.0.0
 	 *
 	 * @return boolean
 	 */
@@ -220,7 +220,7 @@ class Admin_Helper {
 	/**
 	 * Check if page is set as Posts Page.
 	 *
-	 * @since 1.0.43
+	 * @since 1.0.0
 	 *
 	 * @return boolean
 	 */

@@ -6,7 +6,7 @@
  * admin-facing label, whether it must be supplied, and its kind (plain text,
  * a URL, or rich/HTML content) so a renderer knows how to escape it.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Domain\Value_Objects
  * @author     Hubu <support@hubu.pro>

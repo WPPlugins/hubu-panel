@@ -263,7 +263,7 @@ class Rate_Limiter {
 		/**
 		 * Filter how long a throttled caller stays locked out.
 		 *
-		 * @since 1.2.0
+		 * @since 1.0.0
 		 *
 		 * @param int    $lockout Seconds.
 		 * @param string $action  Action key.

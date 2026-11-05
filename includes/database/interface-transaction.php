@@ -13,7 +13,7 @@
  * observe — or act on — a change that is later rolled back, and a listener
  * that throws cannot half-apply one (ADR-0007 B3, R3.34).
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Database
  * @author     Hubu <support@hubu.pro>

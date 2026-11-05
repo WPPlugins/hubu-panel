@@ -5,7 +5,7 @@
  * Canonical composition-root container shared by Free and Pro modules
  * (guide R2.1). Promoted from HubuPro\Core\Container.
  *
- * @since      1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core
  * @author     Hubu <support@hubu.pro>

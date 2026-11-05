@@ -19,7 +19,7 @@
  * `trigger()` still returns a real builder whose `dispatch()` reports
  * `not_ready`, so a caller's fluent chain cannot explode mid-statement.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification
  * @author     Hubu <support@hubu.pro>

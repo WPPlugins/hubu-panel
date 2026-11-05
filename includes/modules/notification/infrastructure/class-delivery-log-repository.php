@@ -6,7 +6,7 @@
  * `hubu_notification_log` table. wpdb is injected (guide R3.10); every query
  * is prepared (guide R3.16).
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Infrastructure
  * @author     Hubu <support@hubu.pro>

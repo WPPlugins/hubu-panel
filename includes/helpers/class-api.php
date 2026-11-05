@@ -2,7 +2,7 @@
 /**
  * The API helpers.
  *
- * @since      1.0.9
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Helpers
  * @author     Hubu <support@hubu.pro>

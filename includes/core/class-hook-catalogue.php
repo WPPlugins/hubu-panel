@@ -21,7 +21,7 @@
  * fire()/filter() are thin on purpose: they are do_action()/apply_filters()
  * with the tag taken from the catalogue, and add no runtime cost beyond that.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core
  * @author     Hubu <support@hubu.pro>

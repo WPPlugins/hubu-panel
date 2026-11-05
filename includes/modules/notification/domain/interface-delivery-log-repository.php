@@ -2,7 +2,7 @@
 /**
  * Delivery log repository contract.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Domain
  * @author     Hubu <support@hubu.pro>

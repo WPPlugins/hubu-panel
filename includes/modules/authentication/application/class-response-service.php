@@ -569,7 +569,7 @@ class Response_Service {
 	 * who knows, and guessing on their behalf in a translated string is worse
 	 * than saying less.
 	 *
-	 * @since 3.2.0
+	 * @since 1.0.0
 	 *
 	 * @return Response
 	 */

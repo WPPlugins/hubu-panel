@@ -2,7 +2,7 @@
 /**
  * Connection — linking this site to a hubu.pro account.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core\Connection
  * @author     Hubu <support@hubu.pro>
@@ -110,7 +110,7 @@ final class Connection {
 		/**
 		 * Filter the address of the store this site connects to.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 *
 		 * @param string $url Address without a trailing slash.
 		 */
@@ -219,7 +219,7 @@ final class Connection {
 		 * Hubu Pro says yes. Without it the store offers no licence, so no seat
 		 * is ever reserved for a plugin that cannot use it.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 *
 		 * @param bool $accepts Default false.
 		 */
@@ -317,7 +317,7 @@ final class Connection {
 		/**
 		 * Fires when the site has been connected.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 *
 		 * @param array<string, mixed> $connection The connection, without its token.
 		 */
@@ -339,7 +339,7 @@ final class Connection {
 			 * The code is short-lived and single-use. Whoever takes it must use
 			 * it at once and must not store or log it.
 			 *
-			 * @since 1.1.0
+			 * @since 1.0.0
 			 *
 			 * @param string $code       One-time code.
 			 * @param string $license_id The licence it belongs to.
@@ -361,7 +361,7 @@ final class Connection {
 		/**
 		 * Fires when the connection has ended: disconnected, revoked or removed.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 */
 		do_action( 'hubu/connection/disconnected' );
 	}

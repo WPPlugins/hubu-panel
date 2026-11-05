@@ -2,7 +2,7 @@
 /**
  * The Module
  *
- * @since      1.0.32
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Module
  * @author     Hubu <support@hubu.pro>

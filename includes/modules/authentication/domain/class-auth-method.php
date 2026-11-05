@@ -13,7 +13,7 @@
  * Free names only what Free implements. `otp` is Pro's word and is declared
  * by `Otp_Verifier`; nothing here knows it exists.
  *
- * @since      1.2.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Authentication\Domain
  * @author     Hubu <support@hubu.pro>

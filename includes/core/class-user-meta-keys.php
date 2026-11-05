@@ -21,7 +21,7 @@
  * companion `_main`/`_country` keys, which are derived from the resolved key
  * rather than re-stated.
  *
- * @since      1.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core
  * @author     Hubu <support@hubu.pro>

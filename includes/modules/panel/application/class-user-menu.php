@@ -10,7 +10,7 @@
  * Rows are stored in the same shape in both versions, so a site that later
  * installs Pro starts from exactly what it was already rendering.
  *
- * @since      3.2.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Application
  * @author     Hubu <support@hubu.pro>
@@ -330,7 +330,7 @@ class User_Menu {
 	 * Built from `defaults()` rather than hand-written markup so the preview
 	 * cannot drift from what the header actually renders.
 	 *
-	 * @since 3.3.0
+	 * @since 1.0.0
 	 *
 	 * @return array<int, array<string, string>>
 	 */

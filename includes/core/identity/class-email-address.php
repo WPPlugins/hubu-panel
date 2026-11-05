@@ -17,7 +17,7 @@
  * A migrated call site therefore STATES which semantics it wants, in code,
  * instead of inheriting whichever `??`/`!` happened to be typed there.
  *
- * @since      1.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core\Identity
  * @author     Hubu <support@hubu.pro>

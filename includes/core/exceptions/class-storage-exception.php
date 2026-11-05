@@ -7,7 +7,7 @@
  * user did wrong and nothing to branch on, so they throw rather than returning
  * a business outcome (R3.24). The edge maps this to a server_error envelope.
  *
- * @since      1.8.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core\Exceptions
  * @author     Hubu <support@hubu.pro>

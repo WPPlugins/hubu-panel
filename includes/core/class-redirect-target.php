@@ -2,7 +2,7 @@
 /**
  * Redirect_Target — where a caller asked to be sent, judged once.
  *
- * @since      1.2.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core
  * @author     Hubu <support@hubu.pro>
@@ -132,7 +132,7 @@ final class Redirect_Target {
 		 * here does not bypass the host check — a site that means to allow
 		 * another host adds it to `allowed_redirect_hosts`.
 		 *
-		 * @since 1.2.0
+		 * @since 1.0.0
 		 *
 		 * @param string              $raw     The cleaned but unvalidated target.
 		 * @param array<string,mixed> $payload The step's request data.

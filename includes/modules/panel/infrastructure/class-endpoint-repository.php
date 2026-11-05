@@ -8,7 +8,7 @@
  * reads the option fresh and writes a re-indexed list, so callers can chain
  * operations safely and the stored array never develops gaps.
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Infrastructure
  * @author     Hubu <support@hubu.pro>

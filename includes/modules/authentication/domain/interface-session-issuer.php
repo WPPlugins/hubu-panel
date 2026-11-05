@@ -20,7 +20,7 @@
  * of it. A new authentication method cannot forget to fire `wp_login`, because
  * firing it is not the method's job.
  *
- * @since      1.2.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Authentication\Domain
  * @author     Hubu <support@hubu.pro>

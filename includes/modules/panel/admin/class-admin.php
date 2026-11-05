@@ -5,7 +5,7 @@
  * Registers the Panel settings section and keeps the canonical panel-page id in
  * sync with the setting behind it.
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Admin
  * @author     Hubu <support@hubu.pro>

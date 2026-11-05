@@ -2,7 +2,7 @@
 /**
  * Code related to the load template of any part.
  *
- * @since      1.0.57
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core
  * @author     Hubu <support@hubu.pro>

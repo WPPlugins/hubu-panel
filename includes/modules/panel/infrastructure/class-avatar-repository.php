@@ -5,7 +5,7 @@
  * Stores the structured record from Avatar_Data, never a URL: a stored URL
  * breaks the moment the site changes domain, protocol or CDN.
  *
- * @since      1.8.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Infrastructure
  * @author     Hubu <support@hubu.pro>

@@ -8,7 +8,7 @@
  * `type:value` string so a `Delivery_Record` row can carry any of the four
  * shapes in one column and round-trip losslessly.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Domain\Value_Objects
  * @author     Hubu <support@hubu.pro>

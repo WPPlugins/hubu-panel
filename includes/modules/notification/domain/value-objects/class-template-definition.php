@@ -9,7 +9,7 @@
  * under the keys this class derives — this object never holds the
  * admin-edited copy, only the developer-authored default.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Domain\Value_Objects
  * @author     Hubu <support@hubu.pro>

@@ -2,7 +2,7 @@
 /**
  * The naming rules every settings key has to satisfy.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Admin
  * @author     Hubu <support@hubu.pro>
@@ -222,7 +222,7 @@ final class Setting_Key {
 		 * `Admin_Settings::add_section()` adds its own slug here, so its keys
 		 * are held to the same rule as Hubu's own rather than exempted from it.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 *
 		 * @param array<int, string> $slugs Module slugs.
 		 */

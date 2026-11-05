@@ -10,7 +10,7 @@
  * Clamping happens once, in the factory, so a hand-edited `hubu_options` row
  * can never widen the security envelope.
  *
- * @since      1.8.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Domain\Value_Objects
  * @author     Hubu <support@hubu.pro>

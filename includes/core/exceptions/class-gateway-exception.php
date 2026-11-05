@@ -22,7 +22,7 @@
  * translated — and they must never contain a recipient number, credential, or
  * any other PII, because they are written to the log verbatim.
  *
- * @since      1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core\Exceptions
  * @author     Hubu <support@hubu.pro>

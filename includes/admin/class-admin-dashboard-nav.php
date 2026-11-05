@@ -2,7 +2,7 @@
 /**
  * The nav tabs on the Dashboard page.
  *
- * @since      1.0.40
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Admin
  * @author     Hubu <support@hubu.pro>

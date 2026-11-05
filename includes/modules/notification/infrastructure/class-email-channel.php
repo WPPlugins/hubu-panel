@@ -2,7 +2,7 @@
 /**
  * Email channel (infrastructure implementation).
  *
- * @since      1.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Infrastructure
  * @author     Hubu <support@hubu.pro>

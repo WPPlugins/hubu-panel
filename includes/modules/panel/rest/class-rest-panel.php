@@ -7,7 +7,7 @@
  * status (guide §3.9), and an escaped infrastructure fault becomes a 500 whose
  * detail stays in the log rather than the payload.
  *
- * @since      1.0.49
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Rest
  * @author     Hubu <support@hubu.pro>

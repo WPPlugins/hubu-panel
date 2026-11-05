@@ -2,7 +2,7 @@
 /**
  * Functions and actions related to updates.
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core
  * @author     Hubu <support@hubu.pro>

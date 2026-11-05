@@ -2,7 +2,7 @@
 /**
  * Endpoint URL builder.
  *
- * @since      3.2.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Helpers
  * @author     Hubu <support@hubu.pro>
@@ -93,7 +93,7 @@ final class Endpoint_URL {
 		/**
 		 * Filters a generated endpoint URL.
 		 *
-		 * @since 3.2.0
+		 * @since 1.0.0
 		 *
 		 * @param string $url       The generated URL.
 		 * @param string $endpoint  Endpoint slug.

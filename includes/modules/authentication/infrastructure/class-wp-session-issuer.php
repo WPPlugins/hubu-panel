@@ -2,7 +2,7 @@
 /**
  * Wp_Session_Issuer — the one place a WordPress session begins.
  *
- * @since      1.2.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Authentication\Infrastructure
  * @author     Hubu <support@hubu.pro>
@@ -119,7 +119,7 @@ final class Wp_Session_Issuer implements Session_Issuer_Interface {
 		 * can tell a password sign-in from a one-time code without inspecting
 		 * the request.
 		 *
-		 * @since 1.2.0
+		 * @since 1.0.0
 		 *
 		 * @param int         $user_id  The user who signed in.
 		 * @param Auth_Method $method   How identity was proven.

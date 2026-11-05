@@ -7,7 +7,7 @@
  * `hubu/panel/endpoint_providers` filter. The lifecycle then owns the
  * register / deregister flow — providers never touch the option store directly.
  *
- * @since      3.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Domain
  * @author     Hubu <support@hubu.pro>

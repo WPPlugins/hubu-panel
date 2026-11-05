@@ -9,7 +9,7 @@
  * The gates run cheapest-first: permission, then rate limit, then metadata,
  * then the decode, and only last the expensive re-encode.
  *
- * @since      1.8.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Application
  * @author     Hubu <support@hubu.pro>

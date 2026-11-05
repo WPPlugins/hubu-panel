@@ -11,7 +11,7 @@
  * Messages on this exception are developer- and log-facing, so they are not
  * translated.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core\Exceptions
  * @author     Hubu <support@hubu.pro>

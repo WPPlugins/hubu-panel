@@ -7,7 +7,7 @@
  * Application service, every screen by an Admin class, and every wire format by
  * the Rest edge.
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel
  * @author     Hubu <support@hubu.pro>
@@ -99,7 +99,7 @@ class Panel {
 	 * The module container, so extensions can resolve a collaborator instead of
 	 * rebuilding one.
 	 *
-	 * @since 3.3.0
+	 * @since 1.0.0
 	 *
 	 * @return Container
 	 */
@@ -192,7 +192,7 @@ class Panel {
 		 * The place to override a panel collaborator: re-`set()` a binding here
 		 * and every consumer resolves the replacement.
 		 *
-		 * @since 3.3.0
+		 * @since 1.0.0
 		 *
 		 * @param Container $container The panel container.
 		 * @param Panel     $panel     The module.
@@ -288,7 +288,7 @@ class Panel {
 		/**
 		 * Fires after the panel's admin screens are registered.
 		 *
-		 * @since 3.3.0
+		 * @since 1.0.0
 		 *
 		 * @param Panel $panel The module.
 		 */
@@ -308,7 +308,7 @@ class Panel {
 		 *
 		 * Extensions add routes under `hubu/v1/panel` here.
 		 *
-		 * @since 3.3.0
+		 * @since 1.0.0
 		 *
 		 * @param Container $container The panel container.
 		 */
@@ -368,7 +368,7 @@ class Panel {
 		/**
 		 * Filter the registered style handles the panel page enqueues.
 		 *
-		 * @since 3.3.0
+		 * @since 1.0.0
 		 *
 		 * @param string[] $styles Style handles.
 		 */
@@ -379,7 +379,7 @@ class Panel {
 		/**
 		 * Filter the registered script handles the panel page enqueues.
 		 *
-		 * @since 3.3.0
+		 * @since 1.0.0
 		 *
 		 * @param string[] $scripts Script handles.
 		 */
@@ -407,7 +407,7 @@ class Panel {
 		/**
 		 * Fires after the panel's frontend assets are enqueued.
 		 *
-		 * @since 3.3.0
+		 * @since 1.0.0
 		 */
 		$this->do_action( 'panel/enqueue/after' );
 	}

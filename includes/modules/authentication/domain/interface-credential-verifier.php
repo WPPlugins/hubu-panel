@@ -2,7 +2,7 @@
 /**
  * Credential_Verifier_Interface — one strategy per proof of identity.
  *
- * @since      1.2.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Authentication\Domain
  * @author     Hubu <support@hubu.pro>

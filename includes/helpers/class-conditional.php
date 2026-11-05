@@ -3,7 +3,7 @@
 /**
  * The Conditional helpers.
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Helpers
  * @author     Hubu <support@hubu.pro>
@@ -125,7 +125,7 @@ trait Conditional {
 	/**
 	 * Check if editing the file is allowed.
 	 *
-	 * @since 1.0.32
+	 * @since 1.0.0
 	 *
 	 * @return bool
 	 */
@@ -136,7 +136,7 @@ trait Conditional {
 	/**
 	 * Is on elementor editor.
 	 *
-	 * @since 1.0.37
+	 * @since 1.0.0
 	 *
 	 * @return boolean
 	 */
@@ -147,7 +147,7 @@ trait Conditional {
 	/**
 	 * Is UX Builder (used in Flatsome theme).
 	 *
-	 * @since 1.0.60
+	 * @since 1.0.0
 	 *
 	 * @return boolean
 	 */
@@ -158,7 +158,7 @@ trait Conditional {
 	/**
 	 * Is on Divi frontend editor.
 	 *
-	 * @since 1.0.63
+	 * @since 1.0.0
 	 *
 	 * @return boolean
 	 */
@@ -169,7 +169,7 @@ trait Conditional {
 	/**
 	 * Get current editor, or false if we're not editing.
 	 *
-	 * @since 1.0.67
+	 * @since 1.0.0
 	 *
 	 * @return mixed
 	 */
@@ -200,7 +200,7 @@ trait Conditional {
 	/**
 	 * Is Wizard page.
 	 *
-	 * @since 1.0.64
+	 * @since 1.0.0
 	 *
 	 * @return boolean
 	 */
@@ -211,7 +211,7 @@ trait Conditional {
 	/**
 	 * Is filesystem method direct.
 	 *
-	 * @since 1.0.71.1
+	 * @since 1.0.0
 	 *
 	 * @return boolean
 	 */

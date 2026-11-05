@@ -6,7 +6,7 @@
  * Registration, deregistration and user-customization handling are owned by
  * {@see \Hubu\Panel\Application\Endpoint_Lifecycle}; this class only describes the defaults.
  *
- * @since      3.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\WooCommerce
  * @author     Hubu <support@hubu.pro>

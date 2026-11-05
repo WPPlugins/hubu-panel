@@ -28,7 +28,7 @@
  * align(). The expected shape is parsed from the same statements, so there is
  * no second list to keep in sync.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Database
  * @author     Hubu <support@hubu.pro>

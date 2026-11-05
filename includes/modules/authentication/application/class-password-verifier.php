@@ -23,7 +23,7 @@
  * `secure_signon_cookie` filter, because the cookie's Secure flag is now left
  * to `is_ssl()` at the single issue site — which is the A-4 fix.
  *
- * @since      1.2.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Authentication\Application
  * @author     Hubu <support@hubu.pro>

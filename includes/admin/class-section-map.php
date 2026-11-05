@@ -2,7 +2,7 @@
 /**
  * The canonical order of the settings sections.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Admin
  * @author     Hubu <support@hubu.pro>
@@ -165,7 +165,7 @@ final class Section_Map {
 		 * Top-level tabs and sub-sections share this table — a sub-section's
 		 * number is only ever compared with its siblings under the same parent.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 *
 		 * @param array<string, int> $map Section id => priority.
 		 */

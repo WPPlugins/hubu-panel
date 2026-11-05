@@ -8,7 +8,7 @@
  * Every box is filterable so Pro — and any third party — can add, replace or
  * reorder what the dashboard reports without touching this class.
  *
- * @since      3.3.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Application
  * @author     Hubu <support@hubu.pro>
@@ -141,7 +141,7 @@ class Dashboard_Service {
 		 * not being rendered hold an empty value of the right shape, so reading
 		 * one here is safe whatever the administrator switched off.
 		 *
-		 * @since 3.4.0
+		 * @since 1.0.0
 		 *
 		 * @param array<string, mixed> $data The assembled template data.
 		 * @param WP_User              $user The user the dashboard is built for.
@@ -297,7 +297,7 @@ class Dashboard_Service {
 		/**
 		 * Filter the security box summary.
 		 *
-		 * @since 3.3.0
+		 * @since 1.0.0
 		 *
 		 * @param array<string, mixed> $security Session count and the security tab URL.
 		 * @param WP_User              $user     The user the dashboard is built for.

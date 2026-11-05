@@ -6,7 +6,7 @@
  * dispatched to, into the whole-notification outcome the application layer
  * reports back to whatever raised the event.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Domain\Dto
  * @author     Hubu <support@hubu.pro>

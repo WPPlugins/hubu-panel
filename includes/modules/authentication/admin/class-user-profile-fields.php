@@ -2,7 +2,7 @@
 /**
  * User_Profile_Fields — Hubu's user meta, visible and editable in wp-admin.
  *
- * @since      1.2.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Authentication\Admin
  * @author     Hubu <support@hubu.pro>
@@ -198,7 +198,7 @@ class User_Profile_Fields {
 		 *     validate     string  A `hubu/auth/validation_rules` rule name to
 		 *                          check the submitted value against.
 		 *
-		 * @since 1.2.0
+		 * @since 1.0.0
 		 *
 		 * @param array<string, array<string, mixed>> $fields The field definitions.
 		 */
@@ -624,7 +624,7 @@ class User_Profile_Fields {
 		/**
 		 * Fires after this screen has written an account's Hubu meta.
 		 *
-		 * @since 1.2.0
+		 * @since 1.0.0
 		 *
 		 * @param int $user_id The account.
 		 */

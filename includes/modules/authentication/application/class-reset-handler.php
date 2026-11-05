@@ -254,7 +254,7 @@ class Reset_Handler extends Abstract_Auth_Handler {
 		 * recipient. Anything else the callback adds is ignored.
 		 *
 		 * @since 1.0.0
-		 * @since 1.1.0 `message` removed — see above. `to` is now actually used.
+		 * @since 1.0.0 `message` removed — see above. `to` is now actually used.
 		 *
 		 * @param array   $email_data Email data array: `to` (string) and `variables` (array).
 		 * @param WP_User $user       User object.

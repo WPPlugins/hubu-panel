@@ -18,7 +18,7 @@
  *     an account with no phone number is worse than not offering it: the user
  *     chooses it, waits for a code that was never sent, and has no way back.
  *
- * @since      1.2.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Authentication\Application
  * @author     Hubu <support@hubu.pro>
@@ -85,7 +85,7 @@ class Method_Selector {
 		 * class. Pro registers its OTP verifier here; a WebAuthn or magic-link
 		 * add-on would do the same, with no edit to this module.
 		 *
-		 * @since 1.2.0
+		 * @since 1.0.0
 		 *
 		 * @param array<string, Credential_Verifier_Interface> $verifiers Keyed by method id.
 		 */

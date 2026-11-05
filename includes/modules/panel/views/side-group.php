@@ -48,6 +48,9 @@ defined( 'ABSPATH' ) || exit;
 		</a>
 		<ul class="menu-sub">
 			<?php foreach ( $endpoint->_subitems as $subitem ) : ?>
+				<?php if ( ( $subitem['_enable'] ?? 'yes' ) !== 'yes' ) : ?>
+					<?php continue; ?>
+				<?php endif; ?>
 				<?php if ( $subitem['_id'] === 'link' ) : ?>
 					<?php $panel->template->set_template_data( $subitem, 'endpoint' )->get_template_part( 'side-link' ); ?>
 					<?php continue; ?>

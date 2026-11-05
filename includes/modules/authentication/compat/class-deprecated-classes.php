@@ -27,7 +27,7 @@
  * answers by aliasing it to the new one, and nothing is loaded until something
  * actually asks. Cost when unused is one array lookup per unresolved class.
  *
- * @since      1.2.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Authentication\Compat
  * @author     Hubu <support@hubu.pro>

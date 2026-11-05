@@ -4,7 +4,7 @@
  *
  * Defines the functionality loaded on admin.
  *
- * @since      1.0.15
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Rest
  * @author     Hubu <support@hubu.pro>

@@ -6,7 +6,7 @@
  * the Account Form admin screen) into the field definitions the account endpoint
  * renders and the profile service validates against.
  *
- * @since      3.3.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Application
  * @author     Hubu <support@hubu.pro>
@@ -238,7 +238,7 @@ class Account_Form_Service {
 		/**
 		 * Filter the account form's server-side field metadata.
 		 *
-		 * @since 3.3.0
+		 * @since 1.0.0
 		 *
 		 * @param array<string, array<string, mixed>> $data Field metadata keyed by field name.
 		 */

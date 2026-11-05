@@ -6,7 +6,7 @@
  * build (assets/vendor/libs/intl-tel-input), so every code offered in the
  * admin selectors is guaranteed to resolve on the front end.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Helpers
  * @author     Hubu <support@hubu.pro>
@@ -291,7 +291,7 @@ class Phone_Countries {
 		 * Keys must be lowercase ISO 3166-1 alpha-2 codes supported by
 		 * intl-tel-input; unknown codes are silently ignored by the library.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 * @param array<string,string> $countries Country code => display name.
 		 */
 		self::$list = (array) apply_filters( 'hubu/phone/countries', $countries );

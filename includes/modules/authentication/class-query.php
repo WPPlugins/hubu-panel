@@ -2,7 +2,7 @@
 /**
  * Contains the query functions for Panel which alter the front-end queries and loops.
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel
  * @author     Hubu <support@hubu.pro>
@@ -57,7 +57,7 @@ class Query {
 	 * without constructing a Query — the constructor registers hooks, so
 	 * instantiating one just to read the list would duplicate them.
 	 *
-	 * @since 3.2.0
+	 * @since 1.0.0
 	 *
 	 * @return array<string, string>
 	 */
@@ -78,7 +78,7 @@ class Query {
 	 * Endpoint mask describing the places the endpoint should be added.
 	 *
 	 * @return int
-	 * @since 2.6.2
+	 * @since 1.0.0
 	 */
 	public function get_endpoints_mask() {
 		if ( 'page' === get_option( 'show_on_front' ) ) {

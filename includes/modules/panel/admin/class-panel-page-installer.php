@@ -2,7 +2,7 @@
 /**
  * First-run creation of the panel page.
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Admin
  * @author     Hubu <support@hubu.pro>
@@ -70,7 +70,7 @@ class Panel_Page_Installer {
 		/**
 		 * Fires once, right after the panel page has been created.
 		 *
-		 * @since 3.3.0
+		 * @since 1.0.0
 		 *
 		 * @param int $page_id The new page's id.
 		 */

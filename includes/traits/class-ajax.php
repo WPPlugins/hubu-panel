@@ -2,7 +2,7 @@
 /**
  * The AJAX.
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Traits
  * @author     Hubu <support@hubu.pro>

@@ -19,7 +19,7 @@
  * to rehydrate and was silently discarded the moment its schedule fired. Do
  * not "fix" that check back into `from_array()`.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Domain\Dto
  * @author     Hubu <support@hubu.pro>

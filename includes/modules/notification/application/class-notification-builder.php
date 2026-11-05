@@ -18,7 +18,7 @@
  * free to accumulate state, including state that later turns out invalid,
  * without that state ever surfacing before dispatch() is actually called.
  *
- * @since      1.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Application
  * @author     Hubu <support@hubu.pro>

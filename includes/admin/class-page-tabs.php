@@ -2,7 +2,7 @@
 /**
  * Tab strip that joins sibling admin pages into one section.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Admin
  * @author     Hubu <support@hubu.pro>
@@ -82,7 +82,7 @@ class Page_Tabs {
 		 * link to somewhere outside the group, such as one tab of the
 		 * settings screen. Its key is only an id; it is never marked active.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 *
 		 * @param array $groups Groups of admin pages, keyed by group id.
 		 */

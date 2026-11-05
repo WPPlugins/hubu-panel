@@ -2,7 +2,7 @@
 /**
  * Site_Report — what this site tells the store about itself.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core\Connection
  * @author     Hubu <support@hubu.pro>
@@ -43,7 +43,7 @@ final class Site_Report {
 		 *
 		 * Drop a key to stop sharing it. The store accepts only these keys.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 *
 		 * @param array<string, string> $report Field => value.
 		 */

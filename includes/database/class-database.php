@@ -7,7 +7,7 @@
  * $this->wpdb, $this->table )`, guide R3.10) so they stay unit-testable; this
  * facade is for one-off/admin calls where injection is impractical.
  *
- * @since      1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Database
  * @author     Hubu <support@hubu.pro>

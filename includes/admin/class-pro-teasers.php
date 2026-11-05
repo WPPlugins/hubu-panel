@@ -14,7 +14,7 @@
  * the WordPress.org guidelines permit; they are not gated functionality, which
  * the guidelines do not.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Admin
  * @author     Hubu <support@hubu.pro>
@@ -306,7 +306,7 @@ class Pro_Teasers {
 		 * Returning false removes every teaser: the locked tabs, the locked
 		 * fields and the showcase cards.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 *
 		 * @param bool $enabled Whether teasers are shown.
 		 */
@@ -367,7 +367,7 @@ class Pro_Teasers {
 		/**
 		 * Filters the parsed Pro teaser configuration.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 *
 		 * @param array $parsed The configuration as loaded from disk, with the
 		 *                      exported Pro tabs and fields already joined in.
@@ -534,7 +534,7 @@ class Pro_Teasers {
 		/**
 		 * Filters the field types a teaser may use.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 *
 		 * @param array $types Allowed field types.
 		 */
@@ -752,7 +752,7 @@ class Pro_Teasers {
 		/**
 		 * Filters the upgrade URL used by one teaser placement.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 *
 		 * @param string $url     The URL, with UTM parameters applied.
 		 * @param string $context Placement identifier, usually a section id.

@@ -5,7 +5,7 @@
  * A minimal seam over WordPress' option API so the endpoint lifecycle classes can
  * be unit-tested against an in-memory fake instead of the database.
  *
- * @since      3.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Domain
  * @author     Hubu <support@hubu.pro>

@@ -2,7 +2,7 @@
 /**
  * Front-end query handling for the panel: rewrite endpoints and query vars.
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Application
  * @author     Hubu <support@hubu.pro>
@@ -68,7 +68,7 @@ class Query {
 	 * Static so URL builders can seed the `hubu/panel/get_query_vars` filter
 	 * with exactly what the request parser sees, without constructing a Query.
 	 *
-	 * @since 3.2.0
+	 * @since 1.0.0
 	 *
 	 * @return array<string, string>
 	 */
@@ -82,7 +82,7 @@ class Query {
 	 * Endpoint mask describing the places the endpoint should be added.
 	 *
 	 * @return int
-	 * @since 2.6.2
+	 * @since 1.0.0
 	 */
 	public function get_endpoints_mask() {
 		if ( 'page' === get_option( 'show_on_front' ) ) {
@@ -183,7 +183,7 @@ class Query {
 	 * vars: no core query var carries a `woocommerce_account_*_endpoint` action,
 	 * and an exact check cannot fall behind the list of vars WordPress ships.
 	 *
-	 * @since 3.2.0
+	 * @since 1.0.0
 	 *
 	 * @param array $query_vars    Current `$wp->query_vars`.
 	 * @param array $endpoint_keys Keys the panel registered.

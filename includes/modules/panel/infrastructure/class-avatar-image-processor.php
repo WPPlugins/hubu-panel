@@ -15,7 +15,7 @@
  * global `upload_dir` filter, which captures unrelated uploads occurring in the
  * same request.
  *
- * @since      1.8.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Infrastructure
  * @author     Hubu <support@hubu.pro>

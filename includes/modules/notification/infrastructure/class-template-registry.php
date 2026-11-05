@@ -7,7 +7,7 @@
  * definition's own default. Additive and dark: nothing instantiates this
  * yet.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Infrastructure
  * @author     Hubu <support@hubu.pro>

@@ -2,7 +2,7 @@
 /**
  * WordPress-backed options store.
  *
- * @since      3.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Infrastructure
  * @author     Hubu <support@hubu.pro>

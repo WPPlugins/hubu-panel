@@ -10,7 +10,7 @@
  * only ever printed on the Hubu authentication and panel pages — never site
  * wide.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Helpers
  * @author     Hubu <support@hubu.pro>
@@ -409,7 +409,7 @@ class Phone_Config {
 		/**
 		 * Filters the phone element settings shown in the form builders.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 * @param array $fields UPF field definitions.
 		 */
 		return (array) apply_filters( 'hubu/phone/builder_fields', $fields );
@@ -452,7 +452,7 @@ class Phone_Config {
 		/**
 		 * Filters the raw phone settings before they are normalized.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 * @param array  $settings Raw settings.
 		 * @param string $context  Form builder context.
 		 */
@@ -544,7 +544,7 @@ class Phone_Config {
 		 *
 		 * Use it to ship translated country names, e.g. on a Persian site.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 * @param array  $i18n    Country code / UI string => translation.
 		 * @param string $context Form builder context.
 		 */
@@ -567,7 +567,7 @@ class Phone_Config {
 				 *
 				 * The response must be JSON; `field` names the country code key.
 				 *
-				 * @since 1.1.0
+				 * @since 1.0.0
 				 * @param string $endpoint Lookup URL.
 				 */
 				'endpoint' => (string) apply_filters( 'hubu/phone/geo_endpoint', 'https://ipapi.co/json' ),
@@ -581,7 +581,7 @@ class Phone_Config {
 		/**
 		 * Filters the complete phone payload sent to the front end.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 * @param array  $payload Payload.
 		 * @param string $context Form builder context.
 		 */
@@ -623,7 +623,7 @@ class Phone_Config {
 		/**
 		 * Short circuits server side country detection.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 * @param string|null $country Country code, or null to keep detecting.
 		 */
 		$country = apply_filters( 'hubu/phone/pre_detect_country', null );
@@ -640,7 +640,7 @@ class Phone_Config {
 		/**
 		 * Filters the detected visitor country.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 * @param string $country Lowercase country code, or an empty string.
 		 */
 		self::$detected = Phone_Countries::sanitize( apply_filters( 'hubu/phone/detected_country', $country ) );

@@ -18,7 +18,7 @@
  * Only the manifest's strings are sent, and only when at least one of them is
  * translated, so an English site prints nothing at all.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core
  * @author     Hubu <support@hubu.pro>

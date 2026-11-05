@@ -3,7 +3,7 @@
 /**
  * The Login helpers.
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Helpers
  * @author     Hubu <support@hubu.pro>
@@ -79,7 +79,7 @@ class Auth_Common {
 		 * The last point a site can reach a field, after the form-level
 		 * filters and after these defaults.
 		 *
-		 * @since 1.2.0
+		 * @since 1.0.0
 		 *
 		 * @param array<string,mixed> $field The field, with presentation keys filled in.
 		 */
@@ -109,7 +109,7 @@ class Auth_Common {
 	 * Setup > Access, the moment this ships. Wiring a dead switch must not
 	 * itself be the behaviour change.
 	 *
-	 * @since 3.2.0
+	 * @since 1.0.0
 	 *
 	 * @return bool True when new registrations are accepted.
 	 */
@@ -123,7 +123,7 @@ class Auth_Common {
 		 * signup cannot end up hiding the form while the endpoint still
 		 * creates accounts, or the reverse.
 		 *
-		 * @since 3.2.0
+		 * @since 1.0.0
 		 *
 		 * @param bool $is_open Whether registration is open.
 		 */
@@ -142,7 +142,7 @@ class Auth_Common {
 	 * on a site that never saved the setting, so the server has to ask for it
 	 * there too.
 	 *
-	 * @since 3.2.0
+	 * @since 1.0.0
 	 *
 	 * @param array<string,mixed> $request_data The submitted fields.
 	 * @return bool True when consent is required and absent.
@@ -174,7 +174,7 @@ class Auth_Common {
 	 * falls back to `subscriber`: a typo must not hand out the wrong privileges,
 	 * and WordPress itself would refuse to create a user with an unknown role.
 	 *
-	 * @since 3.2.0
+	 * @since 1.0.0
 	 *
 	 * @return string A registered role slug, never administrator.
 	 */
@@ -196,7 +196,7 @@ class Auth_Common {
 	 * Reads the canonical option first — the same source `is_auth_page()` and
 	 * `Query::get_endpoints_mask()` use — with the raw setting as fallback.
 	 *
-	 * @since 3.2.0
+	 * @since 1.0.0
 	 *
 	 * @return int Zero when no auth page is configured.
 	 */
@@ -207,7 +207,7 @@ class Auth_Common {
 	/**
 	 * Permalink of the authentication page.
 	 *
-	 * @since 3.2.0
+	 * @since 1.0.0
 	 *
 	 * @return string Empty string when no auth page is configured.
 	 */
@@ -220,7 +220,7 @@ class Auth_Common {
 	/**
 	 * URL of an authentication endpoint, e.g. get_endpoint_url('register').
 	 *
-	 * @since 3.2.0
+	 * @since 1.0.0
 	 *
 	 * @param string $endpoint Endpoint key or slug, e.g. 'two-steps'.
 	 * @param string $value    Optional sub-value.
@@ -256,7 +256,7 @@ class Auth_Common {
 	 * The keys are fixed but `hubu/auth/get_query_vars` lets integrations rename
 	 * the slugs, so the map is the live answer rather than the key itself.
 	 *
-	 * @since 3.2.0
+	 * @since 1.0.0
 	 *
 	 * @param string $endpoint Endpoint key or slug.
 	 *

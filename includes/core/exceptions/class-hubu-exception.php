@@ -11,7 +11,7 @@
  * invariants. Expected business outcomes (invalid password, rate limited, user
  * already exists) are `Hubu\Response` values, never exceptions.
  *
- * @since      1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core\Exceptions
  * @author     Hubu <support@hubu.pro>

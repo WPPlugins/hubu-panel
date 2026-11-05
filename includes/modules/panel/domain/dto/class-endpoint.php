@@ -2,7 +2,7 @@
 /**
  * A single panel endpoint row.
  *
- * @since      3.3.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Domain\Dto
  * @author     Hubu <support@hubu.pro>
@@ -149,6 +149,43 @@ final class Endpoint {
 	 */
 	public function is_nested(): bool {
 		return ( $this->row['_depend'] ?? 'no' ) === 'yes';
+	}
+
+	/**
+	 * Whether the administrator limited this row to specific roles.
+	 *
+	 * @since 1.0.4
+	 *
+	 * @return bool
+	 */
+	public function is_role_restricted(): bool {
+		return ( $this->row['visibility'] ?? 'all' ) === 'specific';
+	}
+
+	/**
+	 * Roles allowed to see this row when it is role-restricted.
+	 *
+	 * Option values may arrive as '' or a single role string, not an array.
+	 *
+	 * @since 1.0.4
+	 *
+	 * @return array<int, string>
+	 */
+	public function roles(): array {
+		return array_values( array_filter( (array) ( $this->row['roles'] ?? [] ) ) );
+	}
+
+	/**
+	 * Value equality: two DTOs built from the same row are the same endpoint.
+	 *
+	 * @since 1.0.4
+	 *
+	 * @param Endpoint $other Endpoint to compare with.
+	 *
+	 * @return bool
+	 */
+	public function equals( Endpoint $other ): bool {
+		return $this->row === $other->row;
 	}
 
 	/**

@@ -10,7 +10,7 @@
  * other call site must go through `phone_for()`/`email_for()` here instead of
  * reading user meta directly, so there is exactly one lookup to get right.
  *
- * @since      1.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Application
  * @author     Hubu <support@hubu.pro>

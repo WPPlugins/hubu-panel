@@ -6,7 +6,7 @@
  * rules and runs no queries of its own: the services answer "what", this class
  * only decides "which template, with which data".
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Application
  * @author     Hubu <support@hubu.pro>

@@ -2,7 +2,7 @@
 /**
  * Panel URL, page and visibility helpers.
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Application
  * @author     Hubu <support@hubu.pro>
@@ -72,7 +72,7 @@ class Panel_Helper {
 	 *
 	 * The result is filterable via 'hubu/panel/panel_url'.
 	 *
-	 * @since 0.9.0
+	 * @since 1.0.0
 	 * @return string
 	 */
 	public static function get_panel_url(): string {
@@ -121,7 +121,7 @@ class Panel_Helper {
 	 * callers that only know the built-in key ('account') keep working after an
 	 * admin renames its slug.
 	 *
-	 * @since 3.2.0
+	 * @since 1.0.0
 	 *
 	 * @param string $endpoint Endpoint key or slug, e.g. 'account'.
 	 * @param string $value    Optional sub-value, e.g. 'security'.
@@ -139,7 +139,7 @@ class Panel_Helper {
 	 * a slug — which is not a key unless the two are identical — passes through
 	 * untouched. Same lookup WooCommerce does inside `wc_get_endpoint_url()`.
 	 *
-	 * @since 3.2.0
+	 * @since 1.0.0
 	 *
 	 * @param string $endpoint Endpoint key or slug.
 	 *
@@ -154,7 +154,7 @@ class Panel_Helper {
 	/**
 	 * The registered endpoint query vars, as `key => slug`.
 	 *
-	 * @since 3.3.0
+	 * @since 1.0.0
 	 *
 	 * @return array<string, string>
 	 */
@@ -167,7 +167,7 @@ class Panel_Helper {
 	 *
 	 * Falls back to the panel's landing endpoint when the URL names none.
 	 *
-	 * @since 3.3.0
+	 * @since 1.0.0
 	 *
 	 * @return string
 	 */

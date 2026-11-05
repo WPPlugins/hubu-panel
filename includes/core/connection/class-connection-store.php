@@ -2,7 +2,7 @@
 /**
  * Connection_Store — what the site remembers about its connection.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core\Connection
  * @author     Hubu <support@hubu.pro>

@@ -19,7 +19,7 @@
  * - {@see self::from()}     — unusable input is a bug; throw.
  * - {@see self::try_from()} — unusable input is expected; return null.
  *
- * @since      1.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core\Identity
  * @author     Hubu <support@hubu.pro>

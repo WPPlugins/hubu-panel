@@ -7,7 +7,7 @@
  * belong to {@see Endpoint_Lifecycle}; storage belongs to
  * {@see \Hubu\Panel\Infrastructure\Endpoint_Repository}.
  *
- * @since      3.3.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Application
  * @author     Hubu <support@hubu.pro>
@@ -147,7 +147,7 @@ class Endpoint_Service {
 		/**
 		 * Filter the endpoint tree rendered in the panel side menu.
 		 *
-		 * @since 3.3.0
+		 * @since 1.0.0
 		 *
 		 * @param array<int, array<string, mixed>> $items Endpoint rows, nested rows
 		 *                                                folded into `_subitems`.
@@ -185,6 +185,80 @@ class Endpoint_Service {
 		foreach ( $endpoints as $endpoint ) {
 			if ( $endpoint->key() === $identifier ) {
 				return $endpoint;
+			}
+		}
+
+		return null;
+	}
+
+	/**
+	 * Whether a user may open an endpoint.
+	 *
+	 * The same rules the side menu applies when it decides what to show: the
+	 * row is switched on, the user holds one of its roles when it is
+	 * role-restricted, and — for a nested row — its parent passes both too.
+	 * Routing asks this so an endpoint hidden from the menu cannot still be
+	 * reached by typing its URL.
+	 *
+	 * @since 1.0.4
+	 *
+	 * @param Endpoint $endpoint Endpoint the request addresses.
+	 * @param int      $user_id  User asking.
+	 *
+	 * @return bool
+	 */
+	public function is_accessible( Endpoint $endpoint, int $user_id ): bool {
+		$parent     = $endpoint->is_nested() ? $this->parent_of( $endpoint ) : null;
+		$accessible = $this->passes_own_rules( $endpoint, $user_id )
+			&& ( null === $parent || $this->passes_own_rules( $parent, $user_id ) );
+
+		/**
+		 * Filter whether a user may open a panel endpoint.
+		 *
+		 * @since 1.0.4
+		 *
+		 * @param bool     $accessible Whether the endpoint is reachable.
+		 * @param Endpoint $endpoint   Endpoint the request addresses.
+		 * @param int      $user_id    User asking.
+		 */
+		return (bool) apply_filters( 'hubu/panel/endpoints/is_accessible', $accessible, $endpoint, $user_id );
+	}
+
+	/**
+	 * Whether one row, on its own, is switched on and visible to the user.
+	 *
+	 * @param Endpoint $endpoint Endpoint row.
+	 * @param int      $user_id  User asking.
+	 *
+	 * @return bool
+	 */
+	private function passes_own_rules( Endpoint $endpoint, int $user_id ): bool {
+		if ( ! $endpoint->is_enabled() ) {
+			return false;
+		}
+
+		return ! $endpoint->is_role_restricted() || Panel_Helper::user_can( $user_id, $endpoint->roles() );
+	}
+
+	/**
+	 * The row a nested endpoint folds under: the nearest top-level row before it.
+	 *
+	 * Mirrors how {@see tree()} builds `_subitems`.
+	 *
+	 * @param Endpoint $endpoint Nested endpoint.
+	 *
+	 * @return Endpoint|null
+	 */
+	private function parent_of( Endpoint $endpoint ): ?Endpoint {
+		$parent = null;
+
+		foreach ( $this->all() as $candidate ) {
+			if ( $candidate->equals( $endpoint ) ) {
+				return $parent;
+			}
+
+			if ( ! $candidate->is_nested() ) {
+				$parent = $candidate;
 			}
 		}
 

@@ -21,7 +21,7 @@
  *  3. `upf_hubu_endpoints_saved` — captures user edits to owned endpoints into the
  *     override store when the Endpoints admin page is saved.
  *
- * @since      3.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Application
  * @author     Hubu <support@hubu.pro>
@@ -115,7 +115,7 @@ class Endpoint_Lifecycle {
 		/**
 		 * Fires after an owner's endpoints have been written to storage.
 		 *
-		 * @since 3.3.0
+		 * @since 1.0.0
 		 *
 		 * @param string               $owner     Owner id.
 		 * @param array<int, Endpoint> $endpoints The endpoints that were stored.
@@ -149,7 +149,7 @@ class Endpoint_Lifecycle {
 		/**
 		 * Fires after an owner's endpoints have been removed from storage.
 		 *
-		 * @since 3.3.0
+		 * @since 1.0.0
 		 *
 		 * @param string $owner Owner id.
 		 */
@@ -258,7 +258,7 @@ class Endpoint_Lifecycle {
 		 * Lets a site add to, reorder or drop a provider's endpoints without
 		 * having to replace the provider itself.
 		 *
-		 * @since 3.3.0
+		 * @since 1.0.0
 		 *
 		 * @param array<int, Endpoint> $defaults Provider defaults.
 		 * @param string               $owner    Owner id.

@@ -28,7 +28,7 @@ defined( 'ABSPATH' ) || exit;
  * `$woo->endpoint` is the endpoint key ('orders', 'downloads', …), so a
  * listener can answer for one endpoint and ignore the rest.
  *
- * @since 3.5.0
+ * @since 1.0.0
  *
  * @param object $woo The endpoint template data: endpoint, value, notices.
  */

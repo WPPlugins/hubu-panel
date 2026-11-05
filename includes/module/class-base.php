@@ -4,7 +4,7 @@
  *
  * ALl the classes inherit from this class
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Module
  * @author     Hubu <support@hubu.pro>

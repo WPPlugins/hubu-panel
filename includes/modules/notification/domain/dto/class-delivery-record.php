@@ -8,7 +8,7 @@
  * `send()`, while a `Delivery_Record` is the durable row that outcome gets
  * turned into for auditing, retry bookkeeping, and the admin delivery log.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Domain\Dto
  * @author     Hubu <support@hubu.pro>

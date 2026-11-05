@@ -2,7 +2,7 @@
 /**
  * Notification module entry point (composition root).
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification
  * @author     Hubu <support@hubu.pro>
@@ -500,7 +500,7 @@ final class Notification {
 		/**
 		 * Filter how many days of delivery-log history to keep.
 		 *
-		 * @since 1.1.0
+		 * @since 1.0.0
 		 *
 		 * @param int $days Retention window in days.
 		 */

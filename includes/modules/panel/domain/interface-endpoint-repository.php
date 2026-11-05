@@ -5,7 +5,7 @@
  * The application layer talks to this, never to the option API, so the endpoint
  * lifecycle can be unit-tested against an in-memory double (R3.10).
  *
- * @since      3.3.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Domain
  * @author     Hubu <support@hubu.pro>

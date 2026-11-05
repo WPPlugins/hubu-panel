@@ -44,7 +44,7 @@ defined( 'ABSPATH' ) || exit;
 		 * be ordered among the built-in ones instead of only before or after
 		 * them.
 		 *
-		 * @since 3.4.0
+		 * @since 1.0.0
 		 *
 		 * @param bool   $handled   Whether something already rendered this box.
 		 * @param string $box       The box slug.

@@ -9,7 +9,7 @@
  * `composer sync-pro-teasers -- --check` fails once Pro's settings change,
  * until this file is exported again.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Admin
  */

@@ -29,7 +29,7 @@
  * `is_locked()` is the only question the login flow asks -- anything that is
  * not `active` is refused, so an unknown state fails closed.
  *
- * @since      1.2.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Authentication\Domain
  * @author     Hubu <support@hubu.pro>

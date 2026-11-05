@@ -21,7 +21,7 @@
  *   which used to stamp an entire Action Scheduler batch with one frozen
  *   timestamp.
  *
- * @since      1.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Application
  * @author     Hubu <support@hubu.pro>

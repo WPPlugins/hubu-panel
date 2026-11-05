@@ -34,7 +34,7 @@
  *    Action Scheduler actions the notification module actually registers.
  *
  * @link    https://hubu.pro
- * @since   0.9.0
+ * @since   1.0.0
  * @package HUBU
  */
 
@@ -191,7 +191,7 @@ hubu_uninstall_clear_scheduled_actions();
  * surprise. Add this filter from a must-use plugin, since ordinary plugins are
  * not loaded while WordPress runs uninstall.php.
  *
- * @since 1.0.35
+ * @since 1.0.0
  *
  * @param bool $clear Whether to delete all plugin data.
  */

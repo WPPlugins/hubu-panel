@@ -20,7 +20,7 @@
  *    silently ignored. Hubu's table managers declare `ENGINE=InnoDB` for that
  *    reason (R3.17).
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Database
  * @author     Hubu <support@hubu.pro>

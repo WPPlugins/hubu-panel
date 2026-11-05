@@ -16,7 +16,7 @@
  * the full story of how re-running that check here used to silently discard
  * every scheduled notification ever queued.
  *
- * @since      1.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Application
  * @author     Hubu <support@hubu.pro>
@@ -753,7 +753,7 @@ final class Notification_Service {
 		 *
 		 * Real tag: `hubu/notification/batch_size`.
 		 *
-		 * @since 1.9.0
+		 * @since 1.0.0
 		 *
 		 * @param int               $size         Resolved size (module default, or the caller's override).
 		 * @param Notification_Data $notification Notification being fanned out.

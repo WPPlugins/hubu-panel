@@ -2,7 +2,7 @@
 /**
  * Avatar repository contract.
  *
- * @since      1.8.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Domain
  * @author     Hubu <support@hubu.pro>

@@ -15,7 +15,7 @@
  * - `identifier()` turns a column or sort key that came from input into a
  *   back-ticked identifier, and only if it is on the caller's whitelist.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Database
  * @author     Hubu <support@hubu.pro>

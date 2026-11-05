@@ -2,7 +2,7 @@
 /**
  * The WooCommerce module.
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\WooCommerce
  * @author     Hubu <support@hubu.pro>

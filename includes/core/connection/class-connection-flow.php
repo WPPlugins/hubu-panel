@@ -2,7 +2,7 @@
 /**
  * Connection_Flow — connecting, reporting and disconnecting.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core\Connection
  * @author     Hubu <support@hubu.pro>

@@ -2,7 +2,7 @@
 /**
  * Register all the necessary CSS and JS.
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Frontend
  * @author     Hubu <support@hubu.pro>

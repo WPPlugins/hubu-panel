@@ -6,7 +6,7 @@
  * inside it. All rendering itself is delegated: to {@see Frontend} for the
  * built-in endpoints, and to the theme-overridable templates under `views/`.
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Application
  * @author     Hubu <support@hubu.pro>
@@ -88,6 +88,9 @@ class Template_Router {
 		$this->filter( 'theme_page_templates', 'add_template', 10, 4 );
 		$this->filter( 'template_include', 'load_template' );
 
+		// Answer 404 for an endpoint the side menu hides from this user.
+		$this->action( 'template_redirect', 'deny_inaccessible_endpoint' );
+
 		// Load panel content.
 		$this->action( 'hubu/panel/content', 'endpoint_content' );
 
@@ -123,7 +126,8 @@ class Template_Router {
 	 * @return string
 	 */
 	public function load_template( $template ) {
-		if ( get_page_template_slug() !== self::PAGE_TEMPLATE ) {
+		// A 404 keeps the theme's 404 template; see deny_inaccessible_endpoint().
+		if ( ! $this->is_panel_page() || is_404() ) {
 			return $template;
 		}
 
@@ -157,13 +161,61 @@ class Template_Router {
 		/**
 		 * Filter the data handed to the panel page template.
 		 *
-		 * @since 3.3.0
+		 * @since 1.0.0
 		 *
 		 * @param array<string, mixed> $data Template data.
 		 */
 		$data = (array) $this->do_filter( 'panel/template_data', $data );
 
 		return $this->loader->set_template_data( $data, 'panel' )->get_template_part( 'panel' );
+	}
+
+	/**
+	 * Turn a request for an endpoint the user may not open into a 404.
+	 *
+	 * The side menu hides switched-off and role-restricted endpoints, but their
+	 * rewrite endpoints stay registered (WooCommerce registers its own, too), so
+	 * without this the URL kept rendering. A 404 is what the URL would answer
+	 * had the endpoint never existed, and it reveals nothing about it.
+	 *
+	 * Only an endpoint the URL names is checked: the bare panel URL is the
+	 * landing page, and endpoints the panel does not manage (WooCommerce's
+	 * `view-order`, …) are left to their owners. Guests are skipped because
+	 * {@see load_template()} sends them to sign in.
+	 *
+	 * @since 1.0.4
+	 *
+	 * @return void
+	 */
+	public function deny_inaccessible_endpoint(): void {
+		global $wp, $wp_query;
+
+		if ( ! is_user_logged_in() || ! $this->is_panel_page() ) {
+			return;
+		}
+
+		$matched = $this->match_endpoint( (array) ( $wp->query_vars ?? [] ) );
+		if ( null === $matched ) {
+			return;
+		}
+
+		$endpoint = $this->endpoints->find( (string) $matched[0] );
+		if ( null === $endpoint || $this->endpoints->is_accessible( $endpoint, get_current_user_id() ) ) {
+			return;
+		}
+
+		$wp_query->set_404();
+		status_header( 404 );
+		nocache_headers();
+	}
+
+	/**
+	 * Whether the request is for a page using the panel template.
+	 *
+	 * @return bool
+	 */
+	private function is_panel_page(): bool {
+		return get_page_template_slug() === self::PAGE_TEMPLATE;
 	}
 
 	/**
@@ -232,21 +284,27 @@ class Template_Router {
 	 * Routing lives in {@see Query::match_endpoint()}; this only supplies the
 	 * registered keys and the landing endpoint used when a request names none.
 	 *
-	 * @since 3.2.0
+	 * @since 1.0.0
 	 *
 	 * @param array $query_vars Current `$wp->query_vars`.
 	 *
 	 * @return array{0:string,1:mixed} Endpoint key and its value.
 	 */
 	private function resolve_endpoint( array $query_vars ) {
-		$matched = Query::match_endpoint(
-			$query_vars,
-			array_keys( $this->query->get_query_vars() )
-		);
-
 		// No endpoint on the URL: the panel's landing endpoint. Same default
 		// Panel_Helper::current_endpoint_slug() returns, kept in one place.
-		return $matched ?? [ Panel_Helper::current_endpoint_slug(), '' ];
+		return $this->match_endpoint( $query_vars ) ?? [ Panel_Helper::current_endpoint_slug(), '' ];
+	}
+
+	/**
+	 * The endpoint the URL names, or null when it names none.
+	 *
+	 * @param array $query_vars Current `$wp->query_vars`.
+	 *
+	 * @return array{0:string,1:mixed}|null Endpoint key and its value.
+	 */
+	private function match_endpoint( array $query_vars ): ?array {
+		return Query::match_endpoint( $query_vars, array_keys( $this->query->get_query_vars() ) );
 	}
 
 	/**

@@ -5,11 +5,11 @@
  * @package      HUBU
  * @copyright    Copyright (C) 2021-2022, Hubu - support@hubu.pro
  * @link         https://hubu.pro
- * @since        0.1.0
+ * @since        1.0.0
  *
  * @wordpress-plugin
  * Plugin Name:       Hubu Panel
- * Version:           1.0.4
+ * Version:           1.0.5
  * Description:       Hubu is a special product that creates a beautiful user dashboard for your WordPress site.
  * Author:            HUBU Team
  * Author URI:        https://hubu.pro
@@ -35,7 +35,7 @@ final class Hubu {
 	 *
 	 * @var string
 	 */
-	public $version = '1.0.4';
+	public $version = '1.0.5';
 
 	/**
 	 * Hubu database version.

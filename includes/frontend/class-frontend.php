@@ -2,7 +2,7 @@
 /**
  * The public-facing functionality of the plugin.
  *
- * @since      0.9.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Frontend
  * @author     Hubu <support@hubu.pro>

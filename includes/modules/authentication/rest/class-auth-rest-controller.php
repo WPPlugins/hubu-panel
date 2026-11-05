@@ -150,7 +150,7 @@ class Auth_Rest_Controller extends WP_REST_Controller {
 		/**
 		 * Filters the handler that serves one authentication use case.
 		 *
-		 * @since 1.2.0
+		 * @since 1.0.0
 		 *
 		 * @param Abstract_Auth_Handler $handler  The handler that will run.
 		 * @param string      $use_case `login`, `register`, `forgot` or `reset`.
@@ -190,7 +190,7 @@ class Auth_Rest_Controller extends WP_REST_Controller {
 		/**
 		 * Filters the REST argument schema for one authentication route.
 		 *
-		 * @since 1.2.0
+		 * @since 1.0.0
 		 *
 		 * @param array  $args     The argument schema.
 		 * @param string $use_case `login`, `register`, `forgot` or `reset`.
@@ -279,7 +279,7 @@ class Auth_Rest_Controller extends WP_REST_Controller {
 		 * failure, or a proxy that rewrites error bodies -- so such a site can
 		 * pin 200 without patching the plugin.
 		 *
-		 * @since 1.2.0
+		 * @since 1.0.0
 		 *
 		 * @param int      $status  The mapped HTTP status.
 		 * @param Response $outcome The outcome being served.

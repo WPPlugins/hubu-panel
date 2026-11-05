@@ -7,7 +7,7 @@
  * hands back synchronously from `send()`; the record is what a repository
  * persists as a log row from it.
  *
- * @since      1.1.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Notification\Domain\Value_Objects
  * @author     Hubu <support@hubu.pro>

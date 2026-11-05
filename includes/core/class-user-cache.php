@@ -2,7 +2,7 @@
 /**
  * User_Cache — one object cache over accounts, and one place it is invalidated.
  *
- * @since      1.2.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Core
  * @author     Hubu <support@hubu.pro>

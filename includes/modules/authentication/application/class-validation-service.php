@@ -239,7 +239,7 @@ class Validation_Service {
 		 * Deliberately separate from the `username` rule in
 		 * `hubu/auth/validation_rules`, which governs choosing a new username.
 		 *
-		 * @since 3.2.0
+		 * @since 1.0.0
 		 *
 		 * @param array<string, int> $rules `min_length` and `max_length`.
 		 */

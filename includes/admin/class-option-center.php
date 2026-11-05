@@ -2,7 +2,7 @@
 /**
  * The option center of the plugin.
  *
- * @since      1.0.9
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Admin
  * @author     Hubu <support@hubu.pro>

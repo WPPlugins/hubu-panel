@@ -4,7 +4,7 @@ Tags: user dashboard, login, registration, user profile, woocommerce my account
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -123,6 +123,11 @@ Phone fields preselect the visitor's country. By default the country is detected
 
 == Changelog ==
 
+= 1.0.5 =
+* Fix: an endpoint you switch off in the Endpoints settings can no longer be opened by typing its address. It now shows a "page not found" screen, just like the menu no longer lists it.
+* Fix: endpoints limited to specific user roles are now also closed to everyone else, not only hidden from the menu.
+* Fix: menu items you switch off inside a menu group are now hidden too.
+
 = 1.0.4 =
 * Fix: icons in the panel's side menu now always appear, including Payment methods and Licences.
 * Improved: searching for an icon is much faster and no longer slows down or freezes the page.
@@ -153,6 +158,9 @@ Phone fields preselect the visitor's country. By default the country is detected
 * Translations: German, French, Spanish, Arabic, Turkish and Persian. A regional locale such as es_MX, de_AT or fr_CA reads the translation of its language.
 
 == Upgrade Notice ==
+
+= 1.0.5 =
+Security-minded fix: switched-off and role-restricted panel pages can no longer be opened by their direct address.
 
 = 1.0.4 =
 Fixes missing side-menu icons, speeds up icon search and gives the default email a new look.

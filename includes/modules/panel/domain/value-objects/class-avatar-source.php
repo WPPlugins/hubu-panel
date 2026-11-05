@@ -6,7 +6,7 @@
  * `origin` lets callers reason about the result (for example: only emit a
  * srcset for locally stored images, and never lazy-load an LCP avatar).
  *
- * @since      1.8.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Panel\Domain\Value_Objects
  * @author     Hubu <support@hubu.pro>

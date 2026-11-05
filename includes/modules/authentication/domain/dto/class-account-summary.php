@@ -18,7 +18,7 @@
  * exactly a second reader naming its own key. A verifier that needs a phone
  * asks the service that owns it, with the id from here.
  *
- * @since      1.2.0
+ * @since      1.0.0
  * @package    Hubu
  * @subpackage Hubu\Authentication\Domain\Dto
  * @author     Hubu <support@hubu.pro>
