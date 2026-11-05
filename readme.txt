@@ -4,7 +4,7 @@ Tags: user dashboard, login, registration, user profile, woocommerce my account
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -105,12 +105,13 @@ Hubu Panel works on its own. It contacts the services below only in the situatio
 
 = hubu.pro: optional account connection =
 
-Hubu's own service, used only if you connect your site to a hubu.pro account.
+Hubu's own service, used only if you connect your site to a hubu.pro account. Connecting is optional and needs no paid licence.
 
-* **Connecting:** when you click to connect in the Hubu admin screens, your browser goes to your account page on hubu.pro (`https://hubu.pro/my-account/`) to sign in, and your site URL is included so the account can be linked back to the site.
-* **Disconnecting:** when you disconnect the site, or deactivate the plugin while the site is connected, the plugin sends your Hubu username, the site's API key and the site URL to hubu.pro's API, so the site is unlinked from your account.
+* **Connecting:** when an administrator clicks Connect in the Hubu admin screens, the browser goes to hubu.pro (`https://hubu.pro/license/authorize/`) to sign in or register and approve the site. The address carries your site URL, a random one-time value and a hash used to verify the return; no password or key is sent. When you come back, the plugin sends the one-time code and your site's details to `https://hubu.pro/wp-json/hubu/v1/connect/` to complete the connection.
+* **What is shared:** the site URL, site name, language, and the WordPress, PHP and Hubu (and Hubu Pro, if installed) versions. Nothing about your visitors, users or content. The same details are sent once a day while the site is connected, and you can see and trim them with the `hubu/connection/site_report` filter.
+* **Disconnecting:** when you click Disconnect, the account owner disconnects the site on hubu.pro, or you deactivate the plugin while connected, the plugin tells hubu.pro and stops reporting. Nothing is sent after that.
 
-Nothing is sent to hubu.pro unless you connected the site. The service is provided by Hubu: [terms of service](https://hubu.pro/licence-terms/), [privacy policy](https://hubu.pro/privacy-policy/).
+Nothing is sent to hubu.pro unless an administrator connected the site. The service is provided by Hubu: [terms of service](https://hubu.pro/licence-terms/), [privacy policy](https://hubu.pro/privacy-policy/).
 
 = Gravatar: profile pictures =
 
@@ -121,6 +122,10 @@ The panel header and the account page show each member's profile picture through
 Phone fields preselect the visitor's country. By default the country is detected on your server only, and nothing is sent anywhere. If you choose a "Detection source" that uses the browser (in a phone field's options, in the registration or account form builder), the visitor's browser asks ipapi.co for its country when a form with a phone field is shown; ipapi.co receives the visitor's IP address. The answer is cached in the browser for a week. The service is provided by ipapi.co: [terms of service](https://ipapi.co/terms/), [privacy policy](https://ipapi.co/privacy/).
 
 == Changelog ==
+
+= 1.0.3 =
+* Improved: the connection between Hubu and Hubu Pro, including the API calls that carry it.
+* Improved: a smaller plugin source, with unused code and legacy screens removed.
 
 = 1.0.2 =
 * Fix: on a first activation with WooCommerce or other modules active, the Dashboard and Account settings endpoints were missing from the user panel menu and the Endpoints screen. They are now always registered, shown first, cannot be deleted and can still be switched off. Sites that already lost them get them back on update.
@@ -141,6 +146,9 @@ Phone fields preselect the visitor's country. By default the country is detected
 * Translations: German, French, Spanish, Arabic, Turkish and Persian. A regional locale such as es_MX, de_AT or fr_CA reads the translation of its language.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Improves the connection to Hubu Pro and reduces the plugin's source size.
 
 = 1.0.2 =
 Restores the Dashboard and Account endpoints missing after a first activation, and returns visitors to the page they asked for after signing in.

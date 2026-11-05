@@ -9,7 +9,7 @@
  *
  * @wordpress-plugin
  * Plugin Name:       Hubu Panel
- * Version:           1.0.2
+ * Version:           1.0.3
  * Description:       Hubu is a special product that creates a beautiful user dashboard for your WordPress site.
  * Author:            HUBU Team
  * Author URI:        https://hubu.pro
@@ -35,7 +35,7 @@ final class Hubu {
 	 *
 	 * @var string
 	 */
-	public $version = '1.0.2';
+	public $version = '1.0.3';
 
 	/**
 	 * Hubu database version.
@@ -357,6 +357,9 @@ final class Hubu {
 		$this->container['notice'] = new \Hubu\Notice();
 		// Account connection. License checks live in Hubu Pro, not here.
 		$this->container['registration'] = new \Hubu\Admin\Registration();
+
+		// Linking the site to a hubu.pro account. Silent until an administrator connects.
+		$this->container['connection'] = new \Hubu\Core\Connection\Connection();
 
 		$this->container['manager'] = new \Hubu\Module\Manager();
 

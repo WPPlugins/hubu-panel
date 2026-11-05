@@ -7,29 +7,23 @@
  * @subpackage Hubu\Admin
  */
 
-use Hubu\Admin\Admin_Helper;
+use Hubu\Core\Connection\Connection;
 use Hubu\Helper;
 
 defined( 'ABSPATH' ) || exit;
 
-/*
- * The variables below are file-scope, not global: this file is only ever
- * included by MyThemeShop\Admin\Page::display() via `include_once $this->render`,
- * so every name here lives in that function's scope and is discarded with it.
- * Nothing reaches $GLOBALS, so there is no cross-plugin collision to prefix
- * away — phpcs simply cannot see which scope a template is included into.
- */
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
-
-$registration_data = Admin_Helper::get_registration_data();
-$is_registered     = Helper::is_site_actived() || ( is_array( $registration_data ) && ! empty( $registration_data['connected'] ) && ! empty( $registration_data['api_key'] ) );
-$activation_url    = Admin_Helper::get_activate_url( Helper::get_admin_url( '', [ 'view' => 'activation' ] ) );
-$account_url       = 'https://hubu.pro/my-account/';
-$site_url          = home_url();
-$plan              = ( ! empty( $registration_data['plan'] ) ) ? $registration_data['plan'] : __( 'Free', 'hubu-panel' );
-$account_email     = ( ! empty( $registration_data['email'] ) ) ? $registration_data['email'] : '';
-$status_class      = $is_registered ? 'status-green' : 'status-red';
+$connection      = hubu()->connection->get();
+$is_registered   = null !== $connection;
+$needs_reconnect = $is_registered && ! empty( $connection['reconnect'] );
+$activation_url  = hubu()->connection->start_url();
+$account_url     = Connection::store_url() . '/panel/';
+$site_url        = home_url();
+$plan            = Helper::is_site_actived() && '' !== hubu()->connection->plan() ? hubu()->connection->plan() : __( 'Free', 'hubu-panel' );
+$account_email   = $is_registered ? $connection['email'] : '';
+$last_sync       = $is_registered ? (int) $connection['last_sync'] : 0;
+$status_class    = $is_registered && ! $needs_reconnect ? 'status-green' : 'status-red';
 ?>
 <section class="hubu-box hubu-license-card hubu-connect-card <?php echo esc_attr( $status_class ); ?>">
 
@@ -47,7 +41,7 @@ $status_class      = $is_registered ? 'status-green' : 'status-red';
 				<?php
 				echo $is_registered
 					? esc_html__( 'This site is linked to your Hubu account. You can manage your plan, billing, and connected websites from your Hubu dashboard.', 'hubu-panel' )
-					: esc_html__( 'Sign in or create a Hubu account on our secure website. After you approve this website, you will return here and see the connected status automatically.', 'hubu-panel' );
+					: esc_html__( 'Sign in or create a Hubu account on our secure website and approve this site. You return here connected. Only the site address, name, language and the WordPress, PHP and Hubu versions are shared, and only while connected.', 'hubu-panel' );
 				?>
 			</p>
 
@@ -57,9 +51,22 @@ $status_class      = $is_registered ? 'status-green' : 'status-red';
 						<span class="dashicons dashicons-admin-users" aria-hidden="true"></span>
 						<?php esc_html_e( 'Manage Hubu Account', 'hubu-panel' ); ?>
 					</a>
-					<a class="button button-secondary" href="<?php echo esc_url( $activation_url ); ?>">
+					<?php
+					// Hubu Pro installed but not licensed, e.g. the site was connected before Pro was:
+					// connecting again offers the account's licences in the same confirmation.
+					if ( ! $needs_reconnect && ! Helper::is_site_actived() && apply_filters( 'hubu/connection/accepts_license', false ) ) :
+						?>
+						<a class="button button-primary" href="<?php echo esc_url( $activation_url ); ?>">
+							<span class="dashicons dashicons-unlock" aria-hidden="true"></span>
+							<?php esc_html_e( 'Activate Hubu Pro', 'hubu-panel' ); ?>
+						</a>
+					<?php endif; ?>
+					<a class="button button-secondary" href="<?php echo esc_url( $needs_reconnect ? $activation_url : hubu()->connection->sync_url() ); ?>">
 						<span class="dashicons dashicons-update" aria-hidden="true"></span>
-						<?php esc_html_e( 'Reconnect Site', 'hubu-panel' ); ?>
+						<?php echo $needs_reconnect ? esc_html__( 'Reconnect Site', 'hubu-panel' ) : esc_html__( 'Sync now', 'hubu-panel' ); ?>
+					</a>
+					<a class="button button-link-delete" href="<?php echo esc_url( hubu()->connection->disconnect_url() ); ?>">
+						<?php esc_html_e( 'Disconnect', 'hubu-panel' ); ?>
 					</a>
 				<?php else : ?>
 					<a class="button button-primary button-xlarge" href="<?php echo esc_url( $activation_url ); ?>">
@@ -93,6 +100,17 @@ $status_class      = $is_registered ? 'status-green' : 'status-red';
 					<div>
 						<dt><?php esc_html_e( 'Account', 'hubu-panel' ); ?></dt>
 						<dd><?php echo esc_html( $account_email ); ?></dd>
+					</div>
+				<?php endif; ?>
+				<?php if ( $last_sync ) : ?>
+					<div>
+						<dt><?php esc_html_e( 'Last sync', 'hubu-panel' ); ?></dt>
+						<dd>
+							<?php
+							/* translators: %s: how long ago, for example "2 hours". */
+							echo esc_html( sprintf( __( '%s ago', 'hubu-panel' ), human_time_diff( $last_sync ) ) );
+							?>
+						</dd>
 					</div>
 				<?php endif; ?>
 			</dl>

@@ -12,10 +12,7 @@
 
 namespace Hubu\Admin;
 
-use Hubu\KB;
 use Hubu\Helper;
-use Hubu\Data_Encryption;
-use Hubu\Helpers\Security;
 use MyThemeShop\Helpers\Param;
 
 defined( 'ABSPATH' ) || exit;
@@ -24,15 +21,6 @@ defined( 'ABSPATH' ) || exit;
  * Admin_Helper class.
  */
 class Admin_Helper {
-
-	/**
-	 * Where the "connect your account" button sends the site owner.
-	 *
-	 * The hubu.pro site has no connect endpoint yet, so this is its account page:
-	 * a page that exists, where the owner can sign in, rather than an address
-	 * that answers 404. Point it at the endpoint once hubu.pro has one.
-	 */
-	const CONNECT_URL = 'https://hubu.pro/my-account/';
 
 	/**
 	 * Get tooltip HTML.
@@ -81,109 +69,28 @@ class Admin_Helper {
 	}
 
 	/**
-	 * Registration data get/update.
+	 * The connected account, in the shape older code (Hubu Pro's updater) reads.
 	 *
-	 * @param array|bool|null $data Array of data to save.
+	 * The connection itself is kept by {@see \Hubu\Core\Connection\Connection};
+	 * this only maps it onto the old keys: `username` is the account's name and
+	 * `api_key` the connection token.
 	 *
-	 * @return array
+	 * @return array|false False when the site is not connected.
 	 */
-	public static function get_registration_data( $data = null ) {
-		$row  = 'hubu_connect_data';
-		$keys = [
-			'username',
-			'email',
-			'api_key',
-			'plan',
+	public static function get_registration_data() {
+		$connection = hubu()->connection->get();
+
+		if ( null === $connection ) {
+			return false;
+		}
+
+		return [
+			'username'  => $connection['name'],
+			'email'     => $connection['email'],
+			'api_key'   => hubu()->connection->token(),
+			'plan'      => hubu()->connection->plan(),
+			'connected' => true,
 		];
-
-		// Setter.
-		if ( ! is_null( $data ) ) {
-			if ( false === $data ) {
-				update_option( 'hubu_registration_skip', 1 );
-				return delete_option( $row );
-			}
-
-			foreach ( $keys as $key ) {
-				if ( isset( $data[ $key ] ) ) {
-					$data[ $key ] = Data_Encryption::encrypt( $data[ $key ] );
-				}
-			}
-
-			Helper::remove_notification( 'hubu-site-url-mismatch' );
-			update_option( 'hubu_registration_skip', 1 );
-			return update_option( $row, $data );
-		}
-
-		// Getter.
-		$options = Helper::is_plugin_active_for_network() ? get_blog_option( get_main_site_id(), $row, false ) : get_option( $row, false );
-		if ( empty( $options ) ) {
-			return false;
-		}
-
-		foreach ( $keys as $key ) {
-			if ( isset( $options[ $key ] ) ) {
-				$options[ $key ] = Data_Encryption::decrypt( $options[ $key ] );
-			}
-		}
-
-		if ( ! self::is_valid_registration( $options ) ) {
-			// Delete invalid registration data.
-			delete_option( $row );
-
-			// Ask the user to reconnect.
-			Helper::add_notification(
-				esc_html__( 'Unable to validate Hubu registration data.', 'hubu-panel' ) .
-				' <a href="' . esc_url( self::get_activate_url() ) . '">' . esc_html__( 'Please try reconnecting.', 'hubu-panel' ) . '</a> ' .
-				sprintf(
-					/* translators: KB Link */
-					esc_html__( 'If the issue persists, please try the solution described in our Knowledge Base article: %s', 'hubu-panel' ),
-					'<a href="' . esc_url( KB::get( 'unable-to-encrypt' ) ) . '" target="_blank" rel="noopener">' . esc_html__( '[3. Unable to Encrypt]', 'hubu-panel' ) . '</a>'
-				),
-				[ 'type' => 'error' ]
-			);
-
-			return false;
-		}
-
-		/**
-		 * Filter whether we need to check for URL mismatch or not.
-		 */
-		$do_url_check = apply_filters( 'hubu/registration/do_url_check', ! get_option( 'hubu_siteurl_mismatch_notice_dismissed' ) );
-		if ( $do_url_check && isset( $options['site_url'] ) && home_url() !== $options['site_url'] ) {
-			$message = esc_html__( 'Seems like your site URL has changed since you connected to Hubu.', 'hubu-panel' ) . ' <a href="' . esc_url( self::get_activate_url() ) . '">' . esc_html__( 'Click here to reconnect.', 'hubu-panel' ) . '</a>';
-			Helper::add_notification(
-				$message,
-				[
-					'type' => 'warning',
-					'id'   => 'hubu-site-url-mismatch',
-				]
-			);
-		}
-
-		return $options;
-	}
-
-	/**
-	 * Check if registration data is valid.
-	 *
-	 * @param array $data Registration data.
-	 *
-	 * @return bool
-	 */
-	public static function is_valid_registration( $data ) {
-		if ( empty( $data['username'] ) || empty( $data['email'] ) || empty( $data['api_key'] ) || empty( $data['plan'] ) ) {
-			return false;
-		}
-
-		if ( ! filter_var( $data['email'], FILTER_VALIDATE_EMAIL ) ) {
-			return false;
-		}
-
-		if ( strlen( $data['plan'] ) > 32 ) { // This can happen when the decryption fails for some reason.
-			return false;
-		}
-
-		return true;
 	}
 
 	/**
@@ -192,7 +99,7 @@ class Admin_Helper {
 	public static function get_user_plan() {
 		$data = self::get_registration_data();
 
-		return $data['plan'];
+		return $data ? $data['plan'] : '';
 	}
 
 	/**
@@ -202,24 +109,15 @@ class Admin_Helper {
 	 */
 	public static function is_plan_expired() {
 		$data = self::get_registration_data();
-		if ( ! isset( $data['plan'] ) ) {
-			return true;
-		}
 
-		return 'free' === $data['plan'];
+		return ! $data || '' === $data['plan'] || 'free' === $data['plan'];
 	}
 
 	/**
-	 * Remove registration data and disconnect from Hubu.com.
+	 * Disconnect from Hubu.
 	 */
 	public static function deregister_user() {
-		$registered = self::get_registration_data();
-		if ( $registered && isset( $registered['username'] ) && isset( $registered['api_key'] ) ) {
-			Api::get()->deactivate_site( $registered['username'], $registered['api_key'] );
-			self::get_registration_data( false );
-
-			do_action( 'hubu/deregister_site' );
-		}
+		hubu()->connection->disconnect_site();
 	}
 
 	/**
@@ -288,44 +186,17 @@ class Admin_Helper {
 	}
 
 	/**
-	 * Get product activation URL.
+	 * Where connecting this site to a Hubu account starts.
 	 *
-	 * @param string $redirect_to Redirecto url.
-	 *
-	 * @return string Activate URL.
+	 * @return string Connect URL.
 	 */
-	public static function get_activate_url( $redirect_to = null ) {
-		if ( empty( $redirect_to ) ) {
-			$redirect_to = Security::add_query_arg_raw(
-				[
-					'page'  => 'hubu',
-					'view'  => 'help',
-					'nonce' => wp_create_nonce( 'hubu_register_product' ),
-				],
-				// Must be HUBU_FILE: the previous constant name was never
-				// defined by this plugin and raised "Undefined constant" on
-				// multisite.
-				( is_multisite() && is_plugin_active_for_network( plugin_basename( HUBU_FILE ) ) ) ? network_admin_url( 'admin.php' ) : admin_url( 'admin.php' )
-			);
-		} else {
-			$redirect_to = Security::add_query_arg_raw(
-				[
-					'nonce' => wp_create_nonce( 'hubu_register_product' ),
-				],
-				$redirect_to
-			);
-		}
-
-		$args = [
-			'site' => rawurlencode( home_url() ),
-			'r'    => rawurlencode( $redirect_to ),
-		];
-
-		return apply_filters(
-			'hubu/license/activate_url',
-			Security::add_query_arg_raw( $args, self::CONNECT_URL ),
-			$args
-		);
+	public static function get_activate_url() {
+		/**
+		 * Filter where connecting the site starts.
+		 *
+		 * @param string $url The connect URL, nonce included.
+		 */
+		return apply_filters( 'hubu/license/activate_url', hubu()->connection->start_url() );
 	}
 
 	/**

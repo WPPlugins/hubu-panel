@@ -23,6 +23,11 @@ class Updates implements Runner {
 	use Hooker;
 
 	/**
+	 * Option that records the retired cron events were cleared.
+	 */
+	private const RETIRED_JOBS_FLAG = 'hubu_retired_jobs_cleared';
+
+	/**
 	 * Updates that need to be run.
 	 *
 	 * Empty. It held one entry, `1.0.79`, which set Slack-sharing defaults on a
@@ -46,6 +51,8 @@ class Updates implements Runner {
 	 * Check if any update is required.
 	 */
 	public function do_updates() {
+		$this->clear_retired_jobs();
+
 		$installed_version = get_option( 'hubu_version', '1.0.0' );
 
 		// Maybe it's the first install.
@@ -83,5 +90,24 @@ class Updates implements Runner {
 
 		update_option( 'hubu_version', hubu()->version );
 		update_option( 'hubu_db_version', hubu()->db_version );
+	}
+
+	/**
+	 * Unschedule cron events that earlier builds left behind, once per site.
+	 *
+	 * Not tied to a version number, because a site can be on any version when it
+	 * first sees this build. The flag makes it a single option read afterwards.
+	 *
+	 * @since 1.0.3
+	 *
+	 * @return void
+	 */
+	public function clear_retired_jobs(): void {
+		if ( get_option( self::RETIRED_JOBS_FLAG ) ) {
+			return;
+		}
+
+		Installer::clear_retired_cron_jobs();
+		update_option( self::RETIRED_JOBS_FLAG, 1, false );
 	}
 }

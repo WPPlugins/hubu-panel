@@ -97,6 +97,18 @@ trait Conditional {
 	}
 
 	/**
+	 * Check whether this site is connected to a Hubu account.
+	 *
+	 * Connected is not licensed: a connection needs no licence. See
+	 * {@see self::is_site_actived()} for that.
+	 *
+	 * @return bool
+	 */
+	public static function is_site_connected(): bool {
+		return hubu()->connection->is_connected();
+	}
+
+	/**
 	 * Check that the plugin is licensed properly.
 	 *
 	 * @return bool

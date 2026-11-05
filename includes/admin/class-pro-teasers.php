@@ -22,6 +22,7 @@
 
 namespace Hubu\Admin;
 
+use Hubu\Helper;
 use Hubu\Traits\Hooker;
 
 defined( 'ABSPATH' ) || exit;
@@ -289,13 +290,15 @@ class Pro_Teasers {
 	/**
 	 * Should teasers be shown at all?
 	 *
-	 * Off whenever Pro is installed — Pro registers the real sections, and two
-	 * of everything would be worse than none.
+	 * Off whenever Pro is running — Pro registers the real sections, and two
+	 * of everything would be worse than none. A Pro whose licence is not active
+	 * registers none of them, so its site sees the teasers, as a site without
+	 * Pro does.
 	 *
 	 * @return bool
 	 */
 	public function is_enabled(): bool {
-		$enabled = ! $this->pro_is_installed();
+		$enabled = ! $this->pro_is_running();
 
 		/**
 		 * Filters whether the Pro feature teasers are shown.
@@ -311,7 +314,10 @@ class Pro_Teasers {
 	}
 
 	/**
-	 * Is Hubu Pro installed?
+	 * Is Hubu Pro installed and licensed, so its own sections are registered?
+	 *
+	 * The licence answer is Pro's, read through `hubu/license/is_active`. It
+	 * only decides what this screen shows: Pro gates its features itself.
 	 *
 	 * A method rather than an inline `defined()` so a test can answer it
 	 * without defining a constant that would then leak into every other test
@@ -319,8 +325,8 @@ class Pro_Teasers {
 	 *
 	 * @return bool
 	 */
-	protected function pro_is_installed(): bool {
-		return defined( 'HUBU_PRO_FILE' );
+	protected function pro_is_running(): bool {
+		return defined( 'HUBU_PRO_FILE' ) && Helper::is_site_actived();
 	}
 
 	/**
