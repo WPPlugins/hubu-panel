@@ -90,7 +90,7 @@ class Woo_Endpoint_Provider implements Endpoint_Provider_Interface {
 	 */
 	private function get_endpoint_icon( string $key ): string {
 		$icons = $this->default_endpoints_icons();
-		return ! empty( $icons[ $key ] ) ? $icons[ $key ] : 'fas fa-check';
+		return ! empty( $icons[ $key ] ) ? $icons[ $key ] : 'ti ti-point';
 	}
 
 	/**
@@ -100,10 +100,11 @@ class Woo_Endpoint_Provider implements Endpoint_Provider_Interface {
 	 */
 	private function default_endpoints_icons(): array {
 		$icons = [
-			'orders'       => 'ti ti-basket',
-			'downloads'    => 'ti ti-cloud-download',
-			'edit-address' => 'ti ti-address-book',
-			'edit-account' => 'ti ti-edit',
+			'orders'          => 'ti ti-basket',
+			'downloads'       => 'ti ti-cloud-download',
+			'edit-address'    => 'ti ti-address-book',
+			'edit-account'    => 'ti ti-edit',
+			'payment-methods' => 'ti ti-credit-card',
 		];
 		return $this->do_filter( 'woocommerce/default_endpoints_icons', $icons );
 	}

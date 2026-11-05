@@ -31,6 +31,7 @@ use Hubu\Authentication\Infrastructure\User_Repository;
 use Hubu\Authentication\Rest\Auth_Rest_Controller;
 use Hubu\Notification\Domain\Value_Objects\Template_Definition;
 use Hubu\Notification\Domain\Value_Objects\Template_Variable;
+use Hubu\Notification\Infrastructure\Template_Registry;
 use Hubu\Traits\Hooker;
 use Hubu\Helper;
 use Hubu\Helpers\Phone_Config;
@@ -313,14 +314,31 @@ class Authentication {
 			'email',
 			esc_html__( 'Password Reset Email', 'hubu-panel' ),
 			'auth',
-			/* translators: {{link}} is the password reset URL. */
-			__( 'Click the link to reset your password: {{link}}', 'hubu-panel' ),
+			// The email view turns {{link}} into a button with a copy-paste
+			// fallback under it (Email_Channel::email_components()), so the
+			// default body no longer prints the raw URL. An admin may still
+			// place {{link}} in the body; it then simply appears there too.
+			__( 'We received a request to reset the password for your account. Use the button below to choose a new password.', 'hubu-panel' ),
 			[
 				Template_Variable::required( 'link', esc_html__( 'Reset link', 'hubu-panel' ), Template_Variable::KIND_URL ),
 				Template_Variable::optional( 'subject', esc_html__( 'Subject line', 'hubu-panel' ) ),
 			],
 			(string) Helper::get_settings( 'general.email_reset_pass_title', __( 'Password Reset', 'hubu-panel' ) ),
-			Template_Definition::FORMAT_HTML
+			Template_Definition::FORMAT_HTML,
+			[
+				'email'                               => [
+					'action_url'   => 'link',
+					'action_label' => __( 'Reset password', 'hubu-panel' ),
+					'note'         => __( 'If you did not ask to reset your password, you can ignore this email. Your password will not change.', 'hubu-panel' ),
+				],
+				// The pre-1.0.4 default, which the settings screen saved
+				// verbatim on most sites (see Template_Registry::body()).
+				Template_Registry::META_LEGACY_BODIES => [
+					'Click the link to reset your password: {{link}}',
+					// phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment -- {{link}} is a template placeholder, not a printf one.
+					__( 'Click the link to reset your password: {{link}}', 'hubu-panel' ),
+				],
+			]
 		);
 
 		return $templates;

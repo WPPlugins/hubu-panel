@@ -9,7 +9,7 @@
  *
  * @wordpress-plugin
  * Plugin Name:       Hubu Panel
- * Version:           1.0.3
+ * Version:           1.0.4
  * Description:       Hubu is a special product that creates a beautiful user dashboard for your WordPress site.
  * Author:            HUBU Team
  * Author URI:        https://hubu.pro
@@ -35,7 +35,7 @@ final class Hubu {
 	 *
 	 * @var string
 	 */
-	public $version = '1.0.3';
+	public $version = '1.0.4';
 
 	/**
 	 * Hubu database version.
@@ -375,6 +375,9 @@ final class Hubu {
 	 */
 	private function init_actions() {
 		add_filter( 'cron_schedules', [ $this, 'cron_schedules' ] );
+
+		// The icon picker offers only icons the panel stylesheet can draw.
+		add_filter( 'upf_field_icon_add_icons', [ \Hubu\Core\Icon::class, 'filter_picker' ] );
 
 		// Add plugin action links.
 		add_filter( 'plugin_row_meta', [ $this, 'plugin_row_meta' ], 10, 2 );

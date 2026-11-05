@@ -97,11 +97,6 @@ foreach ( $menu_attributes as $attribute => $value ) {
 		$endpoints = $panel->endpoints;
 		foreach ( $endpoints as $endpoint ) :
 			?>
-			<?php
-			if ( isset( $endpoint['choose_icon'] ) && strpos( $endpoint['choose_icon'], 'ti ti-' ) === 0 ) {
-				$endpoint['choose_icon'] = str_replace( 'ti ti-', 'ti tabler-', $endpoint['choose_icon'] );
-			}
-			?>
 			<?php if ( $endpoint['_enable'] === 'yes' ) : ?>
 				<?php if ( $endpoint['_id'] === 'link' ) : ?>
 					<?php $panel->template->set_template_data( $endpoint, 'endpoint' )->get_template_part( 'side-link' ); ?>

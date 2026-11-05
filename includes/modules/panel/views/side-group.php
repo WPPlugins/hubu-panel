@@ -36,7 +36,7 @@ defined( 'ABSPATH' ) || exit;
 		<a class="menu-link menu-toggle" href="#">
 			<?php if ( ( $endpoint->icon ?? 'none' ) !== 'none' ) : ?>
 				<?php if ( $endpoint->icon === 'default' ) : ?>
-					<i class="<?php echo esc_attr( $endpoint->choose_icon ?? '' ); ?>"></i>
+					<i class="<?php echo esc_attr( \Hubu\Core\Icon::tabler( (string) ( $endpoint->choose_icon ?? '' ), '' ) ); ?>"></i>
 				<?php endif; ?>
 				<?php if ( $endpoint->icon === 'upload' ) : ?>
 					<i class="<?php echo esc_attr( $endpoint->upload_icon ?? '' ); ?>"></i>

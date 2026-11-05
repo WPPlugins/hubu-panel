@@ -38,6 +38,13 @@ final class Template_Registry implements Template_Registry_Interface {
 	use Hooker;
 
 	/**
+	 * Template meta key: list of former default bodies (see body()).
+	 *
+	 * @var string
+	 */
+	public const META_LEGACY_BODIES = 'legacy_default_bodies';
+
+	/**
 	 * Collected definitions, keyed by id.
 	 *
 	 * @var array<string, Template_Definition>
@@ -107,10 +114,51 @@ final class Template_Registry implements Template_Registry_Interface {
 			return null;
 		}
 
-		return $this->resolve_stored_or_default(
+		$body = $this->resolve_stored_or_default(
 			'general.' . $definition->body_setting_key(),
 			$definition->default_body()
 		);
+
+		// A saved body that is still word-for-word a PREVIOUS developer
+		// default was never customised: the settings screen writes every
+		// field's default on its first save. Treat it as unset so the site
+		// gets the current default instead of being frozen on the old one.
+		if ( null !== $body && self::is_legacy_default( $body, $definition->meta( self::META_LEGACY_BODIES, array() ) ) ) {
+			return $definition->default_body();
+		}
+
+		return $body;
+	}
+
+	/**
+	 * Whether `$body` matches one of `$legacy`, ignoring markup, entities and
+	 * whitespace (wp_editor may have wrapped or reflowed the saved copy).
+	 *
+	 * @param string $body   Stored body.
+	 * @param mixed  $legacy Former defaults, as declared in template meta.
+	 * @return bool
+	 */
+	private static function is_legacy_default( string $body, $legacy ): bool {
+		if ( ! is_array( $legacy ) || array() === $legacy ) {
+			return false;
+		}
+
+		$normalize = static function ( string $text ): string {
+			// Tags become spaces, not nothing: "<p>Hey</p><p>You" is "Hey You".
+			$text = html_entity_decode( (string) preg_replace( '/<[^>]*>/', ' ', $text ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+
+			return trim( (string) preg_replace( '/\s+/u', ' ', $text ) );
+		};
+
+		$needle = $normalize( $body );
+
+		foreach ( $legacy as $candidate ) {
+			if ( is_string( $candidate ) && '' !== $candidate && $normalize( $candidate ) === $needle ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**

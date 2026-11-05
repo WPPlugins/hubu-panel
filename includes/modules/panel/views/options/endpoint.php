@@ -115,7 +115,7 @@ UPF::createSection(
 									'title'      => esc_html__( 'Choose icon', 'hubu-panel' ),
 									'desc'       => esc_html__( 'Choose an icon to identify this endpoint', 'hubu-panel' ),
 									'dependency' => array( 'icon', '==', 'default' ),
-									'default'    => 'fas fa-check',
+									'default'    => 'ti ti-point',
 								),
 
 								array(

@@ -3464,29 +3464,29 @@ msgstr "جديد!"
 msgid "Toggle %s module"
 msgstr "تبديل وحدة %s"
 
-#: includes/module/class-manager.php:365
-msgid "Take Panel to the Next Level!"
-msgstr "انتقل بلوحتك إلى المستوى التالي!"
+#: includes/module/class-manager.php
+msgid "Your panel, fully loaded"
+msgstr "لوحتك بكامل إمكاناتها"
 
-#: includes/module/class-manager.php:374
-msgid "Unlimited personal websites"
-msgstr "مواقع شخصية غير محدودة"
+#: includes/module/class-manager.php
+msgid "A built-in support desk with tickets"
+msgstr "مكتب دعم مدمج بنظام التذاكر"
 
-#: includes/module/class-manager.php:375
-msgid "Add custom endpoints"
-msgstr "إضافة نقاط نهاية مخصصة"
+#: includes/module/class-manager.php
+msgid "Instant sign-in by SMS or email code"
+msgstr "دخول فوري برمز عبر الرسائل أو البريد"
 
-#: includes/module/class-manager.php:376
-msgid "Powerful graphic customizer"
-msgstr "أداة تخصيص رسومية قوية"
+#: includes/module/class-manager.php
+msgid "Announcements and private messages"
+msgstr "الإعلانات والرسائل الخاصة"
 
-#: includes/module/class-manager.php:377
-msgid "24/7 Support"
-msgstr "دعم على مدار الساعة طوال أيام الأسبوع"
+#: includes/module/class-manager.php
+msgid "Your brand: colours, fonts, dark mode"
+msgstr "علامتك: الألوان والخطوط والوضع الداكن"
 
-#: includes/module/class-manager.php:381
-msgid "Buy"
-msgstr "شراء"
+#: includes/module/class-manager.php
+msgid "Upgrade to Pro"
+msgstr "الترقية إلى Pro"
 
 #: includes/module/class-module.php:121, includes/module/class-module.php:125
 msgid "Open module settings"

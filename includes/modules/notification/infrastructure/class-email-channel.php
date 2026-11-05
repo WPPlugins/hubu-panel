@@ -122,6 +122,17 @@ final class Email_Channel implements Channel_Interface {
 	 */
 	private const VIEWS_DIR = __DIR__ . '/../views';
 
+	/** Logo width (px) bounds and default for `notification_email_logo_width_px`. */
+	public const LOGO_WIDTH_DEFAULT = 140;
+	public const LOGO_WIDTH_MIN     = 40;
+	public const LOGO_WIDTH_MAX     = 280;
+
+	/**
+	 * Inbox preview text cap. Gmail shows ~100 characters, Apple Mail ~140;
+	 * the view pads after it so body copy never trails into the preview.
+	 */
+	private const PREHEADER_MAX = 110;
+
 	/**
 	 * Constructor. See the class docblock for why every argument is required.
 	 *
@@ -213,14 +224,19 @@ final class Email_Channel implements Channel_Interface {
 			return Delivery::failed( $recipient, 'template_error', $e->getMessage(), false );
 		}
 
-		$html = $this->wrap_body( $body, $subject, $user_id );
+		$view_vars = $this->build_view_vars( $body, $subject, $user_id, $this->email_components( $notification, $vars ) );
+
+		$html = $this->wrap_body( $body, $view_vars );
 
 		// Real tag: hubu/notification/email_message.
 		$html = (string) $this->do_filter( 'notification/email_message', $html, $body, $notification );
 
+		// Real tag: hubu/notification/email_plain_text.
+		$text = (string) $this->do_filter( 'notification/email_plain_text', $this->build_plain_text( $view_vars ), $notification );
+
 		$headers = $this->build_headers( $notification );
 
-		$sent = wp_mail( $email, $subject, $html, $headers );
+		$sent = $this->send_mail( $email, $subject, $html, $text, $headers );
 
 		if ( ! $sent ) {
 			// A transient MTA failure deserves a retry.
@@ -279,7 +295,10 @@ final class Email_Channel implements Channel_Interface {
 				? $this->renderer->render( $literal, $vars, Template_Definition::FORMAT_TEXT, $user_id )
 				: sprintf(
 					'[%s] %s',
-					get_bloginfo( 'name' ),
+					// Decoded: a subject is plain text, and get_bloginfo()
+					// answers HTML-encoded ("Acme &amp; Co" would arrive
+					// literally in the inbox).
+					self::decode_entities( (string) get_bloginfo( 'name' ) ),
 					ucwords( str_replace( '_', ' ', $notification->event() ) )
 				);
 		}
@@ -378,12 +397,11 @@ final class Email_Channel implements Channel_Interface {
 	 * Wrap a rendered body in the configured view, degrading to the bare body
 	 * when no view can be resolved.
 	 *
-	 * @param string   $body_html Already-rendered body HTML.
-	 * @param string   $subject   Already-rendered subject.
-	 * @param int|null $user_id   Acting user, when relevant.
+	 * @param string              $body_html Already-rendered body HTML.
+	 * @param array<string,mixed> $view_vars Prepared view variables — see build_view_vars().
 	 * @return string
 	 */
-	private function wrap_body( string $body_html, string $subject, ?int $user_id ): string {
+	private function wrap_body( string $body_html, array $view_vars ): string {
 		$view = $this->resolve_view( $this->view_name() );
 
 		if ( null === $view ) {
@@ -391,7 +409,176 @@ final class Email_Channel implements Channel_Interface {
 			return $body_html;
 		}
 
-		return $this->render_view( $view, $this->build_view_vars( $body_html, $subject, $user_id ) );
+		return $this->render_view( $view, $view_vars );
+	}
+
+	/**
+	 * Hand the message to wp_mail() with a plain-text alternative attached.
+	 *
+	 * There is no wp_mail() parameter for a text part, so the text is set on the
+	 * PHPMailer instance through `phpmailer_init` — registered for THIS call
+	 * only and removed in `finally`, so it can never leak into an unrelated
+	 * wp_mail() later in the request (or a later recipient of this one).
+	 * With a non-empty AltBody, PHPMailer sends `multipart/alternative`
+	 * instead of HTML-only, which spam filters score as a negative signal.
+	 *
+	 * @param string            $to      Recipient address.
+	 * @param string            $subject Final subject.
+	 * @param string            $html    Final HTML body.
+	 * @param string            $text    Plain-text alternative ('' sends HTML-only).
+	 * @param array<int,string> $headers Final headers.
+	 * @return bool wp_mail()'s result.
+	 */
+	private function send_mail( string $to, string $subject, string $html, string $text, array $headers ): bool {
+		if ( '' === $text ) {
+			return (bool) wp_mail( $to, $subject, $html, $headers );
+		}
+
+		$set_alt_body = static function ( $phpmailer ) use ( $text ): void {
+			if ( is_object( $phpmailer ) ) {
+				$phpmailer->AltBody = $text; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- PHPMailer's own property name.
+			}
+		};
+
+		add_action( 'phpmailer_init', $set_alt_body );
+
+		try {
+			return (bool) wp_mail( $to, $subject, $html, $headers );
+		} finally {
+			remove_action( 'phpmailer_init', $set_alt_body );
+		}
+	}
+
+	/**
+	 * The optional components a template asks the email view to render
+	 * outside its body — a highlighted code box and a call-to-action button.
+	 *
+	 * Declared per template, in the template's own meta, under `email`:
+	 *
+	 *     'meta' => array(
+	 *         'email' => array(
+	 *             'code'         => 'otp_code',            // variable shown in the code box
+	 *             'code_label'   => __( 'Your code' ),     // optional, text-part label
+	 *             'code_note'    => __( 'Valid for 10 minutes.' ), // optional caption
+	 *             'action_url'   => 'link',                // variable holding the button URL
+	 *             'action_label' => __( 'Reset password' ),
+	 *             'note'         => __( 'If you did not ask for this…' ), // small print under the code / button
+	 *         ),
+	 *     )
+	 *
+	 * Values are names of TOP-LEVEL notification data keys, never values —
+	 * the template declares where the data is, the notification supplies it.
+	 *
+	 * The code box only renders when the template body does NOT already
+	 * place `{{code}}` itself. A site whose admin-edited body still prints the
+	 * code inline keeps exactly that, instead of showing the code twice; a
+	 * body that leaves it out gets the box.
+	 *
+	 * @param Notification_Data   $notification Notification being sent.
+	 * @param array<string,mixed> $vars         `$notification->data()`.
+	 * @return array{code:string,code_label:string,code_note:string,action_url:string,action_label:string,note:string}
+	 */
+	private function email_components( Notification_Data $notification, array $vars ): array {
+		$components = array(
+			'code'         => '',
+			'code_label'   => '',
+			'code_note'    => '',
+			'action_url'   => '',
+			'action_label' => '',
+			'note'         => '',
+		);
+
+		if ( $notification->uses_template() ) {
+			$template_id = (string) $notification->template_id();
+			$definition  = $this->templates->get( $template_id );
+			$meta        = null !== $definition ? $definition->meta( 'email', array() ) : array();
+			$meta        = is_array( $meta ) ? $meta : array();
+			$body        = (string) ( $this->templates->body( $template_id ) ?? '' );
+
+			$code_var = self::meta_string( $meta, 'code' );
+
+			if ( '' !== $code_var && false === strpos( $body, '{{' . $code_var . '}}' ) ) {
+				$code = self::scalar_string( $vars[ $code_var ] ?? null );
+
+				// A code is short by nature; anything longer is not one.
+				if ( '' !== $code && strlen( $code ) <= 64 ) {
+					$components['code']       = $code;
+					$components['code_label'] = self::meta_string( $meta, 'code_label' );
+					$components['code_note']  = self::meta_string( $meta, 'code_note' );
+				}
+			}
+
+			$components['note'] = self::meta_string( $meta, 'note' );
+
+			$url_var = self::meta_string( $meta, 'action_url' );
+			$label   = self::meta_string( $meta, 'action_label' );
+
+			if ( '' !== $url_var && '' !== $label ) {
+				$url = self::scalar_string( $vars[ $url_var ] ?? null );
+
+				if ( 1 === preg_match( '#^https?://#i', $url ) ) {
+					$components['action_url']   = $url;
+					$components['action_label'] = $label;
+				}
+			}
+		}
+
+		// Real tag: hubu/notification/email_components.
+		$filtered = $this->do_filter( 'notification/email_components', $components, $notification );
+
+		if ( is_array( $filtered ) ) {
+			foreach ( array_keys( $components ) as $key ) {
+				$components[ $key ] = self::scalar_string( $filtered[ $key ] ?? '' );
+			}
+		}
+
+		// A button with no URL (or no label) is not a button.
+		if ( '' === $components['action_url'] || '' === $components['action_label'] ) {
+			$components['action_url']   = '';
+			$components['action_label'] = '';
+		}
+
+		return $components;
+	}
+
+	/**
+	 * The plain-text twin of the HTML message, built from the same parts.
+	 *
+	 * @param array<string,mixed> $v Prepared view variables — see build_view_vars().
+	 * @return string
+	 */
+	private function build_plain_text( array $v ): string {
+		$parts = array( (string) $v['heading'] );
+
+		if ( '' !== $v['greeting_name'] ) {
+			/* translators: %s: recipient's display name. */
+			$parts[] = sprintf( __( 'Hello %s,', 'hubu-panel' ), $v['greeting_name'] );
+		}
+
+		$parts[] = Email_Plain_Text::from_html( (string) $v['content'] );
+
+		if ( '' !== $v['code'] ) {
+			$label   = '' !== $v['code_label'] ? $v['code_label'] : __( 'Your code', 'hubu-panel' );
+			$parts[] = $label . ': ' . $v['code'] . ( '' !== $v['code_note'] ? "\n" . $v['code_note'] : '' );
+		}
+
+		if ( '' !== $v['action_url'] ) {
+			$parts[] = $v['action_label'] . ":\n" . $v['action_url'];
+		}
+
+		$parts[] = (string) $v['note'];
+		$parts[] = Email_Plain_Text::from_html( (string) $v['signature'] );
+		$parts[] = '---';
+		$parts[] = Email_Plain_Text::from_html( (string) $v['footer_text'] );
+
+		if ( $v['show_notice'] ) {
+			/* translators: %s: the site's domain name, e.g. example.com. */
+			$parts[] = sprintf( __( 'You are receiving this email because of activity involving your email address on %s.', 'hubu-panel' ), $v['site_host'] );
+		}
+
+		$parts[] = $v['brand_name'] . "\n" . $v['site_url'];
+
+		return Email_Plain_Text::compose( $parts );
 	}
 
 	/**
@@ -482,12 +669,18 @@ final class Email_Channel implements Channel_Interface {
 	/**
 	 * The single prepared variable array a view receives (H6 fix).
 	 *
-	 * @param string   $body_html Already-rendered + escaped body HTML.
-	 * @param string   $subject   Already-rendered subject.
-	 * @param int|null $user_id   Acting user, when relevant.
+	 * Every brand-facing value is read from the site, never hard-coded: the
+	 * brand name from the `notification_email_brand_name` setting falling back
+	 * to the site title, the colours from the plugin's primary colour
+	 * (`panel_primary_color`), the address from home_url().
+	 *
+	 * @param string               $body_html  Already-rendered + escaped body HTML.
+	 * @param string               $subject    Already-rendered subject.
+	 * @param int|null             $user_id    Acting user, when relevant.
+	 * @param array<string,string> $components See email_components().
 	 * @return array<string,mixed>
 	 */
-	private function build_view_vars( string $body_html, string $subject, ?int $user_id ): array {
+	private function build_view_vars( string $body_html, string $subject, ?int $user_id, array $components = array() ): array {
 		$user = null;
 
 		if ( null !== $user_id && $user_id > 0 ) {
@@ -498,17 +691,185 @@ final class Email_Channel implements Channel_Interface {
 			}
 		}
 
-		return array(
-			'content'     => $body_html,
-			'subject'     => $subject,
-			'site_name'   => get_bloginfo( 'name' ),
-			'site_url'    => home_url(),
-			'logo'        => self::image_url( Helper::get_settings( 'general.notification_email_logo' ) ),
-			'signature'   => (string) Helper::get_settings( 'general.notification_email_signature' ),
-			'footer_text' => (string) Helper::get_settings( 'general.notification_email_footer' ),
-			'user'        => $user,
-			'is_rtl'      => is_rtl(),
+		// get_bloginfo( 'name' ) comes back HTML-encoded ("Tom &amp; Jerry");
+		// views escape at output, so decode once here or it double-encodes.
+		$site_name = self::decode_entities( (string) get_bloginfo( 'name' ) );
+		$brand     = trim( self::decode_entities( self::scalar_string( Helper::get_settings_raw( 'general.notification_email_brand_name', '' ) ) ) );
+		$brand     = '' !== $brand ? $brand : $site_name;
+		$site_url  = (string) home_url();
+		$site_host = (string) wp_parse_url( $site_url, PHP_URL_HOST );
+
+		// The plugin's one primary colour — the same setting the panel and the
+		// auth pages are themed from (owned by Pro's Appearance; unset on a
+		// Free-only site, which then gets the shared default).
+		// Real tag: hubu/notification/email_accent_color.
+		$accent  = $this->do_filter( 'notification/email_accent_color', Helper::get_settings( 'general.panel_primary_color', Email_Palette::DEFAULT_ACCENT ) );
+		$palette = Email_Palette::from_accent( $accent );
+
+		// Real tag: hubu/notification/email_palette.
+		$filtered = $this->do_filter( 'notification/email_palette', $palette, $accent );
+
+		if ( is_array( $filtered ) ) {
+			foreach ( array_keys( $palette ) as $token ) {
+				// Re-validated: the view prints these into a <style> block.
+				$palette[ $token ] = Email_Palette::normalize_hex( $filtered[ $token ] ?? null ) ?? $palette[ $token ];
+			}
+		}
+
+		$greeting_name = '';
+
+		if ( $user instanceof \WP_User && self::enabled( 'notification_email_greeting_enabled' ) ) {
+			$greeting_name = trim( (string) $user->display_name );
+		}
+
+		$logo_width = (int) Helper::get_settings( 'general.notification_email_logo_width_px', self::LOGO_WIDTH_DEFAULT );
+		$logo_width = $logo_width > 0 ? max( self::LOGO_WIDTH_MIN, min( self::LOGO_WIDTH_MAX, $logo_width ) ) : self::LOGO_WIDTH_DEFAULT;
+
+		$components = array_merge(
+			array(
+				'code'         => '',
+				'code_label'   => '',
+				'code_note'    => '',
+				'action_url'   => '',
+				'action_label' => '',
+				'note'         => '',
+			),
+			$components
 		);
+
+		return array(
+			// Original contract (unchanged keys and meaning).
+			'content'       => $body_html,
+			'subject'       => $subject,
+			'site_name'     => $site_name,
+			'site_url'      => $site_url,
+			'logo'          => self::image_url( Helper::get_settings( 'general.notification_email_logo' ) ),
+			'signature'     => $this->signature( $brand ),
+			'footer_text'   => self::scalar_string( Helper::get_settings_raw( 'general.notification_email_footer', '' ) ),
+			'user'          => $user,
+			'is_rtl'        => is_rtl(),
+
+			// Added with the 1.0.4 view — all optional for third-party views.
+			'brand_name'    => $brand,
+			'site_host'     => '' !== $site_host ? $site_host : $site_url,
+			'lang'          => self::scalar_string( get_bloginfo( 'language' ) ),
+			'logo_width'    => $logo_width,
+			'palette'       => $palette,
+			'dark_mode'     => self::enabled( 'notification_email_dark_mode_enabled' ),
+			'heading'       => self::enabled( 'notification_email_heading_enabled' ) ? $subject : '',
+			'greeting_name' => $greeting_name,
+			'preheader'     => $this->preheader( $body_html, $components['code'] ),
+			'show_notice'   => self::enabled( 'notification_email_notice_enabled' ),
+			'code'          => $components['code'],
+			'code_label'    => $components['code_label'],
+			'code_note'     => $components['code_note'],
+			'action_url'    => $components['action_url'],
+			'action_label'  => $components['action_label'],
+			'note'          => $components['note'],
+		);
+	}
+
+	/**
+	 * The signature block, defaulting to one built from the brand name.
+	 *
+	 * The field used to ship with the literal default "Thanks, The Hubu plugin
+	 * Team" — every site's emails signed with OUR name. A stored value that is
+	 * still exactly that legacy default (English or translated) is treated as
+	 * unset, so those sites get their own brand without having to notice.
+	 *
+	 * @param string $brand Resolved brand name.
+	 * @return string HTML.
+	 */
+	private function signature( string $brand ): string {
+		$stored = trim( self::scalar_string( Helper::get_settings_raw( 'general.notification_email_signature', '' ) ) );
+		$legacy = array( 'Thanks, The Hubu plugin Team', __( 'Thanks, The Hubu plugin Team', 'hubu-panel' ) );
+
+		if ( '' !== $stored && ! in_array( trim( wp_strip_all_tags( $stored ) ), $legacy, true ) ) {
+			return $stored;
+		}
+
+		return self::default_signature( $brand );
+	}
+
+	/**
+	 * The brand-derived default signature, shared with the settings field.
+	 *
+	 * @param string $brand Brand name.
+	 * @return string HTML (the brand name is escaped).
+	 */
+	public static function default_signature( string $brand ): string {
+		return sprintf(
+			/* translators: %s: brand / site name. */
+			__( 'Thanks,<br>The %s team', 'hubu-panel' ),
+			esc_html( $brand )
+		);
+	}
+
+	/**
+	 * Inbox preview text: the opening of the message as plain text, capped
+	 * so the view's spacer stops the client from appending body copy to it.
+	 *
+	 * @param string $body_html Rendered body HTML.
+	 * @param string $code      Highlighted code, when the template has one.
+	 * @return string
+	 */
+	private function preheader( string $body_html, string $code ): string {
+		$text = trim( (string) preg_replace( '/\s+/u', ' ', Email_Plain_Text::from_html( $body_html ) ) );
+
+		if ( '' !== $code && false === strpos( $text, $code ) ) {
+			$text = trim( $code . ' — ' . $text, ' —' );
+		}
+
+		if ( mb_strlen( $text ) > self::PREHEADER_MAX ) {
+			$text = rtrim( mb_substr( $text, 0, self::PREHEADER_MAX - 1 ) ) . '…';
+		}
+
+		return $text;
+	}
+
+	/**
+	 * A boolean appearance switch, defaulting to ON when never saved.
+	 *
+	 * @param string $id Setting id under `general.`.
+	 * @return bool
+	 */
+	private static function enabled( string $id ): bool {
+		return (bool) Helper::get_settings( 'general.' . $id, true );
+	}
+
+	/**
+	 * Decode HTML entities the way WordPress stores option text.
+	 *
+	 * @param string $text Possibly-encoded text.
+	 * @return string
+	 */
+	private static function decode_entities( string $text ): string {
+		return html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	}
+
+	/**
+	 * A string-typed meta entry, or ''.
+	 *
+	 * @param array<string,mixed> $meta Template `email` meta.
+	 * @param string              $key  Entry name.
+	 * @return string
+	 */
+	private static function meta_string( array $meta, string $key ): string {
+		return isset( $meta[ $key ] ) && is_string( $meta[ $key ] ) ? trim( $meta[ $key ] ) : '';
+	}
+
+	/**
+	 * A scalar coerced to a trimmed string; anything else becomes ''.
+	 *
+	 * @param mixed $value Candidate.
+	 * @return string
+	 */
+	private static function scalar_string( $value ): string {
+		if ( is_string( $value ) || is_int( $value ) || is_float( $value ) ) {
+			return trim( (string) $value );
+		}
+
+		return '';
 	}
 
 	/**

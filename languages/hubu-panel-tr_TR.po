@@ -3460,29 +3460,29 @@ msgstr "YENİ!"
 msgid "Toggle %s module"
 msgstr "%s modülünü aç/kapat"
 
-#: includes/module/class-manager.php:365
-msgid "Take Panel to the Next Level!"
-msgstr "Paneli bir üst seviyeye taşıyın!"
+#: includes/module/class-manager.php
+msgid "Your panel, fully loaded"
+msgstr "Panelinizin tüm gücü"
 
-#: includes/module/class-manager.php:374
-msgid "Unlimited personal websites"
-msgstr "Sınırsız kişisel web sitesi"
+#: includes/module/class-manager.php
+msgid "A built-in support desk with tickets"
+msgstr "Biletli yerleşik destek masası"
 
-#: includes/module/class-manager.php:375
-msgid "Add custom endpoints"
-msgstr "Özel uç noktalar ekleyin"
+#: includes/module/class-manager.php
+msgid "Instant sign-in by SMS or email code"
+msgstr "SMS veya e-posta koduyla anında giriş"
 
-#: includes/module/class-manager.php:376
-msgid "Powerful graphic customizer"
-msgstr "Güçlü grafik özelleştirici"
+#: includes/module/class-manager.php
+msgid "Announcements and private messages"
+msgstr "Duyurular ve özel mesajlar"
 
-#: includes/module/class-manager.php:377
-msgid "24/7 Support"
-msgstr "7/24 destek"
+#: includes/module/class-manager.php
+msgid "Your brand: colours, fonts, dark mode"
+msgstr "Markanız: renkler, yazı tipleri, koyu mod"
 
-#: includes/module/class-manager.php:381
-msgid "Buy"
-msgstr "Satın al"
+#: includes/module/class-manager.php
+msgid "Upgrade to Pro"
+msgstr "Pro’ya yükseltin"
 
 #: includes/module/class-module.php:121, includes/module/class-module.php:125
 msgid "Open module settings"

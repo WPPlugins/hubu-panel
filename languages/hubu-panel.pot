@@ -3008,28 +3008,28 @@ msgstr ""
 msgid "Toggle %s module"
 msgstr ""
 
-#: includes/module/class-manager.php:365
-msgid "Take Panel to the Next Level!"
+#: includes/module/class-manager.php
+msgid "Your panel, fully loaded"
 msgstr ""
 
-#: includes/module/class-manager.php:374
-msgid "Unlimited personal websites"
+#: includes/module/class-manager.php
+msgid "A built-in support desk with tickets"
 msgstr ""
 
-#: includes/module/class-manager.php:375
-msgid "Add custom endpoints"
+#: includes/module/class-manager.php
+msgid "Instant sign-in by SMS or email code"
 msgstr ""
 
-#: includes/module/class-manager.php:376
-msgid "Powerful graphic customizer"
+#: includes/module/class-manager.php
+msgid "Announcements and private messages"
 msgstr ""
 
-#: includes/module/class-manager.php:377
-msgid "24/7 Support"
+#: includes/module/class-manager.php
+msgid "Your brand: colours, fonts, dark mode"
 msgstr ""
 
-#: includes/module/class-manager.php:381
-msgid "Buy"
+#: includes/module/class-manager.php
+msgid "Upgrade to Pro"
 msgstr ""
 
 #: includes/module/class-module.php:121, includes/module/class-module.php:125

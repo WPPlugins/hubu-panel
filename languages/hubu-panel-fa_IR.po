@@ -3458,29 +3458,29 @@ msgstr "جدید!"
 msgid "Toggle %s module"
 msgstr "روشن/خاموش کردن ماژول %s"
 
-#: includes/module/class-manager.php:365
-msgid "Take Panel to the Next Level!"
-msgstr "پنل را یک قدم جلوتر ببرید!"
+#: includes/module/class-manager.php
+msgid "Your panel, fully loaded"
+msgstr "پنل شما، با تمام امکانات"
 
-#: includes/module/class-manager.php:374
-msgid "Unlimited personal websites"
-msgstr "سایت‌های شخصی نامحدود"
+#: includes/module/class-manager.php
+msgid "A built-in support desk with tickets"
+msgstr "میز پشتیبانی داخلی با سیستم تیکت"
 
-#: includes/module/class-manager.php:375
-msgid "Add custom endpoints"
-msgstr "افزودن اندپوینت‌های سفارشی"
+#: includes/module/class-manager.php
+msgid "Instant sign-in by SMS or email code"
+msgstr "ورود فوری با کد پیامکی یا ایمیلی"
 
-#: includes/module/class-manager.php:376
-msgid "Powerful graphic customizer"
-msgstr "سفارشی‌ساز گرافیکی قدرتمند"
+#: includes/module/class-manager.php
+msgid "Announcements and private messages"
+msgstr "اطلاعیه‌ها و پیام‌های خصوصی"
 
-#: includes/module/class-manager.php:377
-msgid "24/7 Support"
-msgstr "پشتیبانی شبانه‌روزی"
+#: includes/module/class-manager.php
+msgid "Your brand: colours, fonts, dark mode"
+msgstr "برند شما: رنگ، فونت و حالت تاریک"
 
-#: includes/module/class-manager.php:381
-msgid "Buy"
-msgstr "خرید"
+#: includes/module/class-manager.php
+msgid "Upgrade to Pro"
+msgstr "ارتقا به نسخه پرو"
 
 #: includes/module/class-module.php:121, includes/module/class-module.php:125
 msgid "Open module settings"
@@ -6193,3 +6193,78 @@ msgstr "برای ورود، رمز عبور خود را بنویسید."
 
 #~ msgid "Choose whether to show this group to all users or only to specific users"
 #~ msgstr "انتخاب کنید این گروه برای همه کاربران نمایش داده شود یا فقط برای کاربران خاص"
+
+#, php-format
+msgid "Hello %s,"
+msgstr "سلام %s،"
+
+msgid "Your code"
+msgstr "کد شما"
+
+#, php-format
+msgid "You are receiving this email because of activity involving your email address on %s."
+msgstr "این ایمیل به‌دلیل فعالیتی مرتبط با نشانی ایمیل شما در %s ارسال شده است."
+
+#, php-format
+msgid "Thanks,<br>The %s team"
+msgstr "با سپاس،<br>تیم %s"
+
+msgid "If the button does not work, copy this link into your browser:"
+msgstr "اگر دکمه کار نکرد، این پیوند را در مرورگر خود باز کنید:"
+
+msgid "Buttons, links, the code box and the accent bar use the plugin's primary color, so emails always match your panel and login pages. Every color is contrast-checked automatically for light and dark mail apps."
+msgstr "دکمه‌ها، پیوندها، کادر کد و نوار رنگی بالای ایمیل از رنگ اصلی افزونه استفاده می‌کنند تا ایمیل‌ها همیشه با پنل و صفحه‌های ورود شما هماهنگ باشند. کنتراست همه‌ی رنگ‌ها برای حالت روشن و تیره‌ی برنامه‌های ایمیل به‌طور خودکار بررسی می‌شود."
+
+msgid "Brand"
+msgstr "برند"
+
+msgid "Brand name"
+msgstr "نام برند"
+
+msgid "Shown in the header (when no logo is set), the copyright line and the default signature. Leave empty to use the site title."
+msgstr "در سربرگ (وقتی لوگویی تنظیم نشده)، خط کپی‌رایت و امضای پیش‌فرض نمایش داده می‌شود. برای استفاده از عنوان سایت، خالی بگذارید."
+
+msgid "PNG or JPG, at least twice the display width for sharp screens. Many mail apps block images until the reader allows them, so the brand name is used as the alt text. Avoid SVG: most mail apps do not display it."
+msgstr "PNG یا JPG، دست‌کم دو برابر عرض نمایش تا در صفحه‌های با وضوح بالا واضح دیده شود. بسیاری از برنامه‌های ایمیل تا اجازه‌ی خواننده تصویرها را نشان نمی‌دهند، به همین دلیل نام برند به‌عنوان متن جایگزین استفاده می‌شود. از SVG استفاده نکنید؛ بیشتر برنامه‌های ایمیل آن را نمایش نمی‌دهند."
+
+msgid "Logo width"
+msgstr "عرض لوگو"
+
+msgid "Heading"
+msgstr "عنوان"
+
+msgid "Repeat the email subject as a heading at the top of the message."
+msgstr "موضوع ایمیل به‌صورت عنوان در بالای پیام تکرار شود."
+
+msgid "Greeting"
+msgstr "خوش‌آمدگویی"
+
+msgid "Greet the recipient by name when the email is about a known user."
+msgstr "وقتی ایمیل مربوط به یک کاربر مشخص است، گیرنده با نامش خطاب شود."
+
+msgid "Dark mode"
+msgstr "حالت تیره"
+
+msgid "Use a dark version of the design in mail apps that are set to dark mode. When off, the email asks to stay light."
+msgstr "در برنامه‌های ایمیلی که روی حالت تیره تنظیم شده‌اند، نسخه‌ی تیره‌ی طرح نمایش داده شود. اگر خاموش باشد، ایمیل درخواست می‌کند روشن بماند."
+
+msgid "Signature & footer"
+msgstr "امضا و پانویس"
+
+msgid "Leave empty to sign with your brand name."
+msgstr "برای امضا با نام برند خود، خالی بگذارید."
+
+msgid "Optional. A good place for your business address or support contact; a real address helps mail providers trust your messages."
+msgstr "اختیاری. جای مناسبی برای نشانی کسب‌وکار یا راه ارتباط با پشتیبانی است؛ یک نشانی واقعی به اعتماد سرویس‌های ایمیل به پیام‌های شما کمک می‌کند."
+
+msgid "Reason line"
+msgstr "دلیل ارسال"
+
+msgid "Tell the recipient why they received the email, with a link to your site. Recommended: it builds trust and lowers spam complaints."
+msgstr "به گیرنده گفته شود چرا این ایمیل را دریافت کرده، همراه با پیوند به سایت شما. پیشنهاد می‌شود، چون اعتماد را بیشتر و گزارش‌های اسپم را کمتر می‌کند."
+
+msgid "We received a request to reset the password for your account. Use the button below to choose a new password."
+msgstr "درخواستی برای بازنشانی رمز عبور حساب کاربری شما دریافت کردیم. برای انتخاب رمز عبور جدید، از دکمه‌ی زیر استفاده کنید."
+
+msgid "If you did not ask to reset your password, you can ignore this email. Your password will not change."
+msgstr "اگر شما درخواست بازنشانی رمز عبور نداده‌اید، این ایمیل را نادیده بگیرید. رمز عبور شما تغییری نمی‌کند."

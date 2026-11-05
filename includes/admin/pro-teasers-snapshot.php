@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 $hubu_pro_teaser_assets = defined( 'HUBU_URL' ) ? HUBU_URL . 'assets/' : '';
 
 return array(
-	'fingerprint' => 'bcff2a3cbd61b8518859e5bd0b05ec52cb146581',
+	'fingerprint' => '8bb75460b23428cb052512d63f4ff8c87f37ac39',
 	'sections'    => array(
 		'messaging'                              => array(
 			'title'  => esc_html__( 'Messaging', 'hubu-panel' ),
@@ -1698,9 +1698,7 @@ return array(
 					'type'          => 'wp_editor',
 					'title'         => esc_html__( 'Login OTP (email) — Body', 'hubu-panel' ),
 					'desc'          => wp_kses_post( __( '{{otp_code}} — One-time code (required)<br>{{display_name}} — Display name<br>{{site_name}} — Site name', 'hubu-panel' ) ),
-					'preview_value' => 'Hey {{display_name}} 
- You can sign-in your account using the code below.
- There is your confirmation code: {{otp_code}}',
+					'preview_value' => 'Use the code below to sign in to your account on {{site_name}}.',
 				),
 				array(
 					'source'        => 'notification_template_auth_otp_login_sms',
@@ -1721,9 +1719,7 @@ return array(
 					'type'          => 'wp_editor',
 					'title'         => esc_html__( 'Registration OTP (email) — Body', 'hubu-panel' ),
 					'desc'          => wp_kses_post( __( '{{otp_code}} — One-time code (required)<br>{{display_name}} — Display name<br>{{site_name}} — Site name', 'hubu-panel' ) ),
-					'preview_value' => 'Hey 
- You can sign-up your account using the code below.
- There is your confirmation code: {{otp_code}}',
+					'preview_value' => 'Use the code below to finish creating your account on {{site_name}}.',
 				),
 				array(
 					'source'        => 'notification_template_auth_otp_registration_sms',
@@ -1744,9 +1740,7 @@ return array(
 					'type'          => 'wp_editor',
 					'title'         => esc_html__( 'Password reset OTP (email) — Body', 'hubu-panel' ),
 					'desc'          => wp_kses_post( __( '{{otp_code}} — One-time code (required)<br>{{display_name}} — Display name<br>{{site_name}} — Site name', 'hubu-panel' ) ),
-					'preview_value' => 'Hey 
- You can reset your account password using the code below.
- There is your confirmation code: {{otp_code}}',
+					'preview_value' => 'Use the code below to reset the password of your account on {{site_name}}.',
 				),
 				array(
 					'source'        => 'notification_template_auth_otp_reset_sms',
@@ -2766,7 +2760,6 @@ return array(
 									'orders'       => esc_html__( 'Orders', 'hubu-panel' ),
 									'downloads'    => esc_html__( 'Downloads', 'hubu-panel' ),
 									'edit-address' => esc_html__( 'Addresses', 'hubu-panel' ),
-									'edit-account' => esc_html__( 'Account details', 'hubu-panel' ),
 								),
 								'placeholder' => esc_html__( 'Select a panel page', 'hubu-panel' ),
 								'chosen'      => true,

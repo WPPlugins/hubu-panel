@@ -35,6 +35,11 @@ class Endpoint_Overrides {
 	public const OPTION = 'hubu_panel_endpoint_overrides';
 
 	/**
+	 * The retired placeholder icon: a Font Awesome class the panel never loads.
+	 */
+	public const LEGACY_PLACEHOLDER_ICON = 'fas fa-check';
+
+	/**
 	 * Fields a user may customize and that are therefore overlaid onto provider
 	 * defaults. Identity / structural fields (_id, _key, _plugin, slug, ...) are
 	 * intentionally excluded — they always come from the provider.
@@ -133,9 +138,23 @@ class Endpoint_Overrides {
 				foreach ( $overrides[ $key ]['fields'] as $field => $value ) {
 					// Snapshots may predate changes to CUSTOM_FIELDS (e.g. the
 					// retired `user_roles` key); never overlay unknown fields.
-					if ( in_array( $field, self::CUSTOM_FIELDS, true ) ) {
-						$endpoint = $endpoint->with( $field, $value );
+					if ( ! in_array( $field, self::CUSTOM_FIELDS, true ) ) {
+						continue;
 					}
+
+					/*
+					 * `fas fa-check` was the placeholder icon for any endpoint a
+					 * provider had no icon for, and saving the Endpoints screen
+					 * froze it into the snapshot as if somebody had chosen it. The
+					 * panel loads no Font Awesome, so it draws nothing, and the
+					 * frozen value kept hiding the real default a provider later
+					 * supplied. Nobody picks it on purpose: let the default win.
+					 */
+					if ( 'choose_icon' === $field && self::LEGACY_PLACEHOLDER_ICON === $value ) {
+						continue;
+					}
+
+					$endpoint = $endpoint->with( $field, $value );
 				}
 				// Known overrides sort by their saved position.
 				$order = (int) ( $overrides[ $key ]['position'] ?? PHP_INT_MAX );

@@ -18,6 +18,7 @@
 
 namespace Hubu\Panel\Application;
 
+use Hubu\Core\Icon;
 use Hubu\Template_Loader;
 
 defined( 'ABSPATH' ) || exit;
@@ -383,21 +384,15 @@ class User_Menu {
 	/**
 	 * Translate a stored icon into the class the panel stylesheet ships.
 	 *
-	 * The UPF picker stores Tabler icons as `ti ti-name` while the panel's
-	 * theme build names them `ti tabler-name` — the same conversion the sidebar
-	 * does inline (see views/side-menu.php). Any other icon set is left alone.
+	 * Delegates to {@see Icon::tabler()}, the one translation. The panel draws
+	 * Tabler only, so a Font Awesome class is mapped to its Tabler twin.
 	 *
 	 * @param string $icon Stored icon class.
 	 *
 	 * @return string
 	 */
 	public static function normalize_icon( string $icon ): string {
-		$icon = trim( $icon );
-		if ( '' === $icon || 0 !== strpos( $icon, 'ti ti-' ) ) {
-			return $icon;
-		}
-
-		return 'ti tabler-' . substr( $icon, 6 );
+		return Icon::tabler( $icon, '' );
 	}
 
 	/**

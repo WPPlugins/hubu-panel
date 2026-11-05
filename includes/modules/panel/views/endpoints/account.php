@@ -65,7 +65,7 @@ defined( 'ABSPATH' ) || exit;
 						<div class="button-wrapper">
 							<label for="upload" class="btn btn-primary me-2 mb-3" tabindex="0">
 								<span class="d-none d-sm-block"><?php esc_html_e( 'Upload new photo', 'hubu-panel' ); ?></span>
-								<i class="ti ti-upload d-block d-sm-none"></i>
+								<i class="ti tabler-upload d-block d-sm-none"></i>
 								<input
 										type="file"
 										id="upload"
@@ -76,7 +76,7 @@ defined( 'ABSPATH' ) || exit;
 							<button type="button"
 									class="btn btn-label-secondary account-image-reset mb-3"
 									<?php disabled( false, $account->avatar_upload['has_upload'] ); ?>>
-								<i class="ti ti-trash d-block d-sm-none"></i>
+								<i class="ti tabler-trash d-block d-sm-none"></i>
 								<span class="d-none d-sm-block"><?php esc_html_e( 'Remove', 'hubu-panel' ); ?></span>
 							</button>
 

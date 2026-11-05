@@ -1059,22 +1059,45 @@
 
             });
 
-            $modal.on('change keyup', '.upf-icon-search', function() {
+            // The list holds thousands of icons. Index their names once, then
+            // filter with a plain substring match and direct style writes:
+            // jQuery's show()/hide() read computed styles on every element,
+            // which forced a layout per icon per keystroke and froze the tab.
+            var icon_index = $load.find('i').map( function() {
+              return { el: this, name: ( this.getAttribute('title') || '' ).toLowerCase() };
+            }).get();
 
-              var value  = $(this).val(),
-                  $icons = $load.find('i');
+            var search_timer = null,
+                last_search  = '';
 
-              $icons.each( function() {
+            var filter_icons = function( value ) {
 
-                var $elem = $(this);
+              value = $.trim( value ).toLowerCase();
 
-                if ( $elem.attr('title').search( new RegExp( value, 'i' ) ) < 0 ) {
-                  $elem.hide();
-                } else {
-                  $elem.show();
+              if ( value === last_search ) {
+                return;
+              }
+
+              last_search = value;
+
+              for ( var i = 0; i < icon_index.length; i++ ) {
+                var display = ( !value || icon_index[i].name.indexOf( value ) !== -1 ) ? '' : 'none';
+                if ( icon_index[i].el.style.display !== display ) {
+                  icon_index[i].el.style.display = display;
                 }
+              }
 
-              });
+            };
+
+            $modal.on('input change', '.upf-icon-search', function() {
+
+              var value = this.value;
+
+              clearTimeout( search_timer );
+
+              search_timer = setTimeout( function() {
+                filter_icons( value );
+              }, 120 );
 
             });
 

@@ -362,7 +362,7 @@ class Manager {
 								<span class="dashicons dashicons-star-filled"></span>
 							</span>
 							<div class="hubu-module-card__heading">
-								<h3 class="hubu-module-card__title"><?php esc_html_e( 'Take Panel to the Next Level!', 'hubu-panel' ); ?></h3>
+								<h3 class="hubu-module-card__title"><?php esc_html_e( 'Your panel, fully loaded', 'hubu-panel' ); ?></h3>
 								<span class="hubu-pro-badge is-locked">
 									<span class="dashicons dashicons-lock" aria-hidden="true"></span>
 									<?php esc_html_e( 'PRO', 'hubu-panel' ); ?>
@@ -371,14 +371,14 @@ class Manager {
 						</div>
 					</header>
 					<ul class="hubu-module-card__features">
-						<li><?php esc_html_e( 'Unlimited personal websites', 'hubu-panel' ); ?></li>
-						<li><?php esc_html_e( 'Add custom endpoints', 'hubu-panel' ); ?></li>
-						<li><?php esc_html_e( 'Powerful graphic customizer', 'hubu-panel' ); ?></li>
-						<li><?php esc_html_e( '24/7 Support', 'hubu-panel' ); ?></li>
+						<li><?php esc_html_e( 'A built-in support desk with tickets', 'hubu-panel' ); ?></li>
+						<li><?php esc_html_e( 'Instant sign-in by SMS or email code', 'hubu-panel' ); ?></li>
+						<li><?php esc_html_e( 'Announcements and private messages', 'hubu-panel' ); ?></li>
+						<li><?php esc_html_e( 'Your brand: colours, fonts, dark mode', 'hubu-panel' ); ?></li>
 					</ul>
 				</div>
 				<div class="status hubu-module-card__footer wp-clearfix">
-					<span class="button button-secondary"><?php esc_html_e( 'Buy', 'hubu-panel' ); ?></span>
+					<span class="button button-secondary"><?php esc_html_e( 'Upgrade to Pro', 'hubu-panel' ); ?></span>
 				</div>
 			</a>
 		</div>

@@ -27,6 +27,7 @@ use Hubu\Admin\Admin_Settings;
 use Hubu\Admin\Section_Map;
 use Hubu\Notification\Domain\Template_Registry_Interface;
 use Hubu\Notification\Domain\Value_Objects\Template_Definition;
+use Hubu\Notification\Infrastructure\Email_Channel;
 use Hubu\Traits\Hooker;
 use Throwable;
 
@@ -185,17 +186,88 @@ final class Admin {
 						'default' => 'simple',
 					),
 					array(
+						'type'       => 'content',
+						'content'    => esc_html__( 'Buttons, links, the code box and the accent bar use the plugin\'s primary color, so emails always match your panel and login pages. Every color is contrast-checked automatically for light and dark mail apps.', 'hubu-panel' ),
+						'dependency' => array( 'notification_email_template', '==', 'simple' ),
+					),
+
+					// Brand.
+					array(
+						'type'       => 'subheading',
+						'content'    => esc_html__( 'Brand', 'hubu-panel' ),
+						'dependency' => array( 'notification_email_template', '==', 'simple' ),
+					),
+					array(
+						'id'          => 'notification_email_brand_name',
+						'type'        => 'text',
+						'title'       => esc_html__( 'Brand name', 'hubu-panel' ),
+						'desc'        => esc_html__( 'Shown in the header (when no logo is set), the copyright line and the default signature. Leave empty to use the site title.', 'hubu-panel' ),
+						'placeholder' => $this->site_name(),
+						'dependency'  => array( 'notification_email_template', '==', 'simple' ),
+					),
+					array(
 						'id'         => 'notification_email_logo',
 						'type'       => 'media',
 						'title'      => esc_html__( 'Logo', 'hubu-panel' ),
+						'desc'       => esc_html__( 'PNG or JPG, at least twice the display width for sharp screens. Many mail apps block images until the reader allows them, so the brand name is used as the alt text. Avoid SVG: most mail apps do not display it.', 'hubu-panel' ),
 						'library'    => 'image',
+						'dependency' => array( 'notification_email_template', '==', 'simple' ),
+					),
+					array(
+						'id'         => 'notification_email_logo_width_px',
+						'type'       => 'number',
+						'title'      => esc_html__( 'Logo width', 'hubu-panel' ),
+						'unit'       => 'px',
+						'min'        => Email_Channel::LOGO_WIDTH_MIN,
+						'max'        => Email_Channel::LOGO_WIDTH_MAX,
+						'step'       => 1,
+						'default'    => Email_Channel::LOGO_WIDTH_DEFAULT,
+						'dependency' => array( 'notification_email_template', '==', 'simple' ),
+					),
+
+					// Layout.
+					array(
+						'type'       => 'subheading',
+						'content'    => esc_html__( 'Layout', 'hubu-panel' ),
+						'dependency' => array( 'notification_email_template', '==', 'simple' ),
+					),
+					array(
+						'id'         => 'notification_email_heading_enabled',
+						'type'       => 'switcher',
+						'title'      => esc_html__( 'Heading', 'hubu-panel' ),
+						'desc'       => esc_html__( 'Repeat the email subject as a heading at the top of the message.', 'hubu-panel' ),
+						'default'    => true,
+						'dependency' => array( 'notification_email_template', '==', 'simple' ),
+					),
+					array(
+						'id'         => 'notification_email_greeting_enabled',
+						'type'       => 'switcher',
+						'title'      => esc_html__( 'Greeting', 'hubu-panel' ),
+						'desc'       => esc_html__( 'Greet the recipient by name when the email is about a known user.', 'hubu-panel' ),
+						'default'    => true,
+						'dependency' => array( 'notification_email_template', '==', 'simple' ),
+					),
+					array(
+						'id'         => 'notification_email_dark_mode_enabled',
+						'type'       => 'switcher',
+						'title'      => esc_html__( 'Dark mode', 'hubu-panel' ),
+						'desc'       => esc_html__( 'Use a dark version of the design in mail apps that are set to dark mode. When off, the email asks to stay light.', 'hubu-panel' ),
+						'default'    => true,
+						'dependency' => array( 'notification_email_template', '==', 'simple' ),
+					),
+
+					// Signature & footer.
+					array(
+						'type'       => 'subheading',
+						'content'    => esc_html__( 'Signature & footer', 'hubu-panel' ),
 						'dependency' => array( 'notification_email_template', '==', 'simple' ),
 					),
 					array(
 						'id'         => 'notification_email_signature',
 						'type'       => 'wp_editor',
 						'title'      => esc_html__( 'Signature', 'hubu-panel' ),
-						'default'    => esc_html__( 'Thanks, The Hubu plugin Team', 'hubu-panel' ),
+						'desc'       => esc_html__( 'Leave empty to sign with your brand name.', 'hubu-panel' ),
+						'default'    => '',
 						'height'     => '100px',
 						'dependency' => array( 'notification_email_template', '==', 'simple' ),
 					),
@@ -203,12 +275,30 @@ final class Admin {
 						'id'         => 'notification_email_footer',
 						'type'       => 'wp_editor',
 						'title'      => esc_html__( 'Footer text', 'hubu-panel' ),
+						'desc'       => esc_html__( 'Optional. A good place for your business address or support contact; a real address helps mail providers trust your messages.', 'hubu-panel' ),
 						'height'     => '100px',
+						'dependency' => array( 'notification_email_template', '==', 'simple' ),
+					),
+					array(
+						'id'         => 'notification_email_notice_enabled',
+						'type'       => 'switcher',
+						'title'      => esc_html__( 'Reason line', 'hubu-panel' ),
+						'desc'       => esc_html__( 'Tell the recipient why they received the email, with a link to your site. Recommended: it builds trust and lowers spam complaints.', 'hubu-panel' ),
+						'default'    => true,
 						'dependency' => array( 'notification_email_template', '==', 'simple' ),
 					),
 				),
 			)
 		);
+	}
+
+	/**
+	 * The site title, entity-decoded, for field placeholders.
+	 *
+	 * @return string
+	 */
+	private function site_name(): string {
+		return html_entity_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 	}
 
 	/**

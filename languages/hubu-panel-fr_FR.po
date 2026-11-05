@@ -3460,29 +3460,29 @@ msgstr "NOUVEAU !"
 msgid "Toggle %s module"
 msgstr "Activer ou désactiver le module %s"
 
-#: includes/module/class-manager.php:365
-msgid "Take Panel to the Next Level!"
-msgstr "Passez votre espace utilisateur au niveau supérieur !"
+#: includes/module/class-manager.php
+msgid "Your panel, fully loaded"
+msgstr "Votre panel, au maximum"
 
-#: includes/module/class-manager.php:374
-msgid "Unlimited personal websites"
-msgstr "Sites personnels illimités"
+#: includes/module/class-manager.php
+msgid "A built-in support desk with tickets"
+msgstr "Un centre d’assistance intégré avec tickets"
 
-#: includes/module/class-manager.php:375
-msgid "Add custom endpoints"
-msgstr "Ajouter des points de terminaison personnalisés"
+#: includes/module/class-manager.php
+msgid "Instant sign-in by SMS or email code"
+msgstr "Connexion instantanée par code SMS ou e-mail"
 
-#: includes/module/class-manager.php:376
-msgid "Powerful graphic customizer"
-msgstr "Puissant personnalisateur graphique"
+#: includes/module/class-manager.php
+msgid "Announcements and private messages"
+msgstr "Annonces et messages privés"
 
-#: includes/module/class-manager.php:377
-msgid "24/7 Support"
-msgstr "Assistance 24h/24 et 7j/7"
+#: includes/module/class-manager.php
+msgid "Your brand: colours, fonts, dark mode"
+msgstr "Votre marque : couleurs, polices, mode sombre"
 
-#: includes/module/class-manager.php:381
-msgid "Buy"
-msgstr "Acheter"
+#: includes/module/class-manager.php
+msgid "Upgrade to Pro"
+msgstr "Passer à Pro"
 
 #: includes/module/class-module.php:121, includes/module/class-module.php:125
 msgid "Open module settings"

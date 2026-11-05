@@ -29,7 +29,7 @@ defined( 'ABSPATH' ) || exit;
 	<a class="menu-link" href="<?php echo esc_url( PanelHelper::get_endpoint_url( $endpoint->slug ) ); ?>">
 		<?php if ( $endpoint->icon !== 'none' ) : ?>
 			<?php if ( $endpoint->icon === 'default' ) : ?>
-				<i class="menu-icon <?php echo esc_attr( $endpoint->choose_icon ); ?>"></i>
+				<i class="menu-icon <?php echo esc_attr( \Hubu\Core\Icon::tabler( (string) $endpoint->choose_icon ) ); ?>"></i>
 			<?php endif; ?>
 			<?php if ( $endpoint->icon === 'upload' ) : ?>
 				<i class="<?php echo esc_attr( $endpoint->upload_icon ); ?>"></i>

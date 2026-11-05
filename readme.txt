@@ -4,7 +4,7 @@ Tags: user dashboard, login, registration, user profile, woocommerce my account
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -123,9 +123,16 @@ Phone fields preselect the visitor's country. By default the country is detected
 
 == Changelog ==
 
+= 1.0.4 =
+* Fix: icons in the panel's side menu now always appear, including Payment methods and Licences.
+* Improved: searching for an icon is much faster and no longer slows down or freezes the page.
+* Improved: every icon in the panel now comes from one consistent set, so icons look uniform across menus, buttons and the mobile navigation.
+* Improved: the default email has a fresh, polished design. It follows your brand colour, adapts to dark mode and right-to-left languages, and includes a plain-text version.
+* Improved: the Modules screen gives a clearer overview of what Hubu Pro adds.
+
 = 1.0.3 =
-* Improved: the connection between Hubu and Hubu Pro, including the API calls that carry it.
-* Improved: a smaller plugin source, with unused code and legacy screens removed.
+* Improved: Hubu now connects to Hubu Pro more reliably.
+* Improved: a lighter plugin download.
 
 = 1.0.2 =
 * Fix: on a first activation with WooCommerce or other modules active, the Dashboard and Account settings endpoints were missing from the user panel menu and the Endpoints screen. They are now always registered, shown first, cannot be deleted and can still be switched off. Sites that already lost them get them back on update.
@@ -147,8 +154,11 @@ Phone fields preselect the visitor's country. By default the country is detected
 
 == Upgrade Notice ==
 
+= 1.0.4 =
+Fixes missing side-menu icons, speeds up icon search and gives the default email a new look.
+
 = 1.0.3 =
-Improves the connection to Hubu Pro and reduces the plugin's source size.
+Makes the connection to Hubu Pro more reliable and the download lighter.
 
 = 1.0.2 =
 Restores the Dashboard and Account endpoints missing after a first activation, and returns visitors to the page they asked for after signing in.

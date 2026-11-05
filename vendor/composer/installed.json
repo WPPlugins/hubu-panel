@@ -139,20 +139,20 @@
         },
         {
             "name": "hubu/upf-framework",
-            "version": "1.2.9",
-            "version_normalized": "1.2.9.0",
+            "version": "1.2.10",
+            "version_normalized": "1.2.10.0",
             "source": {
                 "type": "git",
                 "url": "git@github.com:wp-hubu/framework.git",
-                "reference": "17a96f7728a99889e1f6aca8f0206f7f8e6babb8"
+                "reference": "43c80798c00a4976ea07ef7f2851991708ce450b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wp-hubu/framework/zipball/17a96f7728a99889e1f6aca8f0206f7f8e6babb8",
-                "reference": "17a96f7728a99889e1f6aca8f0206f7f8e6babb8",
+                "url": "https://api.github.com/repos/wp-hubu/framework/zipball/43c80798c00a4976ea07ef7f2851991708ce450b",
+                "reference": "43c80798c00a4976ea07ef7f2851991708ce450b",
                 "shasum": ""
             },
-            "time": "2026-10-12T09:50:01+00:00",
+            "time": "2026-11-05T19:55:46+00:00",
             "type": "library",
             "installation-source": "source",
             "autoload": {
