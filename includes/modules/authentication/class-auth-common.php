@@ -86,6 +86,27 @@ class Auth_Common {
 		return (array) apply_filters( 'hubu/auth/field_view', $field );
 	}
 
+	/**
+	 * Inline style that sizes the auth-page logo.
+	 *
+	 * The logo used to take its `width`/`height` from the media library. An SVG
+	 * declares its own intrinsic size (often thousands of pixels), so the image
+	 * rendered at that size and burst out of the card. The height now comes from
+	 * the "Logo height" setting, clamped to a sane range; the width follows the
+	 * aspect ratio and can never exceed the container.
+	 *
+	 * @param mixed $logo The `general.auth_basic_logo` setting.
+	 * @return string A value for the `style` attribute.
+	 */
+	public static function logo_style( $logo ): string {
+		$height = is_array( $logo ) && isset( $logo['height'] ) ? (int) $logo['height'] : 0;
+		if ( $height < 16 || $height > 80 ) {
+			$height = $height > 80 ? 80 : 32;
+		}
+
+		return sprintf( 'height:%dpx;width:auto;max-width:100%%;', $height );
+	}
+
 	public static function is_auth_page(): bool {
 		$page_id = get_option( 'hubu_auth_page_id' );
 		return ( $page_id && is_page( $page_id ) ) || apply_filters( 'hubu_is_auth_page', false );

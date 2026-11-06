@@ -332,6 +332,11 @@ final class Notification {
 		// does not prefix.
 		$this->filter( 'wpmu_drop_tables', 'on_drop_tables' );
 
+		// Real WP tag. Template defaults are gettext strings evaluated once per
+		// collection, so a send wrapped in switch_to_locale() would otherwise
+		// keep the first locale's subjects and bodies.
+		$this->action( 'change_locale', 'refresh_templates' );
+
 		$this->register_queue_handlers();
 
 		if ( is_admin() ) {
@@ -420,6 +425,31 @@ final class Notification {
 
 		$channels->register( $this->container->get( Email_Channel::class ) );
 		$channels->discover();
+	}
+
+	/**
+	 * Drop the collected template definitions when the locale changes.
+	 *
+	 * Modules declare their templates with translated default subjects and
+	 * bodies, and the registry latches that set once `init` has fired. A
+	 * delivery rendered inside `switch_to_locale()` /
+	 * `switch_to_user_locale()` (the recipient's language) would otherwise read
+	 * the defaults in whichever locale first collected them. Refreshing makes
+	 * the next read re-collect under the new locale; restoring the locale
+	 * fires `change_locale` again, so the request's own locale comes back too.
+	 *
+	 * Only a registry that offers `refresh()` is reset: the interface does not
+	 * declare it, and a replacement registry keeps its own behaviour. Resolving
+	 * the built-in registry is cheap: it collects nothing until first read.
+	 *
+	 * @return void
+	 */
+	public function refresh_templates(): void {
+		$registry = $this->container->get( Template_Registry_Interface::class );
+
+		if ( method_exists( $registry, 'refresh' ) ) {
+			$registry->refresh();
+		}
 	}
 
 	/**

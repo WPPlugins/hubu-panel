@@ -43,8 +43,7 @@ defined( 'ABSPATH' ) || exit;
 			<span class="app-brand-logo demo">
 				<img src="<?php echo esc_url( $logo['logo']['url'] ); ?>"
 					alt="<?php echo esc_attr( $logo['logo']['alt'] ); ?>"
-					width="<?php echo esc_attr( $logo['logo']['width'] ); ?>"
-					height="<?php echo esc_attr( $logo['logo']['height'] ); ?>">
+					style="<?php echo esc_attr( \Hubu\Authentication\Auth_Common::logo_style( $logo ) ); ?>">
 			</span>
 			<span class="app-brand-text demo text-heading fw-bold"><?php echo esc_html( $logo['text'] ); ?></span>
 		</a>

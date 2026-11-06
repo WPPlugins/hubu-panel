@@ -4,7 +4,7 @@ Tags: user dashboard, login, registration, user profile, woocommerce my account
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -123,6 +123,11 @@ Phone fields preselect the visitor's country. By default the country is detected
 
 == Changelog ==
 
+= 1.0.6 =
+* Fix: a large SVG logo no longer overflows the sign-in and registration screens.
+* Fix: emails rendered in the recipient's language now use that language's default text.
+* New: a "Logo height" setting for the sign-in screens (16 to 80 px).
+
 = 1.0.5 =
 * Fix: an endpoint you switch off in the Endpoints settings can no longer be opened by typing its address. It now shows a "page not found" screen, just like the menu no longer lists it.
 * Fix: endpoints limited to specific user roles are now also closed to everyone else, not only hidden from the menu.
@@ -158,6 +163,9 @@ Phone fields preselect the visitor's country. By default the country is detected
 * Translations: German, French, Spanish, Arabic, Turkish and Persian. A regional locale such as es_MX, de_AT or fr_CA reads the translation of its language.
 
 == Upgrade Notice ==
+
+= 1.0.6 =
+Large logos stay inside the sign-in card, and emails use the recipient's language.
 
 = 1.0.5 =
 Security-minded fix: switched-off and role-restricted panel pages can no longer be opened by their direct address.

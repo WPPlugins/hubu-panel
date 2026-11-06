@@ -266,8 +266,21 @@ Admin_Settings::add_section(
 						'id'      => 'logo',
 						'type'    => 'media',
 						'title'   => esc_html__( 'Logo', 'hubu-panel' ),
-						'desc'    => esc_html__( 'It is suggested to use the image up to 30px height', 'hubu-panel' ),
+						'desc'    => esc_html__( 'SVG, PNG or JPG. The size is set by the height below, so the original dimensions of the file do not matter.', 'hubu-panel' ),
 						'library' => 'image',
+					],
+					[
+						'id'         => 'height',
+						'type'       => 'number',
+						'title'      => esc_html__( 'Logo height', 'hubu-panel' ),
+						'desc'       => esc_html__( 'The width follows the logo proportions and never exceeds the form. Between 16 and 80.', 'hubu-panel' ),
+						'unit'       => esc_html__( 'px', 'hubu-panel' ),
+						'attributes' => [
+							'min'  => 16,
+							'max'  => 80,
+							'step' => 1,
+						],
+						'default'    => 32,
 					],
 					[
 						'id'    => 'link',
