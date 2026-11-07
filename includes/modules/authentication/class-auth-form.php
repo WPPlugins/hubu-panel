@@ -26,8 +26,6 @@ class Auth_Form {
 
 	private string $prefix;
 
-	private array $options;
-
 
 	public function __construct() {
 		$this->initialize();
@@ -39,9 +37,47 @@ class Auth_Form {
 
 	private function initialize() {
 		$this->prefix = 'hubu_auth_form';
-		if ( ! empty( get_option( $this->prefix ) ) ) {
-			$this->options = get_option( $this->prefix )['auth_form'];
+	}
+
+	/**
+	 * The registration form's rows, read when they are needed.
+	 *
+	 * Read at call time, not at construction: the multilingual layer adapts
+	 * the rows to the request's language (`hubu/auth/form_rows`), and a REST
+	 * registration only switches to the page's language just before its
+	 * handler runs — after this object was built. Reading late keeps the form
+	 * that is validated the same as the one that was shown.
+	 *
+	 * @return array<int, array<string, mixed>>
+	 */
+	private function rows(): array {
+		/**
+		 * The option the registration form is read from.
+		 *
+		 * @since 1.1.0
+		 *
+		 * @param string $option Option name; `hubu_auth_form` by default.
+		 */
+		$option = (string) apply_filters( 'hubu/auth/form_option', $this->prefix );
+		$stored = get_option( '' !== $option ? $option : $this->prefix );
+
+		if ( ! is_array( $stored ) || ! isset( $stored['auth_form'] ) || ! is_array( $stored['auth_form'] ) ) {
+			return array();
 		}
+
+		/**
+		 * The registration form's stored rows, before rendering and
+		 * validation read them: both read this one list, so a row hidden in
+		 * a language is neither shown nor required there. The multilingual
+		 * layer translates labels and drops hidden rows here.
+		 *
+		 * @since 1.1.0
+		 *
+		 * @param array<int, array<string, mixed>> $rows Rows as stored.
+		 */
+		$rows = $this->do_filter( 'auth/form_rows', $stored['auth_form'] );
+
+		return is_array( $rows ) ? array_values( $rows ) : array();
 	}
 
 	public function register_admin_page() {
@@ -73,7 +109,7 @@ class Auth_Form {
 	}
 
 	public function get_register_form(): array {
-		$fields     = $this->options;
+		$fields     = $this->rows();
 		$default    = $this->default_elements_structure();
 		$normalized = [];
 		foreach ( $fields as $filed ) {
@@ -141,7 +177,7 @@ class Auth_Form {
 	 * @return array The register form fields data.
 	 */
 	public function get_register_form_fields_data(): array {
-		$fields           = $this->options;
+		$fields           = $this->rows();
 		$default_elements = $this->default_elements_structure();
 		$data             = [];
 		foreach ( $fields as $field ) {
@@ -184,7 +220,7 @@ class Auth_Form {
 					[
 						'value' => 'privacy-policy',
 						/* translators: %s: link to the privacy policy page. */
-						'text'  => sprintf( __( 'I agree to %s', 'hubu-panel' ), '<a href="' . esc_url( get_permalink( $privacy_page ) ) . '" target="_blank">' . __( 'privacy policy & terms', 'hubu-panel' ) . '</a>' ),
+						'text'  => sprintf( __( 'I agree to %s', 'hubu-panel' ), '<a href="' . esc_url( \Hubu\Core\I18n\Pages::url( (int) $privacy_page ) ) . '" target="_blank">' . __( 'privacy policy & terms', 'hubu-panel' ) . '</a>' ),
 					],
 				],
 			];

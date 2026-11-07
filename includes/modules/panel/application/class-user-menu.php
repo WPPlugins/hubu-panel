@@ -247,7 +247,7 @@ class User_Menu {
 
 			case 'page':
 				$page_id = (int) ( $row['page'] ?? 0 );
-				$link    = $page_id ? get_permalink( $page_id ) : '';
+				$link    = \Hubu\Core\I18n\Pages::url( $page_id );
 				if ( ! $link ) {
 					return null;
 				}

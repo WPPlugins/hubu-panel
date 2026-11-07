@@ -33,8 +33,8 @@ $html_attributes = apply_filters(
 		'data-bs-theme'      => 'light',
 		'data-assets-path'   => hubu()->plugin_url() . 'assets/',
 		'data-template'      => 'vertical-menu-template-starter',
-		'data-textdirection' => is_rtl() ? 'rtl' : 'ltr',
-		'dir'                => is_rtl() ? 'rtl' : 'ltr',
+		// `dir` and `lang` come from language_attributes() above.
+		'data-textdirection' => \Hubu\Core\I18n\Language_Switch::is_rtl() ? 'rtl' : 'ltr',
 	]
 ); ?>
 <!DOCTYPE html>

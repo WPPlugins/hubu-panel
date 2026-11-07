@@ -82,7 +82,19 @@ class Account_Form_Service {
 			return [];
 		}
 
-		return $option['account'];
+		/**
+		 * The account form's stored rows, before rendering and validation
+		 * read them: both read this one list, so they always agree. The
+		 * multilingual layer translates labels and drops rows hidden in the
+		 * request's language here.
+		 *
+		 * @since 1.1.0
+		 *
+		 * @param array<int, array<string, mixed>> $rows Rows as stored.
+		 */
+		$rows = $this->do_filter( 'panel/account_form_rows', $option['account'] );
+
+		return is_array( $rows ) ? array_values( $rows ) : [];
 	}
 
 	/**

@@ -429,8 +429,11 @@ class Phone_Config {
 		$settings = self::defaults();
 
 		if ( isset( self::STORES[ $context ] ) ) {
-			$store  = self::STORES[ $context ];
-			$option = get_option( $store['option'] );
+			$store = self::STORES[ $context ];
+			// A language may have its own copy of the registration form
+			// (multilingual layer); its phone field then configures this.
+			$name   = self::CONTEXT_AUTH === $context ? (string) apply_filters( 'hubu/auth/form_option', $store['option'] ) : $store['option'];
+			$option = get_option( '' !== $name ? $name : $store['option'] );
 			$form   = ( is_array( $option ) && ! empty( $option[ $store['key'] ] ) ) ? $option[ $store['key'] ] : [];
 
 			if ( is_array( $form ) ) {

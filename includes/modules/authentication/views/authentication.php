@@ -7,8 +7,7 @@ defined( 'ABSPATH' ) || exit; ?>
 <html
 	class="layout-wide customizer-hide"
 	<?php language_attributes(); ?>
-	data-textdirection="<?php echo is_rtl() ? 'rtl' : 'ltr'; ?>"
-	dir="<?php echo is_rtl() ? 'rtl' : 'ltr'; ?>"
+	data-textdirection="<?php echo \Hubu\Core\I18n\Language_Switch::is_rtl() ? 'rtl' : 'ltr'; ?>"
 	data-skin="default"
 	data-bs-theme="light"
 	data-theme="theme-default"

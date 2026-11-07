@@ -57,9 +57,11 @@ class Panel_Helper {
 	 * @return bool
 	 */
 	public static function is_panel_page(): bool {
-		$page_id = get_option( 'hubu_panel_page_id' );
+		$page_id = (int) get_option( 'hubu_panel_page_id' );
 
-		return ( $page_id && is_page( $page_id ) ) || apply_filters( 'hubu_is_panel_page', false );
+		// The page or any translation of it (W-01): on a WPML/Polylang site
+		// `/en/panel/` is a different post ID from the stored one.
+		return ( $page_id && \Hubu\Core\I18n\Pages::is_current( $page_id ) ) || apply_filters( 'hubu_is_panel_page', false );
 	}
 
 	/**
@@ -79,9 +81,11 @@ class Panel_Helper {
 		$page_id = (int) get_option( 'hubu_panel_page_id' );
 		$url     = '';
 
-		// 1) Primary: stored panel page ID.
+		// 1) Primary: stored panel page ID. Every lookup is in the visitor's
+		// language (W-02): the stored ID names the default-language page, and
+		// its permalink sent `/en/` visitors back to the default language.
 		if ( $page_id ) {
-			$permalink = get_permalink( $page_id );
+			$permalink = \Hubu\Core\I18n\Pages::hubu_url( $page_id );
 			if ( $permalink ) {
 				$url = $permalink;
 			}
@@ -91,7 +95,7 @@ class Panel_Helper {
 		if ( ! $url ) {
 			$legacy_id = (int) Settings_Helper::get_settings( 'general.panel_page' );
 			if ( $legacy_id ) {
-				$permalink = get_permalink( $legacy_id );
+				$permalink = \Hubu\Core\I18n\Pages::hubu_url( $legacy_id );
 				if ( $permalink ) {
 					$url     = $permalink;
 					$page_id = $legacy_id;
@@ -103,7 +107,7 @@ class Panel_Helper {
 		if ( ! $url ) {
 			$wc_id = (int) get_option( 'woocommerce_myaccount_page_id' );
 			if ( $wc_id ) {
-				$permalink = get_permalink( $wc_id );
+				$permalink = \Hubu\Core\I18n\Pages::hubu_url( $wc_id );
 				if ( $permalink ) {
 					$url     = $permalink;
 					$page_id = $wc_id;

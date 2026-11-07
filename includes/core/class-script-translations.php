@@ -58,11 +58,17 @@ final class Script_Translations {
 
 		$translations = get_translations_for_domain( $manifest['domain'] );
 
+		// The same locale PHP loaded its strings in (spec §5.2); exactly
+		// determine_locale() when no multilingual plugin is active.
+		$locale = function_exists( 'hubu' ) && isset( hubu()->i18n )
+			? hubu()->i18n->textdomain_locale( determine_locale() )
+			: determine_locale();
+
 		$data = self::locale_data(
 			$manifest,
 			self::entries_of( $translations ),
 			self::headers_of( $translations ),
-			determine_locale()
+			$locale
 		);
 
 		if ( null === $data ) {

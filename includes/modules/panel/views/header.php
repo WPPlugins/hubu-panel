@@ -74,7 +74,7 @@ $user_menu = [
 					href="javascript:void(0);"
 					data-bs-toggle="dropdown">
 					<i class="icon-base ti tabler-sun icon-22px theme-icon-active text-heading"></i>
-					<span class="d-none ms-2" id="nav-theme-text">Toggle theme</span>
+					<span class="d-none ms-2" id="nav-theme-text"><?php esc_html_e( 'Toggle theme', 'hubu-panel' ); ?></span>
 				</a>
 				<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-theme-text">
 					<li>
@@ -83,7 +83,7 @@ $user_menu = [
 							class="dropdown-item align-items-center active"
 							data-bs-theme-value="light"
 							aria-pressed="false">
-							<span><i class="icon-base ti tabler-sun icon-22px me-3" data-icon="sun"></i>Light</span>
+							<span><i class="icon-base ti tabler-sun icon-22px me-3" data-icon="sun"></i><?php echo esc_html_x( 'Light', 'theme mode', 'hubu-panel' ); ?></span>
 						</button>
 					</li>
 					<li>
@@ -92,7 +92,7 @@ $user_menu = [
 							class="dropdown-item align-items-center"
 							data-bs-theme-value="dark"
 							aria-pressed="true">
-							<span><i class="icon-base ti tabler-moon-stars icon-22px me-3" data-icon="moon-stars"></i>Dark</span>
+							<span><i class="icon-base ti tabler-moon-stars icon-22px me-3" data-icon="moon-stars"></i><?php echo esc_html_x( 'Dark', 'theme mode', 'hubu-panel' ); ?></span>
 						</button>
 					</li>
 					<li>
@@ -103,7 +103,7 @@ $user_menu = [
 							aria-pressed="false">
 							<span><i
 									class="icon-base ti tabler-device-desktop-analytics icon-22px me-3"
-									data-icon="device-desktop-analytics"></i>System</span>
+									data-icon="device-desktop-analytics"></i><?php echo esc_html_x( 'System', 'theme mode', 'hubu-panel' ); ?></span>
 						</button>
 					</li>
 				</ul>

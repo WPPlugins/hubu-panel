@@ -1,0 +1,609 @@
+/**
+ * Hubu — editing-language switcher, manage dialog and field states
+ * (unified plan 2026-11-07). Hubu UI tokens; logical properties for RTL.
+ */
+
+.hubu-lang,
+.hubu-lang-dialog,
+.hubu-lang-banner,
+.hubu-lang-field,
+.hubu-lang-meta,
+.hubu-lang-toast {
+	--hl-primary: #7367f0;
+	--hl-primary-rgb: 115, 103, 240;
+	--hl-secondary: #808390;
+	--hl-success: #28c76f;
+	--hl-warning: #ff9f43;
+	--hl-danger: #ea5455;
+	--hl-info: #00cfe8;
+	--hl-body: #4b4b4b;
+	--hl-heading: #3a3a3a;
+	--hl-muted: #8a8d93;
+	--hl-border: #d9dee3;
+	--hl-track: #efefef;
+	--hl-surface: #fff;
+	--hl-shadow-lg: 0 0.25rem 1.125rem 0 rgba(47, 43, 61, 0.16);
+	--hl-radius: 0.375rem;
+	--hl-radius-lg: 0.5rem;
+}
+
+/* ---------------------------------------------------------------- */
+/* Switcher                                                          */
+/* ---------------------------------------------------------------- */
+
+.hubu-lang {
+	position: relative;
+	display: inline-flex;
+	margin-inline-end: 0.5rem;
+}
+
+.hubu-lang__button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	min-height: 2.25rem;
+	padding: 0.3rem 0.75rem;
+	border: 1px solid var(--hl-border);
+	border-radius: var(--hl-radius);
+	background: var(--hl-surface);
+	color: var(--hl-heading);
+	font: inherit;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.hubu-lang__button::after {
+	content: "";
+	width: 0.4rem;
+	height: 0.4rem;
+	border-inline-end: 1.5px solid currentcolor;
+	border-block-end: 1.5px solid currentcolor;
+	transform: translateY(-2px) rotate(45deg);
+	margin-inline-start: 0.25rem;
+}
+
+.hubu-lang__button:hover {
+	border-color: var(--hl-primary);
+}
+
+.hubu-lang__button:focus-visible {
+	outline: 0;
+	box-shadow: 0 0 0 0.15rem rgba(var(--hl-primary-rgb), 0.4);
+}
+
+.hubu-lang.is-translating .hubu-lang__button {
+	border-color: var(--hl-primary);
+	background: rgba(var(--hl-primary-rgb), 0.08);
+	color: var(--hl-primary);
+}
+
+.hubu-lang__caption {
+	color: var(--hl-muted);
+	font-weight: 400;
+}
+
+.hubu-lang__menu {
+	position: absolute;
+	inset-block-start: calc(100% + 6px);
+	inset-inline-end: 0;
+	z-index: 100050;
+	width: 18rem;
+	padding: 0.5rem;
+	border-radius: var(--hl-radius-lg);
+	background: var(--hl-surface);
+	box-shadow: var(--hl-shadow-lg);
+}
+
+.hubu-lang__item {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	width: 100%;
+	padding: 0.5rem 0.625rem;
+	border: 0;
+	border-radius: var(--hl-radius);
+	background: none;
+	color: var(--hl-body);
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.hubu-lang__item:hover,
+.hubu-lang__item:focus-visible {
+	outline: 0;
+	background: rgba(var(--hl-primary-rgb), 0.08);
+}
+
+.hubu-lang__item[aria-checked="true"] {
+	background: rgba(var(--hl-primary-rgb), 0.16);
+	color: var(--hl-primary);
+}
+
+.hubu-lang__item.is-manage {
+	color: var(--hl-primary);
+	font-weight: 500;
+}
+
+.hubu-lang__name {
+	flex: 1;
+}
+
+.hubu-lang__pct {
+	color: var(--hl-muted);
+	font-size: 0.8125rem;
+}
+
+.hubu-lang__bar {
+	overflow: hidden;
+	width: 3.5rem;
+	height: 4px;
+	border-radius: 4px;
+	background: var(--hl-track);
+}
+
+.hubu-lang__bar > span {
+	display: block;
+	height: 100%;
+	background: var(--hl-primary);
+}
+
+.hubu-lang__sep {
+	margin: 0.375rem 0;
+	border: 0;
+	border-block-start: 1px solid var(--hl-border);
+}
+
+/* Chips (label style: 16% tint, full-strength text). */
+.hubu-lang__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 0.05rem 0.5rem;
+	border-radius: 0.25rem;
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1.6;
+	white-space: nowrap;
+}
+
+.hubu-lang__chip.is-primary {
+	background: rgba(var(--hl-primary-rgb), 0.16);
+	color: var(--hl-primary);
+}
+
+.hubu-lang__chip.is-success {
+	background: rgba(40, 199, 111, 0.16);
+	color: #1f9d57;
+}
+
+.hubu-lang__chip.is-warning {
+	background: rgba(255, 159, 67, 0.16);
+	color: #c76a12;
+}
+
+.hubu-lang__chip.is-muted {
+	background: rgba(128, 131, 144, 0.16);
+	color: #5d606b;
+}
+
+.hubu-lang__lock {
+	width: 0.75rem;
+	height: 0.75rem;
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 2;
+}
+
+/* ---------------------------------------------------------------- */
+/* Buttons, inputs, switches                                         */
+/* ---------------------------------------------------------------- */
+
+.hubu-lang-btn {
+	padding: 0.45rem 1.25rem;
+	border: 1px solid transparent;
+	border-radius: var(--hl-radius);
+	font: inherit;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.hubu-lang-btn--primary {
+	background: var(--hl-primary);
+	color: #fff;
+}
+
+.hubu-lang-btn--label {
+	background: rgba(var(--hl-primary-rgb), 0.16);
+	color: var(--hl-primary);
+}
+
+.hubu-lang-btn--outline {
+	border-color: var(--hl-border);
+	background: transparent;
+	color: var(--hl-body);
+}
+
+.hubu-lang-btn:disabled {
+	opacity: 0.45;
+	pointer-events: none;
+}
+
+.hubu-lang-btn:focus-visible,
+.hubu-lang-link:focus-visible {
+	outline: 0;
+	box-shadow: 0 0 0 0.15rem rgba(var(--hl-primary-rgb), 0.4);
+}
+
+.hubu-lang-link {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--hl-primary);
+	font: inherit;
+	font-size: 0.8125rem;
+	cursor: pointer;
+}
+
+.hubu-lang-link:hover {
+	text-decoration: underline;
+}
+
+.hubu-lang-link.is-danger {
+	color: var(--hl-danger);
+}
+
+.hubu-lang-input {
+	width: 100%;
+	max-width: 32rem;
+	padding: 0.45rem 0.75rem;
+	border: 1px solid var(--hl-border);
+	border-radius: var(--hl-radius);
+	background: var(--hl-surface);
+	color: var(--hl-body);
+	font: inherit;
+}
+
+textarea.hubu-lang-input {
+	max-width: 100%;
+	resize: vertical;
+}
+
+.hubu-lang-input.is-code {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.8125rem;
+}
+
+.hubu-lang-input:focus {
+	outline: 0;
+	border-color: var(--hl-primary);
+	box-shadow: 0 0 0 0.15rem rgba(var(--hl-primary-rgb), 0.2);
+}
+
+.hubu-lang-input::placeholder {
+	color: var(--hl-muted);
+	opacity: 0.85;
+}
+
+/* Doubled class: the settings screen styles every label inline. */
+.hubu-lang-switch.hubu-lang-switch {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	cursor: pointer;
+	font-size: 0.875rem;
+	user-select: none;
+}
+
+.hubu-lang-switch input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+}
+
+.hubu-lang-switch__track {
+	position: relative;
+	display: inline-block;
+	flex: none;
+	width: 2.125rem;
+	height: 1.25rem;
+	border-radius: 50rem;
+	background: var(--hl-border);
+	transition: background 0.15s;
+}
+
+.hubu-lang-switch__track::after {
+	content: "";
+	position: absolute;
+	inset-block-start: 3px;
+	inset-inline-start: 3px;
+	width: 0.875rem;
+	height: 0.875rem;
+	border-radius: 50%;
+	background: #fff;
+	transition: inset-inline-start 0.15s;
+}
+
+.hubu-lang-switch input:checked + .hubu-lang-switch__track {
+	background: var(--hl-primary);
+}
+
+.hubu-lang-switch input:checked + .hubu-lang-switch__track::after {
+	inset-inline-start: 1.0625rem;
+}
+
+.hubu-lang-switch input:focus-visible + .hubu-lang-switch__track {
+	box-shadow: 0 0 0 0.15rem rgba(var(--hl-primary-rgb), 0.4);
+}
+
+/* ---------------------------------------------------------------- */
+/* Manage dialog                                                     */
+/* ---------------------------------------------------------------- */
+
+.hubu-lang-dialog {
+	position: fixed;
+	inset: 0;
+	z-index: 100100;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1rem;
+	background: rgba(37, 41, 60, 0.5);
+}
+
+.hubu-lang-dialog__box {
+	display: flex;
+	flex-direction: column;
+	width: min(36rem, 100%);
+	max-height: 90vh;
+	border-radius: var(--hl-radius-lg);
+	background: var(--hl-surface);
+	box-shadow: var(--hl-shadow-lg);
+	color: var(--hl-body);
+}
+
+.hubu-lang-dialog__head,
+.hubu-lang-dialog__foot {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 1rem 1.25rem;
+}
+
+.hubu-lang-dialog__head {
+	justify-content: space-between;
+	border-block-end: 1px solid var(--hl-border);
+}
+
+.hubu-lang-dialog__foot {
+	justify-content: flex-end;
+	border-block-start: 1px solid var(--hl-border);
+}
+
+.hubu-lang-dialog__title {
+	margin: 0;
+	color: var(--hl-heading);
+	font-size: 1.125rem;
+	font-weight: 600;
+}
+
+.hubu-lang-dialog__close {
+	width: 2rem;
+	height: 2rem;
+	border: 0;
+	border-radius: var(--hl-radius);
+	background: none;
+	color: var(--hl-muted);
+	cursor: pointer;
+}
+
+.hubu-lang-dialog__close:hover {
+	background: rgba(var(--hl-primary-rgb), 0.08);
+}
+
+.hubu-lang-dialog__body {
+	overflow: auto;
+	padding: 0.5rem 1.25rem 1rem;
+}
+
+.hubu-lang-row {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.625rem 0;
+	border-block-end: 1px solid var(--hl-border);
+}
+
+.hubu-lang-row__order {
+	display: inline-flex;
+	flex-direction: column;
+}
+
+.hubu-lang-row.is-main {
+	padding-inline-start: 1.75rem;
+}
+
+.hubu-lang-row__move {
+	padding: 0 0.25rem;
+	border: 0;
+	background: none;
+	color: var(--hl-muted);
+	font-size: 0.75rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.hubu-lang-row__move:disabled {
+	opacity: 0.3;
+	cursor: default;
+}
+
+.hubu-lang-row__name {
+	flex: 1;
+	color: var(--hl-heading);
+	font-weight: 500;
+}
+
+.hubu-lang-row__meta {
+	color: var(--hl-muted);
+	font-size: 0.8125rem;
+	font-weight: 400;
+}
+
+.hubu-lang-dialog__add {
+	display: flex;
+	gap: 0.5rem;
+	margin-block-start: 1rem;
+}
+
+.hubu-lang-dialog__help {
+	margin: 1rem 0 0;
+	color: var(--hl-muted);
+	font-size: 0.8125rem;
+}
+
+.hubu-lang-alert {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin-block-start: 1rem;
+	padding: 0.625rem 0.875rem;
+	border-radius: var(--hl-radius);
+	font-size: 0.8125rem;
+}
+
+.hubu-lang-alert.is-info {
+	background: rgba(0, 207, 232, 0.12);
+	color: #00808f;
+}
+
+/* ---------------------------------------------------------------- */
+/* The settings form in another language                             */
+/* ---------------------------------------------------------------- */
+
+.hubu-lang-banner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem;
+	margin: 0 0 1.25rem;
+	padding: 0.75rem 1rem;
+	border-inline-start: 3px solid var(--hl-primary);
+	border-radius: var(--hl-radius);
+	background: rgba(var(--hl-primary-rgb), 0.08);
+	color: var(--hl-body);
+}
+
+.hubu-lang-banner__text {
+	flex: 1;
+	min-width: 14rem;
+	margin: 0;
+}
+
+.hubu-lang-banner__progress {
+	color: var(--hl-muted);
+	font-size: 0.875rem;
+}
+
+.hubu-lang-field {
+	display: grid;
+	gap: 0.375rem;
+}
+
+/* Some field containers are flex rows (media, color): take a full line. */
+.upf-fieldset:has(> .hubu-lang-meta),
+.upf-fieldset:has(> .hubu-lang-field) {
+	flex-wrap: wrap;
+}
+
+.upf-fieldset > .hubu-lang-meta,
+.upf-fieldset > .hubu-lang-field {
+	flex: 1 0 100%;
+	width: 100%;
+}
+
+.hubu-lang-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin-block-start: 0.375rem;
+	font-size: 0.8125rem;
+}
+
+.hubu-lang-main {
+	color: var(--hl-muted);
+	font-size: 0.8125rem;
+}
+
+.hubu-lang-checkbox {
+	width: 1.125rem;
+	height: 1.125rem;
+}
+
+.hubu-lang-locked {
+	opacity: 0.55;
+}
+
+/* A list's own structure (add, reorder, enable) is shared by all languages. */
+.hubu-translating .upf-group-extend-tab-button,
+.hubu-translating .upf-group-extend-enable,
+.hubu-translating .upf-group-extend-sort,
+.hubu-translating .upf-cloneable-add,
+.hubu-translating .upf-cloneable-remove,
+.hubu-translating .upf-cloneable-clone,
+.hubu-translating .upf-repeater-add,
+.hubu-translating .upf-form-builder-elements,
+.hubu-translating .upf-rm-add-new,
+.hubu-translating .upf-rm-empty-add,
+.hubu-translating .upf-rm-save-btn,
+.hubu-translating .upf-rm-delete,
+.hubu-translating .upf-rm-bulk-delete,
+.hubu-translating .upf-form-builder-remove {
+	opacity: 0.45;
+	pointer-events: none;
+}
+
+.hubu-lang-hidden {
+	display: none !important;
+}
+
+.hubu-lang-done {
+	display: none !important;
+}
+
+.hubu-lang-toast {
+	position: fixed;
+	inset-block-end: 1.5rem;
+	inset-inline-start: 50%;
+	z-index: 100200;
+	padding: 0.625rem 1rem;
+	border-radius: var(--hl-radius);
+	background: var(--hl-success);
+	box-shadow: var(--hl-shadow-lg);
+	color: #fff;
+	font-weight: 500;
+	transform: translateX(-50%);
+}
+
+[dir="rtl"] .hubu-lang-toast {
+	transform: translateX(50%);
+}
+
+.hubu-lang-toast.is-error {
+	background: var(--hl-danger);
+}
+
+@media (max-width: 782px) {
+	.hubu-lang__caption {
+		display: none;
+	}
+
+	.hubu-lang__menu {
+		width: min(18rem, calc(100vw - 2rem));
+	}
+}

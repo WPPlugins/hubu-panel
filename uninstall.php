@@ -163,7 +163,8 @@ function hubu_uninstall_delete_user_meta() {
 function hubu_uninstall_drop_tables() {
 	global $wpdb;
 
-	$tables = array( $wpdb->prefix . 'hubu_notification_log' );
+	// hubu_translations: the multilingual layer's content translations (1.1.0).
+	$tables = array( $wpdb->prefix . 'hubu_notification_log', $wpdb->prefix . 'hubu_translations' );
 
 	foreach ( $tables as $table ) {
 		// phpcs:ignore WordPress.DB.PreparedSQL, WordPress.DB.DirectDatabaseQuery -- DROP TABLE takes no placeholders; the name is built from $wpdb->prefix plus a literal, never from input.

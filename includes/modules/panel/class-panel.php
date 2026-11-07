@@ -143,7 +143,16 @@ class Panel {
 			Endpoint_Lifecycle::class,
 			static fn( Container $c ): Endpoint_Lifecycle => new Endpoint_Lifecycle(
 				null,
-				$c->get( Endpoint_Repository::class )
+				$c->get( Endpoint_Repository::class ),
+				null,
+				static function ( callable $build ) {
+					$i18n = function_exists( 'hubu' ) ? hubu()->i18n : null;
+
+					// Provider mode only: dark and native sites keep today's path (D9).
+					return $i18n instanceof \Hubu\Core\I18n\Language_Context && $i18n->is_active()
+						? $i18n->with_default( $build )
+						: $build();
+				}
 			)
 		);
 
@@ -221,6 +230,10 @@ class Panel {
 		// (not gated on admin) so module toggles, the reconcile sweep and override
 		// capture all run wherever the panel module is loaded.
 		$this->container->get( Endpoint_Lifecycle::class )->hooks();
+
+		// Endpoint labels, content and menu visibility per language
+		// (multilingual layer; inert without it).
+		( new \Hubu\Panel\Infrastructure\Endpoint_Translations() )->register();
 
 		// Declare the panel page as a hubu endpoint-base page so WooCommerce (and
 		// any other consumer) knows our endpoint slugs are legitimate here.
@@ -321,8 +334,10 @@ class Panel {
 	 * @return void
 	 */
 	public function maybe_enqueue_on_panel_page(): void {
-		$page_id = get_option( Admin::PAGE_OPTION );
-		if ( ! $page_id || ! is_page( $page_id ) ) {
+		// Any translation of the panel page counts (W-01). Before this, a
+		// translated panel loaded no CSS or JS at all (Phase 0, F1).
+		$page_id = (int) get_option( Admin::PAGE_OPTION );
+		if ( ! $page_id || ! \Hubu\Core\I18n\Pages::is_current( $page_id ) ) {
 			return;
 		}
 

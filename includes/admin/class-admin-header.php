@@ -44,6 +44,15 @@ class Admin_Header {
 				</h1>
 			</div>
 			<div class="hubu-header__actions">
+				<?php
+				/**
+				 * Print controls in the Hubu admin header, before the help button
+				 * (the editing-language switcher).
+				 *
+				 * @since 1.1.0
+				 */
+				do_action( 'hubu/admin/header_actions' );
+				?>
 				<a href="<?php echo esc_url( self::HELP_URL ); ?>"
 					title="<?php esc_attr_e( 'Hubu documentation', 'hubu-panel' ); ?>" target="_blank" rel="noopener noreferrer"
 					class="button hubu-help" aria-label="<?php esc_attr_e( 'Hubu documentation', 'hubu-panel' ); ?>">

@@ -64,18 +64,29 @@ class Endpoint_Lifecycle {
 	private Endpoint_Overrides $overrides;
 
 	/**
-	 * @param Endpoint_Registry|null             $registry  Provider registry.
-	 * @param Endpoint_Repository_Interface|null $store     Endpoints option writer.
-	 * @param Endpoint_Overrides|null            $overrides User-customization store.
+	 * Runs a callable in the site's default language, or null to run it as is.
+	 *
+	 * @var callable|null
+	 */
+	private $in_default_language;
+
+	/**
+	 * @param Endpoint_Registry|null             $registry            Provider registry.
+	 * @param Endpoint_Repository_Interface|null $store               Endpoints option writer.
+	 * @param Endpoint_Overrides|null            $overrides           User-customization store.
+	 * @param callable|null                      $in_default_language `fn( callable $build ): mixed`, running `$build`
+	 *                                                                in the site's default language (spec R1).
 	 */
 	public function __construct(
 		?Endpoint_Registry $registry = null,
 		?Endpoint_Repository_Interface $store = null,
-		?Endpoint_Overrides $overrides = null
+		?Endpoint_Overrides $overrides = null,
+		?callable $in_default_language = null
 	) {
-		$this->registry  = $registry ?? new Endpoint_Registry();
-		$this->store     = $store ?? new Endpoint_Repository();
-		$this->overrides = $overrides ?? new Endpoint_Overrides();
+		$this->registry            = $registry ?? new Endpoint_Registry();
+		$this->store               = $store ?? new Endpoint_Repository();
+		$this->overrides           = $overrides ?? new Endpoint_Overrides();
+		$this->in_default_language = $in_default_language;
 	}
 
 	/**
@@ -249,7 +260,13 @@ class Endpoint_Lifecycle {
 			return null;
 		}
 
-		$defaults = Endpoint::from_rows( $provider->get_default_endpoints() );
+		// The sweep runs on whatever request comes first, `/en/` and cron
+		// included, and new rows store their labels as text. Built in the
+		// default language, the stored label is always the default-language
+		// one (spec R1; Phase 0 found English labels on a Persian site).
+		$build    = static fn(): array => $provider->get_default_endpoints();
+		$rows     = null === $this->in_default_language ? $build() : ( $this->in_default_language )( $build );
+		$defaults = Endpoint::from_rows( is_array( $rows ) ? $rows : array() );
 
 		/**
 		 * Filter the default endpoints an owner contributes, before user

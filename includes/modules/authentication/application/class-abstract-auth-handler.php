@@ -101,7 +101,7 @@ abstract class Abstract_Auth_Handler {
 		$login_page_id = Helper::get_settings( 'general.auth_login_page_id' );
 
 		if ( $login_page_id ) {
-			return get_permalink( $login_page_id );
+			return \Hubu\Core\I18n\Pages::hubu_url( (int) $login_page_id );
 		}
 
 		return wp_login_url();

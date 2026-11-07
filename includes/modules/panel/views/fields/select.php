@@ -46,7 +46,7 @@ defined( 'ABSPATH' ) || exit;
 			autofocus
 		<?php endif; ?>
 	><?php foreach ( $field->options as $option ) : ?>
-			<option value="<?php echo esc_attr( $option['value'] ); ?>"><?php echo esc_html( $option['text'] ); ?></option>
+			<option value="<?php echo esc_attr( $option['value'] ); ?>" <?php selected( isset( $field->value ) ? (string) $field->value : '', (string) $option['value'] ); ?>><?php echo esc_html( $option['text'] ); ?></option>
 		<?php endforeach; ?>
 	</select>
 </div>

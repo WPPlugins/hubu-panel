@@ -46,7 +46,14 @@ defined( 'ABSPATH' ) || exit; ?>
 					?>
 				</div>
 			</div>
-
+			<?php
+			/**
+			 * Under the sign-in card (the language picker for visitors).
+			 *
+			 * @since 1.1.0
+			 */
+			do_action( 'hubu/auth/after_card' );
+			?>
 		</div>
 	</div>
 </div>

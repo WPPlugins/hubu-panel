@@ -222,6 +222,30 @@ class Option_Center {
 
 		Admin_Settings::add_section(
 			[
+				'id'          => 'setup_languages',
+				'parent'      => 'setup',
+				'title'       => esc_html__( 'Languages', 'hubu-panel' ),
+				'icon'        => 'fas fa-language',
+				'description' => esc_html__( 'Show the panel, the sign-in pages, emails and SMS in more than one language. While this is off, Hubu uses only the site\'s language.', 'hubu-panel' ),
+				'fields'      => [
+					[
+						'id'      => 'multilingual_mode',
+						'type'    => 'radio',
+						'title'   => esc_html__( 'Multilingual', 'hubu-panel' ),
+						'options' => [
+							'auto' => esc_html__( 'Automatic: on when a multilingual plugin (WPML, Polylang, TranslatePress) is active', 'hubu-panel' ),
+							'on'   => esc_html__( 'On', 'hubu-panel' ),
+							'off'  => esc_html__( 'Off', 'hubu-panel' ),
+						],
+						'default' => 'auto',
+						'desc'    => self::multilingual_status(),
+					],
+				],
+			]
+		);
+
+		Admin_Settings::add_section(
+			[
 				'id'    => 'appearance',
 				'title' => esc_html__( 'Appearance', 'hubu-panel' ),
 				'icon'  => 'fas fa-paint-brush',
@@ -235,6 +259,31 @@ class Option_Center {
 				'icon'  => 'fas fa-bell',
 			]
 		);
+	}
+
+	/**
+	 * The multilingual field's note: whether a multilingual plugin is active,
+	 * and where languages are added once the feature is on.
+	 *
+	 * @return string
+	 */
+	private static function multilingual_status(): string {
+		$context = isset( hubu()->i18n ) ? hubu()->i18n : null;
+		$id      = $context && $context->has_page_signal() ? $context->provider()->id() : '';
+		$names   = [
+			'wpml'           => 'WPML',
+			'polylang'       => 'Polylang',
+			'translatepress' => 'TranslatePress',
+		];
+		$plugin  = '' === $id ? '' : ( $names[ $id ] ?? __( 'A multilingual plugin', 'hubu-panel' ) );
+		$after   = esc_html__( 'Once it is on, add languages from "Editing language" at the top of every Hubu screen.', 'hubu-panel' );
+
+		if ( '' === $plugin ) {
+			return esc_html__( 'No multilingual plugin is active, so Automatic keeps it off.', 'hubu-panel' ) . ' ' . $after;
+		}
+
+		/* translators: %s: multilingual plugin name, e.g. WPML. */
+		return sprintf( esc_html__( '%s is active, so Automatic turns it on.', 'hubu-panel' ), esc_html( $plugin ) ) . ' ' . $after;
 	}
 
 	/**

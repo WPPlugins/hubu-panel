@@ -56,7 +56,10 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Notification_Data {
 
-	public const DELIVERY_ALL           = 'all';
+	public const DELIVERY_ALL = 'all';
+
+	/** Data key holding per-language template variables, `code => vars`. */
+	public const I18N_DATA              = '__i18n';
 	public const DELIVERY_FIRST_SUCCESS = 'first_success';
 
 	public const DEFAULT_MAX_RETRIES = 2;
@@ -97,8 +100,101 @@ final class Notification_Data {
 		private ?DateTimeImmutable $scheduled_time,
 		private ?int $user_id,
 		private string $delivery,
-		private ?int $max_retries
+		private ?int $max_retries,
+		private array $languages = array()
 	) {
+	}
+
+	/**
+	 * Each recipient's language, keyed by `Recipient::to_storage()`.
+	 *
+	 * Resolved when the notification is dispatched or enqueued, never at send
+	 * time: a cron run has no request language, and the member may have
+	 * changed theirs in between (spec 2026-11-06 §5.3). Empty on a
+	 * single-language site, where nothing is switched.
+	 *
+	 * @return array<string, string> Storage key => Hubu language code.
+	 */
+	public function languages(): array {
+		return $this->languages;
+	}
+
+	/**
+	 * One recipient's language code, or null when none was resolved.
+	 *
+	 * @param Recipient $recipient Recipient.
+	 * @return string|null
+	 */
+	public function language_for( Recipient $recipient ): ?string {
+		$code = $this->languages[ $recipient->to_storage() ] ?? null;
+
+		return is_string( $code ) && '' !== $code ? $code : null;
+	}
+
+	/**
+	 * A copy with these recipient languages merged over the current ones.
+	 * Keys that are not recipients of this notification are dropped.
+	 *
+	 * @param array<string, string> $languages Storage key => language code.
+	 * @return self
+	 */
+	public function with_languages( array $languages ): self {
+		$copy            = clone $this;
+		$copy->languages = self::languages_for( $this->recipients, array_merge( $this->languages, $languages ) );
+
+		return $copy;
+	}
+
+	/**
+	 * A copy whose template variables are the ones for a language.
+	 *
+	 * A caller with translated content (an announcement's title in English)
+	 * puts it under `data['__i18n'][ code ]`; the dispatcher calls this for each
+	 * language group, so every recipient reads their own language's values.
+	 * The `__i18n` key itself never reaches the renderer.
+	 *
+	 * @param string $code Language code ('' for none).
+	 * @return self
+	 */
+	public function for_language( string $code ): self {
+		if ( ! isset( $this->data[ self::I18N_DATA ] ) ) {
+			return $this;
+		}
+
+		$copy = clone $this;
+		$map  = $this->data[ self::I18N_DATA ];
+		$data = $this->data;
+		unset( $data[ self::I18N_DATA ] );
+
+		if ( '' !== $code && is_array( $map ) && isset( $map[ $code ] ) && is_array( $map[ $code ] ) ) {
+			$data = array_merge( $data, $map[ $code ] );
+		}
+
+		$copy->data = $data;
+
+		return $copy;
+	}
+
+	/**
+	 * The entries of `$languages` that belong to `$recipients`, valid only.
+	 *
+	 * @param Recipient[]  $recipients Recipients.
+	 * @param array<mixed> $languages  Candidate map.
+	 * @return array<string, string>
+	 */
+	private static function languages_for( array $recipients, array $languages ): array {
+		$out = array();
+
+		foreach ( $recipients as $recipient ) {
+			$key  = $recipient->to_storage();
+			$code = $languages[ $key ] ?? null;
+
+			if ( is_string( $code ) && '' !== $code && strlen( $code ) <= 35 ) {
+				$out[ $key ] = $code;
+			}
+		}
+
+		return $out;
 	}
 
 	/**
@@ -293,7 +389,10 @@ final class Notification_Data {
 			$scheduled_time,
 			$user_id,
 			$delivery,
-			$max_retries
+			$max_retries,
+			// Optional: payloads queued before recipient languages existed
+			// have no key, and resolve at send time as before.
+			self::languages_for( $recipients, isset( $payload['languages'] ) && is_array( $payload['languages'] ) ? $payload['languages'] : array() )
 		);
 	}
 
@@ -620,6 +719,7 @@ final class Notification_Data {
 			'user_id'        => $this->user_id,
 			'delivery'       => $this->delivery,
 			'max_retries'    => $this->max_retries,
+			'languages'      => $this->languages,
 		);
 	}
 
@@ -648,10 +748,12 @@ final class Notification_Data {
 	 * @return self
 	 */
 	public function for_batch( array $recipients ): self {
+		$recipients = self::assert_recipients( $recipients );
+
 		return new self(
 			$this->uid,
 			$this->event,
-			self::assert_recipients( $recipients ),
+			$recipients,
 			$this->template_id,
 			$this->content,
 			$this->subject,
@@ -660,7 +762,8 @@ final class Notification_Data {
 			null,
 			$this->user_id,
 			$this->delivery,
-			$this->max_retries
+			$this->max_retries,
+			self::languages_for( $recipients, $this->languages )
 		);
 	}
 
@@ -697,7 +800,8 @@ final class Notification_Data {
 			null,
 			$this->user_id,
 			self::DELIVERY_ALL,
-			$this->max_retries
+			$this->max_retries,
+			self::languages_for( array( $recipient ), $this->languages )
 		);
 	}
 }

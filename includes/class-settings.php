@@ -33,6 +33,13 @@ class Settings {
 	private $options = null;
 
 	/**
+	 * Read-boundary overlay (multilingual layer), or null.
+	 *
+	 * @var callable|null
+	 */
+	private $overlay = null;
+
+	/**
 	 * The Constructor.
 	 */
 	public function __construct() {
@@ -78,7 +85,7 @@ class Settings {
 	 * @return mixed
 	 */
 	public function get( $field_id = '', $default = false ) {
-		$opts = $this->get_options();
+		$opts = $this->overlaid( $this->get_options(), false );
 		$ids  = explode( '.', $field_id );
 
 		foreach ( $ids as $id ) {
@@ -132,6 +139,10 @@ class Settings {
 		}
 
 		$opts = get_option( $this->keys[ $group ], [] );
+
+		if ( null !== $this->overlay ) {
+			$opts = call_user_func( $this->overlay, $group, $opts, true );
+		}
 
 		foreach ( $ids as $id ) {
 			if ( ! is_array( $opts ) || ! isset( $opts[ $id ] ) ) {
@@ -194,6 +205,39 @@ class Settings {
 	public function reset() {
 		$this->options = null;
 		$this->get_options();
+	}
+
+	/**
+	 * Translate settings at the read boundary (the multilingual layer).
+	 *
+	 * Called with `( string $group, mixed $options, bool $raw )` for each
+	 * group a read touches, through both get() and get_raw(), and returns the
+	 * group in the request's language. Without one, reads are untouched.
+	 *
+	 * @param callable|null $overlay The overlay, or null to remove it.
+	 * @return void
+	 */
+	public function set_overlay( ?callable $overlay ): void {
+		$this->overlay = $overlay;
+	}
+
+	/**
+	 * Every group passed through the overlay, if there is one.
+	 *
+	 * @param array $options Options keyed by group.
+	 * @param bool  $raw     Whether these are raw options.
+	 * @return array
+	 */
+	private function overlaid( array $options, bool $raw ): array {
+		if ( null === $this->overlay ) {
+			return $options;
+		}
+
+		foreach ( $options as $group => $values ) {
+			$options[ $group ] = call_user_func( $this->overlay, (string) $group, $values, $raw );
+		}
+
+		return $options;
 	}
 
 	/**

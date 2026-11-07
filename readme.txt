@@ -4,7 +4,7 @@ Tags: user dashboard, login, registration, user profile, woocommerce my account
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.6
+Stable tag: 1.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -35,6 +35,12 @@ This module only appears when WooCommerce is active.
 = Asset Cleanup =
 
 Blocks theme and plugin CSS/JS from the panel and login pages, so your layout stays pixel-perfect on any theme and loads noticeably faster.
+
+= Multilingual =
+
+Show the member panel, the sign-in pages and emails in more than one language. Each member gets their own language: the one they chose, the one they were browsing your site in, or their browser's. You translate texts, menu labels and form fields on the screens you already use, by picking a language at the top of the page. The panel keeps one simple address in every language.
+
+It is off by default, so a single-language site stays exactly as it is. Turn it on under **Settings → Setup → Languages**, or let it switch on by itself when WPML, Polylang or TranslatePress is active.
 
 = Built to be extended =
 
@@ -123,6 +129,14 @@ Phone fields preselect the visitor's country. By default the country is detected
 
 == Changelog ==
 
+= 1.1.0 =
+* New: show your member panel, sign-in pages and emails in more than one language. Off by default; turn it on under Settings → Setup → Languages, or it switches on by itself when WPML, Polylang or TranslatePress is active.
+* New: translate texts, menu labels and form fields right on the screens you already use, by choosing a language at the top of the page.
+* New: every member gets the panel in their own language, and can change it from their account or the language picker.
+* New: emails go out in each recipient's language.
+* New: the panel and sign-in pages keep one simple address in every language.
+* Fix: drop-down fields in the account form now show the saved choice.
+
 = 1.0.6 =
 * Fix: a large SVG logo no longer overflows the sign-in and registration screens.
 * Fix: emails rendered in the recipient's language now use that language's default text.
@@ -163,6 +177,9 @@ Phone fields preselect the visitor's country. By default the country is detected
 * Translations: German, French, Spanish, Arabic, Turkish and Persian. A regional locale such as es_MX, de_AT or fr_CA reads the translation of its language.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds multilingual support: the panel, sign-in pages and emails can follow each member's language. Nothing changes until you turn it on or a multilingual plugin is active.
 
 = 1.0.6 =
 Large logos stay inside the sign-in card, and emails use the recipient's language.

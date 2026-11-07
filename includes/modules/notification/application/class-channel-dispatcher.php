@@ -23,9 +23,11 @@ namespace Hubu\Notification\Application;
 use Hubu\Core\Exceptions\Channel_Exception;
 use Hubu\Core\Exceptions\Queue_Exception;
 use Hubu\Core\Exceptions\Storage_Exception;
+use Hubu\Notification\Domain\Channel_Interface;
 use Hubu\Notification\Domain\Channel_Registry_Interface;
 use Hubu\Notification\Domain\Delivery_Log_Repository_Interface;
 use Hubu\Notification\Domain\Queue_Interface;
+use Hubu\Notification\Domain\Recipient_Language_Interface;
 use Hubu\Notification\Domain\Dto\Delivery_Receipt;
 use Hubu\Notification\Domain\Dto\Delivery_Record;
 use Hubu\Notification\Domain\Dto\Dispatch_Report;
@@ -61,7 +63,8 @@ final class Channel_Dispatcher {
 	public function __construct(
 		private Channel_Registry_Interface $channels,
 		private Delivery_Log_Repository_Interface $log,
-		private Queue_Interface $queue
+		private Queue_Interface $queue,
+		private ?Recipient_Language_Interface $languages = null
 	) {
 	}
 
@@ -169,6 +172,64 @@ final class Channel_Dispatcher {
 			return $this->skipped_receipt( $channel_id, $notification->recipients(), 'channel_not_configured' );
 		}
 
+		$groups = $this->language_groups( $notification );
+
+		// One language (or none resolved): exactly the single send it always was.
+		if ( count( $groups ) <= 1 ) {
+			$code = (string) array_key_first( $groups );
+			// The language's own template variables, if the caller gave any.
+			$single = $notification->for_language( $code );
+
+			return '' === $code || null === $this->languages
+				? $this->send_through( $channel, $channel_id, $single )
+				: $this->languages->run_in( $code, fn (): Delivery_Receipt => $this->send_through( $channel, $channel_id, $single ) );
+		}
+
+		// Several languages: each group renders and sends in its own language
+		// (W-04), and a failure in one group is confined to that group.
+		$deliveries = array();
+
+		foreach ( $groups as $code => $recipients ) {
+			$part    = $notification->for_batch( $recipients )->for_language( (string) $code );
+			$receipt = '' === $code
+				? $this->send_through( $channel, $channel_id, $part )
+				: $this->languages->run_in( (string) $code, fn (): Delivery_Receipt => $this->send_through( $channel, $channel_id, $part ) );
+
+			array_push( $deliveries, ...$receipt->deliveries() );
+		}
+
+		return Delivery_Receipt::of( $channel_id, $deliveries );
+	}
+
+	/**
+	 * The notification's recipients grouped by language code, in recipient
+	 * order. Recipients with no language share the `''` group.
+	 *
+	 * @param Notification_Data $notification Notification.
+	 * @return array<string, Recipient[]>
+	 */
+	private function language_groups( Notification_Data $notification ): array {
+		$groups = array();
+
+		foreach ( $notification->recipients() as $recipient ) {
+			$code = null === $this->languages ? '' : (string) $notification->language_for( $recipient );
+
+			$groups[ $code ][] = $recipient;
+		}
+
+		return $groups;
+	}
+
+	/**
+	 * Hand a notification to a channel, turning anything it throws or
+	 * returns wrongly into a receipt.
+	 *
+	 * @param Channel_Interface $channel      Channel.
+	 * @param string            $channel_id   Channel id.
+	 * @param Notification_Data $notification Notification (or one language group of it).
+	 * @return Delivery_Receipt
+	 */
+	private function send_through( Channel_Interface $channel, string $channel_id, Notification_Data $notification ): Delivery_Receipt {
 		try {
 			$receipt = $channel->send( $notification );
 		} catch ( Channel_Exception $e ) {

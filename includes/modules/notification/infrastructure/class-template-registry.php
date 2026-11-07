@@ -214,6 +214,17 @@ final class Template_Registry implements Template_Registry_Interface {
 	}
 
 	/**
+	 * Whether the templates are being collected right now, or have not been
+	 * fully collected yet. A caller asking during collection gets an
+	 * incomplete set and must not remember it.
+	 *
+	 * @return bool
+	 */
+	public function is_collecting(): bool {
+		return $this->collecting || ! $this->collected;
+	}
+
+	/**
 	 * {@inheritDoc}
 	 */
 	public function refresh(): void {

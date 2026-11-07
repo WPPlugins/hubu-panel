@@ -401,18 +401,9 @@ Admin_Settings::add_section(
 						],
 					],
 				],
-				'default'    => [
-					'login_title'                 => esc_html__( 'Login to your account 👋', 'hubu-panel' ),
-					'login_subtitle'              => esc_html__( 'Please sign-in to your account and start the adventure', 'hubu-panel' ),
-					'register_title'              => esc_html__( 'Register as new user ✍️', 'hubu-panel' ),
-					'register_subtitle'           => esc_html__( 'Please complete the sign-up form to experience our site as a user', 'hubu-panel' ),
-					'forgot_title'                => esc_html__( 'Forgot Password? 🔒', 'hubu-panel' ),
-					'forgot_subtitle'             => esc_html__( 'Enter your information and we will send you instructions to reset your password', 'hubu-panel' ),
-					'reset_title'                 => esc_html__( 'Reset Password 🔒', 'hubu-panel' ),
-					'reset_subtitle'              => esc_html__( 'Enter your new password, a pass that you will remember', 'hubu-panel' ),
-					'forgot_check_email_title'    => esc_html__( 'Check your email ✉️', 'hubu-panel' ),
-					'forgot_check_email_subtitle' => esc_html__( "Password reset link has been sent to your email, check it. \nIf you did not receive the email in your inbox, check the spam folder", 'hubu-panel' ),
-				],
+				// One home for these strings: the multilingual layer compares stored
+				// values with them to spot untouched defaults (spec R1).
+				'default'    => \Hubu\Authentication\Auth_Translatables::screen_defaults(),
 			],
 		],
 	]

@@ -1,10 +1,9 @@
-#
 msgid ""
 msgstr ""
 "Project-Id-Version: پنل هوبو\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hubu-panel/\n"
-"POT-Creation-Date: 2026-11-06 09:56+0000\n"
-"PO-Revision-Date: 2026-10-01T20:25:34+00:00\n"
+"POT-Creation-Date: 2026-11-07 09:35+0000\n"
+"PO-Revision-Date: 2026-11-07T12:00:00+00:00\n"
 "Last-Translator: \n"
 "Language-Team: هوبو <support@hubu.pro>\n"
 "Language: fa_IR\n"
@@ -43,42 +42,42 @@ msgstr ""
 "فایل vendor/autoload.php وجود ندارد. این فایل در Git نگهداری نمی‌شود و باید "
 "نصب شود:"
 
-#: hubu.php:448, includes/admin/class-option-center.php:85,
+#: hubu.php:474, includes/admin/class-option-center.php:85,
 #: includes/module/class-module.php:124
 msgid "Settings"
 msgstr "تنظیمات"
 
-#: hubu.php:453
+#: hubu.php:479
 msgid "Go Pro"
 msgstr "ارتقا به Pro"
 
 #. translators: 1. Bold text 2. Bold text
-#: hubu.php:481
+#: hubu.php:507
 msgid ""
 "%1$s A filter to remove the Hubu data from the database is present. "
 "Deactivating & Deleting this plugin will remove everything related to the "
 "Hubu plugin. %2$s"
 msgstr ""
-"%1$s فیلتری برای حذف داده‌های هوبو از پایگاه داده فعال است. با غیرفعال‌سازی "
-"و حذف این افزونه، همه‌چیزِ مربوط به افزونه هوبو پاک می‌شود. %2$s"
+"%1$s فیلتری برای حذف داده‌های هوبو از پایگاه داده فعال است. با غیرفعال‌سازی و "
+"حذف این افزونه، همه‌چیزِ مربوط به افزونه هوبو پاک می‌شود. %2$s"
 
-#: hubu.php:482
+#: hubu.php:508
 msgid "CAUTION:"
 msgstr "هشدار:"
 
-#: hubu.php:483
+#: hubu.php:509
 msgid "This action is IRREVERSIBLE."
 msgstr "این کار برگشت‌پذیر نیست."
 
-#: hubu.php:505
+#: hubu.php:531
 msgid "Getting Started"
 msgstr "شروع کار"
 
-#: hubu.php:510
+#: hubu.php:536
 msgid "Documentation"
 msgstr "راهنما"
 
-#: hubu.php:593
+#: hubu.php:644
 msgid "Once Weekly"
 msgstr "هفته‌ای یک بار"
 
@@ -109,8 +108,8 @@ msgctxt "for admin header"
 msgid "Hubu"
 msgstr "هوبو"
 
-#: includes/admin/class-admin-header.php:48,
-#: includes/admin/class-admin-header.php:49
+#: includes/admin/class-admin-header.php:57,
+#: includes/admin/class-admin-header.php:58
 msgid "Hubu documentation"
 msgstr "راهنمای هوبو"
 
@@ -118,18 +117,16 @@ msgstr "راهنمای هوبو"
 msgid "None"
 msgstr "هیچ‌کدام"
 
-#. translators: 1 is "WordPress Address (URL)", 2 is "Site Address (URL)", 3
-#. is a link to the General Settings, with "WordPress General Settings" as
-#. anchor text.
+#. translators: 1 is "WordPress Address (URL)", 2 is "Site Address (URL)", 3 is a link to the General Settings, with "WordPress General Settings" as anchor text.
 #: includes/admin/class-admin-helper.php:261
 msgid ""
 "Hubu cannot be connected because your site URL doesn't appear to be a valid "
-"URL. If the domain name contains special characters, please make sure to use"
-" the encoded version in the %1$s &amp; %2$s fields on the %3$s page."
+"URL. If the domain name contains special characters, please make sure to use "
+"the encoded version in the %1$s &amp; %2$s fields on the %3$s page."
 msgstr ""
 "هوبو وصل نمی‌شود، چون نشانی سایت شما نشانی معتبری به نظر نمی‌رسد. اگر نام "
-"دامنه نویسه‌های خاص دارد، نسخه کدگذاری‌شده آن را در فیلدهای %1$s &amp; %2$s "
-"در صفحه %3$s وارد کنید."
+"دامنه نویسه‌های خاص دارد، نسخه کدگذاری‌شده آن را در فیلدهای %1$s &amp; %2$s در "
+"صفحه %3$s وارد کنید."
 
 #: includes/admin/class-admin-helper.php:262
 msgid "WordPress Address (URL)"
@@ -143,8 +140,7 @@ msgstr "نشانی سایت (URL)"
 msgid "WordPress General Settings"
 msgstr "تنظیمات عمومی وردپرس"
 
-#: includes/admin/class-admin-menu.php:48,
-#: includes/admin/class-assets.php:192,
+#: includes/admin/class-admin-menu.php:48, includes/admin/class-assets.php:192,
 #: includes/modules/authentication/admin/class-user-profile-fields.php:310,
 #: includes/modules/panel/views/footer.php:41
 msgid "Hubu"
@@ -185,8 +181,8 @@ msgid ""
 "Could you please do us a BIG favor and give it a rating on WordPress.org to "
 "help us spread the word and boost our motivation?"
 msgstr ""
-"لطفاً لطف بزرگی به ما بکنید و در WordPress.org به آن امتیاز بدهید تا هم "
-"بیشتر دیده شود و هم انگیزه ما بیشتر شود."
+"لطفاً لطف بزرگی به ما بکنید و در WordPress.org به آن امتیاز بدهید تا هم بیشتر "
+"دیده شود و هم انگیزه ما بیشتر شود."
 
 #: includes/admin/class-ask-review.php:168
 msgid "Co-founder of Hubu"
@@ -244,43 +240,102 @@ msgid ""
 "The pages Hubu renders on. Changing one of these rewrites the permalink "
 "rules, so save and then reload a front-end page before judging the result."
 msgstr ""
-"برگه‌هایی که هوبو روی آن‌ها نمایش داده می‌شود. تغییر هر کدام قواعد پیوند "
-"یکتا را بازنویسی می‌کند؛ پس ذخیره کنید و پیش از قضاوت درباره نتیجه، یک صفحه "
-"از سایت را دوباره بارگذاری کنید."
+"برگه‌هایی که هوبو روی آن‌ها نمایش داده می‌شود. تغییر هر کدام قواعد پیوند یکتا "
+"را بازنویسی می‌کند؛ پس ذخیره کنید و پیش از قضاوت درباره نتیجه، یک صفحه از "
+"سایت را دوباره بارگذاری کنید."
 
 #: includes/admin/class-option-center.php:217
 msgid "Access"
 msgstr "دسترسی"
 
-#: includes/admin/class-option-center.php:226
+#: includes/admin/class-option-center.php:227,
+#: includes/core/i18n/class-language-health.php:125,
+#: includes/core/i18n/class-translation-rest.php:150,
+#: includes/core/i18n/class-translation-rest.php:199,
+#: includes/core/i18n/class-translation-rest.php:268
+msgid "Languages"
+msgstr "زبان‌ها"
+
+#: includes/admin/class-option-center.php:229
+msgid ""
+"Show the panel, the sign-in pages, emails and SMS in more than one language. "
+"While this is off, Hubu uses only the site's language."
+msgstr ""
+"پنل، صفحه‌های ورود، ایمیل‌ها و پیامک‌ها را به بیش از یک زبان نشان می‌دهد. تا "
+"وقتی خاموش است، هابو فقط از زبان سایت استفاده می‌کند."
+
+#: includes/admin/class-option-center.php:234
+msgid "Multilingual"
+msgstr "چندزبانه"
+
+#: includes/admin/class-option-center.php:236
+msgid ""
+"Automatic: on when a multilingual plugin (WPML, Polylang, TranslatePress) is "
+"active"
+msgstr ""
+"خودکار: وقتی یک افزونهٔ چندزبانه (WPML، Polylang، TranslatePress) فعال است، "
+"روشن می‌شود"
+
+#: includes/admin/class-option-center.php:237,
+#: includes/core/i18n/class-translation-admin.php:136
+msgid "On"
+msgstr "روشن"
+
+#: includes/admin/class-option-center.php:238,
+#: includes/core/i18n/class-translation-admin.php:137
+msgid "Off"
+msgstr "خاموش"
+
+#: includes/admin/class-option-center.php:250
 msgid "Appearance"
 msgstr "ظاهر"
 
-#: includes/admin/class-option-center.php:234,
+#: includes/admin/class-option-center.php:258,
 #: includes/admin/pro-teasers-snapshot.php:1084
 msgid "Notifications"
 msgstr "اعلان‌ها"
 
+#: includes/admin/class-option-center.php:278
+msgid "A multilingual plugin"
+msgstr "یک افزونهٔ چندزبانه"
+
+#: includes/admin/class-option-center.php:279
+msgid ""
+"Once it is on, add languages from \"Editing language\" at the top of every "
+"Hubu screen."
+msgstr ""
+"بعد از روشن کردن، زبان‌ها را از «زبان ویرایش» بالای هر صفحهٔ هابو اضافه کنید."
+
+#: includes/admin/class-option-center.php:282
+msgid "No multilingual plugin is active, so Automatic keeps it off."
+msgstr ""
+"هیچ افزونهٔ چندزبانه‌ای فعال نیست، پس حالت خودکار آن را خاموش نگه می‌دارد."
+
+#. translators: %s: multilingual plugin name, e.g. WPML.
+#: includes/admin/class-option-center.php:286
+msgid "%s is active, so Automatic turns it on."
+msgstr "%s فعال است، پس حالت خودکار آن را روشن می‌کند."
+
 #. translators: %d: number of checks that are not passing.
-#: includes/admin/class-option-center.php:257
+#: includes/admin/class-option-center.php:306
 msgid "%d item needs attention"
 msgid_plural "%d items need attention"
 msgstr[0] "%d مورد نیاز به بررسی دارد"
 msgstr[1] "%d مورد نیاز به بررسی دارند"
 
-#: includes/admin/class-option-center.php:260
+#: includes/admin/class-option-center.php:309
 msgid "Everything looks good"
 msgstr "همه‌چیز درست است"
 
-#: includes/admin/class-option-center.php:278
+#: includes/admin/class-option-center.php:327
 msgid ""
 "Changes are written only after you click Save at the top or bottom of this "
 "screen."
 msgstr ""
-"تغییرات فقط وقتی ذخیره می‌شوند که روی «ذخیره» در بالا یا پایین همین صفحه "
-"کلیک کنید."
+"تغییرات فقط وقتی ذخیره می‌شوند که روی «ذخیره» در بالا یا پایین همین صفحه کلیک "
+"کنید."
 
-#: includes/admin/class-option-center.php:279
+#: includes/admin/class-option-center.php:328
 msgid ""
 "Clear page, object, CDN, and browser caches before judging a change on the "
 "front end."
@@ -288,13 +343,13 @@ msgstr ""
 "پیش از قضاوت درباره یک تغییر در سایت، حافظه نهان صفحه، آبجکت، CDN و مرورگر "
 "را پاک کنید."
 
-#: includes/admin/class-option-center.php:280
+#: includes/admin/class-option-center.php:329
 msgid ""
-"Use the Backup section before large configuration changes so you can restore"
-" the previous state."
+"Use the Backup section before large configuration changes so you can restore "
+"the previous state."
 msgstr ""
-"پیش از تغییرات بزرگ در پیکربندی، از بخش پشتیبان‌گیری استفاده کنید تا بتوانید"
-" وضعیت قبلی را برگردانید."
+"پیش از تغییرات بزرگ در پیکربندی، از بخش پشتیبان‌گیری استفاده کنید تا بتوانید "
+"وضعیت قبلی را برگردانید."
 
 #: includes/admin/class-page-tabs.php:68
 msgid "Auth Form"
@@ -358,12 +413,12 @@ msgstr "یکپارچگی با «حساب کاربری من»"
 #: includes/admin/pro-teasers-snapshot.php:45
 msgid ""
 "<p>Hubu turns the WooCommerce My Account pages into panel endpoints. Which "
-"of them appear, and in what order, is managed on the Endpoints "
-"screen.</p><p>How those pages look is set in Appearance → WooCommerce.</p>"
+"of them appear, and in what order, is managed on the Endpoints screen.</"
+"p><p>How those pages look is set in Appearance → WooCommerce.</p>"
 msgstr ""
-"<p>هوبو برگه‌های «حساب کاربری من» ووکامرس را به اندپوینت‌های پنل تبدیل "
-"می‌کند. اینکه کدام‌ها نمایش داده شوند و به چه ترتیبی، در صفحه «اندپوینت‌ها» "
-"تعیین می‌شود.</p><p>ظاهر این برگه‌ها در «ظاهر ← ووکامرس» تنظیم می‌شود.</p>"
+"<p>هوبو برگه‌های «حساب کاربری من» ووکامرس را به اندپوینت‌های پنل تبدیل می‌کند. "
+"اینکه کدام‌ها نمایش داده شوند و به چه ترتیبی، در صفحه «اندپوینت‌ها» تعیین "
+"می‌شود.</p><p>ظاهر این برگه‌ها در «ظاهر ← ووکامرس» تنظیم می‌شود.</p>"
 
 #: includes/admin/pro-teasers-snapshot.php:49,
 #: includes/admin/pro-teasers-snapshot.php:2760
@@ -400,8 +455,8 @@ msgid ""
 "These stylesheets load only on Hubu's own pages. Nothing here reaches your "
 "theme, WooCommerce or the WordPress dashboard."
 msgstr ""
-"این شیوه‌نامه‌ها فقط روی برگه‌های خود هوبو بارگذاری می‌شوند. هیچ‌چیز از "
-"اینجا به پوسته، ووکامرس یا پیشخوان وردپرس نمی‌رسد."
+"این شیوه‌نامه‌ها فقط روی برگه‌های خود هوبو بارگذاری می‌شوند. هیچ‌چیز از اینجا به "
+"پوسته، ووکامرس یا پیشخوان وردپرس نمی‌رسد."
 
 #: includes/admin/pro-teasers-snapshot.php:79,
 #: includes/admin/pro-teasers-snapshot.php:216,
@@ -416,8 +471,8 @@ msgstr "CSS پنل"
 #: includes/admin/pro-teasers-snapshot.php:85
 msgid ""
 "Applied to the user panel and every one of its endpoints. Loads after the "
-"theming and typography settings, so a rule here wins without needing "
-"!important."
+"theming and typography settings, so a rule here wins without needing !"
+"important."
 msgstr ""
 "روی پنل کاربری و همه اندپوینت‌های آن اعمال می‌شود. بعد از تنظیمات رنگ و "
 "تایپوگرافی بارگذاری می‌شود، پس قاعده‌ای که اینجا بنویسید بدون !important هم "
@@ -439,9 +494,9 @@ msgid ""
 "the panel because both surfaces share one stylesheet — a single box would "
 "style pages you did not mean to touch."
 msgstr ""
-"روی برگه‌های ورود، ثبت‌نام و رمز عبور اعمال می‌شود. از پنل جدا نگه داشته "
-"شده، چون هر دو یک شیوه‌نامه مشترک دارند و یک کادر واحد برگه‌هایی را هم تغییر"
-" می‌داد که قصدش را نداشتید."
+"روی برگه‌های ورود، ثبت‌نام و رمز عبور اعمال می‌شود. از پنل جدا نگه داشته شده، "
+"چون هر دو یک شیوه‌نامه مشترک دارند و یک کادر واحد برگه‌هایی را هم تغییر می‌داد "
+"که قصدش را نداشتید."
 
 #: includes/admin/pro-teasers-snapshot.php:101,
 #: includes/admin/pro-teasers-snapshot.php:749
@@ -525,8 +580,8 @@ msgid ""
 "Sticky keeps the top bar visible while scrolling, Static scrolls away, "
 "Hidden removes it."
 msgstr ""
-"«چسبان» نوار بالا را هنگام اسکرول نگه می‌دارد، «ثابت» همراه صفحه اسکرول "
-"می‌شود و «پنهان» آن را حذف می‌کند."
+"«چسبان» نوار بالا را هنگام اسکرول نگه می‌دارد، «ثابت» همراه صفحه اسکرول می‌شود "
+"و «پنهان» آن را حذف می‌کند."
 
 #: includes/admin/pro-teasers-snapshot.php:175
 msgid "Content Width"
@@ -548,8 +603,8 @@ msgstr "تایپوگرافی"
 #: includes/admin/pro-teasers-snapshot.php:194
 msgid ""
 "Body typography of the panel and the login pages. The default mirrors the "
-"built-in look; a Google font is only downloaded when you pick one other than"
-" the default, and an uploaded font is never fetched from anywhere but your "
+"built-in look; a Google font is only downloaded when you pick one other than "
+"the default, and an uploaded font is never fetched from anywhere but your "
 "own site."
 msgstr ""
 "تایپوگرافی متن پنل و برگه‌های ورود. حالت پیش‌فرض همان ظاهر داخلی است؛ فونت "
@@ -592,8 +647,8 @@ msgid ""
 "browser fakes."
 msgstr ""
 "فونتی بارگذاری کنید تا در انتخابگر بالا، زیر «Custom Web Fonts» ظاهر شود. "
-"برای هر وزن از فونت یک ردیف اضافه کنید؛ یک ردیف معمولی و یک ردیف ضخیم با نام"
-" خانواده یکسان، متن ضخیم واقعی می‌دهند، نه شکلی که مرورگر شبیه‌سازی می‌کند."
+"برای هر وزن از فونت یک ردیف اضافه کنید؛ یک ردیف معمولی و یک ردیف ضخیم با نام "
+"خانواده یکسان، متن ضخیم واقعی می‌دهند، نه شکلی که مرورگر شبیه‌سازی می‌کند."
 
 #: includes/admin/pro-teasers-snapshot.php:241
 msgid "Add font"
@@ -620,8 +675,8 @@ msgid ""
 "Megabytes per file. 0 uses the default of 10 MB. Values above the 25 MB "
 "ceiling are clamped to it."
 msgstr ""
-"مگابایت برای هر فایل. ۰ یعنی مقدار پیش‌فرض، ۱۰ مگابایت. مقدارهای بیشتر از "
-"سقف ۲۵ مگابایت به همان سقف محدود می‌شوند."
+"مگابایت برای هر فایل. ۰ یعنی مقدار پیش‌فرض، ۱۰ مگابایت. مقدارهای بیشتر از سقف "
+"۲۵ مگابایت به همان سقف محدود می‌شوند."
 
 #: includes/admin/pro-teasers-snapshot.php:265
 msgid "Maximum total size"
@@ -632,8 +687,8 @@ msgid ""
 "Megabytes across all files on one message. 0 uses the default of 25 MB. The "
 "ceiling is 100 MB."
 msgstr ""
-"مگابایت برای مجموع فایل‌های یک پیام. ۰ یعنی مقدار پیش‌فرض، ۲۵ مگابایت. سقف "
-"۱۰۰ مگابایت است."
+"مگابایت برای مجموع فایل‌های یک پیام. ۰ یعنی مقدار پیش‌فرض، ۲۵ مگابایت. سقف ۱۰۰ "
+"مگابایت است."
 
 #: includes/admin/pro-teasers-snapshot.php:273
 msgid "Maximum number of files"
@@ -670,8 +725,8 @@ msgid ""
 "caps how many codes exist, this one caps how far a single verification page "
 "can go. Zero switches Resend off entirely."
 msgstr ""
-"چند بار می‌توان «ارسال دوباره» را زد تا اطلاعات باید دوباره فرستاده شود. این"
-" با محدودیت ساعتی بالا فرق دارد: آن یکی تعداد کدهای موجود را محدود می‌کند و "
+"چند بار می‌توان «ارسال دوباره» را زد تا اطلاعات باید دوباره فرستاده شود. این "
+"با محدودیت ساعتی بالا فرق دارد: آن یکی تعداد کدهای موجود را محدود می‌کند و "
 "این یکی میزان پیشروی یک صفحه تأیید را. صفر، «ارسال دوباره» را کاملاً خاموش "
 "می‌کند."
 
@@ -694,14 +749,14 @@ msgstr "محدودیت درخواست کد برای هر نشانی IP"
 #: includes/admin/pro-teasers-snapshot.php:328
 msgid ""
 "Codes one internet address may be sent per hour. This is the limit that "
-"applies to sign-up, where there is no account yet to count against. Leave it"
-" empty to use the per-account limit above, which is what happens today — and"
-" raise it if your users share an address, as an office or a school will."
+"applies to sign-up, where there is no account yet to count against. Leave it "
+"empty to use the per-account limit above, which is what happens today — and "
+"raise it if your users share an address, as an office or a school will."
 msgstr ""
-"تعداد کدهایی که در هر ساعت می‌توان برای یک نشانی اینترنتی فرستاد. این "
-"محدودیت برای ثبت‌نام اعمال می‌شود که هنوز حسابی برای شمارش وجود ندارد. خالی "
-"بگذارید تا محدودیت هر حساب (بالا) به کار رود، که رفتار فعلی است. اگر "
-"کاربرانتان نشانی مشترک دارند، مثل یک اداره یا مدرسه، این عدد را بالا ببرید."
+"تعداد کدهایی که در هر ساعت می‌توان برای یک نشانی اینترنتی فرستاد. این محدودیت "
+"برای ثبت‌نام اعمال می‌شود که هنوز حسابی برای شمارش وجود ندارد. خالی بگذارید تا "
+"محدودیت هر حساب (بالا) به کار رود، که رفتار فعلی است. اگر کاربرانتان نشانی "
+"مشترک دارند، مثل یک اداره یا مدرسه، این عدد را بالا ببرید."
 
 #: includes/admin/pro-teasers-snapshot.php:334
 msgid "Avatar"
@@ -732,8 +787,7 @@ msgid ""
 "Show the upload control on the account page so users can set their own "
 "picture."
 msgstr ""
-"دکمه بارگذاری در صفحه حساب نمایش داده شود تا کاربران تصویر خودشان را "
-"بگذارند."
+"دکمه بارگذاری در صفحه حساب نمایش داده شود تا کاربران تصویر خودشان را بگذارند."
 
 #: includes/admin/pro-teasers-snapshot.php:358
 msgid "Roles allowed to upload"
@@ -757,11 +811,11 @@ msgstr "استفاده از گراواتار"
 
 #: includes/admin/pro-teasers-snapshot.php:369
 msgid ""
-"Fall back to the user's Gravatar when they have not uploaded a picture. Turn"
-" this off to always show the default image instead."
+"Fall back to the user's Gravatar when they have not uploaded a picture. Turn "
+"this off to always show the default image instead."
 msgstr ""
-"وقتی کاربر تصویری بارگذاری نکرده، گراواتار او نمایش داده شود. خاموشش کنید تا"
-" همیشه تصویر پیش‌فرض نمایش داده شود."
+"وقتی کاربر تصویری بارگذاری نکرده، گراواتار او نمایش داده شود. خاموشش کنید تا "
+"همیشه تصویر پیش‌فرض نمایش داده شود."
 
 #: includes/admin/pro-teasers-snapshot.php:374
 msgid "Default picture"
@@ -776,8 +830,8 @@ msgid ""
 "Shown to users with no uploaded picture (and no Gravatar, if Gravatar is "
 "enabled). Leave empty to use the generated style below."
 msgstr ""
-"برای کاربرانی نمایش داده می‌شود که تصویری بارگذاری نکرده‌اند (و اگر گراواتار"
-" فعال باشد، گراواتار هم ندارند). خالی بگذارید تا از سبک ساخته‌شده پایین "
+"برای کاربرانی نمایش داده می‌شود که تصویری بارگذاری نکرده‌اند (و اگر گراواتار "
+"فعال باشد، گراواتار هم ندارند). خالی بگذارید تا از سبک ساخته‌شده پایین "
 "استفاده شود."
 
 #: includes/admin/pro-teasers-snapshot.php:389
@@ -789,8 +843,8 @@ msgid ""
 "Used when no default image is set. Initials are drawn locally, so they cost "
 "no external request and always load."
 msgstr ""
-"وقتی تصویر پیش‌فرضی تعیین نشده باشد به کار می‌رود. حروف اول نام روی همین "
-"سرور ساخته می‌شوند، پس درخواست خارجی ندارند و همیشه بارگذاری می‌شوند."
+"وقتی تصویر پیش‌فرضی تعیین نشده باشد به کار می‌رود. حروف اول نام روی همین سرور "
+"ساخته می‌شوند، پس درخواست خارجی ندارند و همیشه بارگذاری می‌شوند."
 
 #: includes/admin/pro-teasers-snapshot.php:392
 msgid "Initials"
@@ -814,11 +868,9 @@ msgstr "محدودیت‌های بارگذاری"
 
 #: includes/admin/pro-teasers-snapshot.php:407
 msgid ""
-"In kilobytes. This server accepts at most 2 MB, and that ceiling always "
-"wins."
+"In kilobytes. This server accepts at most 2 MB, and that ceiling always wins."
 msgstr ""
-"به کیلوبایت. این سرور حداکثر ۲ مگابایت می‌پذیرد و همیشه همین سقف اعمال "
-"می‌شود."
+"به کیلوبایت. این سرور حداکثر ۲ مگابایت می‌پذیرد و همیشه همین سقف اعمال می‌شود."
 
 #: includes/admin/pro-teasers-snapshot.php:417
 msgid "Accepted formats"
@@ -860,8 +912,8 @@ msgid ""
 "Images smaller than this on their shortest side are rejected, so avatars "
 "never look blurry."
 msgstr ""
-"تصویرهایی که کوتاه‌ترین ضلعشان از این کوچک‌تر باشد پذیرفته نمی‌شوند تا "
-"آواتارها هرگز تار به نظر نرسند."
+"تصویرهایی که کوتاه‌ترین ضلعشان از این کوچک‌تر باشد پذیرفته نمی‌شوند تا آواتارها "
+"هرگز تار به نظر نرسند."
 
 #: includes/admin/pro-teasers-snapshot.php:445
 msgid "Maximum dimensions"
@@ -872,8 +924,8 @@ msgid ""
 "Upper bound on the source image. This is a safety limit: a small file can "
 "decode into a huge pixel buffer and exhaust server memory."
 msgstr ""
-"سقف ابعاد تصویر اصلی. این یک محدودیت ایمنی است: یک فایل کم‌حجم می‌تواند به "
-"حجم عظیمی از پیکسل باز شود و حافظه سرور را تمام کند."
+"سقف ابعاد تصویر اصلی. این یک محدودیت ایمنی است: یک فایل کم‌حجم می‌تواند به حجم "
+"عظیمی از پیکسل باز شود و حافظه سرور را تمام کند."
 
 #: includes/admin/pro-teasers-snapshot.php:456
 msgid "Uploads per hour"
@@ -896,12 +948,12 @@ msgstr "قالب ذخیره‌سازی"
 
 #: includes/admin/pro-teasers-snapshot.php:471
 msgid ""
-"What uploads are saved as. WebP is roughly 30% smaller than JPEG at the same"
-" quality; if this server cannot write WebP, JPEG is used automatically."
+"What uploads are saved as. WebP is roughly 30% smaller than JPEG at the same "
+"quality; if this server cannot write WebP, JPEG is used automatically."
 msgstr ""
-"فایل‌های بارگذاری‌شده با این قالب ذخیره می‌شوند. WebP در کیفیت یکسان حدود "
-"۳۰٪ کم‌حجم‌تر از JPEG است؛ اگر این سرور نتواند WebP بنویسد، خودکار از JPEG "
-"استفاده می‌شود."
+"فایل‌های بارگذاری‌شده با این قالب ذخیره می‌شوند. WebP در کیفیت یکسان حدود ۳۰٪ "
+"کم‌حجم‌تر از JPEG است؛ اگر این سرور نتواند WebP بنویسد، خودکار از JPEG استفاده "
+"می‌شود."
 
 #: includes/admin/pro-teasers-snapshot.php:482
 msgid "Image quality"
@@ -912,8 +964,8 @@ msgid ""
 "Higher means a larger file. Above roughly 85 the difference is hard to see "
 "at avatar sizes."
 msgstr ""
-"عدد بیشتر یعنی فایل حجیم‌تر. بالاتر از حدود ۸۵، تفاوت در اندازه آواتار "
-"به‌سختی دیده می‌شود."
+"عدد بیشتر یعنی فایل حجیم‌تر. بالاتر از حدود ۸۵، تفاوت در اندازه آواتار به‌سختی "
+"دیده می‌شود."
 
 #: includes/admin/pro-teasers-snapshot.php:491
 msgid ""
@@ -921,9 +973,9 @@ msgid ""
 "Templates pick the smallest one that fits, so a 40px avatar never downloads "
 "the largest file."
 msgstr ""
-"هر تصویر بارگذاری‌شده به مربع بریده می‌شود و در اندازه‌های ۹۶، ۱۹۲ و ۳۸۴ "
-"پیکسل ذخیره می‌شود. قالب‌ها کوچک‌ترین اندازه مناسب را برمی‌دارند، پس آواتار "
-"۴۰ پیکسلی هرگز بزرگ‌ترین فایل را دانلود نمی‌کند."
+"هر تصویر بارگذاری‌شده به مربع بریده می‌شود و در اندازه‌های ۹۶، ۱۹۲ و ۳۸۴ پیکسل "
+"ذخیره می‌شود. قالب‌ها کوچک‌ترین اندازه مناسب را برمی‌دارند، پس آواتار ۴۰ پیکسلی "
+"هرگز بزرگ‌ترین فایل را دانلود نمی‌کند."
 
 #: includes/admin/pro-teasers-snapshot.php:496
 msgid "Gravatar"
@@ -935,8 +987,8 @@ msgstr "ذخیره محلی تصویرهای گراواتار"
 
 #: includes/admin/pro-teasers-snapshot.php:502
 msgid ""
-"Fetch each Gravatar once and serve it from this site. Visitors never contact"
-" gravatar.com, which keeps their IP address private and stops a slow or "
+"Fetch each Gravatar once and serve it from this site. Visitors never contact "
+"gravatar.com, which keeps their IP address private and stops a slow or "
 "blocked third party from holding up your pages."
 msgstr ""
 "هر گراواتار یک بار دریافت و از همین سایت ارائه شود. بازدیدکنندگان هرگز به "
@@ -965,9 +1017,9 @@ msgid ""
 "list, your theme and other plugins. Turn this off to limit them to the user "
 "panel."
 msgstr ""
-"آواتارهای هوبو در هر جایی که وردپرس آواتار نشان می‌دهد به کار روند: "
-"دیدگاه‌ها، فهرست کاربران مدیریت، پوسته و افزونه‌های دیگر. خاموشش کنید تا فقط"
-" در پنل کاربری استفاده شوند."
+"آواتارهای هوبو در هر جایی که وردپرس آواتار نشان می‌دهد به کار روند: دیدگاه‌ها، "
+"فهرست کاربران مدیریت، پوسته و افزونه‌های دیگر. خاموشش کنید تا فقط در پنل "
+"کاربری استفاده شوند."
 
 #: includes/admin/pro-teasers-snapshot.php:531
 msgid "SMS gateway"
@@ -1055,8 +1107,8 @@ msgid ""
 "While a customer writes a new ticket, show published articles that may "
 "answer it."
 msgstr ""
-"وقتی مشتری تیکت جدید می‌نویسد، مقاله‌های منتشرشده‌ای که شاید جواب سؤالش "
-"باشند نشان داده می‌شوند."
+"وقتی مشتری تیکت جدید می‌نویسد، مقاله‌های منتشرشده‌ای که شاید جواب سؤالش باشند "
+"نشان داده می‌شوند."
 
 #: includes/admin/pro-teasers-snapshot.php:607
 msgid "From"
@@ -1095,8 +1147,8 @@ msgid ""
 "Scripts, web pages and other files that could run in a browser are refused "
 "whatever this allows."
 msgstr ""
-"اسکریپت‌ها، صفحه‌های وب و فایل‌هایی که ممکن است در مرورگر اجرا شوند، هر "
-"تنظیمی که اینجا باشد، پذیرفته نمی‌شوند."
+"اسکریپت‌ها، صفحه‌های وب و فایل‌هایی که ممکن است در مرورگر اجرا شوند، هر تنظیمی "
+"که اینجا باشد، پذیرفته نمی‌شوند."
 
 #: includes/admin/pro-teasers-snapshot.php:656
 msgid "Images"
@@ -1202,8 +1254,8 @@ msgid ""
 "Shows “My problem is solved” to the customer. A department can decide "
 "otherwise."
 msgstr ""
-"گزینه «مشکلم حل شد» را به مشتری نشان می‌دهد. هر دپارتمان می‌تواند تصمیم "
-"دیگری بگیرد."
+"گزینه «مشکلم حل شد» را به مشتری نشان می‌دهد. هر دپارتمان می‌تواند تصمیم دیگری "
+"بگیرد."
 
 #: includes/admin/pro-teasers-snapshot.php:788
 msgid "Customers choose a priority"
@@ -1228,8 +1280,8 @@ msgid ""
 "An agent’s reply moves the ticket to “Awaiting customer”, unless the agent "
 "picks another state."
 msgstr ""
-"پاسخ اپراتور، تیکت را به وضعیت «منتظر مشتری» می‌برد، مگر اینکه اپراتور وضعیت"
-" دیگری انتخاب کند."
+"پاسخ اپراتور، تیکت را به وضعیت «منتظر مشتری» می‌برد، مگر اینکه اپراتور وضعیت "
+"دیگری انتخاب کند."
 
 #: includes/admin/pro-teasers-snapshot.php:805
 msgid "Live updates"
@@ -1241,11 +1293,10 @@ msgstr "بررسی تغییرات در صفحه باز"
 
 #: includes/admin/pro-teasers-snapshot.php:811
 msgid ""
-"How often an open ticket or the desk asks for news while the page is in "
-"view."
+"How often an open ticket or the desk asks for news while the page is in view."
 msgstr ""
-"وقتی صفحه در دید است، هر چند وقت یک بار تیکت باز یا میز کار تغییرات را بررسی"
-" می‌کند."
+"وقتی صفحه در دید است، هر چند وقت یک بار تیکت باز یا میز کار تغییرات را بررسی "
+"می‌کند."
 
 #: includes/admin/pro-teasers-snapshot.php:821
 msgid "Check for news in a hidden tab"
@@ -1347,8 +1398,8 @@ msgid ""
 "minutes later. The reminder has to come before the automatic solve, and the "
 "warning between the two."
 msgstr ""
-"زمان‌بندی تغییریافته از اجرای بعدی، چند دقیقه بعد، روی همه تیکت‌های باز "
-"اعمال می‌شود. یادآوری باید پیش از حل خودکار بیاید و هشدار بین این دو."
+"زمان‌بندی تغییریافته از اجرای بعدی، چند دقیقه بعد، روی همه تیکت‌های باز اعمال "
+"می‌شود. یادآوری باید پیش از حل خودکار بیاید و هشدار بین این دو."
 
 #: includes/admin/pro-teasers-snapshot.php:1011
 msgid "Remind the customer"
@@ -1391,8 +1442,8 @@ msgid ""
 "How long a solved ticket can be reopened by a reply. After that it closes, "
 "and a reply opens a follow-up ticket."
 msgstr ""
-"مدتی که تیکت حل‌شده با یک پاسخ دوباره باز می‌شود. پس از آن بسته می‌شود و "
-"پاسخ جدید یک تیکت پیگیری ثبت می‌کند."
+"مدتی که تیکت حل‌شده با یک پاسخ دوباره باز می‌شود. پس از آن بسته می‌شود و پاسخ "
+"جدید یک تیکت پیگیری ثبت می‌کند."
 
 #: includes/admin/pro-teasers-snapshot.php:1072
 msgid "Keep trashed tickets"
@@ -1408,11 +1459,11 @@ msgstr "چه کسی از چه چیزی باخبر شود"
 
 #: includes/admin/pro-teasers-snapshot.php:1091
 msgid ""
-"The panel’s own notices always go out. The words of every email and text are"
-" edited under Notifications → Templates."
+"The panel’s own notices always go out. The words of every email and text are "
+"edited under Notifications → Templates."
 msgstr ""
-"اعلان‌های خود پنل همیشه فرستاده می‌شوند. متن همه ایمیل‌ها و پیامک‌ها در "
-"«اعلان‌ها ← قالب‌ها» ویرایش می‌شود."
+"اعلان‌های خود پنل همیشه فرستاده می‌شوند. متن همه ایمیل‌ها و پیامک‌ها در «اعلان‌ها "
+"← قالب‌ها» ویرایش می‌شود."
 
 #: includes/admin/pro-teasers-snapshot.php:1096
 msgid "To the customer"
@@ -1438,7 +1489,8 @@ msgstr "تیکتش دریافت شد"
 #: includes/admin/pro-teasers-snapshot.php:2127,
 #: includes/admin/pro-teasers-snapshot.php:2155,
 #: includes/admin/pro-teasers-snapshot.php:2176,
-#: includes/modules/authentication/class-auth-common.php:444,
+#: includes/core/i18n/class-form-translations.php:368,
+#: includes/modules/authentication/class-auth-common.php:448,
 #: includes/modules/authentication/application/class-response-service.php:803,
 #: includes/modules/authentication/application/class-user-lookup-service.php:504,
 #: includes/modules/notification/admin/class-admin.php:127,
@@ -1544,8 +1596,8 @@ msgid ""
 "The first reply is texted at once; further replies within this time send no "
 "text of their own. 0 texts every reply."
 msgstr ""
-"برای اولین پاسخ بی‌درنگ پیامک فرستاده می‌شود؛ پاسخ‌های بعدی در این مدت پیامک"
-" جداگانه ندارند. صفر یعنی برای هر پاسخ پیامک."
+"برای اولین پاسخ بی‌درنگ پیامک فرستاده می‌شود؛ پاسخ‌های بعدی در این مدت پیامک "
+"جداگانه ندارند. صفر یعنی برای هر پاسخ پیامک."
 
 #: includes/admin/pro-teasers-snapshot.php:1383
 msgid "Texts per ticket a day"
@@ -1595,8 +1647,7 @@ msgstr "یکی کردن ایمیل‌های یک تیکت"
 msgid ""
 "Further emails of the same kind within this time are held back. 0 sends "
 "every one."
-msgstr ""
-"ایمیل‌های هم‌نوع بعدی در این مدت فرستاده نمی‌شوند. صفر یعنی ارسال همه."
+msgstr "ایمیل‌های هم‌نوع بعدی در این مدت فرستاده نمی‌شوند. صفر یعنی ارسال همه."
 
 #: includes/admin/pro-teasers-snapshot.php:1436
 msgid "Numbering"
@@ -1611,8 +1662,8 @@ msgid ""
 "One to six capital letters or digits. A new prefix applies to new tickets "
 "only; search finds a ticket under either prefix."
 msgstr ""
-"از یک تا شش حرف بزرگ انگلیسی یا رقم. پیشوند جدید فقط برای تیکت‌های جدید "
-"اعمال می‌شود و جستجو تیکت را با هر دو پیشوند پیدا می‌کند."
+"از یک تا شش حرف بزرگ انگلیسی یا رقم. پیشوند جدید فقط برای تیکت‌های جدید اعمال "
+"می‌شود و جستجو تیکت را با هر دو پیشوند پیدا می‌کند."
 
 #: includes/admin/pro-teasers-snapshot.php:1449
 msgid "First ticket number"
@@ -1678,8 +1729,8 @@ msgid ""
 "By default nothing is ever removed. Every rule here runs once a day and "
 "records what it did, never what the tickets said."
 msgstr ""
-"به‌طور پیش‌فرض هیچ چیزی حذف نمی‌شود. هر قاعده اینجا روزی یک بار اجرا می‌شود "
-"و فقط ثبت می‌کند چه کاری انجام داد، نه اینکه در تیکت‌ها چه نوشته شده بود."
+"به‌طور پیش‌فرض هیچ چیزی حذف نمی‌شود. هر قاعده اینجا روزی یک بار اجرا می‌شود و "
+"فقط ثبت می‌کند چه کاری انجام داد، نه اینکه در تیکت‌ها چه نوشته شده بود."
 
 #: includes/admin/pro-teasers-snapshot.php:1513
 msgid "Archive closed tickets"
@@ -1688,8 +1739,7 @@ msgstr "بایگانی تیکت‌های بسته‌شده"
 #: includes/admin/pro-teasers-snapshot.php:1514
 msgid "Archived tickets leave the everyday lists and stay searchable."
 msgstr ""
-"تیکت‌های بایگانی‌شده از فهرست‌های روزمره بیرون می‌روند و همچنان قابل جستجو "
-"هستند."
+"تیکت‌های بایگانی‌شده از فهرست‌های روزمره بیرون می‌روند و همچنان قابل جستجو هستند."
 
 #: includes/admin/pro-teasers-snapshot.php:1520
 msgid "Archive after"
@@ -1724,8 +1774,8 @@ msgid ""
 "Anonymising keeps the ticket for statistics and removes the customer, their "
 "words and their files."
 msgstr ""
-"ناشناس‌سازی تیکت را برای آمار نگه می‌دارد و مشتری، نوشته‌هایش و فایل‌هایش را"
-" حذف می‌کند."
+"ناشناس‌سازی تیکت را برای آمار نگه می‌دارد و مشتری، نوشته‌هایش و فایل‌هایش را حذف "
+"می‌کند."
 
 #: includes/admin/pro-teasers-snapshot.php:1566
 msgid "Anonymising"
@@ -1744,8 +1794,8 @@ msgid ""
 "Nothing younger than this is removed by any rule, the trash or a personal-"
 "data erasure request. 0 sets no minimum."
 msgstr ""
-"هیچ قاعده‌ای، زباله‌دان یا درخواست پاک کردن داده‌های شخصی، چیزی جوان‌تر از "
-"این را حذف نمی‌کند. صفر یعنی بدون حداقل."
+"هیچ قاعده‌ای، زباله‌دان یا درخواست پاک کردن داده‌های شخصی، چیزی جوان‌تر از این "
+"را حذف نمی‌کند. صفر یعنی بدون حداقل."
 
 #: includes/admin/pro-teasers-snapshot.php:1584
 msgid "Uninstalling"
@@ -1757,11 +1807,11 @@ msgstr "حذف همه داده‌های تیکت هنگام حذف افزونه"
 
 #: includes/admin/pro-teasers-snapshot.php:1590
 msgid ""
-"Off keeps the tickets, messages and files when Hubu Panel Pro is deleted, so"
-" a reinstall finds them again."
+"Off keeps the tickets, messages and files when Hubu Panel Pro is deleted, so "
+"a reinstall finds them again."
 msgstr ""
-"اگر خاموش باشد، با حذف پنل هوبو پرو تیکت‌ها، پیام‌ها و فایل‌ها می‌مانند و "
-"نصب دوباره آن‌ها را پیدا می‌کند."
+"اگر خاموش باشد، با حذف پنل هوبو پرو تیکت‌ها، پیام‌ها و فایل‌ها می‌مانند و نصب "
+"دوباره آن‌ها را پیدا می‌کند."
 
 #: includes/admin/pro-teasers-snapshot.php:1603
 msgid "Orders that count as a purchase"
@@ -1799,7 +1849,8 @@ msgstr "مستردشده"
 msgid "Failed"
 msgstr "ناموفق"
 
-#: includes/admin/pro-teasers-snapshot.php:1613
+#: includes/admin/pro-teasers-snapshot.php:1613,
+#: includes/core/i18n/class-translation-admin.php:111
 msgid "Draft"
 msgstr "پیش‌نویس"
 
@@ -1844,8 +1895,8 @@ msgid ""
 "What a customer reads when they try to open a ticket about a product whose "
 "support has ended. Empty uses the words shown."
 msgstr ""
-"متنی که مشتری می‌بیند وقتی می‌خواهد برای محصولی که پشتیبانی‌اش تمام شده تیکت"
-" ثبت کند. اگر خالی باشد، همین متن نمایش داده می‌شود."
+"متنی که مشتری می‌بیند وقتی می‌خواهد برای محصولی که پشتیبانی‌اش تمام شده تیکت "
+"ثبت کند. اگر خالی باشد، همین متن نمایش داده می‌شود."
 
 #: includes/admin/pro-teasers-snapshot.php:1659
 msgid "Renewal link"
@@ -1865,8 +1916,7 @@ msgstr "دکمه کمک روی سفارش‌ها"
 
 #: includes/admin/pro-teasers-snapshot.php:1666
 msgid ""
-"A “Get help with this order” button on the customer’s orders and order "
-"pages."
+"A “Get help with this order” button on the customer’s orders and order pages."
 msgstr ""
 "دکمه «برای این سفارش کمک بگیرید» روی فهرست سفارش‌ها و صفحه هر سفارش مشتری."
 
@@ -1990,8 +2040,8 @@ msgstr "پیام خصوصی دریافت شد (ایمیل) — متن"
 
 #: includes/admin/pro-teasers-snapshot.php:1799
 msgid ""
-"{{message_title}} — Message title (required)<br>{{message_url}} — Panel link"
-" (required)<br>{{attachment_count}} — Number of attached files"
+"{{message_title}} — Message title (required)<br>{{message_url}} — Panel link "
+"(required)<br>{{attachment_count}} — Number of attached files"
 msgstr ""
 "{{message_title}} — عنوان پیام (الزامی)<br>{{message_url}} — پیوند پنل "
 "(الزامی)<br>{{attachment_count}} — تعداد فایل‌های پیوست"
@@ -2022,8 +2072,8 @@ msgstr "تیکت سپرده‌شده به شما (اپراتورها) — متن
 #: includes/admin/pro-teasers-snapshot.php:1882,
 #: includes/admin/pro-teasers-snapshot.php:1902
 msgid ""
-"{{ticket_number}} — Ticket number (required)<br>{{ticket_url}} — Ticket link"
-" (required)<br>{{ticket_subject}} — Ticket subject<br>{{department_name}} — "
+"{{ticket_number}} — Ticket number (required)<br>{{ticket_url}} — Ticket link "
+"(required)<br>{{ticket_subject}} — Ticket subject<br>{{department_name}} — "
 "Department<br>{{state_label}} — Status, as the customer sees "
 "it<br>{{agent_name}} — Agent<br>{{summary}} — What kind of message it was, "
 "such as “Voice message 0:42 · 3 files”<br>{{customer_name}} — Customer"
@@ -2048,8 +2098,8 @@ msgstr "تیکت سپرده‌شده به شما (اپراتورها) (پیام�
 #: includes/admin/pro-teasers-snapshot.php:2002,
 #: includes/admin/pro-teasers-snapshot.php:2022
 msgid ""
-"{{ticket_number}} — Ticket number (required)<br>{{ticket_url}} — Ticket link"
-" (required)"
+"{{ticket_number}} — Ticket number (required)<br>{{ticket_url}} — Ticket link "
+"(required)"
 msgstr ""
 "{{ticket_number}} — شماره تیکت (الزامی)<br>{{ticket_url}} — پیوند تیکت "
 "(الزامی)"
@@ -2110,8 +2160,8 @@ msgstr "تیکت به زودی حل‌شده ثبت می‌شود — متن"
 #: includes/admin/pro-teasers-snapshot.php:2015,
 #: includes/admin/pro-teasers-snapshot.php:2035
 msgid ""
-"{{ticket_number}} — Ticket number (required)<br>{{ticket_url}} — Ticket link"
-" (required)<br>{{ticket_subject}} — Ticket subject<br>{{department_name}} — "
+"{{ticket_number}} — Ticket number (required)<br>{{ticket_url}} — Ticket link "
+"(required)<br>{{ticket_subject}} — Ticket subject<br>{{department_name}} — "
 "Department<br>{{state_label}} — Status, as the customer sees "
 "it<br>{{agent_name}} — Agent<br>{{summary}} — What kind of message it was, "
 "such as “Voice message 0:42 · 3 files”"
@@ -2326,8 +2376,8 @@ msgstr "کادرهای داشبورد"
 
 #: includes/admin/pro-teasers-snapshot.php:2190
 msgid ""
-"Drag to reorder, switch off to hide, and open a box to change what it shows."
-" The order here is the order on the dashboard."
+"Drag to reorder, switch off to hide, and open a box to change what it shows. "
+"The order here is the order on the dashboard."
 msgstr ""
 "برای تغییر ترتیب بکشید، برای پنهان کردن خاموش کنید و برای تغییر محتوای هر "
 "کادر، آن را باز کنید. ترتیب اینجا همان ترتیب داشبورد است."
@@ -2337,8 +2387,7 @@ msgid "Boxes, top to bottom"
 msgstr "کادرها، از بالا به پایین"
 
 #: includes/admin/pro-teasers-snapshot.php:2192
-msgid ""
-"No dashboard boxes are available. Activate the User Panel module first."
+msgid "No dashboard boxes are available. Activate the User Panel module first."
 msgstr "هیچ کادر داشبوردی در دسترس نیست. اول ماژول پنل کاربری را فعال کنید."
 
 #: includes/admin/pro-teasers-snapshot.php:2194,
@@ -2494,8 +2543,7 @@ msgstr "حلقه تکمیل پروفایل"
 #: includes/admin/pro-teasers-snapshot.php:2240
 msgid "Completion percentage as a radial chart, with the checklist beside it."
 msgstr ""
-"درصد تکمیل به‌صورت نمودار دایره‌ای، همراه با فهرست کارهای باقی‌مانده در "
-"کنارش."
+"درصد تکمیل به‌صورت نمودار دایره‌ای، همراه با فهرست کارهای باقی‌مانده در کنارش."
 
 #: includes/admin/pro-teasers-snapshot.php:2256
 msgid "Show the checklist"
@@ -2608,8 +2656,8 @@ msgid ""
 "How many of the customer’s tickets are open, await their reply or are "
 "closed, with a button to open a new one."
 msgstr ""
-"تعداد تیکت‌های باز مشتری، تیکت‌هایی که منتظر پاسخ او هستند و تیکت‌های "
-"بسته‌شده، همراه با دکمه‌ای برای ثبت تیکت جدید."
+"تعداد تیکت‌های باز مشتری، تیکت‌هایی که منتظر پاسخ او هستند و تیکت‌های بسته‌شده، "
+"همراه با دکمه‌ای برای ثبت تیکت جدید."
 
 #: includes/admin/pro-teasers-snapshot.php:2465
 msgid "Shortcuts grid"
@@ -2617,8 +2665,7 @@ msgstr "شبکه میان‌برها"
 
 #: includes/admin/pro-teasers-snapshot.php:2466
 msgid "A tile grid of panel destinations, in place of the plain link list."
-msgstr ""
-"شبکه‌ای از کاشی‌ها برای رفتن به بخش‌های پنل، به‌جای فهرست ساده پیوندها."
+msgstr "شبکه‌ای از کاشی‌ها برای رفتن به بخش‌های پنل، به‌جای فهرست ساده پیوندها."
 
 #: includes/admin/pro-teasers-snapshot.php:2480
 msgid "Latest posts"
@@ -2733,8 +2780,8 @@ msgid ""
 "Any endpoint registered on the Endpoints page. The link is built from the "
 "endpoint, so renaming the panel page never breaks it."
 msgstr ""
-"هر اندپوینتی که در برگه «اندپوینت‌ها» ثبت شده باشد. پیوند از روی خود "
-"اندپوینت ساخته می‌شود، پس تغییر نام برگه پنل هرگز آن را خراب نمی‌کند."
+"هر اندپوینتی که در برگه «اندپوینت‌ها» ثبت شده باشد. پیوند از روی خود اندپوینت "
+"ساخته می‌شود، پس تغییر نام برگه پنل هرگز آن را خراب نمی‌کند."
 
 #: includes/admin/pro-teasers-snapshot.php:2759,
 #: includes/admin/pro-teasers-snapshot.php:3081,
@@ -2788,8 +2835,7 @@ msgstr "نشان"
 #: includes/admin/pro-teasers-snapshot.php:2927,
 #: includes/admin/pro-teasers-snapshot.php:3004
 msgid ""
-"Optional short text pinned to the right of the item, e.g. a count or "
-"\"New\"."
+"Optional short text pinned to the right of the item, e.g. a count or \"New\"."
 msgstr "متن کوتاه اختیاری که کنار گزینه می‌نشیند، مثلاً یک عدد یا «جدید»."
 
 #: includes/admin/pro-teasers-snapshot.php:2788,
@@ -2955,8 +3001,8 @@ msgstr "عملیات"
 
 #: includes/admin/pro-teasers-snapshot.php:2978
 msgid ""
-"Built-in destinations. WordPress items hide themselves from users who cannot"
-" reach them."
+"Built-in destinations. WordPress items hide themselves from users who cannot "
+"reach them."
 msgstr ""
 "مقصدهای آماده. گزینه‌های وردپرس از دید کاربرانی که به آن‌ها دسترسی ندارند "
 "پنهان می‌شوند."
@@ -3034,8 +3080,8 @@ msgid ""
 "The red log-out button pinned to the bottom of the dropdown. Turn it off "
 "only if you added a log-out item of your own."
 msgstr ""
-"دکمه قرمز خروج در پایین منوی کشویی. فقط اگر خودتان گزینه خروج اضافه کرده‌اید"
-" خاموشش کنید."
+"دکمه قرمز خروج در پایین منوی کشویی. فقط اگر خودتان گزینه خروج اضافه کرده‌اید "
+"خاموشش کنید."
 
 #: includes/admin/pro-teasers-snapshot.php:3132
 msgid "Header icons"
@@ -3058,8 +3104,8 @@ msgid ""
 "No header icons are available. Activate the Announcements, Private Messages "
 "or WooCommerce module to add one."
 msgstr ""
-"هیچ آیکون سربرگی در دسترس نیست. برای افزودن آیکون، ماژول اطلاعیه‌ها، "
-"پیام‌های خصوصی یا ووکامرس را فعال کنید."
+"هیچ آیکون سربرگی در دسترس نیست. برای افزودن آیکون، ماژول اطلاعیه‌ها، پیام‌های "
+"خصوصی یا ووکامرس را فعال کنید."
 
 #: includes/admin/pro-teasers-snapshot.php:3139
 msgid "The newest announcements, with an unread badge."
@@ -3205,9 +3251,9 @@ msgid ""
 "colour, light or dark, the menu and navbar styles, and how wide the content "
 "sits — applied across every panel page at once."
 msgstr ""
-"نسخه رایگان یک پوسته پیش‌فرض و تمیز دارد. Pro کنترل را به دست شما می‌دهد: "
-"رنگ برندتان، حالت روشن یا تیره، سبک منو و نوار بالا و عرض محتوا، که یک‌جا "
-"روی همه برگه‌های پنل اعمال می‌شوند."
+"نسخه رایگان یک پوسته پیش‌فرض و تمیز دارد. Pro کنترل را به دست شما می‌دهد: رنگ "
+"برندتان، حالت روشن یا تیره، سبک منو و نوار بالا و عرض محتوا، که یک‌جا روی همه "
+"برگه‌های پنل اعمال می‌شوند."
 
 #: includes/admin/pro-teasers.php:65
 msgid "Your brand colour across every surface"
@@ -3231,11 +3277,11 @@ msgstr "قلم پنل را تعیین کنید، نه فقط رنگ‌هایش �
 
 #: includes/admin/pro-teasers.php:73
 msgid ""
-"Choose the panel’s typeface, size and weight, and let Pro load only what the"
-" panel actually uses."
+"Choose the panel’s typeface, size and weight, and let Pro load only what the "
+"panel actually uses."
 msgstr ""
-"خانواده فونت، اندازه و وزن پنل را انتخاب کنید و بگذارید Pro فقط همان چیزی را"
-" بارگذاری کند که پنل واقعاً استفاده می‌کند."
+"خانواده فونت، اندازه و وزن پنل را انتخاب کنید و بگذارید Pro فقط همان چیزی را "
+"بارگذاری کند که پنل واقعاً استفاده می‌کند."
 
 #: includes/admin/pro-teasers.php:75
 msgid "Family, size and weight in one control"
@@ -3258,9 +3304,8 @@ msgid ""
 "Free falls back to Gravatar. Pro adds a real upload flow, with the picture "
 "re-encoded server-side so nothing but an image can ever be stored."
 msgstr ""
-"نسخه رایگان به گراواتار تکیه می‌کند. Pro امکان بارگذاری واقعی را اضافه "
-"می‌کند و تصویر را روی سرور دوباره کدگذاری می‌کند تا هیچ‌چیز جز تصویر ذخیره "
-"نشود."
+"نسخه رایگان به گراواتار تکیه می‌کند. Pro امکان بارگذاری واقعی را اضافه می‌کند "
+"و تصویر را روی سرور دوباره کدگذاری می‌کند تا هیچ‌چیز جز تصویر ذخیره نشود."
 
 #: includes/admin/pro-teasers.php:84
 msgid "Upload and replace from the panel"
@@ -3287,9 +3332,8 @@ msgid ""
 "A one-time code by SMS or email, with the rate limits that make it safe to "
 "expose: expiry, resend interval, attempt caps and per-address request caps."
 msgstr ""
-"کد یک‌بارمصرف با پیامک یا ایمیل، همراه با محدودیت‌هایی که استفاده از آن را "
-"امن می‌کنند: انقضا، فاصله ارسال دوباره، سقف تلاش و سقف درخواست برای هر "
-"نشانی."
+"کد یک‌بارمصرف با پیامک یا ایمیل، همراه با محدودیت‌هایی که استفاده از آن را امن "
+"می‌کنند: انقضا، فاصله ارسال دوباره، سقف تلاش و سقف درخواست برای هر نشانی."
 
 #: includes/admin/pro-teasers.php:94
 msgid "Login, registration and password reset by code"
@@ -3316,8 +3360,8 @@ msgid ""
 "Connect a gateway once and Pro routes one-time codes, announcements and "
 "notifications through it. Bring your own provider if yours is not listed."
 msgstr ""
-"یک بار درگاه را وصل کنید تا Pro کدهای یک‌بارمصرف، اطلاعیه‌ها و اعلان‌ها را "
-"از طریق آن بفرستد. اگر سرویس‌دهنده‌تان در فهرست نیست، خودتان اضافه‌اش کنید."
+"یک بار درگاه را وصل کنید تا Pro کدهای یک‌بارمصرف، اطلاعیه‌ها و اعلان‌ها را از "
+"طریق آن بفرستد. اگر سرویس‌دهنده‌تان در فهرست نیست، خودتان اضافه‌اش کنید."
 
 #: includes/admin/pro-teasers.php:104
 msgid "Ready-made gateway integrations"
@@ -3340,9 +3384,9 @@ msgid ""
 "Providers that require pre-approved message templates need each placeholder "
 "wired to a value. Pro does that mapping in the interface, per message type."
 msgstr ""
-"سرویس‌دهنده‌هایی که قالب پیام از پیش تأییدشده لازم دارند، باید هر جای‌نگهدار"
-" را به یک مقدار وصل کنند. Pro این نگاشت را در همین رابط، برای هر نوع پیام "
-"انجام می‌دهد."
+"سرویس‌دهنده‌هایی که قالب پیام از پیش تأییدشده لازم دارند، باید هر جای‌نگهدار را "
+"به یک مقدار وصل کنند. Pro این نگاشت را در همین رابط، برای هر نوع پیام انجام "
+"می‌دهد."
 
 #: includes/admin/pro-teasers.php:113
 msgid "One mapping per message type"
@@ -3366,9 +3410,9 @@ msgid ""
 "over how they look and behave, starting with the panel styling and growing "
 "from there."
 msgstr ""
-"نسخه رایگان برگه‌های حساب کاربری ووکامرس را به اندپوینت‌های پنل تبدیل "
-"می‌کند. Pro ظاهر و رفتار آن‌ها را به دست می‌گیرد؛ از سبک پنل شروع می‌کند و "
-"از آنجا جلوتر می‌رود."
+"نسخه رایگان برگه‌های حساب کاربری ووکامرس را به اندپوینت‌های پنل تبدیل می‌کند. "
+"Pro ظاهر و رفتار آن‌ها را به دست می‌گیرد؛ از سبک پنل شروع می‌کند و از آنجا "
+"جلوتر می‌رود."
 
 #: includes/admin/pro-teasers.php:122
 msgid "Orders, downloads and addresses as native endpoints"
@@ -3385,11 +3429,11 @@ msgstr "«حساب کاربری من» را هم‌شکل بقیه پنل کنی
 #: includes/admin/pro-teasers.php:128
 msgid ""
 "WooCommerce brings its own styling to the account pages. Pro restyles "
-"orders, downloads, addresses and the account forms to match the panel around"
-" them."
+"orders, downloads, addresses and the account forms to match the panel around "
+"them."
 msgstr ""
-"ووکامرس برای برگه‌های حساب سبک خودش را دارد. Pro سفارش‌ها، دانلودها، "
-"نشانی‌ها و فرم‌های حساب را هماهنگ با پنل اطرافشان دوباره طراحی می‌کند."
+"ووکامرس برای برگه‌های حساب سبک خودش را دارد. Pro سفارش‌ها، دانلودها، نشانی‌ها و "
+"فرم‌های حساب را هماهنگ با پنل اطرافشان دوباره طراحی می‌کند."
 
 #: includes/admin/pro-teasers.php:130
 msgid "Themed orders, downloads and addresses"
@@ -3437,9 +3481,9 @@ msgid ""
 "team works them from one desk in wp-admin, with departments, canned "
 "responses and internal notes."
 msgstr ""
-"مشتریان از پنل خودشان تیکت باز می‌کنند و همه پاسخ‌ها را همان‌جا دنبال "
-"می‌کنند. تیم شما از یک میز کار در پیشخوان وردپرس به آن‌ها رسیدگی می‌کند، با "
-"دپارتمان‌ها، پاسخ‌های آماده و یادداشت‌های داخلی."
+"مشتریان از پنل خودشان تیکت باز می‌کنند و همه پاسخ‌ها را همان‌جا دنبال می‌کنند. "
+"تیم شما از یک میز کار در پیشخوان وردپرس به آن‌ها رسیدگی می‌کند، با دپارتمان‌ها، "
+"پاسخ‌های آماده و یادداشت‌های داخلی."
 
 #: includes/admin/pro-teasers.php:148
 msgid "Departments with their own teams and leads"
@@ -3473,8 +3517,8 @@ msgstr "خانواده، اندازه، وزن و فاصله خطوط در یک 
 msgid ""
 "Pro re-encodes every upload, so the format you accept is the format you get."
 msgstr ""
-"Pro همه فایل‌های بارگذاری‌شده را دوباره کدگذاری می‌کند، پس قالبی که "
-"می‌پذیرید همان قالبی است که می‌گیرید."
+"Pro همه فایل‌های بارگذاری‌شده را دوباره کدگذاری می‌کند، پس قالبی که می‌پذیرید "
+"همان قالبی است که می‌گیرید."
 
 #: includes/admin/pro-teasers.php:166
 msgid "Fewer external requests on every panel page."
@@ -3489,8 +3533,8 @@ msgid ""
 "Pro adds a settings panel per gateway, generated from the provider’s own "
 "fields."
 msgstr ""
-"Pro برای هر درگاه یک صفحه تنظیمات اضافه می‌کند که از فیلدهای خود سرویس‌دهنده"
-" ساخته می‌شود."
+"Pro برای هر درگاه یک صفحه تنظیمات اضافه می‌کند که از فیلدهای خود سرویس‌دهنده "
+"ساخته می‌شود."
 
 #: includes/admin/pro-teasers.php:169
 msgid "One switch instead of a pile of template overrides."
@@ -3519,14 +3563,13 @@ msgstr "تعداد خوانده‌نشده‌ها و سبد خرید، با یک
 #: includes/admin/pro-teasers.php:175
 msgid "Free shows the default set; Pro lets you compose it."
 msgstr ""
-"نسخه رایگان مجموعه پیش‌فرض را نشان می‌دهد؛ Pro اجازه می‌دهد خودتان آن را "
-"بچینید."
+"نسخه رایگان مجموعه پیش‌فرض را نشان می‌دهد؛ Pro اجازه می‌دهد خودتان آن را بچینید."
 
 #: includes/admin/pro-teasers.php:176
 msgid "Free clears the known offenders; Pro lets you decide plugin by plugin."
 msgstr ""
-"نسخه رایگان مزاحم‌های شناخته‌شده را حذف می‌کند؛ Pro اجازه می‌دهد برای هر "
-"افزونه جداگانه تصمیم بگیرید."
+"نسخه رایگان مزاحم‌های شناخته‌شده را حذف می‌کند؛ Pro اجازه می‌دهد برای هر افزونه "
+"جداگانه تصمیم بگیرید."
 
 #: includes/frontend/class-assets.php:113
 msgid "Please use the correct format."
@@ -3565,7 +3608,8 @@ msgid "Phone label"
 msgstr "برچسب تلفن"
 
 #: includes/helpers/class-phone-config.php:222,
-#: includes/modules/authentication/class-auth-common.php:446,
+#: includes/core/i18n/class-form-translations.php:370,
+#: includes/modules/authentication/class-auth-common.php:450,
 #: includes/modules/authentication/admin/class-user-profile-fields.php:162,
 #: includes/modules/authentication/application/class-response-service.php:805,
 #: includes/modules/authentication/application/class-user-lookup-service.php:506,
@@ -3657,16 +3701,16 @@ msgid ""
 "Server: resolved from CDN/GeoIP headers before the page renders, with "
 "nothing sent to anyone. Browser: the visitor's browser asks the third-party "
 "service ipapi.co, which receives the visitor's IP address; the answer is "
-"cached locally for a week. Pick a browser option only if your privacy policy"
-" covers it, for example when full page caching serves the form to logged-out"
-" visitors."
+"cached locally for a week. Pick a browser option only if your privacy policy "
+"covers it, for example when full page caching serves the form to logged-out "
+"visitors."
 msgstr ""
-"سرور: پیش از نمایش صفحه، از سربرگ‌های CDN یا GeoIP خوانده می‌شود و چیزی برای"
-" کسی فرستاده نمی‌شود. مرورگر: مرورگر بازدیدکننده از سرویس شخص ثالث ipapi.co "
-"می‌پرسد که نشانی IP بازدیدکننده را دریافت می‌کند؛ پاسخ یک هفته در مرورگر نگه"
-" داشته می‌شود. فقط وقتی گزینه مرورگر را انتخاب کنید که سیاست حریم خصوصی شما "
-"آن را پوشش دهد، مثلاً وقتی کش کامل صفحه، فرم را به بازدیدکنندگانِ واردنشده "
-"نشان می‌دهد."
+"سرور: پیش از نمایش صفحه، از سربرگ‌های CDN یا GeoIP خوانده می‌شود و چیزی برای "
+"کسی فرستاده نمی‌شود. مرورگر: مرورگر بازدیدکننده از سرویس شخص ثالث ipapi.co "
+"می‌پرسد که نشانی IP بازدیدکننده را دریافت می‌کند؛ پاسخ یک هفته در مرورگر نگه "
+"داشته می‌شود. فقط وقتی گزینه مرورگر را انتخاب کنید که سیاست حریم خصوصی شما آن "
+"را پوشش دهد، مثلاً وقتی کش کامل صفحه، فرم را به بازدیدکنندگانِ واردنشده نشان "
+"می‌دهد."
 
 #: includes/helpers/class-phone-config.php:272
 msgid "Server only"
@@ -3742,11 +3786,11 @@ msgstr "حالت داخلی (National)"
 
 #: includes/helpers/class-phone-config.php:338
 msgid ""
-"Lets the visitor type the national number without the country prefix. Always"
-" off while the dial code is shown separately."
+"Lets the visitor type the national number without the country prefix. Always "
+"off while the dial code is shown separately."
 msgstr ""
-"بازدیدکننده می‌تواند شماره داخلی را بدون پیش‌شماره کشور بنویسد. وقتی "
-"پیش‌شماره جداگانه نمایش داده می‌شود، همیشه خاموش است."
+"بازدیدکننده می‌تواند شماره داخلی را بدون پیش‌شماره کشور بنویسد. وقتی پیش‌شماره "
+"جداگانه نمایش داده می‌شود، همیشه خاموش است."
 
 #: includes/helpers/class-phone-config.php:344
 msgid "Allow country dropdown"
@@ -3785,8 +3829,7 @@ msgid ""
 "Blocks invalid characters and stops input past the maximum length of the "
 "selected country."
 msgstr ""
-"از نویسه‌های نامعتبر و تایپ بیش از حداکثر طول کشور انتخاب‌شده جلوگیری "
-"می‌کند."
+"از نویسه‌های نامعتبر و تایپ بیش از حداکثر طول کشور انتخاب‌شده جلوگیری می‌کند."
 
 #: includes/helpers/class-phone-config.php:386,
 #: includes/modules/authentication/views/options/auth-form.php:56,
@@ -3826,9 +3869,9 @@ msgid ""
 "for the phone library's own per-country limits. Setting it below 16 will "
 "refuse valid numbers from some countries."
 msgstr ""
-"تعداد نویسه‌های شماره ارسال‌شده، همراه با کد کشور. برای استفاده از "
-"محدودیت‌های خود کتابخانه تلفن برای هر کشور خالی بگذارید. عدد کمتر از ۱۶ "
-"شماره‌های معتبر بعضی کشورها را رد می‌کند."
+"تعداد نویسه‌های شماره ارسال‌شده، همراه با کد کشور. برای استفاده از محدودیت‌های "
+"خود کتابخانه تلفن برای هر کشور خالی بگذارید. عدد کمتر از ۱۶ شماره‌های معتبر "
+"بعضی کشورها را رد می‌کند."
 
 #: includes/module/class-base.php:88
 msgid "Items per page"
@@ -3844,8 +3887,8 @@ msgid ""
 "A complete front-end dashboard for your members: profile editing, custom "
 "endpoints, activity and security widgets, all styled to match your brand."
 msgstr ""
-"یک داشبورد کامل در سایت برای اعضایتان: ویرایش پروفایل، اندپوینت‌های سفارشی و"
-" ابزارک‌های فعالیت و امنیت، همه هماهنگ با برند شما."
+"یک داشبورد کامل در سایت برای اعضایتان: ویرایش پروفایل، اندپوینت‌های سفارشی و "
+"ابزارک‌های فعالیت و امنیت، همه هماهنگ با برند شما."
 
 #: includes/module/class-manager.php:111,
 #: includes/admin/overview/class-tiles.php:48,
@@ -3875,8 +3918,8 @@ msgid ""
 "Blocks theme and plugin CSS/JS from the panel and login pages, so your "
 "layout stays pixel-perfect on any theme and loads noticeably faster."
 msgstr ""
-"جلوی CSS و JS پوسته و افزونه‌ها را در برگه‌های پنل و ورود می‌گیرد تا چیدمان "
-"شما با هر پوسته‌ای دقیق بماند و به‌طور محسوسی سریع‌تر بارگذاری شود."
+"جلوی CSS و JS پوسته و افزونه‌ها را در برگه‌های پنل و ورود می‌گیرد تا چیدمان شما "
+"با هر پوسته‌ای دقیق بماند و به‌طور محسوسی سریع‌تر بارگذاری شود."
 
 #: includes/module/class-manager.php:130
 msgid ""
@@ -3884,9 +3927,8 @@ msgid ""
 "downloads and addresses become native endpoints with matching icons and "
 "styling."
 msgstr ""
-"بخش «حساب کاربری من» ووکامرس را در پنل کاربری ادغام می‌کند: سفارش‌ها، "
-"دانلودها و نشانی‌ها به اندپوینت‌های خود پنل با آیکون و ظاهر هماهنگ تبدیل "
-"می‌شوند."
+"بخش «حساب کاربری من» ووکامرس را در پنل کاربری ادغام می‌کند: سفارش‌ها، دانلودها "
+"و نشانی‌ها به اندپوینت‌های خود پنل با آیکون و ظاهر هماهنگ تبدیل می‌شوند."
 
 #: includes/module/class-manager.php:136
 msgid "Activate the WooCommerce plugin to unlock this module."
@@ -3901,28 +3943,27 @@ msgid ""
 "Connect any SMS provider and send pattern-based messages for OTP login, "
 "registration and panel events from one central gateway configuration."
 msgstr ""
-"هر سرویس پیامکی را وصل کنید و پیامک‌های پترن ورود با کد یک‌بارمصرف، ثبت‌نام "
-"و رویدادهای پنل را از یک تنظیمات مرکزی بفرستید."
+"هر سرویس پیامکی را وصل کنید و پیامک‌های پترن ورود با کد یک‌بارمصرف، ثبت‌نام و "
+"رویدادهای پنل را از یک تنظیمات مرکزی بفرستید."
 
 #: includes/module/class-manager.php:144,
 #: includes/module/class-manager.php:153,
-#: includes/module/class-manager.php:162,
-#: includes/module/class-manager.php:171
+#: includes/module/class-manager.php:162, includes/module/class-manager.php:171
 msgid "This module is available in the PRO version."
 msgstr "این ماژول در نسخه PRO در دسترس است."
 
 #: includes/module/class-manager.php:149
 msgid ""
-"Broadcast scheduled, role-targeted announcements straight to the user panel,"
-" with read tracking so you know exactly who has seen each message."
+"Broadcast scheduled, role-targeted announcements straight to the user panel, "
+"with read tracking so you know exactly who has seen each message."
 msgstr ""
-"اطلاعیه‌های زمان‌بندی‌شده را برای نقش‌های دلخواه مستقیم در پنل کاربری منتشر "
-"کنید و با گزارش خوانده‌شدن، دقیق بدانید چه کسی هر پیام را دیده است."
+"اطلاعیه‌های زمان‌بندی‌شده را برای نقش‌های دلخواه مستقیم در پنل کاربری منتشر کنید "
+"و با گزارش خوانده‌شدن، دقیق بدانید چه کسی هر پیام را دیده است."
 
 #: includes/module/class-manager.php:158
 msgid ""
-"Send a message to specific users and have it appear in their panel, with "
-"per-recipient read tracking and optional email and SMS notification."
+"Send a message to specific users and have it appear in their panel, with per-"
+"recipient read tracking and optional email and SMS notification."
 msgstr ""
 "برای کاربران مشخصی پیام بفرستید تا در پنلشان نمایش داده شود، با گزارش "
 "خوانده‌شدن برای هر گیرنده و اطلاع‌رسانی اختیاری با ایمیل و پیامک."
@@ -3961,8 +4002,7 @@ msgstr "ارتقایافته در Pro"
 msgid "More powerful options are available in the PRO version."
 msgstr "گزینه‌های قدرتمندتری در نسخه PRO در دسترس است."
 
-#: includes/module/class-manager.php:290,
-#: includes/module/class-manager.php:368
+#: includes/module/class-manager.php:290, includes/module/class-manager.php:368
 msgid "PRO"
 msgstr "PRO"
 
@@ -4027,8 +4067,7 @@ msgstr "برگه پنل کاربری تعیین و منتشر شده است."
 msgid ""
 "No published page is assigned to the user panel, so the panel cannot render."
 msgstr ""
-"هیچ برگه منتشرشده‌ای به پنل کاربری اختصاص داده نشده، پس پنل نمایش داده "
-"نمی‌شود."
+"هیچ برگه منتشرشده‌ای به پنل کاربری اختصاص داده نشده، پس پنل نمایش داده نمی‌شود."
 
 #: includes/admin/overview/class-core-checks.php:194,
 #: includes/admin/overview/class-core-checks.php:215
@@ -4082,8 +4121,8 @@ msgid ""
 "These endpoints have no rewrite rule and will 404: %s. Re-save the panel "
 "page to rebuild them."
 msgstr ""
-"این اندپوینت‌ها قاعده بازنویسی ندارند و خطای ۴۰۴ می‌دهند: %s. برای ساخت "
-"دوباره آن‌ها، برگه پنل را دوباره ذخیره کنید."
+"این اندپوینت‌ها قاعده بازنویسی ندارند و خطای ۴۰۴ می‌دهند: %s. برای ساخت دوباره "
+"آن‌ها، برگه پنل را دوباره ذخیره کنید."
 
 #: includes/admin/overview/class-core-checks.php:272
 msgid "Open panel settings"
@@ -4110,8 +4149,8 @@ msgstr "سبک‌ها و اسکریپت‌های شخص ثالث از برگه�
 msgid ""
 "Theme and plugin assets still load on the panel, which can break its layout."
 msgstr ""
-"فایل‌های پوسته و افزونه‌ها هنوز روی پنل بارگذاری می‌شوند و ممکن است چیدمان "
-"آن را به هم بریزند."
+"فایل‌های پوسته و افزونه‌ها هنوز روی پنل بارگذاری می‌شوند و ممکن است چیدمان آن "
+"را به هم بریزند."
 
 #: includes/admin/overview/class-core-checks.php:329
 msgid "Open cleanup settings"
@@ -4135,8 +4174,8 @@ msgstr "داشبورد شخصی"
 
 #: includes/admin/views/dashboard-activation.php:36
 msgid ""
-"Give every member a polished account area for profile details, activity, and"
-" quick actions."
+"Give every member a polished account area for profile details, activity, and "
+"quick actions."
 msgstr ""
 "به هر عضو یک بخش حساب کاربری مرتب برای اطلاعات پروفایل، فعالیت‌ها و کارهای "
 "سریع بدهید."
@@ -4150,8 +4189,8 @@ msgid ""
 "Add pages for orders, downloads, tickets, forms, files, or any custom user-"
 "panel content."
 msgstr ""
-"برگه‌هایی برای سفارش‌ها، دانلودها، تیکت‌ها، فرم‌ها، فایل‌ها یا هر محتوای "
-"سفارشی پنل کاربری اضافه کنید."
+"برگه‌هایی برای سفارش‌ها، دانلودها، تیکت‌ها، فرم‌ها، فایل‌ها یا هر محتوای سفارشی "
+"پنل کاربری اضافه کنید."
 
 #: includes/admin/views/dashboard-activation.php:47
 msgid "Role-based navigation"
@@ -4203,8 +4242,7 @@ msgstr "فرایندهای آماده پیامک"
 msgid ""
 "Connect login, registration, announcements, and panel alerts with SMS-"
 "powered actions."
-msgstr ""
-"ورود، ثبت‌نام، اطلاعیه‌ها و هشدارهای پنل را به اقدام‌های پیامکی وصل کنید."
+msgstr "ورود، ثبت‌نام، اطلاعیه‌ها و هشدارهای پنل را به اقدام‌های پیامکی وصل کنید."
 
 #: includes/admin/views/dashboard-activation.php:82
 msgid "WooCommerce account hub"
@@ -4236,11 +4274,11 @@ msgstr "هوبو را وصل کنید تا امکانات حسابتان فعا�
 
 #: includes/admin/views/plugin-activation.php:43
 msgid ""
-"This site is linked to your Hubu account. You can manage your plan, billing,"
-" and connected websites from your Hubu dashboard."
+"This site is linked to your Hubu account. You can manage your plan, billing, "
+"and connected websites from your Hubu dashboard."
 msgstr ""
-"این سایت به حساب هوبو شما متصل است. طرح، صورت‌حساب و سایت‌های متصل را "
-"می‌توانید از داشبورد هوبو مدیریت کنید."
+"این سایت به حساب هوبو شما متصل است. طرح، صورت‌حساب و سایت‌های متصل را می‌توانید "
+"از داشبورد هوبو مدیریت کنید."
 
 #: includes/admin/views/plugin-activation.php:44
 msgid ""
@@ -4313,8 +4351,7 @@ msgid ""
 "Your connection is active. Pro features and account services will stay in "
 "sync with your Hubu account."
 msgstr ""
-"اتصال شما فعال است. امکانات Pro و خدمات حساب با حساب هوبو شما همگام "
-"می‌مانند."
+"اتصال شما فعال است. امکانات Pro و خدمات حساب با حساب هوبو شما همگام می‌مانند."
 
 #: includes/admin/views/plugin-activation.php:121
 msgid "Connection steps"
@@ -4353,8 +4390,8 @@ msgid ""
 "This is an example tab added to the Status page to demonstrate how other "
 "modules can add their own tabs."
 msgstr ""
-"این یک زبانه نمونه است که به صفحه وضعیت اضافه شده تا نشان دهد ماژول‌های دیگر"
-" چطور می‌توانند زبانه‌های خودشان را اضافه کنند."
+"این یک زبانه نمونه است که به صفحه وضعیت اضافه شده تا نشان دهد ماژول‌های دیگر "
+"چطور می‌توانند زبانه‌های خودشان را اضافه کنند."
 
 #: includes/admin/views/status-example.php:20
 msgid ""
@@ -4500,8 +4537,7 @@ msgstr "سایت شما با هوبو همگام‌سازی شد."
 msgid ""
 "This site was disconnected from your Hubu account. Connect it again to "
 "continue."
-msgstr ""
-"اتصال این سایت از حساب هوبوی شما قطع شد. برای ادامه دوباره متصلش کنید."
+msgstr "اتصال این سایت از حساب هوبوی شما قطع شد. برای ادامه دوباره متصلش کنید."
 
 #: includes/core/connection/class-connection.php:379
 msgid ""
@@ -4534,11 +4570,10 @@ msgstr ""
 
 #: includes/core/connection/class-connection.php:399
 msgid ""
-"The connection did not start from this site, so it was refused. Please start"
-" again."
+"The connection did not start from this site, so it was refused. Please start "
+"again."
 msgstr ""
-"اتصال از این سایت شروع نشده بود و به همین دلیل رد شد. لطفاً دوباره شروع "
-"کنید."
+"اتصال از این سایت شروع نشده بود و به همین دلیل رد شد. لطفاً دوباره شروع کنید."
 
 #: includes/core/connection/class-connection.php:402
 msgid "The site could not be connected. Please try again."
@@ -4549,8 +4584,8 @@ msgid ""
 "Every site on that licence is already in use, so it was not activated. Free "
 "a site in your Hubu account and connect again."
 msgstr ""
-"همهٔ سایت‌های این لایسنس در حال استفاده‌اند، بنابراین فعال نشد. در حساب "
-"هوبوی خود یک سایت را آزاد کنید و دوباره متصل شوید."
+"همهٔ سایت‌های این لایسنس در حال استفاده‌اند، بنابراین فعال نشد. در حساب هوبوی "
+"خود یک سایت را آزاد کنید و دوباره متصل شوید."
 
 #: includes/core/connection/class-connection.php:414
 msgid "That licence is not active, so it was not activated."
@@ -4566,8 +4601,8 @@ msgid ""
 "Licences could not be checked just now. Connect again in a few minutes to "
 "activate one."
 msgstr ""
-"بررسی لایسنس‌ها همین حالا ممکن نبود. چند دقیقهٔ دیگر دوباره متصل شوید تا یکی"
-" فعال شود."
+"بررسی لایسنس‌ها همین حالا ممکن نبود. چند دقیقهٔ دیگر دوباره متصل شوید تا یکی "
+"فعال شود."
 
 #: includes/core/connection/class-connection.php:420
 msgid "The site is connected, but"
@@ -4577,64 +4612,42 @@ msgstr "سایت متصل است، اما"
 msgid "You are not allowed to do that."
 msgstr "شما اجازهٔ انجام این کار را ندارید."
 
-#. translators: %s: configuration file link
-#: includes/modules/authentication/class-admin.php:143
-msgid ""
-"Since you are using an NGINX server, you may need to add rewrite rules to "
-"your %s for authentication pages to work properly."
-msgstr ""
-"چون از سرور NGINX استفاده می‌کنید، شاید لازم باشد برای کار درست برگه‌های "
-"احراز هویت، قواعد بازنویسی را به %s خود اضافه کنید."
+#. translators: %s: field name.
+#: includes/core/i18n/class-form-translations.php:104
+msgid "%s · Label"
+msgstr "%s · برچسب"
 
-#: includes/modules/authentication/class-admin.php:144
-msgid "configuration file"
-msgstr "فایل پیکربندی"
+#. translators: %s: field name.
+#: includes/core/i18n/class-form-translations.php:121
+msgid "%s · Placeholder"
+msgstr "%s · متن راهنما"
 
-#: includes/modules/authentication/class-admin.php:152
-msgid "Dismiss"
-msgstr "بستن"
+#: includes/core/i18n/class-form-translations.php:129
+msgid "Show in this language's form"
+msgstr "نمایش در فرم این زبان"
 
-#: includes/modules/authentication/class-auth-common.php:310,
-#: includes/modules/authentication/application/class-password-verifier.php:75,
-#: includes/modules/authentication/application/class-response-service.php:804,
-#: includes/modules/authentication/views/options/auth-form.php:246,
-#: includes/modules/authentication/views/options/auth-form.php:257
-msgid "Password"
-msgstr "رمز عبور"
+#: includes/core/i18n/class-form-translations.php:365,
+#: includes/modules/authentication/views/options/auth-form.php:26,
+#: includes/modules/authentication/views/options/auth-form.php:37,
+#: includes/modules/authentication/views/options/auth-form.php:318,
+#: includes/modules/panel/views/options/account-form.php:33,
+#: includes/modules/panel/views/options/account-form.php:44,
+#: includes/modules/panel/views/options/account-form.php:265
+msgid "First Name"
+msgstr "نام"
 
-#: includes/modules/authentication/class-auth-common.php:311,
-#: includes/modules/authentication/class-auth-common.php:379,
-#: includes/modules/authentication/class-auth-common.php:388,
-#: includes/modules/panel/views/endpoints/account.php:156,
-#: includes/modules/panel/views/endpoints/account.php:174,
-#: includes/modules/panel/views/endpoints/account.php:180
-msgid "············"
-msgstr "············"
+#: includes/core/i18n/class-form-translations.php:366,
+#: includes/modules/authentication/views/options/auth-form.php:79,
+#: includes/modules/authentication/views/options/auth-form.php:90,
+#: includes/modules/authentication/views/options/auth-form.php:323,
+#: includes/modules/panel/views/options/account-form.php:92,
+#: includes/modules/panel/views/options/account-form.php:103,
+#: includes/modules/panel/views/options/account-form.php:271
+msgid "Last Name"
+msgstr "نام خانوادگی"
 
-#: includes/modules/authentication/class-auth-common.php:327
-msgid "Remember Me"
-msgstr "مرا به خاطر بسپار"
-
-#: includes/modules/authentication/class-auth-common.php:339
-msgid "Sign in"
-msgstr "ورود"
-
-#: includes/modules/authentication/class-auth-common.php:378,
-#: includes/modules/panel/views/endpoints/account.php:173
-msgid "New Password"
-msgstr "رمز عبور جدید"
-
-#: includes/modules/authentication/class-auth-common.php:387,
-#: includes/modules/authentication/views/options/auth-form.php:284
-msgid "Confirm Password"
-msgstr "تکرار رمز عبور"
-
-#: includes/modules/authentication/class-auth-common.php:430,
-#: includes/modules/authentication/class-auth-common.php:433
-msgid " or "
-msgstr " یا "
-
-#: includes/modules/authentication/class-auth-common.php:445,
+#: includes/core/i18n/class-form-translations.php:367,
+#: includes/modules/authentication/class-auth-common.php:449,
 #: includes/modules/authentication/application/class-response-service.php:802,
 #: includes/modules/authentication/application/class-user-lookup-service.php:505,
 #: includes/modules/panel/application/class-dashboard-service.php:261,
@@ -4646,69 +4659,529 @@ msgstr " یا "
 msgid "Username"
 msgstr "نام کاربری"
 
-#: includes/modules/authentication/class-auth-form.php:51,
+#: includes/core/i18n/class-form-translations.php:369,
+#: includes/modules/authentication/class-auth-common.php:314,
+#: includes/modules/authentication/application/class-password-verifier.php:75,
+#: includes/modules/authentication/application/class-response-service.php:804,
+#: includes/modules/authentication/views/options/auth-form.php:246,
+#: includes/modules/authentication/views/options/auth-form.php:257
+msgid "Password"
+msgstr "رمز عبور"
+
+#: includes/core/i18n/class-language-health.php:78
+msgid "Default language changed"
+msgstr "زبان پیش‌فرض تغییر کرده است"
+
+#. translators: 1: language code the texts are in, 2: new default language.
+#: includes/core/i18n/class-language-health.php:81
+msgid ""
+"Your settings texts are written in \"%1$s\", but the site's default language "
+"is now %2$s. Hubu keeps showing them unchanged until you swap: the current "
+"texts then become the \"%1$s\" translation, and the %2$s translations become "
+"the main texts. A backup is kept for 30 days."
+msgstr ""
+"متن‌های تنظیمات شما به «%1$s» نوشته شده‌اند، ولی زبان پیش‌فرض سایت اکنون %2$s "
+"است. هوبو تا وقتی جابه‌جا نکنید آن‌ها را بدون تغییر نشان می‌دهد: با جابه‌جایی، "
+"متن‌های فعلی ترجمهٔ «%1$s» می‌شوند و ترجمه‌های %2$s متن اصلی می‌شوند. یک نسخهٔ "
+"پشتیبان تا ۳۰ روز نگه داشته می‌شود."
+
+#: includes/core/i18n/class-language-health.php:85
+msgid "Swap languages"
+msgstr "جابه‌جایی زبان‌ها"
+
+#: includes/core/i18n/class-language-health.php:97
+msgid "Translations for removed languages"
+msgstr "ترجمه‌های زبان‌های حذف‌شده"
+
+#. translators: %s: comma-separated language codes.
+#: includes/core/i18n/class-language-health.php:100
+msgid ""
+"Hubu still keeps translations for languages the site no longer has: %s. They "
+"are not used, and are kept in case the language comes back."
+msgstr ""
+"هوبو هنوز ترجمه‌های زبان‌هایی را که دیگر در سایت نیستند نگه می‌دارد: %s. از "
+"آن‌ها استفاده نمی‌شود و برای وقتی نگه داشته می‌شوند که آن زبان دوباره اضافه شود."
+
+#: includes/core/i18n/class-language-health.php:141,
+#: includes/core/i18n/class-translation-backup.php:177
+msgid "You are not allowed to do this."
+msgstr "شما اجازهٔ انجام این کار را ندارید."
+
+#. translators: %s: current language.
+#: includes/core/i18n/class-language-switch.php:435
+msgid "Language: %s"
+msgstr "زبان: %s"
+
+#: includes/core/i18n/class-language-switch.php:472,
+#: includes/core/i18n/class-member-language.php:107,
+#: includes/core/i18n/class-member-language.php:134
+msgid "Language"
+msgstr "زبان"
+
+#: includes/core/i18n/class-translation-admin.php:66,
+#: includes/core/i18n/class-translation-admin.php:109
+msgid "Editing language:"
+msgstr "زبان ویرایش:"
+
+#: includes/core/i18n/class-translation-admin.php:110
+msgid "Main"
+msgstr "اصلی"
+
+#: includes/core/i18n/class-translation-admin.php:112
+msgid "Manage languages…"
+msgstr "مدیریت زبان‌ها…"
+
+#. translators: 1: the language being edited, 2: the main language.
+#: includes/core/i18n/class-translation-admin.php:114
+msgid "You are editing %1$s. Anything you do not change comes from %2$s."
+msgstr "در حال ویرایش %1$s هستید. هر چیزی را تغییر ندهید، از %2$s می‌آید."
+
+#. translators: 1: done, 2: total.
+#: includes/core/i18n/class-translation-admin.php:116
+msgid "%1$s of %2$s"
+msgstr "%1$s از %2$s"
+
+#: includes/core/i18n/class-translation-admin.php:117
+msgid "Only untranslated"
+msgstr "فقط ترجمه‌نشده‌ها"
+
+#: includes/core/i18n/class-translation-admin.php:118
+msgid "From the main language"
+msgstr "از زبان اصلی"
+
+#. translators: %s: language name.
+#: includes/core/i18n/class-translation-admin.php:120
+msgid "Different in %s"
+msgstr "متفاوت در %s"
+
+#: includes/core/i18n/class-translation-admin.php:121
+msgid "Back to the main language"
+msgstr "بازگشت به زبان اصلی"
+
+#: includes/core/i18n/class-translation-admin.php:122
+msgid "Copy the main text to translate"
+msgstr "کپی متن اصلی برای ترجمه"
+
+#. translators: %s: the main language's text.
+#: includes/core/i18n/class-translation-admin.php:124
+msgid "Main: %s"
+msgstr "اصلی: %s"
+
+#: includes/core/i18n/class-translation-admin.php:125
+msgid "Main text changed"
+msgstr "متن اصلی تغییر کرده"
+
+#: includes/core/i18n/class-translation-admin.php:126
+msgid "Shared by all languages"
+msgstr "مشترک میان همهٔ زبان‌ها"
+
+#. translators: %s: language name.
+#: includes/core/i18n/class-translation-admin.php:128
+msgid "Edit in %s"
+msgstr "ویرایش در %s"
+
+#: includes/core/i18n/class-translation-admin.php:129
+msgid "Save"
+msgstr "ذخیره"
+
+#. translators: %s: language name.
+#: includes/core/i18n/class-translation-admin.php:131
+msgid "Save %s"
+msgstr "ذخیرهٔ %s"
+
+#: includes/core/i18n/class-translation-admin.php:132
+msgid "Saving…"
+msgstr "در حال ذخیره…"
+
+#: includes/core/i18n/class-translation-admin.php:133
+msgid "Saved."
+msgstr "ذخیره شد."
+
+#: includes/core/i18n/class-translation-admin.php:134
+msgid "The languages could not be loaded. Reload the page and try again."
+msgstr ""
+"زبان‌ها بارگذاری نشدند. صفحه را دوباره بارگذاری کنید و دوباره امتحان کنید."
+
+#: includes/core/i18n/class-translation-admin.php:135
+msgid "Saving failed. Your changes are still on the page; try again."
+msgstr "ذخیره انجام نشد. تغییرات شما هنوز روی صفحه هست؛ دوباره امتحان کنید."
+
+#: includes/core/i18n/class-translation-admin.php:138
+msgid "Site languages"
+msgstr "زبان‌های سایت"
+
+#: includes/core/i18n/class-translation-admin.php:139
+msgid "Close"
+msgstr "بستن"
+
+#: includes/core/i18n/class-translation-admin.php:140
+msgid "Right to left"
+msgstr "راست‌به‌چپ"
+
+#: includes/core/i18n/class-translation-admin.php:141
+msgid "Left to right"
+msgstr "چپ‌به‌راست"
+
+#: includes/core/i18n/class-translation-admin.php:142
+msgid "For members"
+msgstr "برای اعضا"
+
+#: includes/core/i18n/class-translation-admin.php:143,
+#: includes/modules/panel/views/endpoints/account.php:80
+msgid "Remove"
+msgstr "حذف"
+
+#: includes/core/i18n/class-translation-admin.php:144
+msgid "Move up"
+msgstr "انتقال به بالا"
+
+#: includes/core/i18n/class-translation-admin.php:145
+msgid "Move down"
+msgstr "انتقال به پایین"
+
+#: includes/core/i18n/class-translation-admin.php:146
+msgid "Add a language…"
+msgstr "افزودن زبان…"
+
+#: includes/core/i18n/class-translation-admin.php:147
+msgid "Add"
+msgstr "افزودن"
+
+#: includes/core/i18n/class-translation-admin.php:148
+msgid ""
+"A language with \"For members\" off can be prepared by admins; members do "
+"not get it yet. Removing a language keeps its translations in case it comes "
+"back."
+msgstr ""
+"زبانی که «برای اعضا» در آن خاموش است، فقط برای مدیران قابل آماده‌سازی است و "
+"اعضا هنوز آن را نمی‌بینند. با حذف یک زبان، ترجمه‌هایش نگه داشته می‌شود تا اگر "
+"دوباره اضافه شد از دست نرود."
+
+#. translators: 1: plugin name, 2: language names.
+#: includes/core/i18n/class-translation-admin.php:150
+msgid "%1$s has languages Hubu does not: %2$s."
+msgstr "%1$s زبان‌هایی دارد که هوبو ندارد: %2$s."
+
+#: includes/core/i18n/class-translation-admin.php:151
+msgid "Add them"
+msgstr "افزودن آن‌ها"
+
+#: includes/core/i18n/class-translation-admin.php:152
+msgid "Save languages"
+msgstr "ذخیرهٔ زبان‌ها"
+
+#: includes/core/i18n/class-translation-admin.php:153
+msgid "Cancel"
+msgstr "انصراف"
+
+#: includes/core/i18n/class-translation-admin.php:154
+msgid "You have unsaved changes in this language. Leave anyway?"
+msgstr "در این زبان تغییرات ذخیره‌نشده دارید. با این حال خارج می‌شوید؟"
+
+#: includes/core/i18n/class-translation-backup.php:138
+msgid "Translations"
+msgstr "ترجمه‌ها"
+
+#: includes/core/i18n/class-translation-backup.php:140
+msgid ""
+"The backup above holds the main settings only. Translations, per-language "
+"settings and per-language forms are kept here: export them with the "
+"settings, and import them after restoring."
+msgstr ""
+"پشتیبان بالا فقط تنظیمات اصلی را دارد. ترجمه‌ها، تنظیمات هر زبان و فرم‌های هر "
+"زبان این‌جا نگه داشته می‌شوند: آن‌ها را همراه تنظیمات خروجی بگیرید و پس از "
+"بازگردانی، درون‌ریزی کنید."
+
+#: includes/core/i18n/class-translation-backup.php:145
+msgid "That is not a Hubu translations export."
+msgstr "این فایل، خروجی ترجمه‌های هوبو نیست."
+
+#: includes/core/i18n/class-translation-backup.php:143
+msgid "Translations imported."
+msgstr "ترجمه‌ها درون‌ریزی شدند."
+
+#: includes/core/i18n/class-translation-backup.php:147
+msgid "Export"
+msgstr "برون‌بری"
+
+#: includes/core/i18n/class-translation-backup.php:149
+msgid "Import"
+msgstr "درون‌ریزی"
+
+#: includes/core/i18n/class-translation-backup.php:152
+msgid "Import translations"
+msgstr "درون‌ریزی ترجمه‌ها"
+
+#: includes/core/i18n/class-translation-rest.php:174,
+#: includes/modules/panel/rest/class-rest-panel.php:236
+msgid "Nothing to save"
+msgstr "چیزی برای ذخیره نیست"
+
+#: includes/core/i18n/class-translation-rest.php:174
+msgid "The texts were not sent in the expected shape."
+msgstr "متن‌ها با ساختار مورد انتظار ارسال نشدند."
+
+#. translators: %s: language name, e.g. "English".
+#: includes/core/i18n/class-translation-rest.php:185
+msgid "%s saved"
+msgstr "%s ذخیره شد"
+
+#: includes/core/i18n/class-translation-rest.php:248
+msgid "Languages saved"
+msgstr "زبان‌ها ذخیره شدند"
+
+#: includes/core/i18n/class-translation-rest.php:387
+msgid "Unknown language"
+msgstr "زبان ناشناخته"
+
+#: includes/core/i18n/class-translation-rest.php:388
+msgid "This language is not one of the site's languages."
+msgstr "این زبان جزو زبان‌های سایت نیست."
+
+#. translators: %s: configuration file link
+#: includes/modules/authentication/class-admin.php:143
+msgid ""
+"Since you are using an NGINX server, you may need to add rewrite rules to "
+"your %s for authentication pages to work properly."
+msgstr ""
+"چون از سرور NGINX استفاده می‌کنید، شاید لازم باشد برای کار درست برگه‌های احراز "
+"هویت، قواعد بازنویسی را به %s خود اضافه کنید."
+
+#: includes/modules/authentication/class-admin.php:144
+msgid "configuration file"
+msgstr "فایل پیکربندی"
+
+#: includes/modules/authentication/class-admin.php:152
+msgid "Dismiss"
+msgstr "بستن"
+
+#: includes/modules/authentication/class-auth-common.php:315,
+#: includes/modules/authentication/class-auth-common.php:383,
+#: includes/modules/authentication/class-auth-common.php:392,
+#: includes/modules/panel/views/endpoints/account.php:156,
+#: includes/modules/panel/views/endpoints/account.php:174,
+#: includes/modules/panel/views/endpoints/account.php:180
+msgid "············"
+msgstr "············"
+
+#: includes/modules/authentication/class-auth-common.php:331
+msgid "Remember Me"
+msgstr "مرا به خاطر بسپار"
+
+#: includes/modules/authentication/class-auth-common.php:343
+msgid "Sign in"
+msgstr "ورود"
+
+#: includes/modules/authentication/class-auth-common.php:382,
+#: includes/modules/panel/views/endpoints/account.php:173
+msgid "New Password"
+msgstr "رمز عبور جدید"
+
+#: includes/modules/authentication/class-auth-common.php:391,
+#: includes/modules/authentication/views/options/auth-form.php:284
+msgid "Confirm Password"
+msgstr "تکرار رمز عبور"
+
+#: includes/modules/authentication/class-auth-common.php:434,
+#: includes/modules/authentication/class-auth-common.php:437
+msgid " or "
+msgstr " یا "
+
+#: includes/modules/authentication/class-auth-form.php:87,
 #: includes/modules/authentication/views/options/auth-form.php:13,
 #: includes/modules/panel/views/options/account-form.php:20
 msgid "Authentication Form"
 msgstr "فرم احراز هویت"
 
-#: includes/modules/authentication/class-auth-form.php:57
+#: includes/modules/authentication/class-auth-form.php:93
 msgid "Forms"
 msgstr "فرم‌ها"
 
-#: includes/modules/authentication/class-auth-form.php:61
+#: includes/modules/authentication/class-auth-form.php:97
 msgid "Management of hubu Sign-up and Profile Form"
 msgstr "مدیریت فرم ثبت‌نام و پروفایل هوبو"
 
 #. translators: %s: link to the privacy policy page.
-#: includes/modules/authentication/class-auth-form.php:187
+#: includes/modules/authentication/class-auth-form.php:223
 msgid "I agree to %s"
 msgstr "با %s موافقم"
 
-#: includes/modules/authentication/class-auth-form.php:187
+#: includes/modules/authentication/class-auth-form.php:223
 msgid "privacy policy & terms"
 msgstr "سیاست حریم خصوصی و شرایط استفاده"
 
-#: includes/modules/authentication/class-authentication.php:315
-msgid "Password Reset Email"
-msgstr "ایمیل بازیابی رمز عبور"
+#: includes/modules/authentication/class-auth-translatables.php:49
+msgid "Login to your account 👋"
+msgstr "ورود به حساب کاربری 👋"
 
-#: includes/modules/authentication/class-authentication.php:321
+#: includes/modules/authentication/class-auth-translatables.php:50
+msgid "Please sign-in to your account and start the adventure"
+msgstr "لطفاً وارد حسابتان شوید و ماجرا را شروع کنید"
+
+#: includes/modules/authentication/class-auth-translatables.php:51
+msgid "Register as new user ✍️"
+msgstr "ثبت‌نام کاربر جدید ✍️"
+
+#: includes/modules/authentication/class-auth-translatables.php:52
+msgid "Please complete the sign-up form to experience our site as a user"
+msgstr "لطفاً فرم ثبت‌نام را کامل کنید تا سایت ما را به‌عنوان کاربر تجربه کنید"
+
+#: includes/modules/authentication/class-auth-translatables.php:53
+msgid "Forgot Password? 🔒"
+msgstr "رمز عبور را فراموش کرده‌اید؟ 🔒"
+
+#: includes/modules/authentication/class-auth-translatables.php:54
 msgid ""
-"We received a request to reset the password for your account. Use the button"
-" below to choose a new password."
+"Enter your information and we will send you instructions to reset your "
+"password"
 msgstr ""
-"درخواستی برای بازنشانی رمز عبور حساب کاربری شما دریافت کردیم. برای انتخاب "
-"رمز عبور جدید، از دکمه‌ی زیر استفاده کنید."
+"اطلاعاتتان را وارد کنید تا راهنمای بازنشانی رمز عبور را برایتان بفرستیم"
 
-#: includes/modules/authentication/class-authentication.php:323
-msgid "Reset link"
-msgstr "پیوند بازنشانی"
+#: includes/modules/authentication/class-auth-translatables.php:55
+msgid "Reset Password 🔒"
+msgstr "بازنشانی رمز عبور 🔒"
 
-#: includes/modules/authentication/class-authentication.php:324
-msgid "Subject line"
-msgstr "موضوع ایمیل"
+#: includes/modules/authentication/class-auth-translatables.php:56
+msgid "Enter your new password, a pass that you will remember"
+msgstr "رمز عبور جدیدتان را وارد کنید؛ رمزی که به خاطرتان بماند"
 
-#: includes/modules/authentication/class-authentication.php:326,
-#: includes/modules/authentication/application/class-reset-handler.php:228
-msgid "Password Reset"
-msgstr "بازیابی رمز عبور"
+#: includes/modules/authentication/class-auth-translatables.php:57
+msgid "Check your email ✉️"
+msgstr "ایمیلتان را ببینید ✉️"
 
-#: includes/modules/authentication/class-authentication.php:331,
+#: includes/modules/authentication/class-auth-translatables.php:58
+msgid ""
+"Password reset link has been sent to your email, check it. \n"
+"If you did not receive the email in your inbox, check the spam folder"
+msgstr ""
+"پیوند بازنشانی رمز عبور به ایمیل شما فرستاده شد؛ آن را ببینید. \n"
+"اگر ایمیل در صندوق ورودی نبود، پوشه هرزنامه را بررسی کنید"
+
+#: includes/modules/authentication/class-auth-translatables.php:72,
+#: includes/modules/authentication/views/options/auth-settings.php:324,
+#: includes/modules/authentication/views/options/auth-settings.php:416
+msgid "Login"
+msgstr "ورود"
+
+#: includes/modules/authentication/class-auth-translatables.php:73,
+#: includes/modules/authentication/views/options/auth-settings.php:340,
+#: includes/modules/authentication/views/options/auth-settings.php:438
+msgid "Register"
+msgstr "ثبت‌نام"
+
+#: includes/modules/authentication/class-auth-translatables.php:74,
+#: includes/modules/authentication/views/options/auth-settings.php:356
+msgid "Forgot password"
+msgstr "فراموشی رمز عبور"
+
+#: includes/modules/authentication/class-auth-translatables.php:75,
+#: includes/modules/authentication/class-authentication.php:335,
 #: includes/modules/authentication/views/forgot-password.php:72,
 #: includes/modules/authentication/views/options/auth-settings.php:372
 msgid "Reset password"
 msgstr "بازیابی رمز عبور"
 
-#: includes/modules/authentication/class-authentication.php:332
+#: includes/modules/authentication/class-auth-translatables.php:76,
+#: includes/modules/authentication/views/options/auth-settings.php:388
+msgid "Forgot check email"
+msgstr "بررسی ایمیل بازیابی"
+
+#. translators: 1: auth screen ("Login"), 2: "Title" or "Subtitle".
+#: includes/modules/authentication/class-auth-translatables.php:88
+msgid "%1$s · %2$s"
+msgstr "%1$s · %2$s"
+
+#: includes/modules/authentication/class-auth-translatables.php:88,
+#: includes/modules/authentication/views/options/auth-settings.php:330,
+#: includes/modules/authentication/views/options/auth-settings.php:346,
+#: includes/modules/authentication/views/options/auth-settings.php:362,
+#: includes/modules/authentication/views/options/auth-settings.php:378,
+#: includes/modules/authentication/views/options/auth-settings.php:394
+msgid "Title"
+msgstr "عنوان"
+
+#: includes/modules/authentication/class-auth-translatables.php:88,
+#: includes/modules/authentication/views/options/auth-settings.php:335,
+#: includes/modules/authentication/views/options/auth-settings.php:351,
+#: includes/modules/authentication/views/options/auth-settings.php:367,
+#: includes/modules/authentication/views/options/auth-settings.php:383,
+#: includes/modules/authentication/views/options/auth-settings.php:399
+msgid "Subtitle"
+msgstr "زیرعنوان"
+
+#: includes/modules/authentication/class-auth-translatables.php:98
+msgid "Logo text"
+msgstr "متن لوگو"
+
+#: includes/modules/authentication/class-auth-translatables.php:105,
+#: includes/modules/authentication/views/options/auth-settings.php:223
+msgid "Message shown to a locked account"
+msgstr "پیام نمایش‌داده‌شده به حساب قفل‌شده"
+
+#: includes/modules/authentication/class-auth-translatables.php:126,
+#: includes/modules/authentication/views/options/auth-settings.php:105
+msgid "Require strong passwords"
+msgstr "الزام رمز عبور قوی"
+
+#: includes/modules/authentication/class-auth-translatables.php:127,
+#: includes/modules/authentication/views/options/auth-settings.php:112
+msgid "Minimum password length"
+msgstr "حداقل طول رمز عبور"
+
+#: includes/modules/authentication/class-auth-translatables.php:128,
+#: includes/modules/authentication/views/options/auth-settings.php:146
+msgid "Sign-in attempts allowed"
+msgstr "تعداد مجاز تلاش برای ورود"
+
+#: includes/modules/authentication/class-auth-translatables.php:129,
+#: includes/modules/authentication/views/options/auth-settings.php:168
+msgid "Sign-ups allowed"
+msgstr "تعداد مجاز ثبت‌نام"
+
+#: includes/modules/authentication/class-auth-translatables.php:130,
+#: includes/modules/authentication/views/options/auth-settings.php:189
+msgid "Recovery requests allowed"
+msgstr "تعداد مجاز درخواست بازیابی"
+
+#: includes/modules/authentication/class-auth-translatables.php:131,
+#: includes/modules/authentication/views/options/auth-settings.php:211
+msgid "Lockout after the allowance runs out"
+msgstr "مدت قفل پس از تمام شدن سهمیه"
+
+#: includes/modules/authentication/class-authentication.php:319
+msgid "Password Reset Email"
+msgstr "ایمیل بازیابی رمز عبور"
+
+#: includes/modules/authentication/class-authentication.php:325
+msgid ""
+"We received a request to reset the password for your account. Use the button "
+"below to choose a new password."
+msgstr ""
+"درخواستی برای بازنشانی رمز عبور حساب کاربری شما دریافت کردیم. برای انتخاب "
+"رمز عبور جدید، از دکمه‌ی زیر استفاده کنید."
+
+#: includes/modules/authentication/class-authentication.php:327
+msgid "Reset link"
+msgstr "پیوند بازنشانی"
+
+#: includes/modules/authentication/class-authentication.php:328
+msgid "Subject line"
+msgstr "موضوع ایمیل"
+
+#: includes/modules/authentication/class-authentication.php:330,
+#: includes/modules/authentication/application/class-reset-handler.php:228
+msgid "Password Reset"
+msgstr "بازیابی رمز عبور"
+
+#: includes/modules/authentication/class-authentication.php:336
 msgid ""
 "If you did not ask to reset your password, you can ignore this email. Your "
 "password will not change."
 msgstr ""
-"اگر شما درخواست بازنشانی رمز عبور نداده‌اید، این ایمیل را نادیده بگیرید. رمز"
-" عبور شما تغییری نمی‌کند."
+"اگر شما درخواست بازنشانی رمز عبور نداده‌اید، این ایمیل را نادیده بگیرید. رمز "
+"عبور شما تغییری نمی‌کند."
 
-#: includes/modules/authentication/class-authentication.php:339
+#: includes/modules/authentication/class-authentication.php:343
 msgid "Click the link to reset your password: {{link}}"
 msgstr "برای بازنشانی رمز عبورتان روی این پیوند کلیک کنید: {{link}}"
 
@@ -4717,14 +5190,29 @@ msgstr "برای بازنشانی رمز عبورتان روی این پیوند
 msgid "UP Authentication page"
 msgstr "برگه احراز هویت UP"
 
+#. translators: %s: template name.
+#: includes/modules/notification/class-notification.php:483
+msgid "%s · Body"
+msgstr "%s · متن"
+
+#. translators: %s: template name.
+#: includes/modules/notification/class-notification.php:501
+msgid "%s · Subject"
+msgstr "%s · موضوع"
+
+#: includes/modules/notification/class-notification.php:527,
+#: includes/modules/notification/admin/class-admin.php:140
+msgid "Sender name"
+msgstr "نام فرستنده"
+
 #: includes/modules/authentication/admin/class-user-profile-fields.php:164
 msgid ""
 "In full international form, including the country code — for example "
 "+447700900123. This is the number sign-in and password reset look up, so it "
 "must match exactly."
 msgstr ""
-"به شکل کامل بین‌المللی، همراه با کد کشور؛ مثلاً +989121234567. ورود و "
-"بازیابی رمز عبور با همین شماره جست‌وجو می‌کنند، پس باید دقیقاً یکسان باشد."
+"به شکل کامل بین‌المللی، همراه با کد کشور؛ مثلاً +989121234567. ورود و بازیابی "
+"رمز عبور با همین شماره جست‌وجو می‌کنند، پس باید دقیقاً یکسان باشد."
 
 #: includes/modules/authentication/admin/class-user-profile-fields.php:168
 msgid "Sign-in"
@@ -4732,11 +5220,11 @@ msgstr "ورود"
 
 #: includes/modules/authentication/admin/class-user-profile-fields.php:170
 msgid ""
-"A locked account cannot sign in, whatever credential it presents. The person"
-" is told to contact an administrator and nothing more."
+"A locked account cannot sign in, whatever credential it presents. The person "
+"is told to contact an administrator and nothing more."
 msgstr ""
-"حساب قفل‌شده با هیچ مدرکی نمی‌تواند وارد شود. به کاربر فقط گفته می‌شود با "
-"مدیر تماس بگیرد."
+"حساب قفل‌شده با هیچ مدرکی نمی‌تواند وارد شود. به کاربر فقط گفته می‌شود با مدیر "
+"تماس بگیرد."
 
 #: includes/modules/authentication/admin/class-user-profile-fields.php:404
 msgid "Allowed to sign in"
@@ -4859,9 +5347,8 @@ msgid ""
 "panel)."
 msgstr ""
 "یک callback مقدار $email_data['%1$s'] را تعیین کرده که دیگر خوانده نمی‌شود. "
-"متن ایمیل بازیابی رمز عبور اکنون از قالب اعلان «%2$s» می‌آید (آن را با "
-"hubu/notification/templates فیلتر کنید یا در بخش تنظیمات اعلان‌ها ویرایش "
-"کنید)."
+"متن ایمیل بازیابی رمز عبور اکنون از قالب اعلان «%2$s» می‌آید (آن را با hubu/"
+"notification/templates فیلتر کنید یا در بخش تنظیمات اعلان‌ها ویرایش کنید)."
 
 #: includes/modules/authentication/application/class-response-service.php:154,
 #: includes/modules/panel/application/class-password-service.php:43,
@@ -5167,8 +5654,7 @@ msgstr " و "
 msgid "Password is not strong enough"
 msgstr "رمز عبور به اندازه کافی قوی نیست"
 
-#. translators: %s: comma-separated list of required character types, e.g. "an
-#. uppercase letter, a number".
+#. translators: %s: comma-separated list of required character types, e.g. "an uppercase letter, a number".
 #: includes/modules/authentication/application/class-validation-service.php:460
 msgid "It must contain %s."
 msgstr "رمز عبور باید شامل %s باشد."
@@ -5177,8 +5663,7 @@ msgstr "رمز عبور باید شامل %s باشد."
 msgid "Passwords do not match."
 msgstr "رمزهای عبور یکسان نیستند."
 
-#. translators: 1: deprecated class name, 2: replacement class name, 3:
-#. version it is removed in.
+#. translators: 1: deprecated class name, 2: replacement class name, 3: version it is removed in.
 #: includes/modules/authentication/compat/class-deprecated-classes.php:158
 msgid "%1$s was renamed to %2$s and will be removed in %3$s."
 msgstr "%1$s به %2$s تغییر نام داده شده و در %3$s حذف می‌شود."
@@ -5367,10 +5852,6 @@ msgstr ""
 "چیزی مثل info@yoursite.com. از ایمیل معتبر استفاده کنید تا ایمیل‌ها کمتر به "
 "هرزنامه بروند"
 
-#: includes/modules/notification/admin/class-admin.php:140
-msgid "Sender name"
-msgstr "نام فرستنده"
-
 #: includes/modules/notification/admin/class-admin.php:146
 msgid "Reply-To Email"
 msgstr "ایمیل پاسخ (Reply-To)"
@@ -5394,10 +5875,9 @@ msgid ""
 "color, so emails always match your panel and login pages. Every color is "
 "contrast-checked automatically for light and dark mail apps."
 msgstr ""
-"دکمه‌ها، پیوندها، کادر کد و نوار رنگی بالای ایمیل از رنگ اصلی افزونه استفاده"
-" می‌کنند تا ایمیل‌ها همیشه با پنل و صفحه‌های ورود شما هماهنگ باشند. کنتراست "
-"همه‌ی رنگ‌ها برای حالت روشن و تیره‌ی برنامه‌های ایمیل به‌طور خودکار بررسی "
-"می‌شود."
+"دکمه‌ها، پیوندها، کادر کد و نوار رنگی بالای ایمیل از رنگ اصلی افزونه استفاده "
+"می‌کنند تا ایمیل‌ها همیشه با پنل و صفحه‌های ورود شما هماهنگ باشند. کنتراست همه‌ی "
+"رنگ‌ها برای حالت روشن و تیره‌ی برنامه‌های ایمیل به‌طور خودکار بررسی می‌شود."
 
 #: includes/modules/notification/admin/class-admin.php:197
 msgid "Brand"
@@ -5423,13 +5903,13 @@ msgstr "لوگو"
 #: includes/modules/notification/admin/class-admin.php:212
 msgid ""
 "PNG or JPG, at least twice the display width for sharp screens. Many mail "
-"apps block images until the reader allows them, so the brand name is used as"
-" the alt text. Avoid SVG: most mail apps do not display it."
+"apps block images until the reader allows them, so the brand name is used as "
+"the alt text. Avoid SVG: most mail apps do not display it."
 msgstr ""
 "PNG یا JPG، دست‌کم دو برابر عرض نمایش تا در صفحه‌های با وضوح بالا واضح دیده "
-"شود. بسیاری از برنامه‌های ایمیل تا اجازه‌ی خواننده تصویرها را نشان نمی‌دهند،"
-" به همین دلیل نام برند به‌عنوان متن جایگزین استفاده می‌شود. از SVG استفاده "
-"نکنید؛ بیشتر برنامه‌های ایمیل آن را نمایش نمی‌دهند."
+"شود. بسیاری از برنامه‌های ایمیل تا اجازه‌ی خواننده تصویرها را نشان نمی‌دهند، به "
+"همین دلیل نام برند به‌عنوان متن جایگزین استفاده می‌شود. از SVG استفاده نکنید؛ "
+"بیشتر برنامه‌های ایمیل آن را نمایش نمی‌دهند."
 
 #: includes/modules/notification/admin/class-admin.php:219
 msgid "Logo width"
@@ -5460,8 +5940,8 @@ msgid ""
 "Use a dark version of the design in mail apps that are set to dark mode. "
 "When off, the email asks to stay light."
 msgstr ""
-"در برنامه‌های ایمیلی که روی حالت تیره تنظیم شده‌اند، نسخه‌ی تیره‌ی طرح نمایش"
-" داده شود. اگر خاموش باشد، ایمیل درخواست می‌کند روشن بماند."
+"در برنامه‌های ایمیلی که روی حالت تیره تنظیم شده‌اند، نسخه‌ی تیره‌ی طرح نمایش "
+"داده شود. اگر خاموش باشد، ایمیل درخواست می‌کند روشن بماند."
 
 #: includes/modules/notification/admin/class-admin.php:262
 msgid "Signature & footer"
@@ -5496,8 +5976,8 @@ msgid ""
 "Tell the recipient why they received the email, with a link to your site. "
 "Recommended: it builds trust and lowers spam complaints."
 msgstr ""
-"به گیرنده گفته شود چرا این ایمیل را دریافت کرده، همراه با پیوند به سایت شما."
-" پیشنهاد می‌شود، چون اعتماد را بیشتر و گزارش‌های اسپم را کمتر می‌کند."
+"به گیرنده گفته شود چرا این ایمیل را دریافت کرده، همراه با پیوند به سایت شما. "
+"پیشنهاد می‌شود، چون اعتماد را بیشتر و گزارش‌های اسپم را کمتر می‌کند."
 
 #. translators: %s: name of a notification template group, e.g. "Auth".
 #: includes/modules/notification/admin/class-admin.php:351
@@ -5532,93 +6012,93 @@ msgstr "اعلان نامعتبر"
 msgid "The notification could not be built."
 msgstr "اعلان ساخته نشد."
 
-#: includes/modules/notification/application/class-notification-service.php:102,
-#: includes/modules/notification/application/class-notification-service.php:152
+#: includes/modules/notification/application/class-notification-service.php:105,
+#: includes/modules/notification/application/class-notification-service.php:159
 msgid "Notification channels not found"
 msgstr "کانال‌های اعلان پیدا نشدند"
 
-#: includes/modules/notification/application/class-notification-service.php:103,
-#: includes/modules/notification/application/class-notification-service.php:153
+#: includes/modules/notification/application/class-notification-service.php:106,
+#: includes/modules/notification/application/class-notification-service.php:160
 msgid "None of the requested notification channels are registered."
 msgstr "هیچ‌یک از کانال‌های اعلان درخواست‌شده ثبت نشده‌اند."
 
-#: includes/modules/notification/application/class-notification-service.php:262
+#: includes/modules/notification/application/class-notification-service.php:269
 msgid "Notification Partially Queued"
 msgstr "اعلان تا حدی در صف قرار گرفت"
 
-#: includes/modules/notification/application/class-notification-service.php:263
+#: includes/modules/notification/application/class-notification-service.php:270
 msgid "Some, but not all, delivery batches were queued."
 msgstr "بخشی از دسته‌های ارسال در صف قرار گرفتند، نه همه."
 
-#: includes/modules/notification/application/class-notification-service.php:270
+#: includes/modules/notification/application/class-notification-service.php:277
 msgid "Notification Queued"
 msgstr "اعلان در صف قرار گرفت"
 
-#: includes/modules/notification/application/class-notification-service.php:271
+#: includes/modules/notification/application/class-notification-service.php:278
 msgid "The notification has been queued for batched delivery."
 msgstr "اعلان برای ارسال دسته‌ای در صف قرار گرفت."
 
-#: includes/modules/notification/application/class-notification-service.php:391
+#: includes/modules/notification/application/class-notification-service.php:403
 msgid "Could Not Cancel Notification"
 msgstr "لغو اعلان ممکن نشد"
 
-#: includes/modules/notification/application/class-notification-service.php:392
+#: includes/modules/notification/application/class-notification-service.php:404
 msgid "The scheduled notification could not be cancelled."
 msgstr "اعلان زمان‌بندی‌شده لغو نشد."
 
-#: includes/modules/notification/application/class-notification-service.php:422
+#: includes/modules/notification/application/class-notification-service.php:434
 msgid "Notification Cancelled"
 msgstr "اعلان لغو شد"
 
-#: includes/modules/notification/application/class-notification-service.php:423
+#: includes/modules/notification/application/class-notification-service.php:435
 msgid "The scheduled notification has been cancelled."
 msgstr "اعلان زمان‌بندی‌شده لغو شد."
 
-#: includes/modules/notification/application/class-notification-service.php:481
+#: includes/modules/notification/application/class-notification-service.php:515
 msgid "Could Not Schedule Notification"
 msgstr "زمان‌بندی اعلان ممکن نشد"
 
-#: includes/modules/notification/application/class-notification-service.php:482
+#: includes/modules/notification/application/class-notification-service.php:516
 msgid "The notification queue is unavailable."
 msgstr "صف اعلان‌ها در دسترس نیست."
 
-#: includes/modules/notification/application/class-notification-service.php:496
+#: includes/modules/notification/application/class-notification-service.php:530
 msgid "Notification Scheduled"
 msgstr "اعلان زمان‌بندی شد"
 
-#: includes/modules/notification/application/class-notification-service.php:497
+#: includes/modules/notification/application/class-notification-service.php:531
 msgid "The notification has been scheduled."
 msgstr "اعلان زمان‌بندی شد."
 
-#: includes/modules/notification/application/class-notification-service.php:524
+#: includes/modules/notification/application/class-notification-service.php:558
 msgid "Notification Sent"
 msgstr "اعلان ارسال شد"
 
-#: includes/modules/notification/application/class-notification-service.php:525
+#: includes/modules/notification/application/class-notification-service.php:559
 msgid "The notification was sent to every recipient."
 msgstr "اعلان برای همه گیرندگان ارسال شد."
 
-#: includes/modules/notification/application/class-notification-service.php:536
+#: includes/modules/notification/application/class-notification-service.php:570
 msgid "Notification Partially Sent"
 msgstr "اعلان تا حدی ارسال شد"
 
-#: includes/modules/notification/application/class-notification-service.php:537
+#: includes/modules/notification/application/class-notification-service.php:571
 msgid "The notification reached some, but not all, recipients."
 msgstr "اعلان به برخی از گیرندگان رسید، نه همه."
 
-#: includes/modules/notification/application/class-notification-service.php:544
+#: includes/modules/notification/application/class-notification-service.php:578
 msgid "Notification Failed"
 msgstr "ارسال اعلان ناموفق بود"
 
-#: includes/modules/notification/application/class-notification-service.php:545
+#: includes/modules/notification/application/class-notification-service.php:579
 msgid "The notification could not be delivered to any recipient."
 msgstr "اعلان به هیچ گیرنده‌ای نرسید."
 
-#: includes/modules/notification/application/class-notification-service.php:811
+#: includes/modules/notification/application/class-notification-service.php:845
 msgid "Could Not Queue Notification"
 msgstr "قرار دادن اعلان در صف ممکن نشد"
 
-#: includes/modules/notification/application/class-notification-service.php:812
+#: includes/modules/notification/application/class-notification-service.php:846
 msgid ""
 "The notification queue is unavailable, so the batched delivery was not "
 "started."
@@ -5640,15 +6120,14 @@ msgstr "کد شما"
 msgid ""
 "You are receiving this email because of activity involving your email "
 "address on %s."
-msgstr ""
-"این ایمیل به‌دلیل فعالیتی مرتبط با نشانی ایمیل شما در %s ارسال شده است."
+msgstr "این ایمیل به‌دلیل فعالیتی مرتبط با نشانی ایمیل شما در %s ارسال شده است."
 
-#: includes/modules/notification/infrastructure/class-email-channel.php:785
+#: includes/modules/notification/infrastructure/class-email-channel.php:812
 msgid "Thanks, The Hubu plugin Team"
 msgstr "با سپاس، تیم افزونه هوبو"
 
 #. translators: %s: brand / site name.
-#: includes/modules/notification/infrastructure/class-email-channel.php:803
+#: includes/modules/notification/infrastructure/class-email-channel.php:830
 msgid "Thanks,<br>The %s team"
 msgstr "با سپاس،<br>تیم %s"
 
@@ -5733,11 +6212,9 @@ msgstr "بارگذاری بیش از حد"
 
 #: includes/modules/panel/application/class-avatar-service.php:227
 msgid ""
-"You have changed your profile picture too many times. Please try again "
-"later."
+"You have changed your profile picture too many times. Please try again later."
 msgstr ""
-"تصویر پروفایلتان را بیش از حد تغییر داده‌اید. لطفاً بعداً دوباره امتحان "
-"کنید."
+"تصویر پروفایلتان را بیش از حد تغییر داده‌اید. لطفاً بعداً دوباره امتحان کنید."
 
 #: includes/modules/panel/application/class-avatar-service.php:245,
 #: includes/modules/panel/application/class-avatar-service.php:259
@@ -6021,9 +6498,19 @@ msgstr "برگه پنل UP"
 msgid "Panel page: %s"
 msgstr "برگه پنل: %s"
 
-#: includes/modules/panel/rest/class-rest-panel.php:236
-msgid "Nothing to save"
-msgstr "چیزی برای ذخیره نیست"
+#. translators: %s: endpoint name.
+#: includes/modules/panel/infrastructure/class-endpoint-translations.php:91
+msgid "%s · Menu label"
+msgstr "%s · برچسب منو"
+
+#: includes/modules/panel/infrastructure/class-endpoint-translations.php:102
+msgid "Show in this language's menu"
+msgstr "نمایش در منوی این زبان"
+
+#. translators: %s: endpoint name.
+#: includes/modules/panel/infrastructure/class-endpoint-translations.php:111
+msgid "%s · Content"
+msgstr "%s · محتوا"
 
 #: includes/modules/panel/rest/class-rest-panel.php:237
 msgid "Sorry, no data found."
@@ -6042,6 +6529,25 @@ msgstr "درخواست انجام نشد. لطفاً دوباره تلاش کن�
 msgid "Powered by %s"
 msgstr "قدرت‌گرفته از %s"
 
+#: includes/modules/panel/views/header.php:77
+msgid "Toggle theme"
+msgstr "تغییر پوسته"
+
+#: includes/modules/panel/views/header.php:86
+msgctxt "theme mode"
+msgid "Light"
+msgstr "روشن"
+
+#: includes/modules/panel/views/header.php:95
+msgctxt "theme mode"
+msgid "Dark"
+msgstr "تیره"
+
+#: includes/modules/panel/views/header.php:106
+msgctxt "theme mode"
+msgid "System"
+msgstr "مطابق سیستم"
+
 #: includes/modules/panel/views/header.php:209
 msgid "Log Out"
 msgstr "خروج"
@@ -6055,8 +6561,8 @@ msgid ""
 "Remove third-party styles and scripts from hubu panel and login pages so "
 "other themes/plugins cannot break their layout."
 msgstr ""
-"سبک‌ها و اسکریپت‌های شخص ثالث از برگه‌های پنل و ورود هوبو حذف شوند تا "
-"پوسته‌ها و افزونه‌های دیگر نتوانند چیدمان آن‌ها را به هم بریزند."
+"سبک‌ها و اسکریپت‌های شخص ثالث از برگه‌های پنل و ورود هوبو حذف شوند تا پوسته‌ها و "
+"افزونه‌های دیگر نتوانند چیدمان آن‌ها را به هم بریزند."
 
 #: includes/modules/asset-cleanup/views/options/settings.php:27
 msgid "Theme assets"
@@ -6068,8 +6574,8 @@ msgstr "حذف فایل‌های پوسته در برگه‌های پنل"
 
 #: includes/modules/asset-cleanup/views/options/settings.php:33
 msgid ""
-"Strips the active theme (and child theme) CSS/JS from the user panel and all"
-" its endpoints."
+"Strips the active theme (and child theme) CSS/JS from the user panel and all "
+"its endpoints."
 msgstr ""
 "CSS و JS پوسته فعال (و پوسته فرزند) را از پنل کاربری و همه اندپوینت‌های آن "
 "حذف می‌کند."
@@ -6105,8 +6611,8 @@ msgstr ""
 
 #: includes/modules/asset-cleanup/views/options/settings.php:56
 msgid ""
-"Rules apply to both panel and auth pages. Hubu assets and their dependencies"
-" are always protected."
+"Rules apply to both panel and auth pages. Hubu assets and their dependencies "
+"are always protected."
 msgstr ""
 "قواعد روی برگه‌های پنل و ورود هر دو اعمال می‌شوند. فایل‌های هوبو و "
 "وابستگی‌هایشان همیشه محفوظ‌اند."
@@ -6128,15 +6634,6 @@ msgstr "برای بازیابی رمز عبور، همه فیلدها الزام
 #: includes/modules/panel/views/fields/password.php:29
 msgid "Forgot Password?"
 msgstr "رمز عبور را فراموش کرده‌اید؟"
-
-#: includes/modules/authentication/views/options/auth-form.php:26,
-#: includes/modules/authentication/views/options/auth-form.php:37,
-#: includes/modules/authentication/views/options/auth-form.php:318,
-#: includes/modules/panel/views/options/account-form.php:33,
-#: includes/modules/panel/views/options/account-form.php:44,
-#: includes/modules/panel/views/options/account-form.php:265
-msgid "First Name"
-msgstr "نام"
 
 #: includes/modules/authentication/views/options/auth-form.php:36,
 #: includes/modules/panel/views/options/account-form.php:43
@@ -6161,15 +6658,6 @@ msgstr "حداقل طول فیلد"
 #: includes/modules/panel/views/options/account-form.php:235
 msgid "Field max length"
 msgstr "حداکثر طول فیلد"
-
-#: includes/modules/authentication/views/options/auth-form.php:79,
-#: includes/modules/authentication/views/options/auth-form.php:90,
-#: includes/modules/authentication/views/options/auth-form.php:323,
-#: includes/modules/panel/views/options/account-form.php:92,
-#: includes/modules/panel/views/options/account-form.php:103,
-#: includes/modules/panel/views/options/account-form.php:271
-msgid "Last Name"
-msgstr "نام خانوادگی"
 
 #: includes/modules/authentication/views/options/auth-form.php:89,
 #: includes/modules/panel/views/options/account-form.php:102
@@ -6220,7 +6708,7 @@ msgid "select the authentication page"
 msgstr "برگه احراز هویت را انتخاب کنید"
 
 #: includes/modules/authentication/views/options/auth-settings.php:25,
-#: includes/modules/authentication/views/options/auth-settings.php:462,
+#: includes/modules/authentication/views/options/auth-settings.php:453,
 #: includes/modules/panel/views/options/settings.php:27
 msgid "select page"
 msgstr "انتخاب برگه"
@@ -6234,8 +6722,7 @@ msgid ""
 "Turn this off and nobody can create a new account. Existing accounts are "
 "unaffected."
 msgstr ""
-"اگر خاموش باشد، هیچ‌کس نمی‌تواند حساب جدید بسازد. حساب‌های موجود تغییری "
-"نمی‌کنند."
+"اگر خاموش باشد، هیچ‌کس نمی‌تواند حساب جدید بسازد. حساب‌های موجود تغییری نمی‌کنند."
 
 #: includes/modules/authentication/views/options/auth-settings.php:73
 msgid "Default user role"
@@ -6249,17 +6736,9 @@ msgstr "یک نقش انتخاب کنید"
 msgid "Password policy"
 msgstr "سیاست رمز عبور"
 
-#: includes/modules/authentication/views/options/auth-settings.php:105
-msgid "Require strong passwords"
-msgstr "الزام رمز عبور قوی"
-
 #: includes/modules/authentication/views/options/auth-settings.php:106
 msgid "Enforce password strength validation globally."
 msgstr "بررسی قدرت رمز عبور در همه‌جا اعمال شود."
-
-#: includes/modules/authentication/views/options/auth-settings.php:112
-msgid "Minimum password length"
-msgstr "حداقل طول رمز عبور"
 
 #: includes/modules/authentication/views/options/auth-settings.php:124
 msgid "Strength requirements"
@@ -6288,18 +6767,14 @@ msgstr "الزام نویسه خاص"
 #: includes/modules/authentication/views/options/auth-settings.php:141
 msgid ""
 "Login, sign-up and password recovery are reachable without any credential. "
-"These limits are what stops them being used for credential stuffing, account"
-" enumeration, and making your site send mail or SMS on somebody else's "
+"These limits are what stops them being used for credential stuffing, account "
+"enumeration, and making your site send mail or SMS on somebody else's "
 "behalf. A limit of 0 switches throttling off for that action."
 msgstr ""
-"ورود، ثبت‌نام و بازیابی رمز عبور بدون هیچ مدرکی در دسترس‌اند. همین "
-"محدودیت‌ها جلوی سوءاستفاده از آن‌ها را برای امتحان رمزهای لورفته، کشف "
-"حساب‌ها و فرستادن ایمیل یا پیامک از طرف سایت شما به نام دیگران می‌گیرند. "
-"مقدار ۰ محدودیت آن کار را خاموش می‌کند."
-
-#: includes/modules/authentication/views/options/auth-settings.php:146
-msgid "Sign-in attempts allowed"
-msgstr "تعداد مجاز تلاش برای ورود"
+"ورود، ثبت‌نام و بازیابی رمز عبور بدون هیچ مدرکی در دسترس‌اند. همین محدودیت‌ها "
+"جلوی سوءاستفاده از آن‌ها را برای امتحان رمزهای لورفته، کشف حساب‌ها و فرستادن "
+"ایمیل یا پیامک از طرف سایت شما به نام دیگران می‌گیرند. مقدار ۰ محدودیت آن کار "
+"را خاموش می‌کند."
 
 #: includes/modules/authentication/views/options/auth-settings.php:147
 msgid "Per identifier and IP address, within the window below."
@@ -6316,17 +6791,9 @@ msgstr "بازه زمانی ورود"
 msgid "Seconds"
 msgstr "ثانیه"
 
-#: includes/modules/authentication/views/options/auth-settings.php:168
-msgid "Sign-ups allowed"
-msgstr "تعداد مجاز ثبت‌نام"
-
 #: includes/modules/authentication/views/options/auth-settings.php:178
 msgid "Sign-up window"
 msgstr "بازه زمانی ثبت‌نام"
-
-#: includes/modules/authentication/views/options/auth-settings.php:189
-msgid "Recovery requests allowed"
-msgstr "تعداد مجاز درخواست بازیابی"
 
 #: includes/modules/authentication/views/options/auth-settings.php:190
 msgid "Each one sends an email or an SMS, so this is also a bill."
@@ -6336,10 +6803,6 @@ msgstr "هر درخواست یک ایمیل یا پیامک می‌فرستد، 
 msgid "Recovery window"
 msgstr "بازه زمانی بازیابی"
 
-#: includes/modules/authentication/views/options/auth-settings.php:211
-msgid "Lockout after the allowance runs out"
-msgstr "مدت قفل پس از تمام شدن سهمیه"
-
 #: includes/modules/authentication/views/options/auth-settings.php:213
 msgid ""
 "How long a caller waits once they have used up the attempts above. Leave it "
@@ -6347,24 +6810,20 @@ msgid ""
 "happens today. A value shorter than the window is raised to the window, "
 "since a shorter lockout would just hand out a fresh allowance early."
 msgstr ""
-"مدتی که درخواست‌کننده پس از تمام کردن تلاش‌های بالا باید صبر کند. خالی "
-"بگذارید تا قفل به اندازه بازه زمانی همان کار باشد، که رفتار فعلی است. مقدار "
-"کمتر از بازه زمانی به اندازه همان بازه بالا برده می‌شود، چون قفل کوتاه‌تر "
-"فقط زودتر سهمیه تازه می‌دهد."
-
-#: includes/modules/authentication/views/options/auth-settings.php:223
-msgid "Message shown to a locked account"
-msgstr "پیام نمایش‌داده‌شده به حساب قفل‌شده"
+"مدتی که درخواست‌کننده پس از تمام کردن تلاش‌های بالا باید صبر کند. خالی بگذارید "
+"تا قفل به اندازه بازه زمانی همان کار باشد، که رفتار فعلی است. مقدار کمتر از "
+"بازه زمانی به اندازه همان بازه بالا برده می‌شود، چون قفل کوتاه‌تر فقط زودتر "
+"سهمیه تازه می‌دهد."
 
 #: includes/modules/authentication/views/options/auth-settings.php:224
 msgid ""
-"Shown when somebody signs in with correct credentials to an account you have"
-" locked. Say nothing you would not want the person holding that password to "
+"Shown when somebody signs in with correct credentials to an account you have "
+"locked. Say nothing you would not want the person holding that password to "
 "read — leave it empty for a neutral default."
 msgstr ""
-"وقتی کسی با اطلاعات درست وارد حسابی شود که قفلش کرده‌اید، نمایش داده می‌شود."
-" چیزی ننویسید که نخواهید دارنده آن رمز عبور بخواند؛ برای یک پیام پیش‌فرض "
-"خنثی، خالی بگذارید."
+"وقتی کسی با اطلاعات درست وارد حسابی شود که قفلش کرده‌اید، نمایش داده می‌شود. "
+"چیزی ننویسید که نخواهید دارنده آن رمز عبور بخواند؛ برای یک پیام پیش‌فرض خنثی، "
+"خالی بگذارید."
 
 #: includes/modules/authentication/views/options/auth-settings.php:236
 msgid "Auth screens"
@@ -6383,8 +6842,8 @@ msgid ""
 "SVG, PNG or JPG. The size is set by the height below, so the original "
 "dimensions of the file do not matter."
 msgstr ""
-"SVG، PNG یا JPG. اندازه را ارتفاعِ زیر تعیین می‌کند، پس ابعاد اصلی فایل "
-"اهمیتی ندارد."
+"SVG، PNG یا JPG. اندازه را ارتفاعِ زیر تعیین می‌کند، پس ابعاد اصلی فایل اهمیتی "
+"ندارد."
 
 #: includes/modules/authentication/views/options/auth-settings.php:275
 msgid "Logo height"
@@ -6395,8 +6854,8 @@ msgid ""
 "The width follows the logo proportions and never exceeds the form. Between "
 "16 and 80."
 msgstr ""
-"عرض متناسب با ابعاد لوگو تنظیم می‌شود و هرگز از فرم بیشتر نمی‌شود. بین ۱۶ تا"
-" ۸۰."
+"عرض متناسب با ابعاد لوگو تنظیم می‌شود و هرگز از فرم بیشتر نمی‌شود. بین ۱۶ تا "
+"۸۰."
 
 #: includes/modules/authentication/views/options/auth-settings.php:277
 msgid "px"
@@ -6419,168 +6878,86 @@ msgstr "پس‌زمینه"
 msgid "Tabs"
 msgstr "زبانه‌ها"
 
-#: includes/modules/authentication/views/options/auth-settings.php:324,
-#: includes/modules/authentication/views/options/auth-settings.php:425
-msgid "Login"
-msgstr "ورود"
-
-#: includes/modules/authentication/views/options/auth-settings.php:330,
-#: includes/modules/authentication/views/options/auth-settings.php:346,
-#: includes/modules/authentication/views/options/auth-settings.php:362,
-#: includes/modules/authentication/views/options/auth-settings.php:378,
-#: includes/modules/authentication/views/options/auth-settings.php:394
-msgid "Title"
-msgstr "عنوان"
-
-#: includes/modules/authentication/views/options/auth-settings.php:335,
-#: includes/modules/authentication/views/options/auth-settings.php:351,
-#: includes/modules/authentication/views/options/auth-settings.php:367,
-#: includes/modules/authentication/views/options/auth-settings.php:383,
-#: includes/modules/authentication/views/options/auth-settings.php:399
-msgid "Subtitle"
-msgstr "زیرعنوان"
-
-#: includes/modules/authentication/views/options/auth-settings.php:340,
-#: includes/modules/authentication/views/options/auth-settings.php:447
-msgid "Register"
-msgstr "ثبت‌نام"
-
-#: includes/modules/authentication/views/options/auth-settings.php:356
-msgid "Forgot password"
-msgstr "فراموشی رمز عبور"
-
-#: includes/modules/authentication/views/options/auth-settings.php:388
-msgid "Forgot check email"
-msgstr "بررسی ایمیل بازیابی"
-
-#: includes/modules/authentication/views/options/auth-settings.php:405
-msgid "Login to your account 👋"
-msgstr "ورود به حساب کاربری 👋"
-
-#: includes/modules/authentication/views/options/auth-settings.php:406
-msgid "Please sign-in to your account and start the adventure"
-msgstr "لطفاً وارد حسابتان شوید و ماجرا را شروع کنید"
-
-#: includes/modules/authentication/views/options/auth-settings.php:407
-msgid "Register as new user ✍️"
-msgstr "ثبت‌نام کاربر جدید ✍️"
-
-#: includes/modules/authentication/views/options/auth-settings.php:408
-msgid "Please complete the sign-up form to experience our site as a user"
-msgstr ""
-"لطفاً فرم ثبت‌نام را کامل کنید تا سایت ما را به‌عنوان کاربر تجربه کنید"
-
-#: includes/modules/authentication/views/options/auth-settings.php:409
-msgid "Forgot Password? 🔒"
-msgstr "رمز عبور را فراموش کرده‌اید؟ 🔒"
-
-#: includes/modules/authentication/views/options/auth-settings.php:410
-msgid ""
-"Enter your information and we will send you instructions to reset your "
-"password"
-msgstr ""
-"اطلاعاتتان را وارد کنید تا راهنمای بازنشانی رمز عبور را برایتان بفرستیم"
-
-#: includes/modules/authentication/views/options/auth-settings.php:411
-msgid "Reset Password 🔒"
-msgstr "بازنشانی رمز عبور 🔒"
-
-#: includes/modules/authentication/views/options/auth-settings.php:412
-msgid "Enter your new password, a pass that you will remember"
-msgstr "رمز عبور جدیدتان را وارد کنید؛ رمزی که به خاطرتان بماند"
-
-#: includes/modules/authentication/views/options/auth-settings.php:413
-msgid "Check your email ✉️"
-msgstr "ایمیلتان را ببینید ✉️"
-
-#: includes/modules/authentication/views/options/auth-settings.php:414
-msgid ""
-"Password reset link has been sent to your email, check it. \n"
-"If you did not receive the email in your inbox, check the spam folder"
-msgstr ""
-"پیوند بازنشانی رمز عبور به ایمیل شما فرستاده شد؛ آن را ببینید. \n"
-"اگر ایمیل در صندوق ورودی نبود، پوشه هرزنامه را بررسی کنید"
-
-#: includes/modules/authentication/views/options/auth-settings.php:431
+#: includes/modules/authentication/views/options/auth-settings.php:422
 msgid "Login main field"
 msgstr "فیلد اصلی ورود"
 
-#: includes/modules/authentication/views/options/auth-settings.php:432,
-#: includes/modules/authentication/views/options/auth-settings.php:483
+#: includes/modules/authentication/views/options/auth-settings.php:423,
+#: includes/modules/authentication/views/options/auth-settings.php:474
 msgid ""
 "An ID that can be used to identify the user when entering, such as email, "
 "phone number and more"
 msgstr ""
-"شناسه‌ای که هنگام ورود برای شناسایی کاربر به کار می‌رود، مثل ایمیل، شماره "
-"تلفن و موارد دیگر"
+"شناسه‌ای که هنگام ورود برای شناسایی کاربر به کار می‌رود، مثل ایمیل، شماره تلفن "
+"و موارد دیگر"
 
-#: includes/modules/authentication/views/options/auth-settings.php:435,
-#: includes/modules/authentication/views/options/auth-settings.php:486
+#: includes/modules/authentication/views/options/auth-settings.php:426,
+#: includes/modules/authentication/views/options/auth-settings.php:477
 msgid "select some method"
 msgstr "روشی انتخاب کنید"
 
-#: includes/modules/authentication/views/options/auth-settings.php:453
+#: includes/modules/authentication/views/options/auth-settings.php:444
 msgid "Accept privacy policy"
 msgstr "پذیرش سیاست حریم خصوصی"
 
-#: includes/modules/authentication/views/options/auth-settings.php:454
+#: includes/modules/authentication/views/options/auth-settings.php:445
 msgid ""
-"The option of privacy policy in the registration form and the requirement to"
-" accept it"
+"The option of privacy policy in the registration form and the requirement to "
+"accept it"
 msgstr "گزینه سیاست حریم خصوصی در فرم ثبت‌نام و الزام پذیرش آن"
 
-#: includes/modules/authentication/views/options/auth-settings.php:460
+#: includes/modules/authentication/views/options/auth-settings.php:451
 msgid "Privacy page"
 msgstr "برگه حریم خصوصی"
 
-#: includes/modules/authentication/views/options/auth-settings.php:461
+#: includes/modules/authentication/views/options/auth-settings.php:452
 msgid "select the privacy and policy page"
 msgstr "برگه سیاست حریم خصوصی را انتخاب کنید"
 
-#: includes/modules/authentication/views/options/auth-settings.php:476
+#: includes/modules/authentication/views/options/auth-settings.php:467
 msgid "Recovery"
 msgstr "بازیابی"
 
-#: includes/modules/authentication/views/options/auth-settings.php:482
+#: includes/modules/authentication/views/options/auth-settings.php:473
 msgid "Recovery main field"
 msgstr "فیلد اصلی بازیابی"
 
-#: includes/modules/authentication/views/options/auth-settings.php:501
+#: includes/modules/authentication/views/options/auth-settings.php:492
 msgid "Redirects"
 msgstr "تغییر مسیرها"
 
-#: includes/modules/authentication/views/options/auth-settings.php:507
+#: includes/modules/authentication/views/options/auth-settings.php:498
 msgid "Redirect after login"
 msgstr "تغییر مسیر پس از ورود"
 
-#: includes/modules/authentication/views/options/auth-settings.php:512
+#: includes/modules/authentication/views/options/auth-settings.php:503
 msgid "Login redirect link"
 msgstr "پیوند تغییر مسیر پس از ورود"
 
-#: includes/modules/authentication/views/options/auth-settings.php:518
+#: includes/modules/authentication/views/options/auth-settings.php:509
 msgid "Redirect after register"
 msgstr "تغییر مسیر پس از ثبت‌نام"
 
-#: includes/modules/authentication/views/options/auth-settings.php:523
+#: includes/modules/authentication/views/options/auth-settings.php:514
 msgid "Register redirect link"
 msgstr "پیوند تغییر مسیر پس از ثبت‌نام"
 
-#: includes/modules/authentication/views/options/auth-settings.php:529
+#: includes/modules/authentication/views/options/auth-settings.php:520
 msgid "Redirect after reset password"
 msgstr "تغییر مسیر پس از بازنشانی رمز عبور"
 
-#: includes/modules/authentication/views/options/auth-settings.php:534
+#: includes/modules/authentication/views/options/auth-settings.php:525
 msgid "Reset password redirect link"
 msgstr "پیوند تغییر مسیر پس از بازنشانی رمز عبور"
 
-#: includes/modules/authentication/views/options/auth-settings.php:548
+#: includes/modules/authentication/views/options/auth-settings.php:539
 msgid "New registration notice"
 msgstr "اطلاع ثبت‌نام جدید"
 
-#: includes/modules/authentication/views/options/auth-settings.php:549
+#: includes/modules/authentication/views/options/auth-settings.php:540
 msgid ""
-"Sending an email to the admin when registering a new user (WordPress default"
-" email)"
+"Sending an email to the admin when registering a new user (WordPress default "
+"email)"
 msgstr "ارسال ایمیل به مدیر هنگام ثبت‌نام کاربر جدید (ایمیل پیش‌فرض وردپرس)"
 
 #: includes/modules/notification/views/email/default.php:314
@@ -6599,12 +6976,7 @@ msgstr "تصویر پروفایل شما"
 msgid "Upload new photo"
 msgstr "بارگذاری تصویر جدید"
 
-#: includes/modules/panel/views/endpoints/account.php:80
-msgid "Remove"
-msgstr "حذف"
-
-#. translators: 1: allowed formats, e.g. "JPG, PNG". 2: maximum file size,
-#. e.g. "2 MB". 3: minimum edge in pixels.
+#. translators: 1: allowed formats, e.g. "JPG, PNG". 2: maximum file size, e.g. "2 MB". 3: minimum edge in pixels.
 #: includes/modules/panel/views/endpoints/account.php:87
 msgid "Allowed %1$s. Maximum size %2$s, at least %3$dpx on each side."
 msgstr "قالب‌های مجاز: %1$s. حداکثر حجم %2$s و دست‌کم %3$d پیکسل در هر ضلع."
@@ -6707,8 +7079,8 @@ msgstr "نمایش اندپوینت برای"
 msgid ""
 "Choose whether to show this endpoint to all users or only to specific users"
 msgstr ""
-"انتخاب کنید این اندپوینت برای همه کاربران نمایش داده شود یا فقط برای کاربران"
-" خاص"
+"انتخاب کنید این اندپوینت برای همه کاربران نمایش داده شود یا فقط برای کاربران "
+"خاص"
 
 #: includes/modules/panel/views/options/endpoint.php:145
 msgid "Restrict visibility to the following user role(s)"
@@ -6722,8 +7094,7 @@ msgstr "نمایش محتوا برای"
 msgid ""
 "Choose whether to show this content to all users or only to specific users"
 msgstr ""
-"انتخاب کنید این محتوا برای همه کاربران نمایش داده شود یا فقط برای کاربران "
-"خاص"
+"انتخاب کنید این محتوا برای همه کاربران نمایش داده شود یا فقط برای کاربران خاص"
 
 #: includes/modules/panel/views/options/endpoint.php:168,
 #: includes/modules/panel/views/options/endpoint.php:193
@@ -6756,8 +7127,7 @@ msgid ""
 "Choose to overwrite the default content or add before/after the default "
 "content"
 msgstr ""
-"انتخاب کنید محتوای پیش‌فرض جایگزین شود یا این محتوا پیش یا پس از آن اضافه "
-"شود"
+"انتخاب کنید محتوای پیش‌فرض جایگزین شود یا این محتوا پیش یا پس از آن اضافه شود"
 
 #: includes/modules/panel/views/options/endpoint.php:205
 msgid "Before the default content"
@@ -6827,8 +7197,7 @@ msgstr "کارت خوش‌آمدگویی با آواتار کاربر در با�
 msgid ""
 "Short message shown under the greeting. Leave empty for the default text."
 msgstr ""
-"پیام کوتاهی که زیر خوش‌آمدگویی نمایش داده می‌شود. برای متن پیش‌فرض خالی "
-"بگذارید."
+"پیام کوتاهی که زیر خوش‌آمدگویی نمایش داده می‌شود. برای متن پیش‌فرض خالی بگذارید."
 
 #: includes/modules/panel/views/options/settings.php:78
 msgid "Welcome box statistics"
@@ -6898,29 +7267,29 @@ msgid "Show \"Powered by Hubu\""
 msgstr "نمایش «قدرت‌گرفته از هوبو»"
 
 #: includes/modules/panel/views/options/settings.php:166
-msgid "Adds a small \"Powered by Hubu\" link to the panel footer. Off by default."
+msgid ""
+"Adds a small \"Powered by Hubu\" link to the panel footer. Off by default."
 msgstr ""
-"یک پیوند کوچک «قدرت‌گرفته از هوبو» به پانویس پنل اضافه می‌کند. به‌طور "
-"پیش‌فرض خاموش است."
+"یک پیوند کوچک «قدرت‌گرفته از هوبو» به پانویس پنل اضافه می‌کند. به‌طور پیش‌فرض "
+"خاموش است."
 
 #: includes/modules/panel/views/options/user-menu-preview.php:25
 msgid ""
 "The profile dropdown in the panel header ships with these items. They are "
 "fixed in the free version."
 msgstr ""
-"منوی کشویی پروفایل در سربرگ پنل این گزینه‌ها را دارد. در نسخه رایگان "
-"ثابت‌اند."
+"منوی کشویی پروفایل در سربرگ پنل این گزینه‌ها را دارد. در نسخه رایگان ثابت‌اند."
 
 #: includes/modules/panel/views/options/user-menu-preview.php:41
 msgid ""
 "Hubu Panel Pro turns this list into an editor: reorder items, rename them, "
-"pick their icon, restrict them by user role, and add panel pages, site pages"
-" or custom links of your own."
+"pick their icon, restrict them by user role, and add panel pages, site pages "
+"or custom links of your own."
 msgstr ""
-"پنل هوبو پرو این فهرست را به یک ویرایشگر تبدیل می‌کند: ترتیب گزینه‌ها را عوض"
-" کنید، نامشان را تغییر دهید، آیکونشان را انتخاب کنید، آن‌ها را به نقش‌های "
-"کاربری محدود کنید و برگه‌های پنل، برگه‌های سایت یا پیوندهای سفارشی خودتان را"
-" اضافه کنید."
+"پنل هوبو پرو این فهرست را به یک ویرایشگر تبدیل می‌کند: ترتیب گزینه‌ها را عوض "
+"کنید، نامشان را تغییر دهید، آیکونشان را انتخاب کنید، آن‌ها را به نقش‌های "
+"کاربری محدود کنید و برگه‌های پنل، برگه‌های سایت یا پیوندهای سفارشی خودتان را "
+"اضافه کنید."
 
 #: includes/modules/panel/views/endpoints/dashboard/activity.php:43
 msgid "No activity yet"
@@ -7006,224 +7375,3 @@ msgstr "لطفاً تصویری در یکی از قالب‌های مجاز ان
 #: includes/modules/panel/assets/src/panel.js:366
 msgid "The image you chose is larger than the allowed size."
 msgstr "تصویری که انتخاب کردید از حجم مجاز بزرگ‌تر است."
-
-#~ msgid "Unable to validate Hubu registration data."
-#~ msgstr "داده‌های ثبت هوبو تأیید نشد."
-
-#~ msgid "Please try reconnecting."
-#~ msgstr "دوباره اتصال را امتحان کنید."
-
-#~ msgid ""
-#~ "If the issue persists, please try the solution described in our Knowledge "
-#~ "Base article: %s"
-#~ msgstr "اگر مشکل باقی ماند، راه‌حل مقاله پایگاه دانش ما را امتحان کنید: %s"
-
-#~ msgid "[3. Unable to Encrypt]"
-#~ msgstr "[۳. رمزگذاری ممکن نشد]"
-
-#~ msgid "Seems like your site URL has changed since you connected to Hubu."
-#~ msgstr "به نظر می‌رسد نشانی سایت شما پس از اتصال به هوبو تغییر کرده است."
-
-#~ msgid "Click here to reconnect."
-#~ msgstr "برای اتصال دوباره اینجا کلیک کنید."
-
-#~ msgid "Hubu plugin could not be connected."
-#~ msgstr "افزونه هوبو وصل نشد."
-
-#~ msgid "Unable to connect Hubu."
-#~ msgstr "اتصال هوبو ممکن نشد."
-
-#~ msgid "Account details"
-#~ msgstr "جزئیات حساب"
-
-#~ msgid ""
-#~ "Sign in or create a Hubu account on our secure website. After you approve "
-#~ "this website, you will return here and see the connected status "
-#~ "automatically."
-#~ msgstr ""
-#~ "در سایت امن ما وارد حساب هوبو خود شوید یا حساب بسازید. بعد از تأیید این سایت"
-#~ " به اینجا برمی‌گردید و وضعیت اتصال خودکار نمایش داده می‌شود."
-
-#~ msgid "Create Backup"
-#~ msgstr "ساخت پشتیبان"
-
-#~ msgid "Settings Backup"
-#~ msgstr "پشتیبان تنظیمات"
-
-#~ msgid ""
-#~ "Take a backup of your plugin settings in case you wish to restore them in "
-#~ "future. Use it as backup before making substantial changes to Hubu settings."
-#~ " For taking a backup of the SEO data of your content, use the XML Export "
-#~ "option."
-#~ msgstr ""
-#~ "از تنظیمات افزونه پشتیبان بگیرید تا اگر خواستید بعداً بازگردانی‌شان کنید. "
-#~ "پیش از تغییرات بزرگ در تنظیمات هوبو از آن استفاده کنید. برای پشتیبان‌گیری از"
-#~ " داده‌های سئوی محتوایتان، از گزینه برون‌بری XML استفاده کنید."
-
-#~ msgid "Backup: %s"
-#~ msgstr "پشتیبان: %s"
-
-#~ msgid "Restore"
-#~ msgstr "بازگردانی"
-
-#~ msgid "Delete"
-#~ msgstr "حذف"
-
-#~ msgid "There is no backup."
-#~ msgstr "هیچ پشتیبانی وجود ندارد."
-
-#~ msgid "Plugin Settings"
-#~ msgstr "تنظیمات افزونه"
-
-#~ msgid ""
-#~ "Import or export your Hubu settings, This option is useful for replicating "
-#~ "Hubu settings across multiple websites. %s"
-#~ msgstr ""
-#~ "تنظیمات هوبو را درون‌ریزی یا برون‌بری کنید. این گزینه برای تکرار تنظیمات "
-#~ "هوبو در چند سایت به کار می‌آید. %s"
-
-#~ msgid "Learn more about the Import/Export options."
-#~ msgstr "درباره گزینه‌های درون‌ریزی و برون‌بری بیشتر بدانید."
-
-#~ msgid "Import Settings"
-#~ msgstr "درون‌ریزی تنظیمات"
-
-#~ msgid "Export Settings"
-#~ msgstr "برون‌بری تنظیمات"
-
-#~ msgid "Please select a file to import."
-#~ msgstr "لطفاً یک فایل برای درون‌ریزی انتخاب کنید."
-
-#~ msgid ""
-#~ "Import settings by locating settings file and clicking \"Import settings\"."
-#~ msgstr "فایل تنظیمات را انتخاب کنید و روی «درون‌ریزی تنظیمات» کلیک کنید."
-
-#~ msgid "Import"
-#~ msgstr "درون‌ریزی"
-
-#~ msgid "Titles &amp; Metas"
-#~ msgstr "عنوان‌ها &amp; متاها"
-
-#~ msgid "Sitemap Settings"
-#~ msgstr "تنظیمات نقشه سایت"
-
-#~ msgid "Role Manager Settings"
-#~ msgstr "تنظیمات مدیریت نقش‌ها"
-
-#~ msgid "Redirections"
-#~ msgstr "تغییر مسیرها"
-
-#~ msgid "Choose the panels to export."
-#~ msgstr "بخش‌هایی را که می‌خواهید برون‌بری شوند انتخاب کنید."
-
-#~ msgid "Export"
-#~ msgstr "برون‌بری"
-
-#~ msgid "Other Plugins"
-#~ msgstr "افزونه‌های دیگر"
-
-#~ msgid ""
-#~ "If you were using another plugin to add important SEO information to your "
-#~ "website before switching to Hubu, you can import the settings and data here."
-#~ " %s"
-#~ msgstr ""
-#~ "اگر پیش از هوبو از افزونه دیگری برای افزودن اطلاعات مهم سئو به سایتتان "
-#~ "استفاده می‌کردید، می‌توانید تنظیمات و داده‌ها را اینجا درون‌ریزی کنید. %s"
-
-#~ msgid "Clean"
-#~ msgstr "پاک کردن"
-
-#~ msgid "No plugin detected with importable data."
-#~ msgstr "هیچ افزونه‌ای با داده قابل درون‌ریزی پیدا نشد."
-
-#~ msgid "It is suggested to use the image up to 30px height"
-#~ msgstr "پیشنهاد می‌شود از تصویری با ارتفاع حداکثر ۳۰ پیکسل استفاده کنید"
-
-#~ msgid "Hello"
-#~ msgstr "سلام"
-
-#~ msgid "Field label"
-#~ msgstr "برچسب فیلد"
-
-#~ msgid "Meta key"
-#~ msgstr "کلید متا"
-
-#~ msgid ""
-#~ "The user meta key to store this field value. Must be unique and use only "
-#~ "lowercase letters, numbers, and underscores."
-#~ msgstr ""
-#~ "کلید متای کاربر برای ذخیره مقدار این فیلد. باید یکتا باشد و فقط حروف کوچک "
-#~ "انگلیسی، عدد و زیرخط داشته باشد."
-
-#~ msgid "Link url"
-#~ msgstr "نشانی پیوند"
-
-#~ msgid "The url of the menu item"
-#~ msgstr "نشانی این گزینه منو"
-
-#~ msgid "Link label"
-#~ msgstr "برچسب پیوند"
-
-#~ msgid "Enter a name to identify this link"
-#~ msgstr "نامی برای شناسایی این پیوند وارد کنید"
-
-#~ msgid "Link icon"
-#~ msgstr "آیکون پیوند"
-
-#~ msgid "Choose if show or not an icon to identify this link"
-#~ msgstr "انتخاب کنید که برای شناسایی این پیوند آیکونی نمایش داده شود یا نه"
-
-#~ msgid "Choose an icon to identify this link"
-#~ msgstr "آیکونی برای شناسایی این پیوند انتخاب کنید"
-
-#~ msgid "Upload your custom icon to identify this link"
-#~ msgstr "آیکون سفارشی خودتان را برای شناسایی این پیوند بارگذاری کنید"
-
-#~ msgid "Show link to"
-#~ msgstr "نمایش پیوند برای"
-
-#~ msgid ""
-#~ "Choose whether to show this link to all users or only to specific users"
-#~ msgstr ""
-#~ "انتخاب کنید این پیوند برای همه کاربران نمایش داده شود یا فقط برای کاربران "
-#~ "خاص"
-
-#~ msgid "Add additional CSS classes to this link container"
-#~ msgstr "کلاس‌های CSS اضافه برای ظرف این پیوند"
-
-#~ msgid "Open link in a new tab?"
-#~ msgstr "پیوند در زبانه جدید باز شود؟"
-
-#~ msgid "Group lable"
-#~ msgstr "برچسب گروه"
-
-#~ msgid "Enter a name to identify this endpoints group"
-#~ msgstr "نامی برای شناسایی این گروه اندپوینت‌ها وارد کنید"
-
-#~ msgid "Show open"
-#~ msgstr "باز نمایش داده شود"
-
-#~ msgid "Show the group open by default"
-#~ msgstr "گروه به‌طور پیش‌فرض باز نمایش داده شود"
-
-#~ msgid "Group icon"
-#~ msgstr "آیکون گروه"
-
-#~ msgid "Choose if show or not an icon to identify this endpoints group"
-#~ msgstr ""
-#~ "انتخاب کنید که برای شناسایی این گروه اندپوینت‌ها آیکونی نمایش داده شود یا نه"
-
-#~ msgid "Choose an icon to identify this endpoints group"
-#~ msgstr "آیکونی برای شناسایی این گروه اندپوینت‌ها انتخاب کنید"
-
-#~ msgid "Upload you custom icon to identify this endpoints group"
-#~ msgstr ""
-#~ "آیکون سفارشی خودتان را برای شناسایی این گروه اندپوینت‌ها بارگذاری کنید"
-
-#~ msgid "Show group to"
-#~ msgstr "نمایش گروه برای"
-
-#~ msgid ""
-#~ "Choose whether to show this group to all users or only to specific users"
-#~ msgstr ""
-#~ "انتخاب کنید این گروه برای همه کاربران نمایش داده شود یا فقط برای کاربران خاص"

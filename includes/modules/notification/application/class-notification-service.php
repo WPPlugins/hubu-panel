@@ -32,6 +32,7 @@ use Hubu\Core\Exceptions\Storage_Exception;
 use Hubu\Notification\Domain\Channel_Registry_Interface;
 use Hubu\Notification\Domain\Delivery_Log_Repository_Interface;
 use Hubu\Notification\Domain\Queue_Interface;
+use Hubu\Notification\Domain\Recipient_Language_Interface;
 use Hubu\Notification\Domain\Dto\Delivery_Record;
 use Hubu\Notification\Domain\Dto\Notification_Data;
 use Hubu\Notification\Domain\Value_Objects\Recipient;
@@ -67,12 +68,14 @@ final class Notification_Service {
 	 * @param Queue_Interface                   $queue      Action Scheduler-backed queue.
 	 * @param Delivery_Log_Repository_Interface $log        Delivery log.
 	 * @param Channel_Registry_Interface        $channels   Registered channels.
+	 * @param Recipient_Language_Interface|null $languages  Resolves each recipient's language (W-04); none when null.
 	 */
 	public function __construct(
 		private Channel_Dispatcher $dispatcher,
 		private Queue_Interface $queue,
 		private Delivery_Log_Repository_Interface $log,
-		private Channel_Registry_Interface $channels
+		private Channel_Registry_Interface $channels,
+		private ?Recipient_Language_Interface $languages = null
 	) {
 	}
 
@@ -104,6 +107,10 @@ final class Notification_Service {
 				array( 'channels' => $unknown )
 			);
 		}
+
+		// Each recipient's language, resolved now: a scheduled send runs from
+		// cron, which has no request language (spec §5.3).
+		$notification = $this->stamp_languages( $notification );
 
 		if ( $notification->is_scheduled() ) {
 			return $this->send_scheduled( $notification );
@@ -317,6 +324,11 @@ final class Notification_Service {
 			// scheduled notification.
 			$notification = Notification_Data::from_array( $payload );
 
+			// Batches are stamped here, 200 recipients at a time, rather than
+			// all at once when a fan-out of thousands is enqueued; a payload
+			// stamped at enqueue keeps its languages.
+			$notification = $this->stamp_languages( $notification );
+
 			// Fix round 3: send_scheduled() already wrote one `queued`
 			// placeholder row per (recipient, channel) for this notification
 			// at enqueue time. Without this lookup, dispatch() would insert
@@ -445,6 +457,28 @@ final class Notification_Service {
 			'channels'        => $channels,
 			'deliveries'      => $this->log->count_by_status(),
 		);
+	}
+
+	/**
+	 * Fill in each recipient's language, when this site has a language layer.
+	 *
+	 * @param Notification_Data $notification Notification.
+	 * @return Notification_Data
+	 */
+	private function stamp_languages( Notification_Data $notification ): Notification_Data {
+		if ( null === $this->languages ) {
+			return $notification;
+		}
+
+		try {
+			return $this->languages->stamp( $notification );
+		} catch ( Throwable $e ) {
+			// A language lookup must never stop a notification: it goes out
+			// in the sending request's language instead.
+			$this->do_action( 'notification/log_error', $e->getMessage(), array( 'stage' => 'recipient_language' ) ); // Real tag: hubu/notification/log_error. INTERNAL SPI — see README.
+
+			return $notification;
+		}
 	}
 
 	/**

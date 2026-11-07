@@ -256,6 +256,10 @@ class Authentication {
 		// not at boot), so nothing here runs during module construction.
 		$this->filter( 'hubu/notification/templates', 'declare_notification_templates' );
 
+		// Which of this module's settings are texts, per language or shared
+		// (multilingual layer, hubu/i18n/settings). Read lazily.
+		Auth_Translatables::register();
+
 		if ( ! is_admin() ) {
 			add_action( 'parse_query', [ $this, 'maybe_enqueue_frontend_assets' ] );
 		}

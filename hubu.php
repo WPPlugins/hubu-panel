@@ -9,7 +9,7 @@
  *
  * @wordpress-plugin
  * Plugin Name:       Hubu Panel
- * Version:           1.0.6
+ * Version:           1.1.0
  * Description:       Hubu is a special product that creates a beautiful user dashboard for your WordPress site.
  * Author:            HUBU Team
  * Author URI:        https://hubu.pro
@@ -35,7 +35,7 @@ final class Hubu {
 	 *
 	 * @var string
 	 */
-	public $version = '1.0.6';
+	public $version = '1.1.0';
 
 	/**
 	 * Hubu database version.
@@ -361,6 +361,28 @@ final class Hubu {
 		// Linking the site to a hubu.pro account. Silent until an administrator connects.
 		$this->container['connection'] = new \Hubu\Core\Connection\Connection();
 
+		// Which language the request is in (multilingual layer). Detects its
+		// provider lazily, after every plugin has loaded; dark on a site
+		// without a multilingual plugin.
+		$this->container['i18n'] = new \Hubu\Core\I18n\Language_Context( new \Hubu\Core\I18n\Wp_Locale_Environment() );
+
+		// Hubu's REST and AJAX requests run in the page's language (W-05).
+		( new \Hubu\Core\I18n\Request_Language( $this->container['i18n'] ) )->register();
+
+		// A member's own language: written at registration and from the
+		// account form, never on login (spec §5.3).
+		( new \Hubu\Core\I18n\Member_Language( $this->container['i18n'] ) )->register();
+
+		// The panel and sign-in pages in the member's language, and the
+		// pickers members and visitors change it with.
+		( new \Hubu\Core\I18n\Language_Switch( $this->container['i18n'] ) )->register();
+
+		// Settings, forms, endpoints and records per language: the store, the
+		// read overlay on Settings, the editing-language switcher in the Hubu
+		// header and its Overview checks. Inert while Hubu has one language.
+		$this->container['i18n_translations'] = new \Hubu\Core\I18n\Translation_Layer( $this->container['i18n'], $this->container['settings'] );
+		$this->container['i18n_translations']->register();
+
 		$this->container['manager'] = new \Hubu\Module\Manager();
 
 		// Just init without storing it in the container.
@@ -386,6 +408,10 @@ final class Hubu {
 
 		// Load translations at init (after after_setup_theme) to avoid JIT notice.
 		add_action( 'init', [ $this, 'localization_setup' ], 1 );
+
+		// Language_Context asks for a reload when core's switch_to_locale()
+		// did nothing because a multilingual plugin already claims the locale.
+		add_action( \Hubu\Core\I18n\I18n_Hooks::INTERNAL_RELOAD_TEXTDOMAINS, [ $this, 'localization_setup' ] );
 
 		// A regional locale (es_MX, de_AT, ...) reads its language's bundled file.
 		add_filter( 'load_textdomain_mofile', [ $this, 'bundled_mofile' ], 10, 2 );
@@ -544,12 +570,37 @@ final class Hubu {
 	 * `unload_textdomain()` stays: since WordPress 6.7 a `__()` call that runs
 	 * before this point loads the domain just-in-time under the site locale,
 	 * and without the unload that copy would win over everything here.
+	 *
+	 * With a multilingual plugin active the locale comes from the language
+	 * layer instead, so code strings follow the page's language rather than
+	 * the member's profile (spec 2026-11-06, D4); without one it is exactly
+	 * `get_user_locale()`, as before. Called with a locale, it loads that one:
+	 * the language layer does so when a switch needs Hubu's strings reloaded.
+	 *
+	 * @param string|null $locale Locale to load, or null for the request's.
 	 */
-	public function localization_setup() {
-		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core's own filter, applied here exactly as load_plugin_textdomain() applies it internally.
-		$locale = apply_filters( 'plugin_locale', get_user_locale(), 'hubu-panel' );
+	public function localization_setup( $locale = null ) {
+		if ( ! is_string( $locale ) || '' === $locale ) {
+			$locale = isset( $this->container['i18n'] )
+				? $this->container['i18n']->textdomain_locale( get_user_locale() )
+				: get_user_locale();
+		}
 
-		unload_textdomain( 'hubu-panel' );
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core's own filter, applied here exactly as load_plugin_textdomain() applies it internally.
+		$locale = apply_filters( 'plugin_locale', $locale, 'hubu-panel' );
+
+		// Reloadable: a plain unload marks the domain as unloaded for good, and
+		// WordPress then never loads it again after a locale switch.
+		unload_textdomain( 'hubu-panel', true );
+
+		// After any locale switch WordPress unloads the domain and loads it
+		// again "just in time" from the paths its registry knows. Without the
+		// plugin's own folder registered, that reload found nothing and Hubu's
+		// strings fell back to English for the rest of the request.
+		global $wp_textdomain_registry;
+		if ( isset( $wp_textdomain_registry ) && method_exists( $wp_textdomain_registry, 'set_custom_path' ) ) {
+			$wp_textdomain_registry->set_custom_path( 'hubu-panel', hubu()->plugin_dir() . 'languages' );
+		}
 
 		if ( false === load_textdomain( 'hubu-panel', WP_LANG_DIR . '/plugins/hubu-panel-' . $locale . '.mo', $locale ) ) {
 			load_textdomain( 'hubu-panel', WP_LANG_DIR . '/hubu/hubu-panel-' . $locale . '.mo', $locale );

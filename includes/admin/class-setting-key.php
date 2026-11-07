@@ -186,6 +186,7 @@ final class Setting_Key {
 		'appearance',
 		'asset_cleanup',
 		'auth',
+		'multilingual',
 		'notification',
 		'panel',
 		'private_message',

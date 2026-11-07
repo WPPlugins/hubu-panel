@@ -108,8 +108,11 @@ class Auth_Common {
 	}
 
 	public static function is_auth_page(): bool {
-		$page_id = get_option( 'hubu_auth_page_id' );
-		return ( $page_id && is_page( $page_id ) ) || apply_filters( 'hubu_is_auth_page', false );
+		$page_id = (int) get_option( 'hubu_auth_page_id' );
+
+		// The page or any translation of it (W-01): without this the sign-in
+		// form never rendered on `/en/…` (Phase 0, F2).
+		return ( $page_id && \Hubu\Core\I18n\Pages::is_current( $page_id ) ) || apply_filters( 'hubu_is_auth_page', false );
 	}
 
 	/**
@@ -235,7 +238,8 @@ class Auth_Common {
 	public static function get_auth_url(): string {
 		$page_id = self::get_auth_page_id();
 
-		return $page_id ? (string) get_permalink( $page_id ) : '';
+		// In the visitor's language (W-02).
+		return \Hubu\Core\I18n\Pages::hubu_url( $page_id );
 	}
 
 	/**

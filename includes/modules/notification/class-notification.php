@@ -21,12 +21,15 @@ use Hubu\Notification\Application\Template_Renderer;
 use Hubu\Notification\Domain\Channel_Registry_Interface;
 use Hubu\Notification\Domain\Delivery_Log_Repository_Interface;
 use Hubu\Notification\Domain\Queue_Interface;
+use Hubu\Notification\Domain\Recipient_Language_Interface;
 use Hubu\Notification\Domain\Template_Registry_Interface;
 use Hubu\Notification\Domain\Template_Renderer_Interface;
+use Hubu\Notification\Domain\Value_Objects\Template_Definition;
 use Hubu\Notification\Infrastructure\Action_Scheduler_Queue;
 use Hubu\Notification\Infrastructure\Channel_Registry;
 use Hubu\Notification\Infrastructure\Delivery_Log_Repository;
 use Hubu\Notification\Infrastructure\Email_Channel;
+use Hubu\Notification\Infrastructure\I18n_Recipient_Language;
 use Hubu\Notification\Infrastructure\Notification_Table_Manager;
 use Hubu\Notification\Infrastructure\Template_Registry;
 use Hubu\Traits\Hooker;
@@ -279,12 +282,19 @@ final class Notification {
 
 		// -- Application. --
 
+		// Each recipient's language (W-04). Dark on a single-language site.
+		$this->container->set(
+			Recipient_Language_Interface::class,
+			static fn (): I18n_Recipient_Language => new I18n_Recipient_Language()
+		);
+
 		$this->container->set(
 			Channel_Dispatcher::class,
 			static fn ( Container $c ): Channel_Dispatcher => new Channel_Dispatcher(
 				$c->get( Channel_Registry_Interface::class ),
 				$c->get( Delivery_Log_Repository_Interface::class ),
-				$c->get( Queue_Interface::class )
+				$c->get( Queue_Interface::class ),
+				$c->get( Recipient_Language_Interface::class )
 			)
 		);
 
@@ -294,7 +304,8 @@ final class Notification {
 				$c->get( Channel_Dispatcher::class ),
 				$c->get( Queue_Interface::class ),
 				$c->get( Delivery_Log_Repository_Interface::class ),
-				$c->get( Channel_Registry_Interface::class )
+				$c->get( Channel_Registry_Interface::class ),
+				$c->get( Recipient_Language_Interface::class )
 			)
 		);
 
@@ -336,6 +347,16 @@ final class Notification {
 		// collection, so a send wrapped in switch_to_locale() would otherwise
 		// keep the first locale's subjects and bodies.
 		$this->action( 'change_locale', 'refresh_templates' );
+
+		// Under Polylang core's switch is a no-op (its locale filter already
+		// claims the target), so change_locale never fires; the language layer
+		// announces its own text-domain reload instead. Phase 0 test 0.4.
+		$this->action( \Hubu\Core\I18n\I18n_Hooks::INTERNAL_RELOAD_TEXTDOMAINS, 'refresh_templates' );
+
+		// Which of this module's settings are translatable texts (every
+		// template's subject and body, the email view's brand, signature and
+		// footer). Read lazily by the multilingual layer.
+		$this->filter( \Hubu\Core\I18n\I18n_Hooks::SETTINGS, 'declare_translatables' );
 
 		$this->register_queue_handlers();
 
@@ -425,6 +446,99 @@ final class Notification {
 
 		$channels->register( $this->container->get( Email_Channel::class ) );
 		$channels->discover();
+	}
+
+	/**
+	 * `hubu/i18n/settings`: declare every template's subject and body, and
+	 * the email view's own texts, as translatable.
+	 *
+	 * Defaults are read through the registry, which re-collects on every
+	 * language switch, so an untouched default follows gettext into each
+	 * language (spec R1).
+	 *
+	 * @param mixed $map Declarations so far.
+	 * @return array
+	 */
+	public function declare_translatables( $map ): array {
+		$map         = is_array( $map ) ? $map : array();
+		$registry    = $this->container->get( Template_Registry_Interface::class );
+		$definitions = $registry->all();
+
+		// Asked while the templates are still being collected (a module read
+		// a setting while declaring its template): this list is partial, so
+		// the multilingual layer must not remember it.
+		if ( method_exists( $registry, 'is_collecting' ) && $registry->is_collecting() ) {
+			$map[ \Hubu\Core\I18n\Setting_Class_Registry::INCOMPLETE ] = true;
+		}
+
+		foreach ( $definitions as $definition ) {
+			$id      = $definition->id();
+			$section = 'notification_templates_' . $definition->section();
+
+			$map['hubu_options'][ $definition->body_setting_key() ] = array(
+				'class'   => 'varies',
+				'section' => $section,
+				'type'    => Template_Definition::FORMAT_HTML === $definition->format() ? 'html' : 'textarea',
+				/* translators: %s: template name. */
+				'label'   => sprintf( __( '%s · Body', 'hubu-panel' ), $definition->label() ),
+				'default' => static function () use ( $registry, $id ): string {
+					$current = $registry->get( $id );
+					return null === $current ? '' : $current->default_body();
+				},
+				// Older releases' default bodies, which the settings screen
+				// saved verbatim (see Template_Registry::body()).
+				'legacy'  => (array) $definition->meta( Template_Registry::META_LEGACY_BODIES, array() ),
+			);
+
+			$subject_key = $definition->subject_setting_key();
+
+			if ( null !== $subject_key ) {
+				$map['hubu_options'][ $subject_key ] = array(
+					'class'   => 'varies',
+					'section' => $section,
+					'type'    => 'text',
+					/* translators: %s: template name. */
+					'label'   => sprintf( __( '%s · Subject', 'hubu-panel' ), $definition->label() ),
+					'default' => static function () use ( $registry, $id ): string {
+						$current = $registry->get( $id );
+						return null === $current ? '' : (string) $current->default_subject();
+					},
+				);
+			}
+		}
+
+		foreach ( array(
+			'notification_email_brand_name' => array( 'text', __( 'Brand name', 'hubu-panel' ) ),
+			'notification_email_signature'  => array( 'html', __( 'Signature', 'hubu-panel' ) ),
+			'notification_email_footer'     => array( 'html', __( 'Footer text', 'hubu-panel' ) ),
+		) as $key => $spec ) {
+			$map['hubu_options'][ $key ] = array(
+				'class'   => 'varies',
+				'section' => 'email_graphic',
+				'type'    => $spec[0],
+				'label'   => $spec[1],
+			);
+		}
+
+		$map['hubu_options']['notification_sender_name'] = array(
+			'class'   => 'varies',
+			'section' => 'email_config',
+			'type'    => 'text',
+			'label'   => __( 'Sender name', 'hubu-panel' ),
+		);
+
+		foreach ( array(
+			'notification_sender_email' => __( 'Sender email', 'hubu-panel' ),
+			'notification_reply_to'     => __( 'Reply-to address', 'hubu-panel' ),
+		) as $key => $label ) {
+			$map['hubu_options'][ $key ] = array(
+				'class'   => 'shared',
+				'section' => 'email_config',
+				'label'   => $label,
+			);
+		}
+
+		return $map;
 	}
 
 	/**

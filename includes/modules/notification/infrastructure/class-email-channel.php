@@ -747,12 +747,14 @@ final class Email_Channel implements Channel_Interface {
 			'signature'     => $this->signature( $brand ),
 			'footer_text'   => self::scalar_string( Helper::get_settings_raw( 'general.notification_email_footer', '' ) ),
 			'user'          => $user,
-			'is_rtl'        => is_rtl(),
+			// The recipient's direction, not the sender's: is_rtl() does not
+			// follow a language switch under WPML or Polylang (spec §4.1).
+			'is_rtl'        => self::render_language()['is_rtl'],
 
 			// Added with the 1.0.4 view — all optional for third-party views.
 			'brand_name'    => $brand,
 			'site_host'     => '' !== $site_host ? $site_host : $site_url,
-			'lang'          => self::scalar_string( get_bloginfo( 'language' ) ),
+			'lang'          => self::render_language()['lang'],
 			'logo_width'    => $logo_width,
 			'palette'       => $palette,
 			'dark_mode'     => self::enabled( 'notification_email_dark_mode_enabled' ),
@@ -766,6 +768,31 @@ final class Email_Channel implements Channel_Interface {
 			'action_url'    => $components['action_url'],
 			'action_label'  => $components['action_label'],
 			'note'          => $components['note'],
+		);
+	}
+
+	/**
+	 * Direction and `lang` of the language the email is rendered in: the
+	 * recipient's, inside the dispatcher's language switch.
+	 *
+	 * @return array{is_rtl: bool, lang: string}
+	 */
+	private static function render_language(): array {
+		$context = function_exists( 'hubu' ) ? ( hubu()->i18n ?? null ) : null;
+
+		// A single-language site keeps the exact values it always had (D9).
+		if ( ! $context instanceof \Hubu\Core\I18n\Language_Context || \Hubu\Core\I18n\Language_Context::MODE_DARK === $context->mode() ) {
+			return array(
+				'is_rtl' => is_rtl(),
+				'lang'   => self::scalar_string( get_bloginfo( 'language' ) ),
+			);
+		}
+
+		$language = $context->current();
+
+		return array(
+			'is_rtl' => $language->is_rtl(),
+			'lang'   => $language->tag(),
 		);
 	}
 

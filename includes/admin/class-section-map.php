@@ -73,6 +73,7 @@ final class Section_Map {
 		// Setup.
 		'setup_pages'                => 10,
 		'setup_access'               => 20,
+		'setup_languages'            => 30,
 
 		// Panel.
 		'panel_graphic'              => 10,
