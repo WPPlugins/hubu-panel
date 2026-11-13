@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 $hubu_pro_teaser_assets = defined( 'HUBU_URL' ) ? HUBU_URL . 'assets/' : '';
 
 return array(
-	'fingerprint' => '8bb75460b23428cb052512d63f4ff8c87f37ac39',
+	'fingerprint' => '8cf2162d65b7b38914580aa3d1a01e0f1192e1b8',
 	'sections'    => array(
 		'messaging'                              => array(
 			'title'  => esc_html__( 'Messaging', 'hubu-panel' ),
@@ -2755,11 +2755,14 @@ return array(
 								'title'       => esc_html__( 'Destination', 'hubu-panel' ),
 								'desc'        => esc_html__( 'Any endpoint registered on the Endpoints page. The link is built from the endpoint, so renaming the panel page never breaks it.', 'hubu-panel' ),
 								'options'     => array(
-									'dashboard'    => esc_html__( 'Dashboard', 'hubu-panel' ),
-									'account'      => esc_html__( 'Account settings', 'hubu-panel' ),
-									'orders'       => esc_html__( 'Orders', 'hubu-panel' ),
-									'downloads'    => esc_html__( 'Downloads', 'hubu-panel' ),
-									'edit-address' => esc_html__( 'Addresses', 'hubu-panel' ),
+									'dashboard'       => esc_html__( 'Dashboard', 'hubu-panel' ),
+									'account'         => esc_html__( 'Account settings', 'hubu-panel' ),
+									'orders'          => esc_html__( 'Orders', 'hubu-panel' ),
+									'downloads'       => esc_html__( 'Downloads', 'hubu-panel' ),
+									'edit-address'    => esc_html__( 'Addresses', 'hubu-panel' ),
+									'announcement'    => esc_html__( 'Announcements', 'hubu-panel' ),
+									'private-message' => esc_html__( 'Private Messages', 'hubu-panel' ),
+									'tickets'         => esc_html__( 'Tickets', 'hubu-panel' ),
 								),
 								'placeholder' => esc_html__( 'Select a panel page', 'hubu-panel' ),
 								'chosen'      => true,

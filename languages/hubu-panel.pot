@@ -1,14 +1,14 @@
-# Copyright (C) 2026 Hubu Panel 1.0.6
-# This file is distributed under the same license as the Hubu Panel 1.0.6 package.
+# Copyright (C) 2026 Hubu Panel 1.1.0
+# This file is distributed under the same license as the Hubu Panel 1.1.0 package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Hubu Panel 1.0.6\n"
+"Project-Id-Version: Hubu Panel 1.1.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language-Team: Hubu <support@hubu.pro>\n"
 "Last-Translator: Hubu <support@hubu.pro>\n"
-"POT-Creation-Date: 2026-11-07 09:35+0000\n"
+"POT-Creation-Date: 2026-11-13 11:56+0000\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hubu-panel/\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
@@ -122,7 +122,7 @@ msgstr ""
 msgid "Hubu"
 msgstr ""
 
-#: includes/admin/class-admin-menu.php:129, includes/admin/pro-teasers-snapshot.php:2758, includes/admin/pro-teasers-snapshot.php:3071, includes/modules/panel/application/class-endpoint-service.php:67, includes/modules/panel/application/class-user-menu.php:61, includes/modules/panel/views/options/settings.php:53
+#: includes/admin/class-admin-menu.php:129, includes/admin/pro-teasers-snapshot.php:2758, includes/admin/pro-teasers-snapshot.php:3074, includes/modules/panel/application/class-endpoint-service.php:67, includes/modules/panel/application/class-user-menu.php:61, includes/modules/panel/views/options/settings.php:53
 msgid "Dashboard"
 msgstr ""
 
@@ -311,11 +311,11 @@ msgstr ""
 msgid "Messaging"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:31, includes/admin/pro-teasers-snapshot.php:2453, includes/admin/pro-teasers-snapshot.php:3170, includes/module/class-manager.php:166
+#: includes/admin/pro-teasers-snapshot.php:31, includes/admin/pro-teasers-snapshot.php:2453, includes/admin/pro-teasers-snapshot.php:2765, includes/admin/pro-teasers-snapshot.php:3173, includes/module/class-manager.php:166
 msgid "Tickets"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:36, includes/admin/pro-teasers-snapshot.php:1597, includes/admin/pro-teasers-snapshot.php:1673, includes/admin/pro-teasers-snapshot.php:2291, includes/admin/pro-teasers-snapshot.php:2317, includes/admin/pro-teasers-snapshot.php:2333, includes/admin/pro-teasers-snapshot.php:2349, includes/admin/pro-teasers-snapshot.php:2375, includes/admin/pro-teasers-snapshot.php:3189, includes/module/class-manager.php:129
+#: includes/admin/pro-teasers-snapshot.php:36, includes/admin/pro-teasers-snapshot.php:1597, includes/admin/pro-teasers-snapshot.php:1673, includes/admin/pro-teasers-snapshot.php:2291, includes/admin/pro-teasers-snapshot.php:2317, includes/admin/pro-teasers-snapshot.php:2333, includes/admin/pro-teasers-snapshot.php:2349, includes/admin/pro-teasers-snapshot.php:2375, includes/admin/pro-teasers-snapshot.php:3192, includes/module/class-manager.php:129
 msgid "WooCommerce"
 msgstr ""
 
@@ -499,7 +499,7 @@ msgstr ""
 msgid "Add font"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:247, includes/admin/pro-teasers-snapshot.php:2423, includes/admin/pro-teasers-snapshot.php:3154
+#: includes/admin/pro-teasers-snapshot.php:247, includes/admin/pro-teasers-snapshot.php:2423, includes/admin/pro-teasers-snapshot.php:3157
 msgid "Private messages"
 msgstr ""
 
@@ -2028,7 +2028,7 @@ msgstr ""
 msgid "Products to show"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2397, includes/admin/pro-teasers-snapshot.php:2401, includes/admin/pro-teasers-snapshot.php:3138, includes/module/class-manager.php:148
+#: includes/admin/pro-teasers-snapshot.php:2397, includes/admin/pro-teasers-snapshot.php:2401, includes/admin/pro-teasers-snapshot.php:2763, includes/admin/pro-teasers-snapshot.php:3141, includes/module/class-manager.php:148
 msgid "Announcements"
 msgstr ""
 
@@ -2044,7 +2044,7 @@ msgstr ""
 msgid "The newest private messages, with unread ones emphasised."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2427, includes/module/class-manager.php:157
+#: includes/admin/pro-teasers-snapshot.php:2427, includes/admin/pro-teasers-snapshot.php:2764, includes/module/class-manager.php:157
 msgid "Private Messages"
 msgstr ""
 
@@ -2168,7 +2168,7 @@ msgstr ""
 msgid "Any endpoint registered on the Endpoints page. The link is built from the endpoint, so renaming the panel page never breaks it."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2759, includes/admin/pro-teasers-snapshot.php:3081, includes/modules/panel/application/class-endpoint-service.php:89, includes/modules/panel/application/class-user-menu.php:69
+#: includes/admin/pro-teasers-snapshot.php:2759, includes/admin/pro-teasers-snapshot.php:3084, includes/modules/panel/application/class-endpoint-service.php:89, includes/modules/panel/application/class-user-menu.php:69
 msgid "Account settings"
 msgstr ""
 
@@ -2176,295 +2176,295 @@ msgstr ""
 msgid "Addresses"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2764
+#: includes/admin/pro-teasers-snapshot.php:2767
 msgid "Select a panel page"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2770, includes/admin/pro-teasers-snapshot.php:2842, includes/admin/pro-teasers-snapshot.php:2910, includes/admin/pro-teasers-snapshot.php:2991
+#: includes/admin/pro-teasers-snapshot.php:2773, includes/admin/pro-teasers-snapshot.php:2845, includes/admin/pro-teasers-snapshot.php:2913, includes/admin/pro-teasers-snapshot.php:2994
 msgid "Label"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2771
+#: includes/admin/pro-teasers-snapshot.php:2774
 msgid "Leave empty to reuse the endpoint's own label."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2776, includes/admin/pro-teasers-snapshot.php:2848, includes/admin/pro-teasers-snapshot.php:2920, includes/admin/pro-teasers-snapshot.php:2997
+#: includes/admin/pro-teasers-snapshot.php:2779, includes/admin/pro-teasers-snapshot.php:2851, includes/admin/pro-teasers-snapshot.php:2923, includes/admin/pro-teasers-snapshot.php:3000
 msgid "Icon"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2777, includes/admin/pro-teasers-snapshot.php:2849, includes/admin/pro-teasers-snapshot.php:2921, includes/admin/pro-teasers-snapshot.php:2998
+#: includes/admin/pro-teasers-snapshot.php:2780, includes/admin/pro-teasers-snapshot.php:2852, includes/admin/pro-teasers-snapshot.php:2924, includes/admin/pro-teasers-snapshot.php:3001
 msgid "Shown before the label. Leave empty for no icon."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2782, includes/admin/pro-teasers-snapshot.php:2854, includes/admin/pro-teasers-snapshot.php:2926, includes/admin/pro-teasers-snapshot.php:3003
+#: includes/admin/pro-teasers-snapshot.php:2785, includes/admin/pro-teasers-snapshot.php:2857, includes/admin/pro-teasers-snapshot.php:2929, includes/admin/pro-teasers-snapshot.php:3006
 msgid "Badge"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2783, includes/admin/pro-teasers-snapshot.php:2855, includes/admin/pro-teasers-snapshot.php:2927, includes/admin/pro-teasers-snapshot.php:3004
+#: includes/admin/pro-teasers-snapshot.php:2786, includes/admin/pro-teasers-snapshot.php:2858, includes/admin/pro-teasers-snapshot.php:2930, includes/admin/pro-teasers-snapshot.php:3007
 msgid "Optional short text pinned to the right of the item, e.g. a count or \"New\"."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2788, includes/admin/pro-teasers-snapshot.php:2860, includes/admin/pro-teasers-snapshot.php:2932, includes/admin/pro-teasers-snapshot.php:3009
+#: includes/admin/pro-teasers-snapshot.php:2791, includes/admin/pro-teasers-snapshot.php:2863, includes/admin/pro-teasers-snapshot.php:2935, includes/admin/pro-teasers-snapshot.php:3012
 msgid "Badge color"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2790, includes/admin/pro-teasers-snapshot.php:2862, includes/admin/pro-teasers-snapshot.php:2934, includes/admin/pro-teasers-snapshot.php:3011
+#: includes/admin/pro-teasers-snapshot.php:2793, includes/admin/pro-teasers-snapshot.php:2865, includes/admin/pro-teasers-snapshot.php:2937, includes/admin/pro-teasers-snapshot.php:3014
 msgid "Red"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2791, includes/admin/pro-teasers-snapshot.php:2863, includes/admin/pro-teasers-snapshot.php:2935, includes/admin/pro-teasers-snapshot.php:3012
+#: includes/admin/pro-teasers-snapshot.php:2794, includes/admin/pro-teasers-snapshot.php:2866, includes/admin/pro-teasers-snapshot.php:2938, includes/admin/pro-teasers-snapshot.php:3015
 msgid "Primary"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2792, includes/admin/pro-teasers-snapshot.php:2864, includes/admin/pro-teasers-snapshot.php:2936, includes/admin/pro-teasers-snapshot.php:3013
+#: includes/admin/pro-teasers-snapshot.php:2795, includes/admin/pro-teasers-snapshot.php:2867, includes/admin/pro-teasers-snapshot.php:2939, includes/admin/pro-teasers-snapshot.php:3016
 msgid "Green"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2793, includes/admin/pro-teasers-snapshot.php:2865, includes/admin/pro-teasers-snapshot.php:2937, includes/admin/pro-teasers-snapshot.php:3014
+#: includes/admin/pro-teasers-snapshot.php:2796, includes/admin/pro-teasers-snapshot.php:2868, includes/admin/pro-teasers-snapshot.php:2940, includes/admin/pro-teasers-snapshot.php:3017
 msgid "Orange"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2794, includes/admin/pro-teasers-snapshot.php:2866, includes/admin/pro-teasers-snapshot.php:2938, includes/admin/pro-teasers-snapshot.php:3015
+#: includes/admin/pro-teasers-snapshot.php:2797, includes/admin/pro-teasers-snapshot.php:2869, includes/admin/pro-teasers-snapshot.php:2941, includes/admin/pro-teasers-snapshot.php:3018
 msgid "Blue"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2795, includes/admin/pro-teasers-snapshot.php:2867, includes/admin/pro-teasers-snapshot.php:2939, includes/admin/pro-teasers-snapshot.php:3016
+#: includes/admin/pro-teasers-snapshot.php:2798, includes/admin/pro-teasers-snapshot.php:2870, includes/admin/pro-teasers-snapshot.php:2942, includes/admin/pro-teasers-snapshot.php:3019
 msgid "Grey"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2801, includes/admin/pro-teasers-snapshot.php:2873, includes/admin/pro-teasers-snapshot.php:2945, includes/admin/pro-teasers-snapshot.php:3022
+#: includes/admin/pro-teasers-snapshot.php:2804, includes/admin/pro-teasers-snapshot.php:2876, includes/admin/pro-teasers-snapshot.php:2948, includes/admin/pro-teasers-snapshot.php:3025
 msgid "Show item to"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2803, includes/admin/pro-teasers-snapshot.php:2875, includes/admin/pro-teasers-snapshot.php:2947, includes/admin/pro-teasers-snapshot.php:3024, includes/modules/panel/views/options/endpoint.php:135, includes/modules/panel/views/options/endpoint.php:159
+#: includes/admin/pro-teasers-snapshot.php:2806, includes/admin/pro-teasers-snapshot.php:2878, includes/admin/pro-teasers-snapshot.php:2950, includes/admin/pro-teasers-snapshot.php:3027, includes/modules/panel/views/options/endpoint.php:135, includes/modules/panel/views/options/endpoint.php:159
 msgid "All users"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2804, includes/admin/pro-teasers-snapshot.php:2876, includes/admin/pro-teasers-snapshot.php:2948, includes/admin/pro-teasers-snapshot.php:3025, includes/modules/panel/views/options/endpoint.php:136, includes/modules/panel/views/options/endpoint.php:160
+#: includes/admin/pro-teasers-snapshot.php:2807, includes/admin/pro-teasers-snapshot.php:2879, includes/admin/pro-teasers-snapshot.php:2951, includes/admin/pro-teasers-snapshot.php:3028, includes/modules/panel/views/options/endpoint.php:136, includes/modules/panel/views/options/endpoint.php:160
 msgid "Only users with a specific role"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2810, includes/admin/pro-teasers-snapshot.php:2882, includes/admin/pro-teasers-snapshot.php:2954, includes/admin/pro-teasers-snapshot.php:3031, includes/modules/panel/views/options/endpoint.php:144, includes/modules/panel/views/options/endpoint.php:182
+#: includes/admin/pro-teasers-snapshot.php:2813, includes/admin/pro-teasers-snapshot.php:2885, includes/admin/pro-teasers-snapshot.php:2957, includes/admin/pro-teasers-snapshot.php:3034, includes/modules/panel/views/options/endpoint.php:144, includes/modules/panel/views/options/endpoint.php:182
 msgid "User roles"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2811, includes/admin/pro-teasers-snapshot.php:2883, includes/admin/pro-teasers-snapshot.php:2955, includes/admin/pro-teasers-snapshot.php:3032
+#: includes/admin/pro-teasers-snapshot.php:2814, includes/admin/pro-teasers-snapshot.php:2886, includes/admin/pro-teasers-snapshot.php:2958, includes/admin/pro-teasers-snapshot.php:3035
 msgid "Restrict visibility to the following user role(s)."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2813, includes/admin/pro-teasers-snapshot.php:2885, includes/admin/pro-teasers-snapshot.php:2957, includes/admin/pro-teasers-snapshot.php:3034, includes/modules/panel/views/options/endpoint.php:149, includes/modules/panel/views/options/endpoint.php:187
+#: includes/admin/pro-teasers-snapshot.php:2816, includes/admin/pro-teasers-snapshot.php:2888, includes/admin/pro-teasers-snapshot.php:2960, includes/admin/pro-teasers-snapshot.php:3037, includes/modules/panel/views/options/endpoint.php:149, includes/modules/panel/views/options/endpoint.php:187
 msgid "Select any role(s)"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2820, includes/admin/pro-teasers-snapshot.php:2892, includes/admin/pro-teasers-snapshot.php:2964, includes/admin/pro-teasers-snapshot.php:3041, includes/helpers/class-phone-config.php:403, includes/modules/authentication/views/options/auth-form.php:71, includes/modules/authentication/views/options/auth-form.php:124, includes/modules/authentication/views/options/auth-form.php:177, includes/modules/authentication/views/options/auth-form.php:230, includes/modules/authentication/views/options/auth-form.php:310, includes/modules/panel/views/options/account-form.php:84, includes/modules/panel/views/options/account-form.php:143, includes/modules/panel/views/options/account-form.php:181, includes/modules/panel/views/options/account-form.php:240, includes/modules/panel/views/options/endpoint.php:215
+#: includes/admin/pro-teasers-snapshot.php:2823, includes/admin/pro-teasers-snapshot.php:2895, includes/admin/pro-teasers-snapshot.php:2967, includes/admin/pro-teasers-snapshot.php:3044, includes/helpers/class-phone-config.php:403, includes/modules/authentication/views/options/auth-form.php:71, includes/modules/authentication/views/options/auth-form.php:124, includes/modules/authentication/views/options/auth-form.php:177, includes/modules/authentication/views/options/auth-form.php:230, includes/modules/authentication/views/options/auth-form.php:310, includes/modules/panel/views/options/account-form.php:84, includes/modules/panel/views/options/account-form.php:143, includes/modules/panel/views/options/account-form.php:181, includes/modules/panel/views/options/account-form.php:240, includes/modules/panel/views/options/endpoint.php:215
 msgid "CSS class"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2821, includes/admin/pro-teasers-snapshot.php:2893, includes/admin/pro-teasers-snapshot.php:2965, includes/admin/pro-teasers-snapshot.php:3042
+#: includes/admin/pro-teasers-snapshot.php:2824, includes/admin/pro-teasers-snapshot.php:2896, includes/admin/pro-teasers-snapshot.php:2968, includes/admin/pro-teasers-snapshot.php:3045
 msgid "Additional CSS classes on this item."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2827
+#: includes/admin/pro-teasers-snapshot.php:2830
 msgid "Site page"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2833
+#: includes/admin/pro-teasers-snapshot.php:2836
 msgid "Page"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2834
+#: includes/admin/pro-teasers-snapshot.php:2837
 msgid "Any published page on this site."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2836
+#: includes/admin/pro-teasers-snapshot.php:2839
 msgid "Select a page"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2843
+#: includes/admin/pro-teasers-snapshot.php:2846
 msgid "Leave empty to reuse the page title."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2899
+#: includes/admin/pro-teasers-snapshot.php:2902
 msgid "Custom link"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2905
+#: includes/admin/pro-teasers-snapshot.php:2908
 msgid "URL"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2915
+#: includes/admin/pro-teasers-snapshot.php:2918
 msgid "Open in a new tab"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2971, includes/admin/pro-teasers-snapshot.php:2977
+#: includes/admin/pro-teasers-snapshot.php:2974, includes/admin/pro-teasers-snapshot.php:2980
 msgid "Action"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2978
+#: includes/admin/pro-teasers-snapshot.php:2981
 msgid "Built-in destinations. WordPress items hide themselves from users who cannot reach them."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2980, includes/admin/pro-teasers-snapshot.php:3091, includes/modules/panel/application/class-dashboard-service.php:365, includes/modules/panel/application/class-frontend.php:102, includes/modules/panel/application/class-user-menu.php:77, includes/modules/panel/application/class-user-menu.php:134, includes/modules/authentication/views/options/auth-settings.php:95
+#: includes/admin/pro-teasers-snapshot.php:2983, includes/admin/pro-teasers-snapshot.php:3094, includes/modules/panel/application/class-dashboard-service.php:365, includes/modules/panel/application/class-frontend.php:102, includes/modules/panel/application/class-user-menu.php:77, includes/modules/panel/application/class-user-menu.php:134, includes/modules/authentication/views/options/auth-settings.php:95
 msgid "Security"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2981, includes/admin/pro-teasers-snapshot.php:3109, includes/modules/panel/application/class-dashboard-service.php:372, includes/modules/panel/application/class-user-menu.php:91, includes/modules/panel/application/class-user-menu.php:139
+#: includes/admin/pro-teasers-snapshot.php:2984, includes/admin/pro-teasers-snapshot.php:3112, includes/modules/panel/application/class-dashboard-service.php:372, includes/modules/panel/application/class-user-menu.php:91, includes/modules/panel/application/class-user-menu.php:139
 msgid "Visit site"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2982, includes/modules/panel/application/class-user-menu.php:144
+#: includes/admin/pro-teasers-snapshot.php:2985, includes/modules/panel/application/class-user-menu.php:144
 msgid "WordPress profile"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2983, includes/modules/panel/application/class-user-menu.php:150
+#: includes/admin/pro-teasers-snapshot.php:2986, includes/modules/panel/application/class-user-menu.php:150
 msgid "WordPress dashboard"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2984, includes/modules/panel/application/class-dashboard-service.php:379, includes/modules/panel/application/class-user-menu.php:156
+#: includes/admin/pro-teasers-snapshot.php:2987, includes/modules/panel/application/class-dashboard-service.php:379, includes/modules/panel/application/class-user-menu.php:156
 msgid "Log out"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2992
+#: includes/admin/pro-teasers-snapshot.php:2995
 msgid "Leave empty to use the action's own label."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3048, includes/admin/pro-teasers-snapshot.php:3101, includes/modules/panel/application/class-user-menu.php:85
+#: includes/admin/pro-teasers-snapshot.php:3051, includes/admin/pro-teasers-snapshot.php:3104, includes/modules/panel/application/class-user-menu.php:85
 msgid "Divider"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3059
+#: includes/admin/pro-teasers-snapshot.php:3062
 msgid "<p class=\"description\">A separating line. Dividers that end up leading, trailing or doubled — because the items around them were hidden for that user — are dropped automatically.</p>"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3118
+#: includes/admin/pro-teasers-snapshot.php:3121
 msgid "Profile card"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3119
+#: includes/admin/pro-teasers-snapshot.php:3122
 msgid "Avatar, display name and role at the top of the dropdown, linking to the account page."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3125
+#: includes/admin/pro-teasers-snapshot.php:3128
 msgid "Log out button"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3126
+#: includes/admin/pro-teasers-snapshot.php:3129
 msgid "The red log-out button pinned to the bottom of the dropdown. Turn it off only if you added a log-out item of your own."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3132
+#: includes/admin/pro-teasers-snapshot.php:3135
 msgid "Header icons"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3133
+#: includes/admin/pro-teasers-snapshot.php:3136
 msgid "Icons beside the avatar in the panel header. Drag to reorder, switch off to hide, and open one to change what it shows."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3134
+#: includes/admin/pro-teasers-snapshot.php:3137
 msgid "Icons, left to right"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3135
+#: includes/admin/pro-teasers-snapshot.php:3138
 msgid "No header icons are available. Activate the Announcements, Private Messages or WooCommerce module to add one."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3139
+#: includes/admin/pro-teasers-snapshot.php:3142
 msgid "The newest announcements, with an unread badge."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3146, includes/admin/pro-teasers-snapshot.php:3162, includes/admin/pro-teasers-snapshot.php:3178
+#: includes/admin/pro-teasers-snapshot.php:3149, includes/admin/pro-teasers-snapshot.php:3165, includes/admin/pro-teasers-snapshot.php:3181
 msgid "Items in the dropdown"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3155
+#: includes/admin/pro-teasers-snapshot.php:3158
 msgid "The newest private messages, with an unread badge."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3171
+#: includes/admin/pro-teasers-snapshot.php:3174
 msgid "The newest tickets, with an unread badge."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3186
+#: includes/admin/pro-teasers-snapshot.php:3189
 msgid "Shopping cart"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3187
+#: includes/admin/pro-teasers-snapshot.php:3190
 msgid "Cart contents and totals, with a live item count."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3195
+#: includes/admin/pro-teasers-snapshot.php:3198
 msgid "Hide when the cart is empty"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3196
+#: includes/admin/pro-teasers-snapshot.php:3199
 msgid "Off shows the icon at all times, which keeps the header from shifting as items are added."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3236, includes/modules/panel/views/options/endpoint.php:78
+#: includes/admin/pro-teasers-snapshot.php:3239, includes/modules/panel/views/options/endpoint.php:78
 msgid "Add Endpoint"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3239
+#: includes/admin/pro-teasers-snapshot.php:3242
 msgid "Add Link"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3242
+#: includes/admin/pro-teasers-snapshot.php:3245
 msgid "Add Group"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3247, includes/admin/pro-teasers-snapshot.php:3305
+#: includes/admin/pro-teasers-snapshot.php:3250, includes/admin/pro-teasers-snapshot.php:3308
 msgid "User fields (Pro)"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3251, includes/admin/pro-teasers-snapshot.php:3309
+#: includes/admin/pro-teasers-snapshot.php:3254, includes/admin/pro-teasers-snapshot.php:3312
 msgid "Display Name"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3255, includes/admin/pro-teasers-snapshot.php:3313
+#: includes/admin/pro-teasers-snapshot.php:3258, includes/admin/pro-teasers-snapshot.php:3316
 msgid "User Bio"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3259, includes/admin/pro-teasers-snapshot.php:3317, includes/admin/views/plugin-activation.php:92, includes/modules/panel/application/class-dashboard-service.php:230
+#: includes/admin/pro-teasers-snapshot.php:3262, includes/admin/pro-teasers-snapshot.php:3320, includes/admin/views/plugin-activation.php:92, includes/modules/panel/application/class-dashboard-service.php:230
 msgid "Website"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3263, includes/admin/pro-teasers-snapshot.php:3321
+#: includes/admin/pro-teasers-snapshot.php:3266, includes/admin/pro-teasers-snapshot.php:3324
 msgid "Birth Date"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3267
+#: includes/admin/pro-teasers-snapshot.php:3270
 msgid "User Role"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3271, includes/admin/pro-teasers-snapshot.php:3325
+#: includes/admin/pro-teasers-snapshot.php:3274, includes/admin/pro-teasers-snapshot.php:3328
 msgid "Custom fields (Pro)"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3275, includes/admin/pro-teasers-snapshot.php:3329
+#: includes/admin/pro-teasers-snapshot.php:3278, includes/admin/pro-teasers-snapshot.php:3332
 msgid "Text input"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3279, includes/admin/pro-teasers-snapshot.php:3333
+#: includes/admin/pro-teasers-snapshot.php:3282, includes/admin/pro-teasers-snapshot.php:3336
 msgid "Textarea"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3283, includes/admin/pro-teasers-snapshot.php:3337
+#: includes/admin/pro-teasers-snapshot.php:3286, includes/admin/pro-teasers-snapshot.php:3340
 msgid "Select"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3287, includes/admin/pro-teasers-snapshot.php:3341
+#: includes/admin/pro-teasers-snapshot.php:3290, includes/admin/pro-teasers-snapshot.php:3344
 msgid "Checkbox"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3291, includes/admin/pro-teasers-snapshot.php:3345
+#: includes/admin/pro-teasers-snapshot.php:3294, includes/admin/pro-teasers-snapshot.php:3348
 msgid "Radio"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3295, includes/admin/pro-teasers-snapshot.php:3349
+#: includes/admin/pro-teasers-snapshot.php:3298, includes/admin/pro-teasers-snapshot.php:3352
 msgid "Datetime"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3299, includes/admin/pro-teasers-snapshot.php:3353
+#: includes/admin/pro-teasers-snapshot.php:3302, includes/admin/pro-teasers-snapshot.php:3356
 msgid "Custom Field"
 msgstr ""
 

@@ -4,7 +4,7 @@ Tags: user dashboard, login, registration, user profile, woocommerce my account
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -129,6 +129,10 @@ Phone fields preselect the visitor's country. By default the country is detected
 
 == Changelog ==
 
+= 1.1.1 =
+* Improved: the Hubu Pro preview of the header menu now lists Announcements, Private Messages and Tickets as destinations.
+* Improved: the translation template (.pot) matches the plugin's current texts.
+
 = 1.1.0 =
 * New: show your member panel, sign-in pages and emails in more than one language. Off by default; turn it on under Settings → Setup → Languages, or it switches on by itself when WPML, Polylang or TranslatePress is active.
 * New: translate texts, menu labels and form fields right on the screens you already use, by choosing a language at the top of the page.
@@ -177,6 +181,9 @@ Phone fields preselect the visitor's country. By default the country is detected
 * Translations: German, French, Spanish, Arabic, Turkish and Persian. A regional locale such as es_MX, de_AT or fr_CA reads the translation of its language.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+A small update: the Hubu Pro previews match Hubu Panel Pro, and the translation template is refreshed. Nothing else changes.
 
 = 1.1.0 =
 Adds multilingual support: the panel, sign-in pages and emails can follow each member's language. Nothing changes until you turn it on or a multilingual plugin is active.
