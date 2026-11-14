@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 $hubu_pro_teaser_assets = defined( 'HUBU_URL' ) ? HUBU_URL . 'assets/' : '';
 
 return array(
-	'fingerprint' => '8cf2162d65b7b38914580aa3d1a01e0f1192e1b8',
+	'fingerprint' => '92d837871bd1787adefa5e7bf102e6c073149b20',
 	'sections'    => array(
 		'messaging'                              => array(
 			'title'  => esc_html__( 'Messaging', 'hubu-panel' ),
@@ -61,6 +61,157 @@ return array(
 					'title'         => esc_html__( 'Lifetime spend tile', 'hubu-panel' ),
 					'desc'          => esc_html__( 'Include what the customer has spent with you in total. Turn off to show the order counts alone.', 'hubu-panel' ),
 					'preview_value' => true,
+				),
+			),
+		),
+		'auth_verification'                      => array(
+			'parent' => 'auth',
+			'title'  => esc_html__( 'Verification', 'hubu-panel' ),
+			'icon'   => 'fas fa-user-check',
+			'fields' => array(
+				array(
+					'type'    => 'submessage',
+					'content' => esc_html__( 'A user proves an email address or phone number by entering a code sent to it. Hubu records each proof on the user\'s profile, where an administrator can also verify or unverify by hand. Everything here is off by default except recording.', 'hubu-panel' ),
+					'style'   => 'info',
+				),
+				array(
+					'type'    => 'subheading',
+					'content' => esc_html__( 'Registration', 'hubu-panel' ),
+				),
+				array(
+					'type'    => 'submessage',
+					'content' => esc_html__( 'Ask new users to prove their email address or phone number before their first sign-in. The account is created at once and waits until each chosen item is confirmed with its own code; then the user is signed in automatically. A user who leaves and signs in later with the right password continues where they stopped.', 'hubu-panel' ),
+					'style'   => 'info',
+				),
+				array(
+					'type'    => 'submessage',
+					'content' => esc_html__( 'While anything is required here, this setting sends the registration codes, and "Register with OTP code" (Authentication › Register) is not used for registrants who give a required item; its settings are kept for when nothing is required. Unlike that code, which is entered before any account exists, an account waiting here is created first, so automated sign-ups can create waiting accounts. Remove unfinished registrations after a few days (below) and keep the "Sign-ups allowed" limit on.', 'hubu-panel' ),
+					'style'   => 'warning',
+				),
+				array(
+					'source'  => 'auth_registration_verification_channels',
+					'type'    => 'checkbox',
+					'title'   => esc_html__( 'Require before the first sign-in', 'hubu-panel' ),
+					'desc'    => esc_html__( 'Leave both unticked to keep registration as it is. An item the registration form does not ask for, or that no code can reach on this site, is not required.', 'hubu-panel' ),
+					'options' => array(
+						'email' => esc_html__( 'Email', 'hubu-panel' ),
+						'phone' => esc_html__( 'Phone', 'hubu-panel' ),
+					),
+				),
+				array(
+					'source'        => 'auth_registration_verification_cleanup_days',
+					'type'          => 'number',
+					'title'         => esc_html__( 'Remove unfinished registrations after', 'hubu-panel' ),
+					'desc'          => esc_html__( '0 keeps them. Checked once a day. Only accounts still waiting for verification are removed: never an administrator, and never an account with posts, comments or orders.', 'hubu-panel' ),
+					'unit'          => 'Days',
+					'preview_value' => 0,
+				),
+				array(
+					'type'    => 'subheading',
+					'content' => esc_html__( 'Existing users', 'hubu-panel' ),
+				),
+				array(
+					'type'    => 'submessage',
+					'content' => esc_html__( 'Ask people who already have an account to verify their email address or phone number. Until the deadline they see a reminder in their panel with a "Verify now" button; after it, the panel shows only the verification page until they do, and they return to where they were going once it is done. Administrators and the roles below are never asked, and nobody is asked for an item no code can reach on this site.', 'hubu-panel' ),
+					'style'   => 'info',
+				),
+				array(
+					'source'        => 'auth_verification_enforcement_enabled',
+					'type'          => 'switcher',
+					'title'         => esc_html__( 'Ask existing users to verify', 'hubu-panel' ),
+					'desc'          => esc_html__( 'The grace period starts when you turn this on and save. Turning it off and on again starts a new one.', 'hubu-panel' ),
+					'preview_value' => true,
+				),
+				array(
+					'source'        => 'auth_verification_enforcement_channels',
+					'type'          => 'checkbox',
+					'title'         => esc_html__( 'What they must verify', 'hubu-panel' ),
+					'options'       => array(
+						'email' => esc_html__( 'Email', 'hubu-panel' ),
+						'phone' => esc_html__( 'Phone', 'hubu-panel' ),
+					),
+					'preview_value' => array(
+						'email',
+					),
+				),
+				array(
+					'source'        => 'auth_verification_enforcement_grace_days',
+					'type'          => 'number',
+					'title'         => esc_html__( 'Grace period', 'hubu-panel' ),
+					'desc'          => esc_html__( 'How long users may keep using the panel before they must verify. 0 asks them at once.', 'hubu-panel' ),
+					'unit'          => 'Days',
+					'preview_value' => 14,
+				),
+				array(
+					'source'        => 'auth_verification_enforcement_exempt_roles',
+					'type'          => 'select',
+					'title'         => esc_html__( 'Never ask these roles', 'hubu-panel' ),
+					'desc'          => esc_html__( 'Administrators are never asked, whatever is chosen here.', 'hubu-panel' ),
+					'options'       => 'roles',
+					'multiple'      => true,
+					'chosen'        => true,
+					'preview_value' => array(
+						'administrator',
+					),
+				),
+				array(
+					'type'    => 'subheading',
+					'content' => esc_html__( 'Sign-in codes', 'hubu-panel' ),
+				),
+				array(
+					'source'        => 'auth_verification_phone_required_enabled',
+					'type'          => 'switcher',
+					'title'         => esc_html__( 'Send codes only to verified phone numbers', 'hubu-panel' ),
+					'desc'          => esc_html__( 'Login and password-reset codes are not sent by SMS to a phone number that is not verified. Sign-up codes are not affected.', 'hubu-panel' ),
+					'preview_value' => false,
+				),
+				array(
+					'source'        => 'auth_verification_email_required_enabled',
+					'type'          => 'switcher',
+					'title'         => esc_html__( 'Send codes only to verified email addresses', 'hubu-panel' ),
+					'desc'          => esc_html__( 'Login and password-reset codes are not emailed to an address that is not verified. Sign-up codes, and the password-reset link sent by email, are not affected.', 'hubu-panel' ),
+					'preview_value' => false,
+				),
+				array(
+					'type'    => 'subheading',
+					'content' => esc_html__( 'Automatic marking', 'hubu-panel' ),
+				),
+				array(
+					'type'    => 'submessage',
+					'content' => esc_html__( 'A sign-in, registration or password-reset code also proves where it was sent, but only when it went to that one destination: when the same code goes by email and SMS, a correct code proves only one of them, so nothing is recorded.', 'hubu-panel' ),
+					'style'   => 'info',
+				),
+				array(
+					'source'        => 'auth_verification_registration_enabled',
+					'type'          => 'switcher',
+					'title'         => esc_html__( 'Verify on registration', 'hubu-panel' ),
+					'desc'          => esc_html__( 'Mark the new account\'s email address or phone number as verified when its registration code was sent there alone.', 'hubu-panel' ),
+					'preview_value' => true,
+				),
+				array(
+					'source'        => 'auth_verification_login_enabled',
+					'type'          => 'switcher',
+					'title'         => esc_html__( 'Verify on login', 'hubu-panel' ),
+					'desc'          => esc_html__( 'Mark the email address or phone number as verified when a login code sent there alone is entered correctly.', 'hubu-panel' ),
+					'preview_value' => true,
+				),
+				array(
+					'source'        => 'auth_verification_password_reset_enabled',
+					'type'          => 'switcher',
+					'title'         => esc_html__( 'Verify on password reset', 'hubu-panel' ),
+					'desc'          => esc_html__( 'Mark the email address or phone number as verified when a password-reset code sent there alone is entered correctly.', 'hubu-panel' ),
+					'preview_value' => true,
+				),
+				array(
+					'type'    => 'subheading',
+					'content' => esc_html__( 'Uninstalling', 'hubu-panel' ),
+				),
+				array(
+					'source'        => 'auth_verification_uninstall_data_removal_enabled',
+					'type'          => 'switcher',
+					'title'         => esc_html__( 'Delete verification data on uninstall', 'hubu-panel' ),
+					'desc'          => esc_html__( 'Removes changes waiting for their code and the enforcement start date when Hubu Panel Pro is deleted. Verification records stay with Hubu Panel.', 'hubu-panel' ),
+					'preview_value' => false,
 				),
 			),
 		),
@@ -1749,6 +1900,26 @@ return array(
 					'desc'          => wp_kses_post( __( '{{otp_code}} — One-time code (required)<br>{{site_name}} — Site name<br>{{site_url_simple}} — Site address', 'hubu-panel' ) ),
 					'preview_value' => 'Hey, Your reset password verification code is: {{otp_code}}
 {{site_name}}',
+				),
+				array(
+					'source'        => 'notification_template_auth_otp_verification_email_subject',
+					'type'          => 'text',
+					'title'         => esc_html__( 'Verification code (email) — Subject', 'hubu-panel' ),
+					'preview_value' => 'Confirm your email address',
+				),
+				array(
+					'source'        => 'notification_template_auth_otp_verification_email',
+					'type'          => 'wp_editor',
+					'title'         => esc_html__( 'Verification code (email) — Body', 'hubu-panel' ),
+					'desc'          => wp_kses_post( __( '{{otp_code}} — One-time code (required)<br>{{display_name}} — Display name<br>{{site_name}} — Site name', 'hubu-panel' ) ),
+					'preview_value' => 'Enter the code below to confirm this email address for your account on {{site_name}}. If you did not ask for it, you can ignore this email.',
+				),
+				array(
+					'source'        => 'notification_template_auth_otp_verification_sms',
+					'type'          => 'textarea',
+					'title'         => esc_html__( 'Verification code (SMS) — Body', 'hubu-panel' ),
+					'desc'          => wp_kses_post( __( '{{otp_code}} — One-time code (required)<br>{{site_name}} — Site name<br>{{site_url_simple}} — Site address', 'hubu-panel' ) ),
+					'preview_value' => '{{site_name}}: {{otp_code}} is your code to confirm this phone number. Do not share it with anyone.',
 				),
 			),
 		),

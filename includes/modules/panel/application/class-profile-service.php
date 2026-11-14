@@ -14,6 +14,8 @@ namespace Hubu\Panel\Application;
 
 use Hubu\Core\Identity\Email_Address;
 use Hubu\Core\Identity\Phone_Number;
+use Hubu\Core\Identity\Phone_Uniqueness;
+use Hubu\Core\User_Meta_Keys;
 use Hubu\Logger;
 use Hubu\Response;
 
@@ -68,6 +70,15 @@ class Profile_Service extends Base_Service {
 				}
 			}
 
+			// A phone number is a sign-in identifier, so it is unique like the
+			// email address, by the rule registration applies.
+			if ( ! empty( $user_data[ User_Meta_Keys::phone() ] ) ) {
+				$phone_validation = $this->validate_phone( (string) $user_data[ User_Meta_Keys::phone() ], (int) $current_user_id );
+				if ( $phone_validation !== true ) {
+					return $phone_validation;
+				}
+			}
+
 			// Allow filtering data before update
 			$user_data = $this->do_filter( 'panel/profile/before_update', $user_data, $current_user_id );
 
@@ -86,6 +97,30 @@ class Profile_Service extends Base_Service {
 					esc_html__( 'Validation Failed', 'hubu-panel' ),
 					esc_html__( 'Profile update validation failed.', 'hubu-panel' )
 				);
+			}
+
+			/*
+			 * A changed email or phone may have to be proven before it is
+			 * written ("Verify before saving a change"). Held changes leave
+			 * the save, so the old value stays on the account; a refusal
+			 * (the new value belongs to another account, no code could be
+			 * sent) stops the whole save, so nothing is half-applied.
+			 */
+			$held  = null;
+			$guard = Identity_Change_Guard::from_hooks();
+
+			if ( $guard->is_active() ) {
+				[ $user_data, $held ] = $guard->screen(
+					(int) $current_user_id,
+					$user_data,
+					( new Account_Form_Service() )->fields_data(),
+					$this->current_identifiers( (int) $current_user_id ),
+					Panel_Helper::get_endpoint_url( 'account' )
+				);
+
+				if ( null !== $held && ! $held->is_success() ) {
+					return $held;
+				}
 			}
 
 			// Update core user fields
@@ -110,6 +145,11 @@ class Profile_Service extends Base_Service {
 
 			// Execute post-update actions
 			$this->do_action( 'panel/profile/after_update', $current_user_id, $user_data );
+
+			// The rest is saved; the held change continues into its code step.
+			if ( null !== $held ) {
+				return $held;
+			}
 
 			// Allow customization of success messages
 			$success_title = $this->do_filter(
@@ -307,6 +347,61 @@ class Profile_Service extends Base_Service {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Refuse a phone number another account already holds.
+	 *
+	 * The site's one uniqueness rule (`Phone_Uniqueness`), asked here for a
+	 * clear message; the guard on the phone key would refuse the write anyway.
+	 * The account's own number is always kept, even one an older site lets a
+	 * second account hold too.
+	 *
+	 * @param string $phone   The canonical number about to be saved.
+	 * @param int    $user_id Current user ID.
+	 * @return Response|true True if free (or already this account's), error outcome otherwise.
+	 */
+	private function validate_phone( string $phone, int $user_id ) {
+		$number  = Phone_Number::try_from( $phone );
+		$current = Phone_Number::try_from( $this->current_identifiers( $user_id )['phone'] );
+
+		if ( null === $number || ( null !== $current && $current->equals( $number ) ) ) {
+			return true;
+		}
+
+		if ( $this->phone_uniqueness()->is_taken( $number, $user_id ) ) {
+			return $this->error_response(
+				'phone_exists',
+				esc_html__( 'Phone Number Already in Use', 'hubu-panel' ),
+				esc_html__( 'This phone number is already registered to another account.', 'hubu-panel' )
+			);
+		}
+
+		return true;
+	}
+
+	/**
+	 * The site's phone uniqueness rule. A seam so a test can answer it.
+	 *
+	 * @return Phone_Uniqueness
+	 */
+	protected function phone_uniqueness(): Phone_Uniqueness {
+		return isset( hubu()->phone_uniqueness ) ? hubu()->phone_uniqueness : new Phone_Uniqueness();
+	}
+
+	/**
+	 * The email address and phone number on the account now.
+	 *
+	 * @param int $user_id The account.
+	 * @return array{email: string, phone: string}
+	 */
+	private function current_identifiers( int $user_id ): array {
+		$user = get_userdata( $user_id );
+
+		return [
+			'email' => $user instanceof \WP_User ? (string) $user->user_email : '',
+			'phone' => (string) get_user_meta( $user_id, User_Meta_Keys::phone(), true ),
+		];
 	}
 
 	/**

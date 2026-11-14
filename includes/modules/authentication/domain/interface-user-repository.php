@@ -26,7 +26,21 @@ defined( 'ABSPATH' ) || exit;
 interface User_Repository_Interface {
 
 	/**
+	 * The failure code `create()` answers when the account's phone number
+	 * could not be written because another account holds it. Nothing is left
+	 * behind: the account is removed again.
+	 *
+	 * @since 1.2.0
+	 */
+	public const PHONE_TAKEN = 'phone_exists';
+
+	/**
 	 * Create a new user
+	 *
+	 * Creating an account and giving it its phone number succeed or fail
+	 * together: when the number is refused (`Phone_Uniqueness`, a race with
+	 * another registration), the new account is deleted and the answer is a
+	 * `PHONE_TAKEN` failure.
 	 *
 	 * @param array $user_data The user data
 	 * @return int|Response User ID on success, Response on failure

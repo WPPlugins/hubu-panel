@@ -97,6 +97,16 @@ return array(
 				esc_html__( 'Works with the SMS gateways Pro ships', 'hubu-panel' ),
 			),
 		),
+		'auth_verification'   => array(
+			'heading'  => esc_html__( 'Know that an email address or phone number is real', 'hubu-panel' ),
+			'content'  => esc_html__( 'Pro proves each address and number with its own code: before a new account first signs in, for existing users by a deadline you set, and before a changed address replaces the old one.', 'hubu-panel' ),
+			'benefits' => array(
+				esc_html__( 'Required verification at registration', 'hubu-panel' ),
+				esc_html__( 'A deadline for existing users, with a grace period', 'hubu-panel' ),
+				esc_html__( 'Codes only to verified destinations', 'hubu-panel' ),
+				esc_html__( 'Abandoned sign-ups cleaned up automatically', 'hubu-panel' ),
+			),
+		),
 		'sms_config'          => array(
 			'heading'  => esc_html__( 'Send the messages your panel already wants to send', 'hubu-panel' ),
 			'content'  => esc_html__( 'Connect a gateway once and Pro routes one-time codes, announcements and notifications through it. Bring your own provider if yours is not listed.', 'hubu-panel' ),

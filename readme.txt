@@ -4,7 +4,7 @@ Tags: user dashboard, login, registration, user profile, woocommerce my account
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -129,6 +129,12 @@ Phone fields preselect the visitor's country. By default the country is detected
 
 == Changelog ==
 
+= 1.2.0 =
+* New: each account now shows whether its email address and phone number are verified, with Mark as verified and Remove verification for administrators, a Verified column and bulk actions on Users.
+* New: Verify before saving a change option for the email and phone fields of the Account Form (needs Hubu Pro to send the codes).
+* Improved: the phone number on a user's profile uses the same country-picker field as the sign-in pages.
+* Improved: a phone number can belong to only one account, however it is written, including when two people register it at the same moment.
+
 = 1.1.1 =
 * Improved: the Hubu Pro preview of the header menu now lists Announcements, Private Messages and Tickets as destinations.
 * Improved: the translation template (.pot) matches the plugin's current texts.
@@ -181,6 +187,9 @@ Phone fields preselect the visitor's country. By default the country is detected
 * Translations: German, French, Spanish, Arabic, Turkish and Persian. A regional locale such as es_MX, de_AT or fr_CA reads the translation of its language.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds email and phone verification records and makes every phone number unique to one account. Update Hubu Panel Pro too if you use it.
 
 = 1.1.1 =
 A small update: the Hubu Pro previews match Hubu Panel Pro, and the translation template is refreshed. Nothing else changes.

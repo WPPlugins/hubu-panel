@@ -1,0 +1,47 @@
+/*
+ * The wp-admin user screens and the Users list: verification badges
+ * (User_Verification_Admin) and the phone field (User_Profile_Fields).
+ * Logical properties only, so the layout mirrors itself on right-to-left
+ * screens without a separate stylesheet.
+ */
+
+.hubu-identity-badge {
+	display: inline-block;
+	padding: 0 8px;
+	border-radius: 10px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 12px;
+	line-height: 20px;
+	white-space: nowrap;
+}
+
+.hubu-identity-badge + .hubu-identity-badge {
+	margin-inline-start: 4px;
+}
+
+.hubu-identity-badge.is-verified {
+	background: #edfaef;
+	color: #00450c;
+}
+
+.hubu-identity-badge.is-none {
+	background: transparent;
+	color: #646970;
+	padding-inline: 0;
+}
+
+.hubu-identity-control {
+	display: block;
+	margin-block-start: 8px;
+}
+
+/* intl-tel-input wraps the phone field; keep core's regular-text width. */
+.form-table .iti {
+	width: 25em;
+	max-width: 100%;
+}
+
+.form-table .iti input[type="tel"] {
+	width: 100%;
+}

@@ -31,6 +31,7 @@ declare(strict_types=1);
 
 namespace Hubu\Core;
 
+use Hubu\Core\Identity\Identity_Verification;
 use Hubu\Traits\Hooker;
 
 defined( 'ABSPATH' ) || exit;
@@ -68,6 +69,70 @@ final class User_Meta_Keys {
 	 * @var string
 	 */
 	public const ACCOUNT_STATUS = 'hubu_account_status';
+
+	/*
+	 * The verification records `Hubu\Core\Identity\Identity_Verification`
+	 * keeps, three keys per identifier: when it was proved, the exact value
+	 * that was proved, and how. That class is their only writer.
+	 *
+	 * Unfiltered on purpose, unlike the phone key. The phone filter exists so
+	 * a site can point Hubu at a number it already stores elsewhere; these
+	 * records are Hubu's own claim about that number, and moving them would
+	 * silently forget every verification on the site.
+	 *
+	 * The phone keys are built from `PHONE` rather than spelled out because
+	 * the phone-key lock test counts every quoted literal beginning with the
+	 * phone key, and a second spelling is exactly what it exists to refuse.
+	 * Built from the constant, not from `phone()`: see above.
+	 */
+
+	/**
+	 * When the account's email address was last proved, as a Unix timestamp.
+	 *
+	 * @since 1.2.0
+	 * @var string
+	 */
+	public const EMAIL_VERIFIED_AT = 'hubu_email_verified_at';
+
+	/**
+	 * The normalised email address that was proved.
+	 *
+	 * @since 1.2.0
+	 * @var string
+	 */
+	public const EMAIL_VERIFIED_VALUE = 'hubu_email_verified_value';
+
+	/**
+	 * How the email address was proved: one of `Identity_Verification::SOURCE_*`.
+	 *
+	 * @since 1.2.0
+	 * @var string
+	 */
+	public const EMAIL_VERIFIED_SOURCE = 'hubu_email_verified_source';
+
+	/**
+	 * When the account's phone number was last proved, as a Unix timestamp.
+	 *
+	 * @since 1.2.0
+	 * @var string
+	 */
+	public const PHONE_VERIFIED_AT = self::PHONE . '_verified_at';
+
+	/**
+	 * The full (E.164) phone number that was proved.
+	 *
+	 * @since 1.2.0
+	 * @var string
+	 */
+	public const PHONE_VERIFIED_VALUE = self::PHONE . '_verified_value';
+
+	/**
+	 * How the phone number was proved: one of `Identity_Verification::SOURCE_*`.
+	 *
+	 * @since 1.2.0
+	 * @var string
+	 */
+	public const PHONE_VERIFIED_SOURCE = self::PHONE . '_verified_source';
 
 	/**
 	 * Hooker-relative tag of the one override point. Resolves to
@@ -107,6 +172,35 @@ final class User_Meta_Keys {
 	 */
 	public static function account_status(): string {
 		return self::ACCOUNT_STATUS;
+	}
+
+	/**
+	 * The three verification keys for one identifier.
+	 *
+	 * One accessor rather than six: every reader and writer needs the three
+	 * together, and asking for them by channel is what keeps the email and
+	 * phone records from drifting into different shapes.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @param string $channel `email` or `phone` (`Identity_Verification::CHANNEL_*`).
+	 * @return array{at: string, value: string, source: string}|null Null for an unknown channel.
+	 */
+	public static function verification( string $channel ): ?array {
+		$keys = array(
+			Identity_Verification::CHANNEL_EMAIL => array(
+				'at'     => self::EMAIL_VERIFIED_AT,
+				'value'  => self::EMAIL_VERIFIED_VALUE,
+				'source' => self::EMAIL_VERIFIED_SOURCE,
+			),
+			Identity_Verification::CHANNEL_PHONE => array(
+				'at'     => self::PHONE_VERIFIED_AT,
+				'value'  => self::PHONE_VERIFIED_VALUE,
+				'source' => self::PHONE_VERIFIED_SOURCE,
+			),
+		);
+
+		return $keys[ $channel ] ?? null;
 	}
 
 	/**

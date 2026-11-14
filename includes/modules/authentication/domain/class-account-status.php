@@ -74,6 +74,16 @@ final class Account_Status {
 	public const LOCKED = 'locked';
 
 	/**
+	 * A new account that must prove its email address or phone number before
+	 * it may sign in. Written by Pro's registration verification and cleared
+	 * by it once the codes come back; like any non-`active` value it is
+	 * refused by the login guard, so Free needs no other rule for it.
+	 *
+	 * @since 1.2.0
+	 */
+	public const PENDING_VERIFICATION = 'pending_verification';
+
+	/**
 	 * The status value.
 	 *
 	 * @var string

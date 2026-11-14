@@ -132,6 +132,14 @@ class Register_Handler extends Abstract_Auth_Handler {
 		$user_id = $this->user_repository->create( $user_data );
 
 		if ( $user_id instanceof Response && $user_id->is_error() ) {
+			// Another account took the number between the uniqueness check and
+			// the write (`Phone_Uniqueness` refused it). The repository has
+			// already removed the account it could not give the number to, so
+			// the answer is the uniqueness check's own.
+			if ( User_Repository_Interface::PHONE_TAKEN === $user_id->get_code() ) {
+				return $this->response_service->phone_exists_error();
+			}
+
 			return $this->response_service->error(
 				'user_creation_failed',
 				__( 'User creation failed', 'hubu-panel' ),

@@ -13,7 +13,7 @@
  * the readme will list any important changes.
  *
  * @package Hubu\Templates
- * @version 0.9.0
+ * @version 1.2.0
  */
 
 use Hubu\Core\Redirect_Target;
@@ -60,6 +60,7 @@ $hubu_two_steps_token = ( isset( $_POST['token'] ) && is_scalar( $_POST['token']
 	: '';
 
 $hubu_auth_destinations = [];
+$hubu_auth_channels     = [];
 if ( ! empty( $_POST['auth_by'] ) && is_scalar( $_POST['auth_by'] ) ) {
 	$hubu_requested_ways = explode( ',', sanitize_text_field( wp_unslash( $_POST['auth_by'] ) ) );
 
@@ -75,8 +76,43 @@ if ( ! empty( $_POST['auth_by'] ) && is_scalar( $_POST['auth_by'] ) ) {
 		}
 
 		$hubu_auth_destinations[] = sanitize_text_field( wp_unslash( $_POST[ $hubu_auth_way ] ) );
+		$hubu_auth_channels[]     = $hubu_auth_way;
 	}
 }
+
+$hubu_two_steps_type = ( isset( $_POST['type'] ) && is_scalar( $_POST['type'] ) )
+	? sanitize_key( wp_unslash( $_POST['type'] ) )
+	: '';
+
+/**
+ * Filter the two-steps page's heading and lead-in for one flow.
+ *
+ * The page serves every flow that ends in a code. A flow that is not signing
+ * somebody in (proving a new email address, say) gives it words of its own
+ * here; anything that is not two strings keeps the defaults.
+ *
+ * @since 1.2.0
+ *
+ * @param array{title: string, intro: string} $copy     Heading and the line before the destinations.
+ * @param string                              $type     The flow, as posted (`login`, `register`, `forgot`, …).
+ * @param string[]                            $channels The channels the code went to (`email`, `phone`).
+ */
+$hubu_two_steps_copy = apply_filters(
+	'hubu/auth/two_steps_copy',
+	[
+		'title' => __( 'Two Step Verification ', 'hubu-panel' ),
+		'intro' => __( 'We sent a verification code to your:', 'hubu-panel' ),
+	],
+	$hubu_two_steps_type,
+	$hubu_auth_channels
+);
+
+$hubu_two_steps_title = is_array( $hubu_two_steps_copy ) && is_string( $hubu_two_steps_copy['title'] ?? null )
+	? $hubu_two_steps_copy['title']
+	: __( 'Two Step Verification ', 'hubu-panel' );
+$hubu_two_steps_intro = is_array( $hubu_two_steps_copy ) && is_string( $hubu_two_steps_copy['intro'] ?? null )
+	? $hubu_two_steps_copy['intro']
+	: __( 'We sent a verification code to your:', 'hubu-panel' );
 
 /*
  * Only these fields are carried forward into the hidden inputs below. Echoing
@@ -116,7 +152,7 @@ $hubu_carry_fields = array_merge(
 	</div>
 <?php endif; ?>
 <!-- /Logo -->
-<h4 class="mb-1 pt-2"><?php esc_html_e( 'Two Step Verification ', 'hubu-panel' ); ?> 💬</h4>
+<h4 class="mb-1 pt-2"><?php echo esc_html( $hubu_two_steps_title ); ?> 💬</h4>
 <?php if ( '' === $hubu_two_steps_token ) : ?>
 	<h4 class="card-title fw-bolder text-center mb-1"><?php esc_html_e( 'You do not have access to this page!', 'hubu-panel' ); ?>
 		❌</h4>
@@ -125,12 +161,25 @@ $hubu_carry_fields = array_merge(
 endif;
 ?>
 <p class="text-start mb-4">
-	<?php esc_html_e( 'We sent a verification code to your:', 'hubu-panel' ); ?>
+	<?php echo esc_html( $hubu_two_steps_intro ); ?>
 	<?php foreach ( $hubu_auth_destinations as $hubu_destination ) : ?>
 		<span class="fw-medium d-block mt-2"><?php echo nl2br( esc_html( $hubu_destination ) ); ?></span>
 	<?php endforeach; ?>
 	<?php esc_html_e( 'Enter received code in the field below.', 'hubu-panel' ); ?>
 </p>
+<?php
+/**
+ * After the destinations the code went to (for example a "Wrong address?
+ * Change it" control while an address is being verified).
+ *
+ * @since 1.2.0
+ *
+ * @param string   $type     The flow, as posted (`login`, `register`, `verify`, …).
+ * @param string[] $channels The channels the code went to.
+ * @param string   $token    The code's token.
+ */
+do_action( 'hubu/auth/two_steps_after_destinations', $hubu_two_steps_type, $hubu_auth_channels, $hubu_two_steps_token );
+?>
 
 <?php if ( ! empty( $otp_info['meta'] ) ) : ?>
 	<?php foreach ( $otp_info['meta'] as $info ) : ?>

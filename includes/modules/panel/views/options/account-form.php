@@ -11,8 +11,23 @@
 
 use Hubu\Helpers\Phone_Config;
 use Hubu\Panel\Admin\Account_Form_Page;
+use Hubu\Panel\Application\Account_Form_Service;
 
 defined( 'ABSPATH' ) || exit;
+
+/*
+ * One definition for the email and phone elements, so the two cannot drift.
+ * The switch only has an effect where a code can reach the new value (Pro,
+ * with a delivery channel for it); everywhere else a change is saved at once
+ * and becomes unverified, which the description says.
+ */
+$hubu_change_verification_field = [
+	'id'      => Account_Form_Service::CHANGE_VERIFICATION_KEY,
+	'type'    => 'switcher',
+	'title'   => esc_html__( 'Verify before saving a change', 'hubu-panel' ),
+	'desc'    => esc_html__( 'A changed value is saved only after the member enters a code sent to the new value. When no code can be sent to it, the change is saved at once and shown as not verified.', 'hubu-panel' ),
+	'default' => true,
+];
 
 UPF::createSection(
 	Account_Form_Page::PREFIX,
@@ -220,6 +235,7 @@ UPF::createSection(
 								'title'   => esc_html__( 'Disable editing', 'hubu-panel' ),
 								'default' => true,
 							],
+							$hubu_change_verification_field,
 							[
 								'type'    => 'subheading',
 								'content' => esc_html__( 'Advanced Settings', 'hubu-panel' ),
@@ -255,6 +271,7 @@ UPF::createSection(
 									'title'   => esc_html__( 'Disable editing', 'hubu-panel' ),
 									'default' => false,
 								],
+								$hubu_change_verification_field,
 							]
 						),
 					],
@@ -277,6 +294,7 @@ UPF::createSection(
 						'label'    => esc_html__( 'Email', 'hubu-panel' ),
 						'required' => 'required',
 						'disable'  => true,
+						Account_Form_Service::CHANGE_VERIFICATION_KEY => true,
 					],
 					[
 						'_type'           => 'phone',
@@ -285,6 +303,7 @@ UPF::createSection(
 						'country_mode'    => 'auto',
 						'initial_country' => 'us',
 						'disable'         => false,
+						Account_Form_Service::CHANGE_VERIFICATION_KEY => true,
 					],
 				],
 

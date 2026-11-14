@@ -282,6 +282,21 @@
 				// Store the instance directly on the input element for easy access
 				input.iti = iti;
 
+				if (this.hasOwnName(input)) {
+					// The visible input shows the national format, which is not
+					// a number on its own. Only the three parts may post now
+					// (see phoneFieldName); without the widget it keeps its
+					// name and posts what was typed.
+					input.removeAttribute('name');
+
+					const form = input.closest('form');
+					if (form) {
+						form.addEventListener('submit', () =>
+							this.updatePhoneFields(input, iti)
+						);
+					}
+				}
+
 				return iti;
 			} catch (error) {
 				console.error(
@@ -290,6 +305,37 @@
 				);
 				return null;
 			}
+		},
+
+		/**
+		 * Whether a field names its own request key with
+		 * `data-hubu-phone-name`, instead of the shared `phone`.
+		 *
+		 * @param {HTMLElement} input - Phone input element
+		 * @return {boolean} - True for a named field
+		 */
+		hasOwnName(input) {
+			return input.hasAttribute('data-hubu-phone-name');
+		},
+
+		/**
+		 * The request name a phone part posts under.
+		 *
+		 * `phone` and `phone[full]`… by default. A field with
+		 * `data-hubu-phone-name="x"` posts `x[full]`, `x[main]` and
+		 * `x[country]` and nothing else: no bare `x` mirror, because PHP
+		 * cannot parse `x` and `x[full]` into one value (the later key
+		 * replaces the earlier). The wp-admin user screens use this so the
+		 * number posts inside their own `hubu_profile[…]` namespace.
+		 *
+		 * @param {HTMLElement} input - Phone input element
+		 * @param {string}      part  - `full`, `main`, `country`, or '' for the bare name
+		 * @return {string} - The name
+		 */
+		phoneFieldName(input, part) {
+			const base = input.getAttribute('data-hubu-phone-name') || 'phone';
+
+			return part ? `${base}[${part}]` : base;
 		},
 
 		/**
@@ -475,8 +521,14 @@
 			}
 
 			try {
-				// Get the full international number
-				const number = iti.getNumber();
+				const named = this.hasOwnName(input);
+
+				// Get the full international number. A named field falls back
+				// to what the input shows when the library cannot read it, so
+				// a stored value it does not understand is submitted (and
+				// refused by the server, visibly) rather than silently cleared.
+				const number =
+					iti.getNumber() || (named ? input.value.trim() : '');
 				const isValid = iti.isValidNumber();
 
 				// Update validation classes
@@ -502,9 +554,12 @@
 					} // Exit if creation failed
 				}
 
+				const field = (part) =>
+					`input[name="${this.phoneFieldName(input, part)}"]`;
+
 				// Update main phone input in the container next to the input
 				const mainPhoneInput = hiddenFieldsContainer.querySelector(
-					'input[name="phone"]'
+					field('')
 				);
 				if (mainPhoneInput) {
 					mainPhoneInput.value = convertedNumber;
@@ -514,9 +569,7 @@
 				const form = input.closest('form');
 				if (form) {
 					// Update full phone field in the form
-					const fullPhoneInput = form.querySelector(
-						'input[name="phone[full]"]'
-					);
+					const fullPhoneInput = form.querySelector(field('full'));
 					if (fullPhoneInput) {
 						fullPhoneInput.value = convertedNumber;
 					}
@@ -526,17 +579,21 @@
 					if (countryData && countryData.dialCode) {
 						// Update country code field
 						const countryInput = form.querySelector(
-							'input[name="phone[country]"]'
+							field('country')
 						);
+						// A named field empties every part with the number, so
+						// an emptied input reads as "clear it" on the server
+						// rather than as a dial code with nothing beside it.
 						if (countryInput) {
-							countryInput.value = countryData.dialCode;
+							countryInput.value =
+								named && !convertedNumber
+									? ''
+									: countryData.dialCode;
 						}
 
 						// Update main number field (without country code)
-						const mainInput = form.querySelector(
-							'input[name="phone[main]"]'
-						);
-						if (mainInput && convertedNumber) {
+						const mainInput = form.querySelector(field('main'));
+						if (mainInput && (convertedNumber || named)) {
 							const nationalNumber = convertedNumber
 								.replace(`+${countryData.dialCode}`, '')
 								.trim();
@@ -545,9 +602,11 @@
 					}
 
 					// Update any other phone input if it exists elsewhere in the form (for backward compatibility)
-					const formMainPhoneInput = form.querySelector(
-						'input[name="phone"]:not(.hubu-hidden-phone-fields input)'
-					);
+					const formMainPhoneInput = named
+						? null
+						: form.querySelector(
+								'input[name="phone"]:not(.hubu-hidden-phone-fields input)'
+							);
 					if (formMainPhoneInput && formMainPhoneInput !== input) {
 						formMainPhoneInput.value = convertedNumber;
 					}
@@ -605,49 +664,33 @@
 			// Always remove existing fields to avoid duplicates
 			hiddenFieldsContainer.innerHTML = '';
 
-			// Create main phone input in the container next to the input field
-			const mainPhoneInput = document.createElement('input');
-			mainPhoneInput.type = 'hidden';
-			mainPhoneInput.name = 'phone';
-			if (isRequired) {
-				mainPhoneInput.required = true;
-			}
-			hiddenFieldsContainer.appendChild(mainPhoneInput);
-
-			// Check if form already has these fields to avoid duplicates
-			const formFieldSelector = (selector) =>
-				form.querySelector(
-					selector + ':not(.hubu-hidden-phone-fields input)'
-				);
-
-			// Create or update full phone field directly in the form
-			let fullPhoneInput = formFieldSelector('input[name="phone[full]"]');
-			if (!fullPhoneInput) {
-				fullPhoneInput = document.createElement('input');
-				fullPhoneInput.type = 'hidden';
-				fullPhoneInput.name = 'phone[full]';
-				form.appendChild(fullPhoneInput);
+			// Create main phone input in the container next to the input field.
+			// A named field has no bare mirror (see phoneFieldName).
+			if (!this.hasOwnName(input)) {
+				const mainPhoneInput = document.createElement('input');
+				mainPhoneInput.type = 'hidden';
+				mainPhoneInput.name = 'phone';
+				if (isRequired) {
+					mainPhoneInput.required = true;
+				}
+				hiddenFieldsContainer.appendChild(mainPhoneInput);
 			}
 
-			// Create or update country code field directly in the form
-			let countryInput = formFieldSelector(
-				'input[name="phone[country]"]'
-			);
-			if (!countryInput) {
-				countryInput = document.createElement('input');
-				countryInput.type = 'hidden';
-				countryInput.name = 'phone[country]';
-				form.appendChild(countryInput);
-			}
-
-			// Create or update main number field directly in the form
-			let mainInput = formFieldSelector('input[name="phone[main]"]');
-			if (!mainInput) {
-				mainInput = document.createElement('input');
-				mainInput.type = 'hidden';
-				mainInput.name = 'phone[main]';
-				form.appendChild(mainInput);
-			}
+			// Create the full, country and main fields directly in the form,
+			// unless the form already has them.
+			['full', 'country', 'main'].forEach((part) => {
+				const name = this.phoneFieldName(input, part);
+				if (
+					!form.querySelector(
+						`input[name="${name}"]:not(.hubu-hidden-phone-fields input)`
+					)
+				) {
+					const hidden = document.createElement('input');
+					hidden.type = 'hidden';
+					hidden.name = name;
+					form.appendChild(hidden);
+				}
+			});
 
 			return hiddenFieldsContainer;
 		},

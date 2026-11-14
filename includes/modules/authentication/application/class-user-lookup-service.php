@@ -16,6 +16,7 @@ namespace Hubu\Authentication\Application;
 use Hubu\Authentication\Domain\Dto\Account_Summary;
 use Hubu\Core\Identity\Email_Address;
 use Hubu\Core\Identity\Phone_Number;
+use Hubu\Core\Identity\Phone_Uniqueness;
 use Hubu\Core\Identity\Username;
 use Hubu\Core\User_Cache;
 use Hubu\Core\User_Meta_Keys;
@@ -354,6 +355,18 @@ class User_Lookup_Service {
 		// significant number is unique only within a country, so on a plugin
 		// supporting every country it identifies nobody on its own. See
 		// Phone_Number's class docblock.
+		//
+		// The site's uniqueness rule answers when it is loaded, so sign-in and
+		// every "is this number taken" question compare the CANONICAL number
+		// (any spelling, legacy rows included) and agree on its first holder.
+		$phones = function_exists( 'hubu' ) && isset( hubu()->phone_uniqueness ) ? hubu()->phone_uniqueness : null;
+
+		if ( $phones instanceof Phone_Uniqueness ) {
+			$holder = $phones->first_holder( $number );
+
+			return $holder > 0 ? get_user_by( 'id', $holder ) : false;
+		}
+
 		return $this->find_user_by_meta( User_Meta_Keys::phone(), $number->full() );
 	}
 

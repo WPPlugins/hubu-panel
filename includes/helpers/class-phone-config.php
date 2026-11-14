@@ -147,6 +147,7 @@ class Phone_Config {
 	public static function flush(): void {
 		self::$settings_cache = [];
 		self::$detected       = null;
+		self::$localized      = false;
 	}
 
 	/**

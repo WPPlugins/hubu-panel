@@ -18,6 +18,7 @@ use Hubu\Core\Identity\Phone_Number;
 use Hubu\Core\Identity\Username;
 use Hubu\Core\User_Cache;
 use Hubu\Core\User_Meta_Keys;
+use Hubu\Logger;
 use Hubu\Response;
 use WP_User;
 use Hubu\Traits\Hooker;
@@ -69,6 +70,30 @@ class User_Repository implements User_Repository_Interface {
 			}
 		}
 
+		$phone_key = User_Meta_Keys::phone();
+		$phone     = isset( $meta_input[ $phone_key ] ) && is_scalar( $meta_input[ $phone_key ] ) ? (string) $meta_input[ $phone_key ] : '';
+
+		/*
+		 * The account and its number succeed or fail together.
+		 *
+		 * Registration asked "is this number taken?" before creating the
+		 * account, but another registration can take the number in between.
+		 * `Phone_Uniqueness` then refuses the meta write -- silently, as a
+		 * `false` from the metadata filter -- and an account would remain
+		 * without the number it signed up with: unreachable by phone sign-in,
+		 * and free to register again. So the number is read back, and a
+		 * brand-new account that did not get it is removed again.
+		 */
+		if ( '' !== trim( $phone ) && '' === trim( (string) get_user_meta( $user_id, $phone_key, true ) ) ) {
+			$this->discard_new_user( (int) $user_id );
+
+			return Response::error(
+				self::PHONE_TAKEN,
+				__( 'User creation failed', 'hubu-panel' ),
+				__( 'This phone number is already used by another account.', 'hubu-panel' )
+			);
+		}
+
 		$this->clear_user_cache( $user_id );
 
 		/*
@@ -93,11 +118,7 @@ class User_Repository implements User_Repository_Interface {
 			)
 		);
 
-		$phone_key = User_Meta_Keys::phone();
-
-		if ( isset( $meta_input[ $phone_key ] ) && '' !== (string) $meta_input[ $phone_key ] ) {
-			$phone = (string) $meta_input[ $phone_key ];
-
+		if ( '' !== $phone ) {
 			$this->cache->forget_identifiers(
 				array(
 					'phone' => $phone,
@@ -569,6 +590,39 @@ class User_Repository implements User_Repository_Interface {
 		clean_user_cache( $user_id );
 
 		$this->cache->forget_user( $user_id );
+	}
+
+	/**
+	 * Remove an account this request created moments ago and could not
+	 * finish. It owns nothing yet, so nothing is reassigned; on a network the
+	 * account is removed from the network, not only from this site, so no
+	 * half-made login remains anywhere.
+	 *
+	 * @param int $user_id The account just created.
+	 * @return void
+	 */
+	private function discard_new_user( int $user_id ): void {
+		if ( is_multisite() ) {
+			if ( ! function_exists( 'wpmu_delete_user' ) ) {
+				require_once ABSPATH . 'wp-admin/includes/ms.php';
+			}
+
+			wpmu_delete_user( $user_id );
+		} else {
+			if ( ! function_exists( 'wp_delete_user' ) ) {
+				require_once ABSPATH . 'wp-admin/includes/user.php';
+			}
+
+			wp_delete_user( $user_id );
+		}
+
+		$this->clear_user_cache( $user_id );
+
+		Logger::log(
+			sprintf( 'Removed new user #%d again: its phone number was taken by another account while it was being created.', $user_id ),
+			Logger::WARNING,
+			'authentication'
+		);
 	}
 
 	/**

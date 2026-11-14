@@ -9,7 +9,7 @@
  *
  * @wordpress-plugin
  * Plugin Name:       Hubu Panel
- * Version:           1.1.1
+ * Version:           1.2.0
  * Description:       Hubu is a special product that creates a beautiful user dashboard for your WordPress site.
  * Author:            HUBU Team
  * Author URI:        https://hubu.pro
@@ -35,7 +35,7 @@ final class Hubu {
 	 *
 	 * @var string
 	 */
-	public $version = '1.1.1';
+	public $version = '1.2.0';
 
 	/**
 	 * Hubu database version.
@@ -382,6 +382,17 @@ final class Hubu {
 		// header and its Overview checks. Inert while Hubu has one language.
 		$this->container['i18n_translations'] = new \Hubu\Core\I18n\Translation_Layer( $this->container['i18n'], $this->container['settings'] );
 		$this->container['i18n_translations']->register();
+
+		// Whether each account's email and phone were proved. Kernel, not a
+		// module: Free's user screens show it and Pro's codes write it, and
+		// its cleanup listeners must run whichever modules are switched on.
+		// One phone number, one account: the rule every screen asks, and the
+		// guard on the phone meta key that no write path can go around.
+		$this->container['phone_uniqueness'] = new \Hubu\Core\Identity\Phone_Uniqueness();
+		$this->container['phone_uniqueness']->register();
+
+		$this->container['identity_verification'] = new \Hubu\Core\Identity\Identity_Verification( new \Hubu\Core\System_Clock(), $this->container['phone_uniqueness'] );
+		$this->container['identity_verification']->register();
 
 		$this->container['manager'] = new \Hubu\Module\Manager();
 

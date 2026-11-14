@@ -88,6 +88,7 @@ final class Section_Map {
 		'auth_redirects'             => 40,
 		'auth_security'              => 50,
 		'otp'                        => 60,
+		'auth_verification'          => 70,
 
 		// Appearance.
 		'graphic_general'            => 10,

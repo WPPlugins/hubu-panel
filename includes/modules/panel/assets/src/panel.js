@@ -70,6 +70,48 @@ import { __ } from '@wordpress/i18n';
 		}
 
 		/**
+		 * Continue into the step a held change needs, when the server asks.
+		 *
+		 * A changed email or phone that must be proven first answers
+		 * `verification_required` with the code page's URL and the fields it
+		 * reads. The page renders from a POST (it carries the code's token and
+		 * the masked destination), so the fields are posted rather than put in
+		 * a query string. Both come from the server; nothing is built here.
+		 *
+		 * @param {Object} response - Canonical envelope.
+		 * @return {boolean} True when the browser is leaving for that step.
+		 */
+		function continueToNextStep(response) {
+			if (
+				!response ||
+				response.code !== 'verification_required' ||
+				!response.redirect_url ||
+				!response.fields
+			) {
+				return false;
+			}
+
+			const next = $('<form>', {
+				method: 'POST',
+				action: response.redirect_url,
+			}).addClass('d-none');
+
+			Object.keys(response.fields).forEach((name) => {
+				next.append(
+					$('<input>', {
+						type: 'hidden',
+						name,
+						value: response.fields[name],
+					})
+				);
+			});
+
+			next.appendTo(document.body).trigger('submit');
+
+			return true;
+		}
+
+		/**
 		 * Handle AJAX form submission (without validation)
 		 * @param {jQuery} form - The form element
 		 * @param {string} restEndpoint - API endpoint for the form
@@ -103,6 +145,10 @@ import { __ } from '@wordpress/i18n';
 				},
 				success(response) {
 					render(response);
+
+					if (continueToNextStep(response)) {
+						return;
+					}
 
 					if (response.success) {
 						if (response.redirect_url !== undefined) {

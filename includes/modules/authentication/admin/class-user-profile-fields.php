@@ -13,7 +13,10 @@ namespace Hubu\Authentication\Admin;
 use Hubu\Authentication\Application\Validation_Service;
 use Hubu\Authentication\Domain\Account_Status;
 use Hubu\Core\Identity\Phone_Number;
+use Hubu\Core\Identity\Phone_Uniqueness;
 use Hubu\Core\User_Meta_Keys;
+use Hubu\Frontend\Assets;
+use Hubu\Helpers\Phone_Config;
 use Hubu\Response;
 use Hubu\Traits\Hooker;
 use WP_Error;
@@ -111,6 +114,11 @@ class User_Profile_Fields {
 	private const NONCE_FIELD = '_hubu_profile_fields_nonce';
 
 	/**
+	 * The admin pages (`$hook_suffix`) this section renders on.
+	 */
+	public const SCREENS = array( 'profile.php', 'user-edit.php', 'user-new.php' );
+
+	/**
 	 * The same validator the front end uses.
 	 *
 	 * Deliberately shared rather than reimplemented: an admin screen with its
@@ -123,12 +131,21 @@ class User_Profile_Fields {
 	private Validation_Service $validator;
 
 	/**
+	 * The site's one phone uniqueness rule, asked here for a visible error.
+	 *
+	 * @var Phone_Uniqueness|null
+	 */
+	private ?Phone_Uniqueness $phones;
+
+	/**
 	 * Constructor.
 	 *
-	 * @param Validation_Service $validator The module's validator.
+	 * @param Validation_Service    $validator The module's validator.
+	 * @param Phone_Uniqueness|null $phones    Phone uniqueness; the site's own when omitted.
 	 */
-	public function __construct( Validation_Service $validator ) {
+	public function __construct( Validation_Service $validator, ?Phone_Uniqueness $phones = null ) {
 		$this->validator = $validator;
+		$this->phones    = $phones;
 
 		$this->setup_hooks();
 	}
@@ -147,6 +164,34 @@ class User_Profile_Fields {
 
 		$this->action( 'profile_update', 'persist' );
 		$this->action( 'user_register', 'persist' );
+
+		$this->action( 'admin_enqueue_scripts', 'enqueue_phone_input' );
+	}
+
+	/**
+	 * Load the international phone input on the three screens this class
+	 * renders on, and nowhere else in wp-admin.
+	 *
+	 * The settings come from the sign-in form's phone element
+	 * (`Phone_Config::CONTEXT_AUTH`), not the account form's: the number
+	 * entered here is the one sign-in and reset look up, so the countries it
+	 * offers are the ones those flows accept.
+	 *
+	 * @param mixed $hook_suffix The admin page being loaded.
+	 * @return void
+	 */
+	public function enqueue_phone_input( $hook_suffix ): void {
+		if ( ! in_array( $hook_suffix, self::SCREENS, true ) ) {
+			return;
+		}
+
+		Assets::register_phone_input();
+
+		wp_enqueue_style( 'hubu-intl-tel-input' );
+		wp_enqueue_script( 'hubu-intl-tel-input' );
+		wp_enqueue_script( 'hubu-hubu' );
+
+		Phone_Config::localize( 'hubu-hubu', Phone_Config::CONTEXT_AUTH );
 	}
 
 	// -- Definition -----------------------------------------------------------
@@ -317,6 +362,19 @@ class User_Profile_Fields {
 			$this->render_row( $id, $field, $user_id );
 		}
 
+		/**
+		 * Fires inside the Hubu table, after the last field row.
+		 *
+		 * The seam other Hubu screens add `<tr>` rows through, so a Hubu-owned
+		 * fact about an account (its verification state) sits in the one Hubu
+		 * section instead of opening a second heading and table beside it.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param int $user_id The account, or 0 on the add-new-user screen.
+		 */
+		$this->do_action( 'auth/profile_fields_rows', $user_id );
+
 		echo '</table>';
 	}
 
@@ -360,10 +418,29 @@ class User_Profile_Fields {
 				break;
 
 			case self::TYPE_PHONE:
+				/*
+				 * Upgraded by intl-tel-input (`data-hubu-phone`, see
+				 * enqueue_phone_input()). `data-hubu-phone-name` makes the
+				 * widget post its three parts under THIS field's name, and
+				 * only them — the visible input then shows the national
+				 * format, which is not a number on its own. Without JavaScript
+				 * the input keeps its name and posts the typed string, which
+				 * `posted_phone()` accepts too.
+				 *
+				 * `dir="ltr"`: a phone number reads left to right on a
+				 * right-to-left screen as well.
+				 */
+				printf(
+					'<input type="tel" class="regular-text" id="%1$s" name="%2$s" value="%3$s" dir="ltr" data-hubu-phone data-hubu-phone-name="%2$s" />',
+					esc_attr( $slug ),
+					esc_attr( $name ),
+					esc_attr( $stored )
+				);
+				break;
+
 			case self::TYPE_TEXT:
 				printf(
-					'<input type="%s" class="regular-text" id="%s" name="%s" value="%s" />',
-					self::TYPE_PHONE === $type ? 'tel' : 'text',
+					'<input type="text" class="regular-text" id="%s" name="%s" value="%s" />',
 					esc_attr( $slug ),
 					esc_attr( $name ),
 					esc_attr( $stored )
@@ -404,6 +481,12 @@ class User_Profile_Fields {
 			Account_Status::ACTIVE => __( 'Allowed to sign in', 'hubu-panel' ),
 			Account_Status::LOCKED => __( 'Locked', 'hubu-panel' ),
 		);
+
+		// Named rather than shown as a lock: it is a step the account holder can
+		// finish, and choosing "Allowed to sign in" is how an admin skips it.
+		if ( Account_Status::PENDING_VERIFICATION === $status->value() ) {
+			$options[ $status->value() ] = __( 'Waiting for email or phone verification', 'hubu-panel' );
+		}
 
 		if ( ! isset( $options[ $status->value() ] ) ) {
 			/* translators: %s: the status value stored for this account. */
@@ -502,7 +585,8 @@ class User_Profile_Fields {
 				continue;
 			}
 
-			$verdict = $this->verdict_for( $id, $field, (string) $submitted[ $id ] );
+			$verdict = $this->verdict_for( $id, $field, $submitted[ $id ] )
+				?? $this->phone_taken( $field, $submitted[ $id ], $update ? $user_id : 0 );
 
 			if ( $verdict instanceof Response ) {
 				$errors->add( 'hubu_' . $id, $this->sentence( $field, $verdict ) );
@@ -513,12 +597,13 @@ class User_Profile_Fields {
 	/**
 	 * Whether a submitted value is acceptable.
 	 *
-	 * @param string               $id    Field id.
-	 * @param array<string, mixed> $field Field definition.
-	 * @param string               $value The submitted value.
+	 * @param string                       $id    Field id.
+	 * @param array<string, mixed>         $field Field definition.
+	 * @param string|array<string, string> $value The submitted value; an array
+	 *                                            only for the phone widget's parts.
 	 * @return Response|null A refusal, or null when acceptable.
 	 */
-	private function verdict_for( string $id, array $field, string $value ): ?Response {
+	private function verdict_for( string $id, array $field, $value ): ?Response {
 		$type = (string) ( $field['type'] ?? self::TYPE_TEXT );
 
 		if ( self::TYPE_PHONE === $type ) {
@@ -527,12 +612,22 @@ class User_Profile_Fields {
 				return null;
 			}
 
-			if ( Phone_Number::try_from( $value ) === null ) {
+			$number = $this->posted_phone( $value );
+
+			if ( null === $number ) {
 				return Response::error(
 					'invalid_phone',
 					__( 'That is not a phone number this site can use to sign anybody in.', 'hubu-panel' )
 				);
 			}
+
+			// The shared rules see the number that will be stored, whichever
+			// shape it was posted in.
+			$value = $number->full();
+		} elseif ( ! is_string( $value ) ) {
+			// Only the phone posts parts. Anything else arriving as an array
+			// is a forged request; refuse it rather than store a cast.
+			return Response::error( 'invalid_value', __( 'That value could not be saved.', 'hubu-panel' ) );
 		}
 
 		if ( self::TYPE_SELECT === $type ) {
@@ -567,6 +662,38 @@ class User_Profile_Fields {
 		$result = $this->validator->validate_field( $rule, $value );
 
 		return ( $result instanceof Response && ! $result->is_success() ) ? $result : null;
+	}
+
+	/**
+	 * Refuse a phone number another account already holds.
+	 *
+	 * The phone is a sign-in identifier: two accounts holding one number make
+	 * `find_by_phone()` pick one of them, so a sign-in by code could open
+	 * the wrong account. The account's own number is always kept, even one
+	 * an older site already let a second account hold.
+	 *
+	 * @param array<string, mixed>         $field   Field definition.
+	 * @param string|array<string, string> $value   The submitted (already valid) value.
+	 * @param int                          $user_id The account being edited; 0 for a new one.
+	 * @return Response|null
+	 */
+	private function phone_taken( array $field, $value, int $user_id ): ?Response {
+		if ( self::TYPE_PHONE !== (string) ( $field['type'] ?? '' ) || Phone_Number::input_is_blank( $value ) ) {
+			return null;
+		}
+
+		$number = $this->posted_phone( $value );
+		$stored = $user_id > 0 ? Phone_Number::try_from( (string) get_user_meta( $user_id, User_Meta_Keys::phone(), true ) ) : null;
+
+		if ( null === $number || ( null !== $stored && $stored->equals( $number ) ) ) {
+			return null;
+		}
+
+		$phones = $this->phones ?? ( isset( hubu()->phone_uniqueness ) ? hubu()->phone_uniqueness : new Phone_Uniqueness() );
+
+		return $phones->is_taken( $number, $user_id )
+			? Response::error( 'phone_exists', __( 'This phone number is already registered to another account.', 'hubu-panel' ) )
+			: null;
 	}
 
 	/**
@@ -618,7 +745,7 @@ class User_Profile_Fields {
 				continue;
 			}
 
-			$this->write( $user_id, $id, $field, (string) $submitted[ $id ] );
+			$this->write( $user_id, $id, $field, $submitted[ $id ] );
 		}
 
 		/**
@@ -634,18 +761,23 @@ class User_Profile_Fields {
 	/**
 	 * Write one field.
 	 *
-	 * @param int                  $user_id The account.
-	 * @param string               $id      Field id.
-	 * @param array<string, mixed> $field   Field definition.
-	 * @param string               $value   The submitted value.
+	 * @param int                          $user_id The account.
+	 * @param string                       $id      Field id.
+	 * @param array<string, mixed>         $field   Field definition.
+	 * @param string|array<string, string> $value   The submitted value.
 	 * @return void
 	 */
-	private function write( int $user_id, string $id, array $field, string $value ): void {
+	private function write( int $user_id, string $id, array $field, $value ): void {
 		$type = (string) ( $field['type'] ?? self::TYPE_TEXT );
 
 		if ( self::TYPE_PHONE === $type ) {
 			$this->write_phone( $user_id, $value );
 
+			return;
+		}
+
+		if ( ! is_string( $value ) ) {
+			// Parts are the phone's shape only; see verdict_for().
 			return;
 		}
 
@@ -684,12 +816,12 @@ class User_Profile_Fields {
 	 * national part left beside a new full number is how a login by national
 	 * number resolves to the number the admin just replaced.
 	 *
-	 * @param int    $user_id The account.
-	 * @param string $value   The submitted value.
+	 * @param int                          $user_id The account.
+	 * @param string|array<string, string> $value   The submitted value.
 	 * @return void
 	 */
-	private function write_phone( int $user_id, string $value ): void {
-		$number = Phone_Number::try_from( $this->validator->process_phone_number( $value ) );
+	private function write_phone( int $user_id, $value ): void {
+		$number = $this->posted_phone( $value );
 
 		if ( null !== $number ) {
 			foreach ( $number->to_meta() as $key => $part ) {
@@ -704,6 +836,24 @@ class User_Profile_Fields {
 				delete_user_meta( $user_id, $key );
 			}
 		}
+	}
+
+	/**
+	 * The phone number a submission carries, in either shape it arrives in.
+	 *
+	 * The widget posts its three parts; a browser without JavaScript posts
+	 * the typed string. Both go through `Phone_Number::try_from()`, which
+	 * takes either, so validation and the write cannot disagree about which
+	 * number was submitted. Persian and Arabic digits are folded first, part
+	 * by part, the same way the front end folds them.
+	 *
+	 * @param string|array<string, string> $value The submitted value.
+	 * @return Phone_Number|null Null when no usable number was submitted.
+	 */
+	private function posted_phone( $value ): ?Phone_Number {
+		$fold = fn ( $part ) => is_string( $part ) ? $this->validator->process_phone_number( $part ) : $part;
+
+		return Phone_Number::try_from( is_array( $value ) ? array_map( $fold, $value ) : $fold( $value ) );
 	}
 
 	/**
@@ -755,8 +905,13 @@ class User_Profile_Fields {
 	 * no `textarea` type: adding one means giving it its own sanitiser, not
 	 * relaxing this.
 	 *
-	 * @return array<string, string>|null The submitted values, or null when this
-	 *                                    request did not come from this screen.
+	 * One nested shape is kept: the phone widget's parts (see render_row()
+	 * and is_phone_parts()). Any other nesting -- `hubu_profile[phone][]`
+	 * from a hostile client -- is dropped rather than flattened, and only the
+	 * phone accepts the parts (see verdict_for()).
+	 *
+	 * @return array<string, string|array<string, string>>|null The submitted
+	 *         values, or null when this request did not come from this screen.
 	 */
 	private function submission(): ?array {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified two lines below, before the payload is read.
@@ -774,13 +929,33 @@ class User_Profile_Fields {
 		$values = array();
 
 		foreach ( $raw as $id => $value ) {
-			// Nested input -- `hubu_profile[phone][]` from a hostile client --
-			// is dropped rather than flattened. No field here is multi-valued.
 			if ( is_scalar( $value ) ) {
 				$values[ (string) $id ] = trim( (string) $value );
+			} elseif ( $this->is_phone_parts( $value ) ) {
+				$values[ (string) $id ] = array_map( static fn ( $part ): string => trim( (string) $part ), $value );
 			}
 		}
 
 		return $values;
+	}
+
+	/**
+	 * Whether a posted array is the phone widget's three parts.
+	 *
+	 * The full part is required and nothing else may be present. A looser
+	 * test would be dangerous rather than lenient: an array without a full
+	 * part reads as BLANK to `Phone_Number::input_is_blank()`, and blank
+	 * clears the stored number.
+	 *
+	 * @param mixed $value A posted value.
+	 * @return bool
+	 */
+	private function is_phone_parts( $value ): bool {
+		$parts = array( Phone_Number::PART_FULL, Phone_Number::PART_MAIN, Phone_Number::PART_COUNTRY );
+
+		return is_array( $value )
+			&& array_key_exists( Phone_Number::PART_FULL, $value )
+			&& array() === array_diff( array_keys( $value ), $parts )
+			&& count( array_filter( $value, 'is_scalar' ) ) === count( $value );
 	}
 }

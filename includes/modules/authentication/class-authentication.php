@@ -12,6 +12,7 @@
 namespace Hubu\Authentication;
 
 use Hubu\Authentication\Admin\User_Profile_Fields;
+use Hubu\Authentication\Admin\User_Verification_Admin;
 use Hubu\Authentication\Application\Validation_Service;
 use Hubu\Authentication\Application\Response_Service;
 use Hubu\Authentication\Application\Login_Handler;
@@ -199,6 +200,14 @@ class Authentication {
 			)
 		);
 
+		// Verification badges and controls beside it, over the kernel's one
+		// verification service rather than a module-local copy: Pro's codes
+		// write through that same instance.
+		$this->container->set(
+			User_Verification_Admin::class,
+			static fn (): User_Verification_Admin => new User_Verification_Admin( hubu()->identity_verification )
+		);
+
 		// The auth page's front-end edge. Takes the login handler because
 		// "where does a signed-in visitor go" must be the answer a completed
 		// sign-in gives, not a second opinion.
@@ -364,6 +373,7 @@ class Authentication {
 			// here would give the admin screens their own copy of the rules a
 			// site may have filtered.
 			$this->container->get( User_Profile_Fields::class );
+			$this->container->get( User_Verification_Admin::class );
 		} else {
 			$this->action( 'template_redirect', 'redirect_signed_in_visitor' );
 		}

@@ -59,7 +59,6 @@ class Assets implements Runner {
 		// Vendor
 		wp_register_style( self::PREFIX . 'perfect-scrollbar', $vendor . 'libs/perfect-scrollbar/perfect-scrollbar.css', null, hubu()->version );
 		wp_register_style( self::PREFIX . 'toastr', $vendor . 'libs/toastr/toastr.css', null, hubu()->version );
-		wp_register_style( self::PREFIX . 'intl-tel-input', $vendor . 'libs/intl-tel-input/css/intlTelInput.min.css', null, '29.5.4' );
 		// No charting library. Nothing here draws a chart, and ApexCharts has
 		// used a revenue-based license since June 2025, which is not
 		// GPL-compatible. Hubu Panel Pro registers its own `hubu-apex-charts`.
@@ -89,12 +88,11 @@ class Assets implements Runner {
 
 		// Vendor
 		wp_register_script( self::PREFIX . 'toastr', $vendor . 'libs/toastr/toastr.js', [ 'jquery' ], hubu()->version, true );
-		wp_register_script( self::PREFIX . 'intl-tel-input', $vendor . 'libs/intl-tel-input/js/intlTelInputWithUtils.min.js', [ 'jquery' ], '29.5.4', true );
 		wp_register_script( self::PREFIX . 'block-ui', $vendor . 'libs/block-ui/block-ui.js', [ 'jquery' ], '4.0.1', true );
 
 		// Main
 		wp_register_script( self::PREFIX . 'main', $js . 'main.js', [ 'jquery', self::PREFIX . 'menu' ], hubu()->version, true );
-		wp_register_script( self::PREFIX . 'hubu', $js . 'hubu.js', [ 'jquery' ], hubu()->version, true );
+		self::register_phone_input();
 
 		// Pages
 		wp_register_script( self::PREFIX . 'auth-two-steps', $js . 'pages-auth-two-steps.js', [ 'jquery' ], hubu()->version, true );
@@ -121,5 +119,23 @@ class Assets implements Runner {
 		 * Allow other plugins to register/deregister admin styles or scripts after plugin assets.
 		 */
 		$this->do_action( 'admin/register_scripts' );
+	}
+
+	/**
+	 * Register the international phone input: intl-tel-input and the Hubu
+	 * handler that upgrades every phone field with it.
+	 *
+	 * Public and static because the wp-admin user screens use the same three
+	 * handles, and `register()` only runs on the front end. One definition
+	 * keeps the library version and paths from forking between the two.
+	 *
+	 * @return void
+	 */
+	public static function register_phone_input(): void {
+		$vendor = hubu()->plugin_url() . 'assets/vendor/';
+
+		wp_register_style( self::PREFIX . 'intl-tel-input', $vendor . 'libs/intl-tel-input/css/intlTelInput.min.css', null, '29.5.4' );
+		wp_register_script( self::PREFIX . 'intl-tel-input', $vendor . 'libs/intl-tel-input/js/intlTelInputWithUtils.min.js', [ 'jquery' ], '29.5.4', true );
+		wp_register_script( self::PREFIX . 'hubu', hubu()->plugin_url() . 'assets/front/js/hubu.js', [ 'jquery' ], hubu()->version, true );
 	}
 }

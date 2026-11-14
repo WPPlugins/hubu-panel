@@ -32,6 +32,20 @@ class Account_Form_Service {
 	public const OPTION = 'hubu_panel_account_form';
 
 	/**
+	 * Element setting: prove a changed value before it is saved.
+	 *
+	 * Offered on the email and phone elements only (the identifiers an
+	 * account is verified by). On by default, read as on for rows saved
+	 * before the setting existed.
+	 */
+	public const CHANGE_VERIFICATION_KEY = 'panel_change_verification_enabled';
+
+	/**
+	 * Built-in element types that carry {@see self::CHANGE_VERIFICATION_KEY}.
+	 */
+	private const VERIFIABLE_TYPES = [ 'email', 'phone' ];
+
+	/**
 	 * The user whose values populate the form, once resolved.
 	 *
 	 * @var \WP_User|null
@@ -231,6 +245,10 @@ class Account_Form_Service {
 					'required' => $field['required'] ?? false,
 					'disable'  => $field['disable'] ?? false,
 				];
+
+				if ( in_array( $type, self::VERIFIABLE_TYPES, true ) ) {
+					$data[ $defaults[ $type ]['name'] ][ self::CHANGE_VERIFICATION_KEY ] = self::verifies_changes( $field );
+				}
 				continue;
 			}
 
@@ -255,5 +273,20 @@ class Account_Form_Service {
 		 * @param array<string, array<string, mixed>> $data Field metadata keyed by field name.
 		 */
 		return $this->do_filter( 'panel/account_form_fields_data', $data );
+	}
+
+	/**
+	 * Whether a stored element row asks for a change to be proven first.
+	 *
+	 * Only an absent key means "never configured", so it takes the default
+	 * (on); a switcher saved off stores `''`, which must read as off.
+	 *
+	 * @param array<string, mixed> $row A stored element row.
+	 * @return bool
+	 */
+	public static function verifies_changes( array $row ): bool {
+		$value = $row[ self::CHANGE_VERIFICATION_KEY ] ?? null;
+
+		return null === $value || (bool) $value;
 	}
 }
