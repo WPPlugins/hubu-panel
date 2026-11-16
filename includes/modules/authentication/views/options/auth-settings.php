@@ -1,6 +1,7 @@
 <?php
 
 use Hubu\Admin\Admin_Settings;
+use Hubu\Authentication\Application\Username_Generator;
 use Hubu\Authentication\Auth_Common;
 
 defined( 'ABSPATH' ) || exit;
@@ -78,6 +79,29 @@ add_filter(
 			],
 			'default'     => [ 'subscriber' ],
 			'dependency'  => [ 'auth_registration_enabled', '==', 'true' ],
+		];
+
+		/*
+		 * What a new account is called when the sign-up form did not collect a
+		 * username (or left it empty). Without this, `wp_insert_user()` refused
+		 * the empty login and registration failed.
+		 *
+		 * The one reader is `Auth_Common::registration_username_mode()`, which
+		 * defaults to `email` for a site that never saved this screen. A name the
+		 * visitor typed is always kept, whatever is chosen here.
+		 */
+		$fields[] = [
+			'id'         => 'auth_registration_username_mode',
+			'type'       => 'radio',
+			'title'      => esc_html__( 'Create the username from', 'hubu-panel' ),
+			'desc'       => esc_html__( 'Used when the sign-up form has no username field, or it was left empty. A username the visitor types is always kept.', 'hubu-panel' ),
+			'options'    => [
+				Username_Generator::MODE_EMAIL     => esc_html__( 'Email address: the part before the @, tidied. Uses the phone number if there is no email.', 'hubu-panel' ),
+				Username_Generator::MODE_PHONE     => esc_html__( 'Phone number: its digits. Uses the email address if there is no phone number.', 'hubu-panel' ),
+				Username_Generator::MODE_GENERATED => esc_html__( 'A unique ID made by the system (for example u48213907). Email and phone are ignored.', 'hubu-panel' ),
+			],
+			'default'    => Username_Generator::MODE_EMAIL,
+			'dependency' => [ 'auth_registration_enabled', '==', 'true' ],
 		];
 
 		return $fields;

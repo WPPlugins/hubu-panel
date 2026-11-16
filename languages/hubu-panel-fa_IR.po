@@ -6844,3 +6844,23 @@ msgstr "تأیید پیش از ذخیره‌ی تغییر"
 #: includes/modules/panel/views/options/account-form.php:28
 msgid "A changed value is saved only after the member enters a code sent to the new value. When no code can be sent to it, the change is saved at once and shown as not verified."
 msgstr "مقدار تغییرکرده فقط بعد از آن ذخیره می‌شود که عضو کدی را که به مقدار جدید فرستاده شده وارد کند. اگر نتوان کدی به آن فرستاد، تغییر همان لحظه ذخیره می‌شود و به‌صورت تأییدنشده نمایش داده می‌شود."
+
+#: includes/modules/authentication/views/options/auth-settings.php:94
+msgid "Create the username from"
+msgstr "ساخت نام کاربری از روی"
+
+#: includes/modules/authentication/views/options/auth-settings.php:94
+msgid "Used when the sign-up form has no username field, or it was left empty. A username the visitor types is always kept."
+msgstr "وقتی استفاده می‌شود که فرم ثبت‌نام فیلد نام کاربری ندارد یا خالی مانده است. نام کاربری‌ای که خود بازدیدکننده بنویسد همیشه حفظ می‌شود."
+
+#: includes/modules/authentication/views/options/auth-settings.php:94
+msgid "Email address: the part before the @, tidied. Uses the phone number if there is no email."
+msgstr "نشانی ایمیل: بخش قبل از @ پس از مرتب‌سازی. اگر ایمیلی نباشد از شماره تلفن استفاده می‌شود."
+
+#: includes/modules/authentication/views/options/auth-settings.php:94
+msgid "Phone number: its digits. Uses the email address if there is no phone number."
+msgstr "شماره تلفن: ارقام آن. اگر شماره‌ای نباشد از نشانی ایمیل استفاده می‌شود."
+
+#: includes/modules/authentication/views/options/auth-settings.php:94
+msgid "A unique ID made by the system (for example u48213907). Email and phone are ignored."
+msgstr "شناسه‌ی یکتایی که سیستم می‌سازد (مثلاً u48213907). ایمیل و شماره تلفن نادیده گرفته می‌شوند."

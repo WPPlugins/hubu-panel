@@ -49,6 +49,7 @@ return array(
     'Hubu\\Authentication\\Application\\Reset_Handler' => $baseDir . '/includes/modules/authentication/application/class-reset-handler.php',
     'Hubu\\Authentication\\Application\\Response_Service' => $baseDir . '/includes/modules/authentication/application/class-response-service.php',
     'Hubu\\Authentication\\Application\\User_Lookup_Service' => $baseDir . '/includes/modules/authentication/application/class-user-lookup-service.php',
+    'Hubu\\Authentication\\Application\\Username_Generator' => $baseDir . '/includes/modules/authentication/application/class-username-generator.php',
     'Hubu\\Authentication\\Application\\Validation_Service' => $baseDir . '/includes/modules/authentication/application/class-validation-service.php',
     'Hubu\\Authentication\\Auth_Common' => $baseDir . '/includes/modules/authentication/class-auth-common.php',
     'Hubu\\Authentication\\Auth_Form' => $baseDir . '/includes/modules/authentication/class-auth-form.php',

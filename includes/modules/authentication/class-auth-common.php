@@ -12,6 +12,7 @@
 namespace Hubu\Authentication;
 
 use MyThemeShop\Helpers\Param;
+use Hubu\Authentication\Application\Username_Generator;
 use Hubu\Core\Redirect_Target;
 use Hubu\Helper;
 use Hubu\Helpers\Endpoint_URL;
@@ -212,6 +213,44 @@ class Auth_Common {
 		}
 
 		return $role;
+	}
+
+	/**
+	 * How a login name is made when a registration did not supply one.
+	 *
+	 * ONE reader, for the same reason as `registration_is_open()`: Free's
+	 * `Register_Handler` and Pro's OTP branch both create accounts through
+	 * `prepare_user_data()`, and they must agree on the strategy.
+	 *
+	 * THE DEFAULT IS `email`, and so is the fallback for anything unreadable: UPF
+	 * only writes defaults for a screen somebody has saved, so a site that never
+	 * opened Setup > Access has no stored value. A saved value from a radio is a
+	 * string; a list from a hand-edited option is read as its first element, and
+	 * an unknown word falls back rather than reaching the generator.
+	 *
+	 * @since 1.2.0
+	 *
+	 * @return string One of the `Username_Generator::MODE_*` constants.
+	 */
+	public static function registration_username_mode(): string {
+		$configured = Helper::get_settings( 'general.auth_registration_username_mode', Username_Generator::MODE_EMAIL );
+		$mode       = is_array( $configured ) ? reset( $configured ) : $configured;
+		$modes      = array( Username_Generator::MODE_EMAIL, Username_Generator::MODE_PHONE, Username_Generator::MODE_GENERATED );
+
+		if ( ! is_string( $mode ) || ! in_array( $mode, $modes, true ) ) {
+			$mode = Username_Generator::MODE_EMAIL;
+		}
+
+		/**
+		 * Filters how a missing username is made at registration.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param string $mode `email`, `phone` or `generated`.
+		 */
+		$filtered = apply_filters( 'hubu/auth/registration_username_mode', $mode );
+
+		return is_string( $filtered ) && in_array( $filtered, $modes, true ) ? $filtered : $mode;
 	}
 
 	/**

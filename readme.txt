@@ -4,7 +4,7 @@ Tags: user dashboard, login, registration, user profile, woocommerce my account
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -129,6 +129,10 @@ Phone fields preselect the visitor's country. By default the country is detected
 
 == Changelog ==
 
+= 1.2.1 =
+* Fix: sign-up no longer fails with "User creation failed" when the form has no username field or it is left empty.
+* New: choose how a missing username is created (email, phone number, or a unique system ID) under Settings → Setup → Access.
+
 = 1.2.0 =
 * New: each account now shows whether its email address and phone number are verified, with Mark as verified and Remove verification for administrators, a Verified column and bulk actions on Users.
 * New: Verify before saving a change option for the email and phone fields of the Account Form (needs Hubu Pro to send the codes).
@@ -187,6 +191,9 @@ Phone fields preselect the visitor's country. By default the country is detected
 * Translations: German, French, Spanish, Arabic, Turkish and Persian. A regional locale such as es_MX, de_AT or fr_CA reads the translation of its language.
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+Fixes sign-up failing when the form has no username, and adds a setting for how the username is created.
 
 = 1.2.0 =
 Adds email and phone verification records and makes every phone number unique to one account. Update Hubu Panel Pro too if you use it.

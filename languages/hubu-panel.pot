@@ -6221,3 +6221,23 @@ msgstr ""
 #: includes/modules/panel/assets/src/panel.js:412
 msgid "The image you chose is larger than the allowed size."
 msgstr ""
+
+#: includes/modules/authentication/views/options/auth-settings.php:94
+msgid "Create the username from"
+msgstr ""
+
+#: includes/modules/authentication/views/options/auth-settings.php:94
+msgid "Used when the sign-up form has no username field, or it was left empty. A username the visitor types is always kept."
+msgstr ""
+
+#: includes/modules/authentication/views/options/auth-settings.php:94
+msgid "Email address: the part before the @, tidied. Uses the phone number if there is no email."
+msgstr ""
+
+#: includes/modules/authentication/views/options/auth-settings.php:94
+msgid "Phone number: its digits. Uses the email address if there is no phone number."
+msgstr ""
+
+#: includes/modules/authentication/views/options/auth-settings.php:94
+msgid "A unique ID made by the system (for example u48213907). Email and phone are ignored."
+msgstr ""

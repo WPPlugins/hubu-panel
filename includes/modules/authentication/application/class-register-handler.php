@@ -49,6 +49,13 @@ class Register_Handler extends Abstract_Auth_Handler {
 	protected Session_Issuer_Interface $session_issuer;
 
 	/**
+	 * Names accounts that arrive without a username. Built on first use.
+	 *
+	 * @var Username_Generator|null
+	 */
+	private ?Username_Generator $username_generator = null;
+
+	/**
 	 * Constructor.
 	 *
 	 * @param Response_Service          $response_service     Response service instance.
@@ -127,9 +134,10 @@ class Register_Handler extends Abstract_Auth_Handler {
 		}
 
 		// Create new user
-		$user_data = $this->prepare_user_data( $register_request );
+		$login_generated = $this->login_is_missing( $register_request );
+		$user_data       = $this->prepare_user_data( $register_request );
 
-		$user_id = $this->user_repository->create( $user_data );
+		$user_id = $this->create_account( $user_data, $register_request, $login_generated );
 
 		if ( $user_id instanceof Response && $user_id->is_error() ) {
 			// Another account took the number between the uniqueness check and
@@ -169,6 +177,67 @@ class Register_Handler extends Abstract_Auth_Handler {
 	}
 
 	/**
+	 * Whether the registration carries no login name of its own.
+	 *
+	 * @param Register_Request $register_request The register request DTO.
+	 * @return bool
+	 */
+	protected function login_is_missing( Register_Request $register_request ): bool {
+		return '' === trim( (string) $register_request->get_username() );
+	}
+
+	/**
+	 * The generator that names accounts which arrive without a username.
+	 *
+	 * Built on first use rather than through the constructor: Pro's handler
+	 * extends this one and passes the constructor's arguments through, so a new
+	 * parameter would be a break for it. A subclass or test overrides this to
+	 * substitute one.
+	 *
+	 * @return Username_Generator
+	 */
+	protected function username_generator(): Username_Generator {
+		return $this->username_generator ??= new Username_Generator();
+	}
+
+	/**
+	 * Create the account, naming it again if a generated login was just taken.
+	 *
+	 * `wp_users.user_login` has no unique index, so the generator's existence
+	 * check cannot be the whole guarantee: two sign-ups can pick the same free
+	 * name in the same instant and `wp_insert_user()` refuses the second with
+	 * `existing_user_login`. When the name was ours to choose, choosing again is
+	 * the right answer -- the generator now sees the winner and moves on. A name
+	 * the visitor typed is never swapped, so that error is reported as it is.
+	 *
+	 * @param array<string, mixed> $user_data        Data for `wp_insert_user()`.
+	 * @param Register_Request     $register_request The register request DTO.
+	 * @param bool                 $login_generated  Whether `user_login` was generated.
+	 * @return int|Response User id, or the failure.
+	 */
+	private function create_account( array $user_data, Register_Request $register_request, bool $login_generated ): int|Response {
+		$result  = $this->user_repository->create( $user_data );
+		$retries = 2;
+
+		while (
+			$login_generated
+			&& $result instanceof Response
+			&& $result->is_error()
+			&& 'existing_user_login' === $result->get_code()
+			&& $retries-- > 0
+		) {
+			$user_data['user_login'] = $this->username_generator()->for_registration(
+				$register_request->get_email(),
+				$register_request->get_phone()
+			);
+
+			$result = $this->user_repository->create( $user_data );
+		}
+
+		return $result;
+	}
+
+	/**
 	 * Prepare user data for registration.
 	 *
 	 * @param Register_Request $register_request The register request DTO.
@@ -184,6 +253,31 @@ class Register_Handler extends Abstract_Auth_Handler {
 		 */
 		$register_request->ensure_role( Auth_Common::default_registration_role() );
 		$user_data = $register_request->to_user_data();
+
+		/*
+		 * A form is allowed to leave the username out, but `wp_insert_user()` is
+		 * not: an empty `user_login` is `empty_user_login`, which registration
+		 * reported as "User creation failed". Both this handler and Pro's OTP
+		 * branch build the account from here, so the name is made here, before
+		 * the filter -- an integration sees the login the account will get.
+		 *
+		 * A name the visitor typed is never replaced.
+		 */
+		if ( $this->login_is_missing( $register_request ) ) {
+			$user_data['user_login'] = $this->username_generator()->for_registration(
+				$register_request->get_email(),
+				$register_request->get_phone()
+			);
+
+			// "u48213907" is a poor thing to greet someone by.
+			if ( empty( $user_data['display_name'] ) ) {
+				$full_name = trim( (string) ( $user_data['first_name'] ?? '' ) . ' ' . (string) ( $user_data['last_name'] ?? '' ) );
+
+				if ( '' !== $full_name ) {
+					$user_data['display_name'] = $full_name;
+				}
+			}
+		}
 
 		$filtered_data = $this->do_filter( 'auth/prepare_user_data', $user_data );
 

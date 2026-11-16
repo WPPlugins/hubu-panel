@@ -85,6 +85,7 @@ class ComposerStaticInit3b8b1b4499f813b6ca673b79cc242e32
         'Hubu\\Authentication\\Application\\Reset_Handler' => __DIR__ . '/../..' . '/includes/modules/authentication/application/class-reset-handler.php',
         'Hubu\\Authentication\\Application\\Response_Service' => __DIR__ . '/../..' . '/includes/modules/authentication/application/class-response-service.php',
         'Hubu\\Authentication\\Application\\User_Lookup_Service' => __DIR__ . '/../..' . '/includes/modules/authentication/application/class-user-lookup-service.php',
+        'Hubu\\Authentication\\Application\\Username_Generator' => __DIR__ . '/../..' . '/includes/modules/authentication/application/class-username-generator.php',
         'Hubu\\Authentication\\Application\\Validation_Service' => __DIR__ . '/../..' . '/includes/modules/authentication/application/class-validation-service.php',
         'Hubu\\Authentication\\Auth_Common' => __DIR__ . '/../..' . '/includes/modules/authentication/class-auth-common.php',
         'Hubu\\Authentication\\Auth_Form' => __DIR__ . '/../..' . '/includes/modules/authentication/class-auth-form.php',
