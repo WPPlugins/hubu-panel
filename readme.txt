@@ -2,9 +2,9 @@
 Contributors: hubupro
 Tags: user dashboard, login, registration, user profile, woocommerce my account
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -48,7 +48,7 @@ Every module exposes filters under the `hubu/` prefix — dashboard boxes, panel
 
 = Translation ready =
 
-Every string ships translatable in the `hubu-panel` text domain, with translations loaded from `/languages`.
+Every string ships translatable in the `hubu-panel` text domain, with translations loaded from `/languages`. Bundled translations: Arabic, Dutch, French, German, Italian, Persian, Brazilian Portuguese, Spanish and Turkish. A regional locale such as es_MX, de_AT or pt_PT reads the translation of its language.
 
 == Installation ==
 
@@ -129,6 +129,15 @@ Phone fields preselect the visitor's country. By default the country is detected
 
 == Changelog ==
 
+= 1.3.0 =
+* New: Brazilian Portuguese, Italian and Dutch translations.
+* New: a "Back to login" link on the one-time-code page that keeps the page the visitor was heading for.
+* Improved: the one-time code is checked as soon as the last digit is typed, and a wrong code turns the boxes red.
+* Improved: Hubu's admin screens use WordPress's own admin font in every language.
+* Improved: icons on the Auth Form and Account Form tabs, and links that leave your site open in a new tab.
+* Fix: on right-to-left sites the first digit of the code now goes in the left box.
+* Fix: Hubu keeps a language when another plugin empties the WordPress locale.
+
 = 1.2.1 =
 * Fix: sign-up no longer fails with "User creation failed" when the form has no username field or it is left empty.
 * New: choose how a missing username is created (email, phone number, or a unique system ID) under Settings → Setup → Access.
@@ -191,6 +200,9 @@ Phone fields preselect the visitor's country. By default the country is detected
 * Translations: German, French, Spanish, Arabic, Turkish and Persian. A regional locale such as es_MX, de_AT or fr_CA reads the translation of its language.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Faster one-time-code entry with a Back to login link, Brazilian Portuguese, Italian and Dutch translations, and admin screens in WordPress's own font.
 
 = 1.2.1 =
 Fixes sign-up failing when the form has no username, and adds a setting for how the username is created.

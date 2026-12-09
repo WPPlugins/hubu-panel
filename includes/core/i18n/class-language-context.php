@@ -402,6 +402,16 @@ final class Language_Context {
 				? $this->environment->user_locale()
 				: $this->environment->site_locale();
 
+			// A `locale` filter can leave either answer empty, and a language
+			// needs a locale: fall back to the site's, then to its configured one.
+			if ( '' === $locale ) {
+				$locale = $this->environment->site_locale();
+			}
+
+			if ( '' === $locale ) {
+				$locale = $this->environment->site_language();
+			}
+
 			return $this->for_locale( $locale ) ?? Language::create( array( 'locale' => $locale ) );
 		}
 

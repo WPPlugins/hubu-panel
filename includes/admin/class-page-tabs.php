@@ -50,7 +50,9 @@ class Page_Tabs {
 				continue;
 			}
 
-			$this->render( $tabs, $current );
+			$icons = isset( $group['icons'] ) && is_array( $group['icons'] ) ? $group['icons'] : [];
+
+			$this->render( $tabs, $current, $icons );
 
 			return;
 		}
@@ -64,9 +66,16 @@ class Page_Tabs {
 	private function groups(): array {
 		$groups = [
 			'forms' => [
-				'tabs' => [
+				'tabs'  => [
 					'hubu-auth-form'    => esc_html__( 'Auth Form', 'hubu-panel' ),
 					'hubu-account-form' => esc_html__( 'Account Form', 'hubu-panel' ),
+				],
+				// Dashicon per tab. An icon gives each tab the weight of a
+				// destination, so the inactive one reads as a second page
+				// rather than plain text beside the active pill.
+				'icons' => [
+					'hubu-auth-form'    => 'dashicons-lock',
+					'hubu-account-form' => 'dashicons-id-alt',
 				],
 			],
 		];
@@ -96,10 +105,11 @@ class Page_Tabs {
 	 *
 	 * @param array<string, string|array{label: string, url: string}> $tabs    Page slug => label, or id => link.
 	 * @param string                                                  $current Slug of the page being viewed.
+	 * @param array<string, string>                                   $icons   Optional page slug => dashicon class.
 	 *
 	 * @return void
 	 */
-	private function render( array $tabs, string $current ): void {
+	private function render( array $tabs, string $current, array $icons = [] ): void {
 		?>
 		<div class="hubu-page-tabs-wrap">
 			<nav class="hubu-page-tabs" aria-label="<?php esc_attr_e( 'Section pages', 'hubu-panel' ); ?>">
@@ -110,6 +120,7 @@ class Page_Tabs {
 					$label  = (string) ( $link ? ( $tab['label'] ?? '' ) : $tab );
 					$url    = $link ? (string) ( $tab['url'] ?? '' ) : admin_url( 'admin.php?page=' . rawurlencode( $slug ) );
 					$active = ! $link && $slug === $current;
+					$icon   = isset( $icons[ $slug ] ) ? (string) $icons[ $slug ] : '';
 
 					if ( '' === $label || '' === $url ) {
 						continue;
@@ -119,7 +130,12 @@ class Page_Tabs {
 						class="hubu-page-tab<?php echo $active ? ' is-active' : ''; ?>"
 						href="<?php echo esc_url( $url ); ?>"
 						<?php echo $active ? ' aria-current="page"' : ''; ?>
-					><?php echo esc_html( $label ); ?></a>
+					>
+						<?php if ( '' !== $icon ) : ?>
+							<span class="hubu-page-tab__icon dashicons <?php echo esc_attr( $icon ); ?>" aria-hidden="true"></span>
+						<?php endif; ?>
+						<?php echo esc_html( $label ); ?>
+					</a>
 				<?php endforeach; ?>
 			</nav>
 		</div>

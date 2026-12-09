@@ -56,12 +56,13 @@ $status_class    = $is_registered && ! $needs_reconnect ? 'status-green' : 'stat
 					// connecting again offers the account's licences in the same confirmation.
 					if ( ! $needs_reconnect && ! Helper::is_site_actived() && apply_filters( 'hubu/connection/accepts_license', false ) ) :
 						?>
-						<a class="button button-primary" href="<?php echo esc_url( $activation_url ); ?>">
+						<a class="button button-primary" href="<?php echo esc_url( $activation_url ); ?>" target="_blank" rel="noopener noreferrer">
 							<span class="dashicons dashicons-unlock" aria-hidden="true"></span>
 							<?php esc_html_e( 'Activate Hubu Pro', 'hubu-panel' ); ?>
 						</a>
 					<?php endif; ?>
-					<a class="button button-secondary" href="<?php echo esc_url( $needs_reconnect ? $activation_url : hubu()->connection->sync_url() ); ?>">
+					<?php // Reconnecting leaves for the Hubu site, so it opens in a new tab; "Sync now" stays on this page. ?>
+					<a class="button button-secondary" href="<?php echo esc_url( $needs_reconnect ? $activation_url : hubu()->connection->sync_url() ); ?>"<?php echo $needs_reconnect ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>>
 						<span class="dashicons dashicons-update" aria-hidden="true"></span>
 						<?php echo $needs_reconnect ? esc_html__( 'Reconnect Site', 'hubu-panel' ) : esc_html__( 'Sync now', 'hubu-panel' ); ?>
 					</a>
@@ -69,7 +70,7 @@ $status_class    = $is_registered && ! $needs_reconnect ? 'status-green' : 'stat
 						<?php esc_html_e( 'Disconnect', 'hubu-panel' ); ?>
 					</a>
 				<?php else : ?>
-					<a class="button button-primary button-xlarge" href="<?php echo esc_url( $activation_url ); ?>">
+					<a class="button button-primary button-xlarge" href="<?php echo esc_url( $activation_url ); ?>" target="_blank" rel="noopener noreferrer">
 						<span class="dashicons dashicons-migrate" aria-hidden="true"></span>
 						<?php esc_html_e( 'Connect Hubu Account', 'hubu-panel' ); ?>
 					</a>

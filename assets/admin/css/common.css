@@ -2342,13 +2342,30 @@ a.hubu-variables-button.button-secondary:hover {
 	--hu-shadow-lg: 0 0.25rem 1.125rem 0 rgba(47, 43, 61, 0.16);
 	background: #f8f7fa;
 	color: var(--hu-body-color);
-	font-family:
-		"Public Sans",
-		-apple-system,
-		BlinkMacSystemFont,
-		"Segoe UI",
-		Roboto,
-		sans-serif;
+}
+
+/*
+ * Fonts. Hubu's admin screens use WordPress's own admin font, in every
+ * language: WordPress sets it on <body> (its system UI stack, Tahoma on
+ * right-to-left screens), and Hubu names no font of its own, so every Hubu
+ * screen reads like the rest of wp-admin.
+ *
+ * UPF's Hubu tokens name "Public Sans" first. `initial` makes the token
+ * invalid, so each `font-family: var(--upf-hu-font-family-base)` computes to
+ * `unset`, which for font-family is inherit. The UPF rules that give var() a
+ * fallback, or sit in pop-ups appended to <body> outside the token's scope,
+ * inherit explicitly.
+ */
+.hubu-page .upf,
+.hubu-page .upf-hubu-scope {
+	--upf-hu-font-family-base: initial;
+}
+
+.hubu-page .upf-datepicker-wrapper,
+.hubu-page .upf-flatpickr,
+.hubu-page .upf-map-ui-autocomplate.ui-autocomplete .ui-menu-item-wrapper,
+.hubu-page #upf-modal-icon.upf-modal-icon {
+	font-family: inherit;
 }
 
 .hubu-page #wpwrap {
@@ -2861,6 +2878,17 @@ body.rtl.hubu-page .hubu-breadcrumbs-wrap {
 	color: #fff;
 	background: var(--hu-primary, #7367f0);
 	box-shadow: 0 0.125rem 0.375rem 0 rgba(115, 103, 240, 0.3);
+}
+
+.hubu-page .hubu-page-tabs .hubu-page-tab {
+	gap: 0.5rem;
+}
+
+.hubu-page .hubu-page-tabs .hubu-page-tab__icon {
+	width: 1.125rem;
+	height: 1.125rem;
+	font-size: 1.125rem;
+	line-height: 1;
 }
 
 @media screen and (max-width: 782px) {

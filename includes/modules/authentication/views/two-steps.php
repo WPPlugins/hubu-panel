@@ -13,9 +13,10 @@
  * the readme will list any important changes.
  *
  * @package Hubu\Templates
- * @version 1.2.0
+ * @version 1.3.0
  */
 
+use Hubu\Authentication\Auth_Common;
 use Hubu\Core\Redirect_Target;
 use Hubu\Helper;
 
@@ -135,6 +136,16 @@ $hubu_carry_fields = array_merge(
 	[ 'token', 'type', 'auth_by', Redirect_Target::KEY ],
 	$hubu_allowed_auth_ways
 );
+
+/*
+ * The way back to the sign-in page, like the "Back to login" under the forgot
+ * and reset forms. It keeps `redirect_to`, so a visitor who backs out and signs
+ * in another way still lands where they were going.
+ *
+ * Not for a member who is already signed in (proving a new email or phone):
+ * the sign-in page has nothing for them, it would only bounce them away.
+ */
+$hubu_back_url = is_user_logged_in() ? '' : Auth_Common::carried_url();
 ?>
 <!-- two steps verification basic-->
 <!-- Logo -->
@@ -222,7 +233,8 @@ $hubu_otp_code_length = max( 4, min( 10, $hubu_otp_code_length ) );
 </p>
 <form action="" method="POST" id="hubu-two-steps-form">
 	<div class="mb-3">
-		<div class="auth-input-wrapper d-flex align-items-center justify-content-sm-between numeral-mask-wrapper">
+		<?php // A code reads left to right in every language: box 1 on the left, even on an RTL page. ?>
+		<div class="auth-input-wrapper d-flex align-items-center justify-content-sm-between numeral-mask-wrapper" dir="ltr">
 			<?php for ( $i = 0; $i < $hubu_otp_code_length; $i++ ) : ?>
 				<?php
 				/*
@@ -235,6 +247,7 @@ $hubu_otp_code_length = max( 4, min( 10, $hubu_otp_code_length ) );
 				<input type="tel"
 						class="form-control auth-input h-px-50 text-center numeral-mask mx-1 my-2"
 						inputmode="numeric"
+						dir="ltr"
 						autocomplete="<?php echo 0 === $i ? 'one-time-code' : 'off'; ?>"
 						aria-label="<?php echo esc_attr( $hubu_digit_label ); ?>"
 						<?php echo 0 === $i ? 'autofocus' : ''; ?>/>
@@ -262,5 +275,13 @@ $hubu_otp_code_length = max( 4, min( 10, $hubu_otp_code_length ) );
 			<a href="javascript:void(0);" id="resend-otp-code"> <?php esc_html_e( 'Resend', 'hubu-panel' ); ?> </a>
 		</div>
 	</div>
+	<?php if ( '' !== $hubu_back_url ) : ?>
+		<div class="text-center mt-4">
+			<a href="<?php echo esc_url( $hubu_back_url ); ?>" class="d-flex align-items-center justify-content-center">
+				<i class="ti tabler-chevron-left scaleX-n1-rtl"></i>
+				<?php esc_html_e( 'Back to login', 'hubu-panel' ); ?>
+			</a>
+		</div>
+	<?php endif; ?>
 <!-- /two steps verification basic -->
 <?php // phpcs:enable WordPress.Security.NonceVerification.Missing ?>

@@ -9,7 +9,7 @@
  *
  * @wordpress-plugin
  * Plugin Name:       Hubu Panel
- * Version:           1.2.1
+ * Version:           1.3.0
  * Description:       Hubu is a special product that creates a beautiful user dashboard for your WordPress site.
  * Author:            HUBU Team
  * Author URI:        https://hubu.pro
@@ -35,7 +35,7 @@ final class Hubu {
 	 *
 	 * @var string
 	 */
-	public $version = '1.2.1';
+	public $version = '1.3.0';
 
 	/**
 	 * Hubu database version.
@@ -561,7 +561,7 @@ final class Hubu {
 	 *     - languages/hubu-panel-LOCALE.mo             bundled with the plugin
 	 *
 	 * The bundled file is one per language (es_ES, de_DE, fr_FR, ar, tr_TR,
-	 * fa_IR). A regional locale such as es_MX or de_AT has none of its own and
+	 * fa_IR, it_IT, nl_NL, pt_BR). A regional locale such as es_MX or de_AT has none of its own and
 	 * reads its language's: see bundled_mofile().
 	 *
 	 * The text domain is the WordPress.org slug, `hubu-panel`: language packs

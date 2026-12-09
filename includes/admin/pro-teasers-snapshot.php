@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 $hubu_pro_teaser_assets = defined( 'HUBU_URL' ) ? HUBU_URL . 'assets/' : '';
 
 return array(
-	'fingerprint' => '92d837871bd1787adefa5e7bf102e6c073149b20',
+	'fingerprint' => 'a68b3827fc4f2a0a1a57540ddd6d16a9f0ce1b05',
 	'sections'    => array(
 		'messaging'                              => array(
 			'title'  => esc_html__( 'Messaging', 'hubu-panel' ),
@@ -43,6 +43,40 @@ return array(
 				array(
 					'type'    => 'content',
 					'content' => wp_kses_post( __( '<p>Hubu turns the WooCommerce My Account pages into panel endpoints. Which of them appear, and in what order, is managed on the Endpoints screen.</p><p>How those pages look is set in Appearance → WooCommerce.</p>', 'hubu-panel' ) ),
+				),
+				array(
+					'type'    => 'subheading',
+					'content' => esc_html__( 'Guest access', 'hubu-panel' ),
+				),
+				array(
+					'source'        => 'woocommerce_guest_login_enabled',
+					'type'          => 'switcher',
+					'title'         => esc_html__( 'Require sign-in before paying', 'hubu-panel' ),
+					'desc'          => esc_html__( 'Send visitors who are not signed in to the sign-in and sign-up page instead of the cart or checkout. Once they have signed in or registered, they return to the page they asked for.', 'hubu-panel' ),
+					'preview_value' => true,
+				),
+				array(
+					'source'        => 'woocommerce_guest_login_scope',
+					'type'          => 'radio',
+					'title'         => esc_html__( 'Pages that need a sign-in', 'hubu-panel' ),
+					'desc'          => esc_html__( 'Checkout also stops guests from placing an order without an account.', 'hubu-panel' ),
+					'options'       => array(
+						'both'     => esc_html__( 'Cart and checkout', 'hubu-panel' ),
+						'checkout' => esc_html__( 'Checkout only', 'hubu-panel' ),
+						'cart'     => esc_html__( 'Cart only', 'hubu-panel' ),
+					),
+					'preview_value' => 'both',
+				),
+				array(
+					'type'    => 'subheading',
+					'content' => esc_html__( 'Customer data', 'hubu-panel' ),
+				),
+				array(
+					'source'        => 'woocommerce_registration_sync_enabled',
+					'type'          => 'switcher',
+					'title'         => esc_html__( 'Fill billing details at sign-up', 'hubu-panel' ),
+					'desc'          => esc_html__( 'When someone signs up, copy their first name, last name, email and phone number into their WooCommerce billing details, so the checkout is already filled in. It happens once, at sign-up: later changes are never overwritten, and existing customers are not touched.', 'hubu-panel' ),
+					'preview_value' => true,
 				),
 				array(
 					'type'    => 'subheading',
@@ -252,6 +286,17 @@ return array(
 			'title'  => esc_html__( 'General', 'hubu-panel' ),
 			'icon'   => 'fas fa-palette',
 			'fields' => array(
+				array(
+					'type'    => 'content',
+					'content' => wp_kses_post( __( '<div class="hubu-studio-callout"><p><strong>Colors, theme and layout are now set in Design Studio</strong></p><p>Change the look of the panel and the sign-in pages with a live preview, keep a draft, and publish when it is ready. Every published design is kept in History.</p><p><a class="button button-primary" href="#">Open Design Studio</a></p></div>', 'hubu-panel' ) ),
+				),
+				array(
+					'source'        => 'appearance_classic_fields',
+					'type'          => 'switcher',
+					'title'         => esc_html__( 'Show the classic fields', 'hubu-panel' ),
+					'desc'          => esc_html__( 'Edit the same settings here as a form, for example on a phone, where Design Studio does not open.', 'hubu-panel' ),
+					'preview_value' => true,
+				),
 				array(
 					'type'  => 'subheading',
 					'title' => esc_html__( 'Theming', 'hubu-panel' ),

@@ -317,6 +317,18 @@ final class Language_Switch {
 	}
 
 	/**
+	 * The locale this page is in: the language Hubu rendered it in, else
+	 * WordPress's own answer (in the admin, the user's locale). For the same
+	 * reason as {@see self::is_rtl()}.
+	 *
+	 * @since 1.3.0
+	 * @return string WordPress locale, `fa_IR`.
+	 */
+	public static function locale(): string {
+		return null !== self::$page_language ? self::$page_language->locale() : determine_locale();
+	}
+
+	/**
 	 * Make WordPress itself render this page in the member's language.
 	 *
 	 * Some multilingual plugins hold the request's locale (Polylang's

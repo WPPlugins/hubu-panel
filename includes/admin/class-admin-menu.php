@@ -34,6 +34,26 @@ class Admin_Menu implements Runner {
 	public function hooks() {
 		$this->action( 'init', 'register_pages' );
 		$this->action( 'admin_menu', 'fix_first_submenu', 999 );
+		$this->action( 'admin_print_footer_scripts', 'open_help_link_in_new_tab' );
+	}
+
+	/**
+	 * Open the "Help & Support" menu item in a new tab.
+	 *
+	 * WordPress gives a submenu item no way to set `target`, so the link is
+	 * marked once the menu exists. Matches only the item added by
+	 * fix_first_submenu(), by its address.
+	 *
+	 * @return void
+	 */
+	public function open_help_link_in_new_tab() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		wp_print_inline_script_tag(
+			'document.querySelectorAll( \'#adminmenu a[href^="https://hubu.pro/reference/"]\' ).forEach( function ( link ) { link.target = "_blank"; link.rel = "noopener noreferrer"; } );'
+		);
 	}
 
 	/**

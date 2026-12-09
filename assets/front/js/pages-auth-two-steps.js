@@ -26,13 +26,75 @@ document.addEventListener('DOMContentLoaded', function () {
 		return;
 	}
 
+	// The last code sent in automatically. A wrong code is not sent again until
+	// the visitor changes it, or empties a box and completes it once more.
+	let lastAttempt = '';
+
+	/**
+	 * Show (or clear) the red state on every box.
+	 *
+	 * @param {boolean} invalid Whether the last code was refused.
+	 */
+	const markInvalid = function (invalid) {
+		boxes.forEach((box) => box.classList.toggle('is-invalid', invalid));
+	};
+
 	/**
 	 * Mirror the boxes into the hidden field: the whole code, or nothing.
+	 *
+	 * Any edit clears the red state; an incomplete code also re-arms the
+	 * automatic attempt, so completing it again tries again.
 	 */
 	const sync = function () {
 		const code = boxes.map((box) => box.value).join('');
-		otpField.value = code.length === boxes.length ? code : '';
+		const complete = code.length === boxes.length;
+
+		otpField.value = complete ? code : '';
+		markInvalid(false);
+
+		if (!complete) {
+			lastAttempt = '';
+		}
 	};
+
+	/**
+	 * Submit the form once the last digit is in, through the same submit event
+	 * the button fires so the page's own handler (validation, request, error
+	 * message) runs unchanged. Never twice for the same code.
+	 */
+	const submitWhenComplete = function () {
+		const code = otpField.value;
+
+		if (code === '' || code === lastAttempt) {
+			return;
+		}
+
+		lastAttempt = code;
+
+		if (typeof twoStepsForm.requestSubmit === 'function') {
+			twoStepsForm.requestSubmit();
+			return;
+		}
+
+		twoStepsForm.dispatchEvent(
+			new Event('submit', { bubbles: true, cancelable: true })
+		);
+	};
+
+	// The page reports a refused code in its alert box: turn the boxes red too.
+	const alertBox = (
+		twoStepsForm.closest('.card-body') || document
+	).querySelector('.alert');
+	if (alertBox && typeof MutationObserver === 'function') {
+		new MutationObserver(function () {
+			if (
+				alertBox.classList.contains('alert-danger') &&
+				!alertBox.classList.contains('d-none')
+			) {
+				markInvalid(otpField.value !== '');
+			}
+		}).observe(alertBox, { attributes: true, attributeFilter: ['class'] });
+	}
 
 	/**
 	 * Write digits into the boxes from `from` onwards, then park the cursor on
@@ -54,6 +116,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 		boxes[Math.min(index, boxes.length - 1)].focus();
 		sync();
+		submitWhenComplete();
 	};
 
 	boxes.forEach(function (box, index) {

@@ -141,7 +141,7 @@ class Admin extends Base {
 		$message = sprintf(
 			/* translators: %s: configuration file link */
 			__( 'Since you are using an NGINX server, you may need to add rewrite rules to your %s for authentication pages to work properly.', 'hubu-panel' ),
-			'<a href="https://nginx.org/en/docs/http/ngx_http_rewrite_module.html" target="_blank">' . __( 'configuration file', 'hubu-panel' ) . '</a>'
+			'<a href="https://nginx.org/en/docs/http/ngx_http_rewrite_module.html" target="_blank" rel="noopener noreferrer">' . __( 'configuration file', 'hubu-panel' ) . '</a>'
 		);
 
 		return sprintf(

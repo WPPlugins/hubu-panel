@@ -1,14 +1,14 @@
-# Copyright (C) 2026 Hubu Panel 1.1.1
-# This file is distributed under the same license as the Hubu Panel 1.1.1 package.
+# Copyright (C) 2026 Hubu Panel 1.2.1
+# This file is distributed under the same license as the Hubu Panel 1.2.1 package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Hubu Panel 1.1.1\n"
+"Project-Id-Version: Hubu Panel 1.2.1\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language-Team: Hubu <support@hubu.pro>\n"
 "Last-Translator: Hubu <support@hubu.pro>\n"
-"POT-Creation-Date: 2026-11-14 14:43+0000\n"
+"POT-Creation-Date: 2026-12-09 12:26+0000\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hubu-panel/\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
@@ -76,7 +76,7 @@ msgstr ""
 msgid "Help"
 msgstr ""
 
-#: includes/admin/class-admin-breadcrumbs.php:52, includes/admin/class-admin-dashboard-nav.php:101, includes/admin/pro-teasers-snapshot.php:2367
+#: includes/admin/class-admin-breadcrumbs.php:52, includes/admin/class-admin-dashboard-nav.php:101, includes/admin/pro-teasers-snapshot.php:2412
 msgid "Modules"
 msgstr ""
 
@@ -118,15 +118,15 @@ msgstr ""
 msgid "WordPress General Settings"
 msgstr ""
 
-#: includes/admin/class-admin-menu.php:48, includes/admin/class-assets.php:192, includes/modules/authentication/admin/class-user-profile-fields.php:355, includes/modules/panel/views/footer.php:41
+#: includes/admin/class-admin-menu.php:68, includes/admin/class-assets.php:192, includes/modules/authentication/admin/class-user-profile-fields.php:355, includes/modules/panel/views/footer.php:41
 msgid "Hubu"
 msgstr ""
 
-#: includes/admin/class-admin-menu.php:129, includes/admin/pro-teasers-snapshot.php:2929, includes/admin/pro-teasers-snapshot.php:3245, includes/modules/panel/application/class-endpoint-service.php:67, includes/modules/panel/application/class-user-menu.php:61, includes/modules/panel/views/options/settings.php:53
+#: includes/admin/class-admin-menu.php:149, includes/admin/pro-teasers-snapshot.php:2974, includes/admin/pro-teasers-snapshot.php:3290, includes/modules/panel/application/class-endpoint-service.php:67, includes/modules/panel/application/class-user-menu.php:61, includes/modules/panel/views/options/settings.php:53
 msgid "Dashboard"
 msgstr ""
 
-#: includes/admin/class-admin-menu.php:139
+#: includes/admin/class-admin-menu.php:159
 msgid "Help &amp; Support"
 msgstr ""
 
@@ -195,7 +195,7 @@ msgstr ""
 msgid "Setup"
 msgstr ""
 
-#: includes/admin/class-option-center.php:206, includes/admin/pro-teasers-snapshot.php:2267
+#: includes/admin/class-option-center.php:206, includes/admin/pro-teasers-snapshot.php:2312
 msgid "Pages"
 msgstr ""
 
@@ -235,7 +235,7 @@ msgstr ""
 msgid "Appearance"
 msgstr ""
 
-#: includes/admin/class-option-center.php:258, includes/admin/pro-teasers-snapshot.php:1235
+#: includes/admin/class-option-center.php:258, includes/admin/pro-teasers-snapshot.php:1280
 msgid "Notifications"
 msgstr ""
 
@@ -279,15 +279,15 @@ msgstr ""
 msgid "Use the Backup section before large configuration changes so you can restore the previous state."
 msgstr ""
 
-#: includes/admin/class-page-tabs.php:68
+#: includes/admin/class-page-tabs.php:70
 msgid "Auth Form"
 msgstr ""
 
-#: includes/admin/class-page-tabs.php:69, includes/modules/panel/admin/class-account-form-page.php:98, includes/modules/panel/admin/class-account-form-page.php:100
+#: includes/admin/class-page-tabs.php:71, includes/modules/panel/admin/class-account-form-page.php:98, includes/modules/panel/admin/class-account-form-page.php:100
 msgid "Account Form"
 msgstr ""
 
-#: includes/admin/class-page-tabs.php:105
+#: includes/admin/class-page-tabs.php:115
 msgid "Section pages"
 msgstr ""
 
@@ -311,11 +311,11 @@ msgstr ""
 msgid "Messaging"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:31, includes/admin/pro-teasers-snapshot.php:2624, includes/admin/pro-teasers-snapshot.php:2936, includes/admin/pro-teasers-snapshot.php:3344, includes/module/class-manager.php:166
+#: includes/admin/pro-teasers-snapshot.php:31, includes/admin/pro-teasers-snapshot.php:2669, includes/admin/pro-teasers-snapshot.php:2981, includes/admin/pro-teasers-snapshot.php:3389, includes/module/class-manager.php:166
 msgid "Tickets"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:36, includes/admin/pro-teasers-snapshot.php:1748, includes/admin/pro-teasers-snapshot.php:1824, includes/admin/pro-teasers-snapshot.php:2462, includes/admin/pro-teasers-snapshot.php:2488, includes/admin/pro-teasers-snapshot.php:2504, includes/admin/pro-teasers-snapshot.php:2520, includes/admin/pro-teasers-snapshot.php:2546, includes/admin/pro-teasers-snapshot.php:3363, includes/module/class-manager.php:129
+#: includes/admin/pro-teasers-snapshot.php:36, includes/admin/pro-teasers-snapshot.php:1793, includes/admin/pro-teasers-snapshot.php:1869, includes/admin/pro-teasers-snapshot.php:2507, includes/admin/pro-teasers-snapshot.php:2533, includes/admin/pro-teasers-snapshot.php:2549, includes/admin/pro-teasers-snapshot.php:2565, includes/admin/pro-teasers-snapshot.php:2591, includes/admin/pro-teasers-snapshot.php:3408, includes/module/class-manager.php:129
 msgid "WooCommerce"
 msgstr ""
 
@@ -327,2288 +327,2344 @@ msgstr ""
 msgid "<p>Hubu turns the WooCommerce My Account pages into panel endpoints. Which of them appear, and in what order, is managed on the Endpoints screen.</p><p>How those pages look is set in Appearance → WooCommerce.</p>"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:49, includes/admin/pro-teasers-snapshot.php:2931
-msgid "Orders"
+#: includes/admin/pro-teasers-snapshot.php:49
+msgid "Guest access"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:54, includes/admin/pro-teasers-snapshot.php:2395
-msgid "Statistics row"
+#: includes/admin/pro-teasers-snapshot.php:54
+msgid "Require sign-in before paying"
 msgstr ""
 
 #: includes/admin/pro-teasers-snapshot.php:55
-msgid "Show a row of order figures above the orders table in the panel."
+msgid "Send visitors who are not signed in to the sign-in and sign-up page instead of the cart or checkout. Once they have signed in or registered, they return to the page they asked for."
 msgstr ""
 
 #: includes/admin/pro-teasers-snapshot.php:61
-msgid "Lifetime spend tile"
+msgid "Pages that need a sign-in"
 msgstr ""
 
 #: includes/admin/pro-teasers-snapshot.php:62
-msgid "Include what the customer has spent with you in total. Turn off to show the order counts alone."
+msgid "Checkout also stops guests from placing an order without an account."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:69
-msgid "Verification"
+#: includes/admin/pro-teasers-snapshot.php:64
+msgid "Cart and checkout"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:74
-msgid "A user proves an email address or phone number by entering a code sent to it. Hubu records each proof on the user's profile, where an administrator can also verify or unverify by hand. Everything here is off by default except recording."
+#: includes/admin/pro-teasers-snapshot.php:65
+msgid "Checkout only"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:79, includes/modules/authentication/application/class-register-handler.php:313
-msgid "Registration"
+#: includes/admin/pro-teasers-snapshot.php:66
+msgid "Cart only"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:83
-msgid "Ask new users to prove their email address or phone number before their first sign-in. The account is created at once and waits until each chosen item is confirmed with its own code; then the user is signed in automatically. A user who leaves and signs in later with the right password continues where they stopped."
+#: includes/admin/pro-teasers-snapshot.php:72
+msgid "Customer data"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:88
-msgid "While anything is required here, this setting sends the registration codes, and \"Register with OTP code\" (Authentication › Register) is not used for registrants who give a required item; its settings are kept for when nothing is required. Unlike that code, which is entered before any account exists, an account waiting here is created first, so automated sign-ups can create waiting accounts. Remove unfinished registrations after a few days (below) and keep the \"Sign-ups allowed\" limit on."
+#: includes/admin/pro-teasers-snapshot.php:77
+msgid "Fill billing details at sign-up"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:94
-msgid "Require before the first sign-in"
+#: includes/admin/pro-teasers-snapshot.php:78
+msgid "When someone signs up, copy their first name, last name, email and phone number into their WooCommerce billing details, so the checkout is already filled in. It happens once, at sign-up: later changes are never overwritten, and existing customers are not touched."
+msgstr ""
+
+#: includes/admin/pro-teasers-snapshot.php:83, includes/admin/pro-teasers-snapshot.php:2976
+msgid "Orders"
+msgstr ""
+
+#: includes/admin/pro-teasers-snapshot.php:88, includes/admin/pro-teasers-snapshot.php:2440
+msgid "Statistics row"
+msgstr ""
+
+#: includes/admin/pro-teasers-snapshot.php:89
+msgid "Show a row of order figures above the orders table in the panel."
 msgstr ""
 
 #: includes/admin/pro-teasers-snapshot.php:95
-msgid "Leave both unticked to keep registration as it is. An item the registration form does not ask for, or that no code can reach on this site, is not required."
+msgid "Lifetime spend tile"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:97, includes/admin/pro-teasers-snapshot.php:130, includes/admin/pro-teasers-snapshot.php:1258, includes/admin/pro-teasers-snapshot.php:1276, includes/admin/pro-teasers-snapshot.php:1294, includes/admin/pro-teasers-snapshot.php:1307, includes/admin/pro-teasers-snapshot.php:1325, includes/admin/pro-teasers-snapshot.php:1343, includes/admin/pro-teasers-snapshot.php:1361, includes/admin/pro-teasers-snapshot.php:1383, includes/admin/pro-teasers-snapshot.php:1401, includes/admin/pro-teasers-snapshot.php:1419, includes/admin/pro-teasers-snapshot.php:1437, includes/admin/pro-teasers-snapshot.php:1450, includes/admin/pro-teasers-snapshot.php:1570, includes/admin/pro-teasers-snapshot.php:2298, includes/admin/pro-teasers-snapshot.php:2326, includes/admin/pro-teasers-snapshot.php:2347, includes/core/i18n/class-form-translations.php:368, includes/modules/authentication/class-auth-common.php:448, includes/modules/authentication/admin/class-user-verification-admin.php:607, includes/modules/authentication/application/class-response-service.php:803, includes/modules/authentication/application/class-user-lookup-service.php:517, includes/modules/notification/admin/class-admin.php:127, includes/modules/notification/admin/class-admin.php:174, includes/modules/notification/infrastructure/class-email-channel.php:161, includes/modules/panel/application/class-dashboard-service.php:266, includes/modules/authentication/views/options/auth-form.php:185, includes/modules/authentication/views/options/auth-form.php:196, includes/modules/authentication/views/options/auth-form.php:333, includes/modules/panel/views/options/account-form.php:204, includes/modules/panel/views/options/account-form.php:215, includes/modules/panel/views/options/account-form.php:294
-msgid "Email"
+#: includes/admin/pro-teasers-snapshot.php:96
+msgid "Include what the customer has spent with you in total. Turn off to show the order counts alone."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:98, includes/admin/pro-teasers-snapshot.php:131, includes/admin/pro-teasers-snapshot.php:2299, includes/admin/pro-teasers-snapshot.php:2327, includes/admin/pro-teasers-snapshot.php:2348
-msgid "Phone"
+#: includes/admin/pro-teasers-snapshot.php:103
+msgid "Verification"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:104
-msgid "Remove unfinished registrations after"
+#: includes/admin/pro-teasers-snapshot.php:108
+msgid "A user proves an email address or phone number by entering a code sent to it. Hubu records each proof on the user's profile, where an administrator can also verify or unverify by hand. Everything here is off by default except recording."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:105
-msgid "0 keeps them. Checked once a day. Only accounts still waiting for verification are removed: never an administrator, and never an account with posts, comments or orders."
+#: includes/admin/pro-teasers-snapshot.php:113, includes/modules/authentication/application/class-register-handler.php:407
+msgid "Registration"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:111
-msgid "Existing users"
-msgstr ""
-
-#: includes/admin/pro-teasers-snapshot.php:115
-msgid "Ask people who already have an account to verify their email address or phone number. Until the deadline they see a reminder in their panel with a \"Verify now\" button; after it, the panel shows only the verification page until they do, and they return to where they were going once it is done. Administrators and the roles below are never asked, and nobody is asked for an item no code can reach on this site."
-msgstr ""
-
-#: includes/admin/pro-teasers-snapshot.php:121
-msgid "Ask existing users to verify"
+#: includes/admin/pro-teasers-snapshot.php:117
+msgid "Ask new users to prove their email address or phone number before their first sign-in. The account is created at once and waits until each chosen item is confirmed with its own code; then the user is signed in automatically. A user who leaves and signs in later with the right password continues where they stopped."
 msgstr ""
 
 #: includes/admin/pro-teasers-snapshot.php:122
-msgid "The grace period starts when you turn this on and save. Turning it off and on again starts a new one."
+msgid "While anything is required here, this setting sends the registration codes, and \"Register with OTP code\" (Authentication › Register) is not used for registrants who give a required item; its settings are kept for when nothing is required. Unlike that code, which is entered before any account exists, an account waiting here is created first, so automated sign-ups can create waiting accounts. Remove unfinished registrations after a few days (below) and keep the \"Sign-ups allowed\" limit on."
 msgstr ""
 
 #: includes/admin/pro-teasers-snapshot.php:128
-msgid "What they must verify"
+msgid "Require before the first sign-in"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:140
-msgid "Grace period"
+#: includes/admin/pro-teasers-snapshot.php:129
+msgid "Leave both unticked to keep registration as it is. An item the registration form does not ask for, or that no code can reach on this site, is not required."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:141
-msgid "How long users may keep using the panel before they must verify. 0 asks them at once."
+#: includes/admin/pro-teasers-snapshot.php:131, includes/admin/pro-teasers-snapshot.php:164, includes/admin/pro-teasers-snapshot.php:1303, includes/admin/pro-teasers-snapshot.php:1321, includes/admin/pro-teasers-snapshot.php:1339, includes/admin/pro-teasers-snapshot.php:1352, includes/admin/pro-teasers-snapshot.php:1370, includes/admin/pro-teasers-snapshot.php:1388, includes/admin/pro-teasers-snapshot.php:1406, includes/admin/pro-teasers-snapshot.php:1428, includes/admin/pro-teasers-snapshot.php:1446, includes/admin/pro-teasers-snapshot.php:1464, includes/admin/pro-teasers-snapshot.php:1482, includes/admin/pro-teasers-snapshot.php:1495, includes/admin/pro-teasers-snapshot.php:1615, includes/admin/pro-teasers-snapshot.php:2343, includes/admin/pro-teasers-snapshot.php:2371, includes/admin/pro-teasers-snapshot.php:2392, includes/core/i18n/class-form-translations.php:368, includes/modules/authentication/class-auth-common.php:487, includes/modules/authentication/admin/class-user-verification-admin.php:607, includes/modules/authentication/application/class-response-service.php:803, includes/modules/authentication/application/class-user-lookup-service.php:517, includes/modules/notification/admin/class-admin.php:127, includes/modules/notification/admin/class-admin.php:174, includes/modules/notification/infrastructure/class-email-channel.php:161, includes/modules/panel/application/class-dashboard-service.php:266, includes/modules/authentication/views/options/auth-form.php:185, includes/modules/authentication/views/options/auth-form.php:196, includes/modules/authentication/views/options/auth-form.php:333, includes/modules/panel/views/options/account-form.php:204, includes/modules/panel/views/options/account-form.php:215, includes/modules/panel/views/options/account-form.php:294
+msgid "Email"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:148
-msgid "Never ask these roles"
+#: includes/admin/pro-teasers-snapshot.php:132, includes/admin/pro-teasers-snapshot.php:165, includes/admin/pro-teasers-snapshot.php:2344, includes/admin/pro-teasers-snapshot.php:2372, includes/admin/pro-teasers-snapshot.php:2393
+msgid "Phone"
+msgstr ""
+
+#: includes/admin/pro-teasers-snapshot.php:138
+msgid "Remove unfinished registrations after"
+msgstr ""
+
+#: includes/admin/pro-teasers-snapshot.php:139
+msgid "0 keeps them. Checked once a day. Only accounts still waiting for verification are removed: never an administrator, and never an account with posts, comments or orders."
+msgstr ""
+
+#: includes/admin/pro-teasers-snapshot.php:145
+msgid "Existing users"
 msgstr ""
 
 #: includes/admin/pro-teasers-snapshot.php:149
+msgid "Ask people who already have an account to verify their email address or phone number. Until the deadline they see a reminder in their panel with a \"Verify now\" button; after it, the panel shows only the verification page until they do, and they return to where they were going once it is done. Administrators and the roles below are never asked, and nobody is asked for an item no code can reach on this site."
+msgstr ""
+
+#: includes/admin/pro-teasers-snapshot.php:155
+msgid "Ask existing users to verify"
+msgstr ""
+
+#: includes/admin/pro-teasers-snapshot.php:156
+msgid "The grace period starts when you turn this on and save. Turning it off and on again starts a new one."
+msgstr ""
+
+#: includes/admin/pro-teasers-snapshot.php:162
+msgid "What they must verify"
+msgstr ""
+
+#: includes/admin/pro-teasers-snapshot.php:174
+msgid "Grace period"
+msgstr ""
+
+#: includes/admin/pro-teasers-snapshot.php:175
+msgid "How long users may keep using the panel before they must verify. 0 asks them at once."
+msgstr ""
+
+#: includes/admin/pro-teasers-snapshot.php:182
+msgid "Never ask these roles"
+msgstr ""
+
+#: includes/admin/pro-teasers-snapshot.php:183
 msgid "Administrators are never asked, whatever is chosen here."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:159
+#: includes/admin/pro-teasers-snapshot.php:193
 msgid "Sign-in codes"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:164
+#: includes/admin/pro-teasers-snapshot.php:198
 msgid "Send codes only to verified phone numbers"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:165
+#: includes/admin/pro-teasers-snapshot.php:199
 msgid "Login and password-reset codes are not sent by SMS to a phone number that is not verified. Sign-up codes are not affected."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:171
+#: includes/admin/pro-teasers-snapshot.php:205
 msgid "Send codes only to verified email addresses"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:172
+#: includes/admin/pro-teasers-snapshot.php:206
 msgid "Login and password-reset codes are not emailed to an address that is not verified. Sign-up codes, and the password-reset link sent by email, are not affected."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:177
+#: includes/admin/pro-teasers-snapshot.php:211
 msgid "Automatic marking"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:181
+#: includes/admin/pro-teasers-snapshot.php:215
 msgid "A sign-in, registration or password-reset code also proves where it was sent, but only when it went to that one destination: when the same code goes by email and SMS, a correct code proves only one of them, so nothing is recorded."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:187
+#: includes/admin/pro-teasers-snapshot.php:221
 msgid "Verify on registration"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:188
+#: includes/admin/pro-teasers-snapshot.php:222
 msgid "Mark the new account's email address or phone number as verified when its registration code was sent there alone."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:194
+#: includes/admin/pro-teasers-snapshot.php:228
 msgid "Verify on login"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:195
+#: includes/admin/pro-teasers-snapshot.php:229
 msgid "Mark the email address or phone number as verified when a login code sent there alone is entered correctly."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:201
+#: includes/admin/pro-teasers-snapshot.php:235
 msgid "Verify on password reset"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:202
+#: includes/admin/pro-teasers-snapshot.php:236
 msgid "Mark the email address or phone number as verified when a password-reset code sent there alone is entered correctly."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:207, includes/admin/pro-teasers-snapshot.php:1735
+#: includes/admin/pro-teasers-snapshot.php:241, includes/admin/pro-teasers-snapshot.php:1780
 msgid "Uninstalling"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:212
+#: includes/admin/pro-teasers-snapshot.php:246
 msgid "Delete verification data on uninstall"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:213
+#: includes/admin/pro-teasers-snapshot.php:247
 msgid "Removes changes waiting for their code and the enforcement start date when Hubu Panel Pro is deleted. Verification records stay with Hubu Panel."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:220
+#: includes/admin/pro-teasers-snapshot.php:254
 msgid "Custom Code"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:225
+#: includes/admin/pro-teasers-snapshot.php:259
 msgid "These stylesheets load only on Hubu's own pages. Nothing here reaches your theme, WooCommerce or the WordPress dashboard."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:230, includes/admin/pro-teasers-snapshot.php:367, includes/admin/overview/class-tiles.php:36
+#: includes/admin/pro-teasers-snapshot.php:264, includes/admin/pro-teasers-snapshot.php:412, includes/admin/overview/class-tiles.php:36
 msgid "User panel"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:235
+#: includes/admin/pro-teasers-snapshot.php:269
 msgid "Panel CSS"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:236
+#: includes/admin/pro-teasers-snapshot.php:270
 msgid "Applied to the user panel and every one of its endpoints. Loads after the theming and typography settings, so a rule here wins without needing !important."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:240, includes/admin/pro-teasers-snapshot.php:374, includes/admin/views/dashboard-activation.php:64
+#: includes/admin/pro-teasers-snapshot.php:274, includes/admin/pro-teasers-snapshot.php:419, includes/admin/views/dashboard-activation.php:64
 msgid "Login and registration"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:245
+#: includes/admin/pro-teasers-snapshot.php:279
 msgid "Auth CSS"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:246
+#: includes/admin/pro-teasers-snapshot.php:280
 msgid "Applied to the login, registration and password pages. Kept separate from the panel because both surfaces share one stylesheet — a single box would style pages you did not mean to touch."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:252, includes/admin/pro-teasers-snapshot.php:900
+#: includes/admin/pro-teasers-snapshot.php:286, includes/admin/pro-teasers-snapshot.php:945
 msgid "General"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:257
+#: includes/admin/pro-teasers-snapshot.php:291
+msgid "<div class=\"hubu-studio-callout\"><p><strong>Colors, theme and layout are now set in Design Studio</strong></p><p>Change the look of the panel and the sign-in pages with a live preview, keep a draft, and publish when it is ready. Every published design is kept in History.</p><p><a class=\"button button-primary\" href=\"#\">Open Design Studio</a></p></div>"
+msgstr ""
+
+#: includes/admin/pro-teasers-snapshot.php:296
+msgid "Show the classic fields"
+msgstr ""
+
+#: includes/admin/pro-teasers-snapshot.php:297
+msgid "Edit the same settings here as a form, for example on a phone, where Design Studio does not open."
+msgstr ""
+
+#: includes/admin/pro-teasers-snapshot.php:302
 msgid "Theming"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:262
+#: includes/admin/pro-teasers-snapshot.php:307
 msgid "Primary Color"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:263
+#: includes/admin/pro-teasers-snapshot.php:308
 msgid "Main accent color of the panel: buttons, links, active menu items and highlights."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:269
+#: includes/admin/pro-teasers-snapshot.php:314
 msgid "Theme"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:270
+#: includes/admin/pro-teasers-snapshot.php:315
 msgid "System follows each visitor's operating-system preference."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:272
+#: includes/admin/pro-teasers-snapshot.php:317
 msgid "Light"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:273
+#: includes/admin/pro-teasers-snapshot.php:318
 msgid "Dark"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:274
+#: includes/admin/pro-teasers-snapshot.php:319
 msgid "System"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:281
+#: includes/admin/pro-teasers-snapshot.php:326
 msgid "Skin"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:282
+#: includes/admin/pro-teasers-snapshot.php:327
 msgid "Default uses shadows on cards, Bordered replaces them with borders."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:292
+#: includes/admin/pro-teasers-snapshot.php:337
 msgid "Semi Dark Menu"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:293
+#: includes/admin/pro-teasers-snapshot.php:338
 msgid "Keep the side menu dark while the rest of the panel stays light."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:298, includes/modules/notification/admin/class-admin.php:231
+#: includes/admin/pro-teasers-snapshot.php:343, includes/modules/notification/admin/class-admin.php:231
 msgid "Layout"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:303
+#: includes/admin/pro-teasers-snapshot.php:348
 msgid "Menu (Navigation)"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:304
+#: includes/admin/pro-teasers-snapshot.php:349
 msgid "Initial state of the side menu. Users can still toggle it while browsing."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:314
+#: includes/admin/pro-teasers-snapshot.php:359
 msgid "Navbar Type"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:315
+#: includes/admin/pro-teasers-snapshot.php:360
 msgid "Sticky keeps the top bar visible while scrolling, Static scrolls away, Hidden removes it."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:326
+#: includes/admin/pro-teasers-snapshot.php:371
 msgid "Content Width"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:327
+#: includes/admin/pro-teasers-snapshot.php:372
 msgid "Wide stretches content to the full viewport, Compact centers it in a fixed-width container."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:338, includes/admin/pro-teasers-snapshot.php:344
+#: includes/admin/pro-teasers-snapshot.php:383, includes/admin/pro-teasers-snapshot.php:389
 msgid "Typography"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:345
+#: includes/admin/pro-teasers-snapshot.php:390
 msgid "Body typography of the panel and the login pages. The default mirrors the built-in look; a Google font is only downloaded when you pick one other than the default, and an uploaded font is never fetched from anywhere but your own site."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:362
+#: includes/admin/pro-teasers-snapshot.php:407
 msgid "Where it applies"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:368
+#: includes/admin/pro-teasers-snapshot.php:413
 msgid "Apply the typography above to the user panel and all its endpoints."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:375
+#: includes/admin/pro-teasers-snapshot.php:420
 msgid "Apply it to the login, registration and password pages as well."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:380
+#: includes/admin/pro-teasers-snapshot.php:425
 msgid "These settings never touch the rest of your site. Your theme, WooCommerce and the WordPress dashboard keep their own fonts."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:385
+#: includes/admin/pro-teasers-snapshot.php:430
 msgid "Your own fonts"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:390
+#: includes/admin/pro-teasers-snapshot.php:435
 msgid "Custom fonts"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:391
+#: includes/admin/pro-teasers-snapshot.php:436
 msgid "Upload a font and it appears in the picker above, under \"Custom Web Fonts\". Add one row per cut of the typeface — a regular and a bold row sharing the same family name give you real bold text instead of a shape the browser fakes."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:392
+#: includes/admin/pro-teasers-snapshot.php:437
 msgid "Add font"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:398, includes/admin/pro-teasers-snapshot.php:2594, includes/admin/pro-teasers-snapshot.php:3328
+#: includes/admin/pro-teasers-snapshot.php:443, includes/admin/pro-teasers-snapshot.php:2639, includes/admin/pro-teasers-snapshot.php:3373
 msgid "Private messages"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:403, includes/admin/pro-teasers-snapshot.php:791
+#: includes/admin/pro-teasers-snapshot.php:448, includes/admin/pro-teasers-snapshot.php:836
 msgid "Attachments"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:408, includes/admin/pro-teasers-snapshot.php:557
+#: includes/admin/pro-teasers-snapshot.php:453, includes/admin/pro-teasers-snapshot.php:602
 msgid "Maximum file size"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:409
+#: includes/admin/pro-teasers-snapshot.php:454
 msgid "Megabytes per file. 0 uses the default of 10 MB. Values above the 25 MB ceiling are clamped to it."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:416
+#: includes/admin/pro-teasers-snapshot.php:461
 msgid "Maximum total size"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:417
+#: includes/admin/pro-teasers-snapshot.php:462
 msgid "Megabytes across all files on one message. 0 uses the default of 25 MB. The ceiling is 100 MB."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:424
+#: includes/admin/pro-teasers-snapshot.php:469
 msgid "Maximum number of files"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:425
+#: includes/admin/pro-teasers-snapshot.php:470
 msgid "Files per message. 0 uses the default of 5. The ceiling is 20."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:432
+#: includes/admin/pro-teasers-snapshot.php:477
 msgid "OTP"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:438
+#: includes/admin/pro-teasers-snapshot.php:483
 msgid "OTP code length"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:444
+#: includes/admin/pro-teasers-snapshot.php:489
 msgid "OTP code expiration time"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:451
+#: includes/admin/pro-teasers-snapshot.php:496
 msgid "OTP code resend time interval"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:458
+#: includes/admin/pro-teasers-snapshot.php:503
 msgid "Resends per code"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:459
+#: includes/admin/pro-teasers-snapshot.php:504
 msgid "How many times somebody may press \"Resend\" before they have to submit their details again. This is separate from the hourly limit above: that one caps how many codes exist, this one caps how far a single verification page can go. Zero switches Resend off entirely."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:465
+#: includes/admin/pro-teasers-snapshot.php:510
 msgid "OTP code attempts limit"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:471
+#: includes/admin/pro-teasers-snapshot.php:516
 msgid "OTP request limit"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:472
+#: includes/admin/pro-teasers-snapshot.php:517
 msgid "Codes one account may be sent per hour."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:478
+#: includes/admin/pro-teasers-snapshot.php:523
 msgid "OTP request limit per address"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:479
+#: includes/admin/pro-teasers-snapshot.php:524
 msgid "Codes one internet address may be sent per hour. This is the limit that applies to sign-up, where there is no account yet to count against. Leave it empty to use the per-account limit above, which is what happens today — and raise it if your users share an address, as an office or a school will."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:485
+#: includes/admin/pro-teasers-snapshot.php:530
 msgid "Avatar"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:490
+#: includes/admin/pro-teasers-snapshot.php:535
 msgid "Avatar system"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:495
+#: includes/admin/pro-teasers-snapshot.php:540
 msgid "Enable avatars"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:496
+#: includes/admin/pro-teasers-snapshot.php:541
 msgid "Master switch. When off, WordPress handles profile pictures exactly as it does without Hubu."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:502
+#: includes/admin/pro-teasers-snapshot.php:547
 msgid "Allow users to upload"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:503
+#: includes/admin/pro-teasers-snapshot.php:548
 msgid "Show the upload control on the account page so users can set their own picture."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:509
+#: includes/admin/pro-teasers-snapshot.php:554
 msgid "Roles allowed to upload"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:510
+#: includes/admin/pro-teasers-snapshot.php:555
 msgid "Leave empty to allow every role. Users in other roles still see an avatar — they just cannot change it."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:512
+#: includes/admin/pro-teasers-snapshot.php:557
 msgid "All roles"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:519
+#: includes/admin/pro-teasers-snapshot.php:564
 msgid "Use Gravatar"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:520
+#: includes/admin/pro-teasers-snapshot.php:565
 msgid "Fall back to the user's Gravatar when they have not uploaded a picture. Turn this off to always show the default image instead."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:525
+#: includes/admin/pro-teasers-snapshot.php:570
 msgid "Default picture"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:530
+#: includes/admin/pro-teasers-snapshot.php:575
 msgid "Default avatar"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:531
+#: includes/admin/pro-teasers-snapshot.php:576
 msgid "Shown to users with no uploaded picture (and no Gravatar, if Gravatar is enabled). Leave empty to use the generated style below."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:540
+#: includes/admin/pro-teasers-snapshot.php:585
 msgid "Generated style"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:541
+#: includes/admin/pro-teasers-snapshot.php:586
 msgid "Used when no default image is set. Initials are drawn locally, so they cost no external request and always load."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:543
+#: includes/admin/pro-teasers-snapshot.php:588
 msgid "Initials"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:544
+#: includes/admin/pro-teasers-snapshot.php:589
 msgid "Mystery person"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:545
+#: includes/admin/pro-teasers-snapshot.php:590
 msgid "Identicon"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:546
+#: includes/admin/pro-teasers-snapshot.php:591
 msgid "Blank"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:552
+#: includes/admin/pro-teasers-snapshot.php:597
 msgid "Upload limits"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:558
+#: includes/admin/pro-teasers-snapshot.php:603
 msgid "In kilobytes. This server accepts at most 2 MB, and that ceiling always wins."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:568
+#: includes/admin/pro-teasers-snapshot.php:613
 msgid "Accepted formats"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:569
+#: includes/admin/pro-teasers-snapshot.php:614
 msgid "What users may upload. Every accepted file is re-encoded on the server, so animated GIFs become still images."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:571, includes/admin/pro-teasers-snapshot.php:625
+#: includes/admin/pro-teasers-snapshot.php:616, includes/admin/pro-teasers-snapshot.php:670
 msgid "JPEG"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:572, includes/admin/pro-teasers-snapshot.php:626
+#: includes/admin/pro-teasers-snapshot.php:617, includes/admin/pro-teasers-snapshot.php:671
 msgid "PNG"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:573, includes/admin/pro-teasers-snapshot.php:624
+#: includes/admin/pro-teasers-snapshot.php:618, includes/admin/pro-teasers-snapshot.php:669
 msgid "WebP"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:574
+#: includes/admin/pro-teasers-snapshot.php:619
 msgid "GIF"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:585
+#: includes/admin/pro-teasers-snapshot.php:630
 msgid "Minimum dimensions"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:586
+#: includes/admin/pro-teasers-snapshot.php:631
 msgid "Images smaller than this on their shortest side are rejected, so avatars never look blurry."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:596
+#: includes/admin/pro-teasers-snapshot.php:641
 msgid "Maximum dimensions"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:597
+#: includes/admin/pro-teasers-snapshot.php:642
 msgid "Upper bound on the source image. This is a safety limit: a small file can decode into a huge pixel buffer and exhaust server memory."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:607
+#: includes/admin/pro-teasers-snapshot.php:652
 msgid "Uploads per hour"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:608
+#: includes/admin/pro-teasers-snapshot.php:653
 msgid "Per user. Set to 0 for no limit. Keeps a single account from filling the disk."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:616
+#: includes/admin/pro-teasers-snapshot.php:661
 msgid "Image processing"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:621
+#: includes/admin/pro-teasers-snapshot.php:666
 msgid "Stored format"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:622
+#: includes/admin/pro-teasers-snapshot.php:667
 msgid "What uploads are saved as. WebP is roughly 30% smaller than JPEG at the same quality; if this server cannot write WebP, JPEG is used automatically."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:633
+#: includes/admin/pro-teasers-snapshot.php:678
 msgid "Image quality"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:634
+#: includes/admin/pro-teasers-snapshot.php:679
 msgid "Higher means a larger file. Above roughly 85 the difference is hard to see at avatar sizes."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:642
+#: includes/admin/pro-teasers-snapshot.php:687
 msgid "Each upload is cropped to a square and stored at 96, 192 and 384 pixels. Templates pick the smallest one that fits, so a 40px avatar never downloads the largest file."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:647
+#: includes/admin/pro-teasers-snapshot.php:692
 msgid "Gravatar"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:652
+#: includes/admin/pro-teasers-snapshot.php:697
 msgid "Cache Gravatar images locally"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:653
+#: includes/admin/pro-teasers-snapshot.php:698
 msgid "Fetch each Gravatar once and serve it from this site. Visitors never contact gravatar.com, which keeps their IP address private and stops a slow or blocked third party from holding up your pages."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:659
+#: includes/admin/pro-teasers-snapshot.php:704
 msgid "Cache lifetime"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:660
+#: includes/admin/pro-teasers-snapshot.php:705
 msgid "How long before a cached Gravatar is fetched again, in days."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:669
+#: includes/admin/pro-teasers-snapshot.php:714
 msgid "Where avatars apply"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:674
+#: includes/admin/pro-teasers-snapshot.php:719
 msgid "Replace WordPress avatars site-wide"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:675
+#: includes/admin/pro-teasers-snapshot.php:720
 msgid "Use Hubu avatars everywhere WordPress shows one: comments, the admin user list, your theme and other plugins. Turn this off to limit them to the user panel."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:682
+#: includes/admin/pro-teasers-snapshot.php:727
 msgid "SMS gateway"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:688
+#: includes/admin/pro-teasers-snapshot.php:733
 msgid "Gateway"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:689
+#: includes/admin/pro-teasers-snapshot.php:734
 msgid "Select the SMS gateway to use."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:691
+#: includes/admin/pro-teasers-snapshot.php:736
 msgid "IPPanel"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:692
+#: includes/admin/pro-teasers-snapshot.php:737
 msgid "Twilio"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:694
+#: includes/admin/pro-teasers-snapshot.php:739
 msgid "Select gateway"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:700
+#: includes/admin/pro-teasers-snapshot.php:745
 msgid "API token"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:701
+#: includes/admin/pro-teasers-snapshot.php:746
 msgid "Your IPPanel API token."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:706, includes/admin/pro-teasers-snapshot.php:725
+#: includes/admin/pro-teasers-snapshot.php:751, includes/admin/pro-teasers-snapshot.php:770
 msgid "Sender number"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:707
+#: includes/admin/pro-teasers-snapshot.php:752
 msgid "The line your messages are sent from."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:713
+#: includes/admin/pro-teasers-snapshot.php:758
 msgid "Account SID"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:714
+#: includes/admin/pro-teasers-snapshot.php:759
 msgid "Your Twilio account SID."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:719
+#: includes/admin/pro-teasers-snapshot.php:764
 msgid "Auth token"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:720
+#: includes/admin/pro-teasers-snapshot.php:765
 msgid "Your Twilio auth token."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:726
+#: includes/admin/pro-teasers-snapshot.php:771
 msgid "Your Twilio phone number, in E.164 format."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:733
+#: includes/admin/pro-teasers-snapshot.php:778
 msgid "SMS patterns"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:738
+#: includes/admin/pro-teasers-snapshot.php:783
 msgid "<p>Choose an SMS gateway under Configuration first. Pattern settings belong to a specific provider.</p>"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:745
+#: includes/admin/pro-teasers-snapshot.php:790
 msgid "Article suggestions"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:751
+#: includes/admin/pro-teasers-snapshot.php:796
 msgid "Suggest articles"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:752
+#: includes/admin/pro-teasers-snapshot.php:797
 msgid "While a customer writes a new ticket, show published articles that may answer it."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:758
+#: includes/admin/pro-teasers-snapshot.php:803
 msgid "From"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:770
+#: includes/admin/pro-teasers-snapshot.php:815
 msgid "Only in"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:771
+#: includes/admin/pro-teasers-snapshot.php:816
 msgid "Categories or tags. Empty suggests from everything above."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:773
+#: includes/admin/pro-teasers-snapshot.php:818
 msgid "Everything"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:780
+#: includes/admin/pro-teasers-snapshot.php:825
 msgid "Suggestions shown"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:797
+#: includes/admin/pro-teasers-snapshot.php:842
 msgid "Allow files"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:798
+#: includes/admin/pro-teasers-snapshot.php:843
 msgid "Voice notes follow their own switches below."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:804
+#: includes/admin/pro-teasers-snapshot.php:849
 msgid "Kinds of file"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:805
+#: includes/admin/pro-teasers-snapshot.php:850
 msgid "Scripts, web pages and other files that could run in a browser are refused whatever this allows."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:807
+#: includes/admin/pro-teasers-snapshot.php:852
 msgid "Images"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:808
+#: includes/admin/pro-teasers-snapshot.php:853
 msgid "PDF"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:809
+#: includes/admin/pro-teasers-snapshot.php:854
 msgid "Office documents"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:810
+#: includes/admin/pro-teasers-snapshot.php:855
 msgid "Plain text and CSV"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:811
+#: includes/admin/pro-teasers-snapshot.php:856
 msgid "Archives (zip, rar, 7z)"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:812
+#: includes/admin/pro-teasers-snapshot.php:857
 msgid "Audio files"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:813
+#: includes/admin/pro-teasers-snapshot.php:858
 msgid "Video files"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:830
+#: includes/admin/pro-teasers-snapshot.php:875
 msgid "Size of one file"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:831
+#: includes/admin/pro-teasers-snapshot.php:876
 msgid "This server accepts files of up to 2 MB."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:841
+#: includes/admin/pro-teasers-snapshot.php:886
 msgid "Files in one message"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:851
+#: includes/admin/pro-teasers-snapshot.php:896
 msgid "All files of one ticket"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:852
+#: includes/admin/pro-teasers-snapshot.php:897
 msgid "The total a ticket’s files may add up to."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:861
+#: includes/admin/pro-teasers-snapshot.php:906
 msgid "Voice notes"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:866
+#: includes/admin/pro-teasers-snapshot.php:911
 msgid "Customers record voice notes"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:867
+#: includes/admin/pro-teasers-snapshot.php:912
 msgid "Recording needs the site to be served over HTTPS."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:873
+#: includes/admin/pro-teasers-snapshot.php:918
 msgid "Longest customer voice note"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:883
+#: includes/admin/pro-teasers-snapshot.php:928
 msgid "Agents record voice notes"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:889
+#: includes/admin/pro-teasers-snapshot.php:934
 msgid "Longest agent voice note"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:905
+#: includes/admin/pro-teasers-snapshot.php:950
 msgid "Customers"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:910
+#: includes/admin/pro-teasers-snapshot.php:955
 msgid "Open tickets per customer"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:911
+#: includes/admin/pro-teasers-snapshot.php:956
 msgid "How many unfinished tickets one customer may have at a time. 0 means no limit."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:921
+#: includes/admin/pro-teasers-snapshot.php:966
 msgid "Time between two replies"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:922
+#: includes/admin/pro-teasers-snapshot.php:967
 msgid "The shortest wait between two replies from a customer on one ticket."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:932
+#: includes/admin/pro-teasers-snapshot.php:977
 msgid "Customers may solve their tickets"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:933
+#: includes/admin/pro-teasers-snapshot.php:978
 msgid "Shows “My problem is solved” to the customer. A department can decide otherwise."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:939
+#: includes/admin/pro-teasers-snapshot.php:984
 msgid "Customers choose a priority"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:940
+#: includes/admin/pro-teasers-snapshot.php:985
 msgid "Urgent always stays with agents. A department can decide otherwise."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:945
+#: includes/admin/pro-teasers-snapshot.php:990
 msgid "Agents"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:950
+#: includes/admin/pro-teasers-snapshot.php:995
 msgid "A reply waits for the customer"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:951
+#: includes/admin/pro-teasers-snapshot.php:996
 msgid "An agent’s reply moves the ticket to “Awaiting customer”, unless the agent picks another state."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:956
+#: includes/admin/pro-teasers-snapshot.php:1001
 msgid "Live updates"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:961
+#: includes/admin/pro-teasers-snapshot.php:1006
 msgid "Check for news on an open page"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:962
+#: includes/admin/pro-teasers-snapshot.php:1007
 msgid "How often an open ticket or the desk asks for news while the page is in view."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:972
+#: includes/admin/pro-teasers-snapshot.php:1017
 msgid "Check for news in a hidden tab"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:973
+#: includes/admin/pro-teasers-snapshot.php:1018
 msgid "The same, while the browser tab is in the background."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:984
+#: includes/admin/pro-teasers-snapshot.php:1029
 msgid "Labels"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:989
+#: includes/admin/pro-teasers-snapshot.php:1034
 msgid "Leave a field empty to keep the name it shows."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:994
+#: includes/admin/pro-teasers-snapshot.php:1039
 msgid "States, as customers read them"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:999, includes/admin/pro-teasers-snapshot.php:1036, includes/admin/pro-teasers-snapshot.php:1078
+#: includes/admin/pro-teasers-snapshot.php:1044, includes/admin/pro-teasers-snapshot.php:1081, includes/admin/pro-teasers-snapshot.php:1123
 msgid "New"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1004, includes/admin/pro-teasers-snapshot.php:1041, includes/admin/pro-teasers-snapshot.php:1083
+#: includes/admin/pro-teasers-snapshot.php:1049, includes/admin/pro-teasers-snapshot.php:1086, includes/admin/pro-teasers-snapshot.php:1128
 msgid "Open"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1009, includes/admin/pro-teasers-snapshot.php:1046, includes/admin/pro-teasers-snapshot.php:1088
+#: includes/admin/pro-teasers-snapshot.php:1054, includes/admin/pro-teasers-snapshot.php:1091, includes/admin/pro-teasers-snapshot.php:1133
 msgid "Awaiting customer"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1014, includes/admin/pro-teasers-snapshot.php:1051, includes/admin/pro-teasers-snapshot.php:1093, includes/admin/pro-teasers-snapshot.php:1759
+#: includes/admin/pro-teasers-snapshot.php:1059, includes/admin/pro-teasers-snapshot.php:1096, includes/admin/pro-teasers-snapshot.php:1138, includes/admin/pro-teasers-snapshot.php:1804
 msgid "On hold"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1019, includes/admin/pro-teasers-snapshot.php:1056, includes/admin/pro-teasers-snapshot.php:1098
+#: includes/admin/pro-teasers-snapshot.php:1064, includes/admin/pro-teasers-snapshot.php:1101, includes/admin/pro-teasers-snapshot.php:1143
 msgid "Solved"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1024, includes/admin/pro-teasers-snapshot.php:1061, includes/admin/pro-teasers-snapshot.php:1103
+#: includes/admin/pro-teasers-snapshot.php:1069, includes/admin/pro-teasers-snapshot.php:1106, includes/admin/pro-teasers-snapshot.php:1148
 msgid "Closed"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1031
+#: includes/admin/pro-teasers-snapshot.php:1076
 msgid "States, as agents read them"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1066, includes/admin/pro-teasers-snapshot.php:1108
+#: includes/admin/pro-teasers-snapshot.php:1111, includes/admin/pro-teasers-snapshot.php:1153
 msgid "Spam"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1073
+#: includes/admin/pro-teasers-snapshot.php:1118
 msgid "State colours"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1124
+#: includes/admin/pro-teasers-snapshot.php:1169
 msgid "Priorities"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1129
+#: includes/admin/pro-teasers-snapshot.php:1174
 msgid "Low"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1134
+#: includes/admin/pro-teasers-snapshot.php:1179
 msgid "Normal"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1139
+#: includes/admin/pro-teasers-snapshot.php:1184
 msgid "High"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1144
+#: includes/admin/pro-teasers-snapshot.php:1189
 msgid "Urgent"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1152
+#: includes/admin/pro-teasers-snapshot.php:1197
 msgid "Timers"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1157
+#: includes/admin/pro-teasers-snapshot.php:1202
 msgid "A changed timer applies to every open ticket from the next run, a few minutes later. The reminder has to come before the automatic solve, and the warning between the two."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1162
+#: includes/admin/pro-teasers-snapshot.php:1207
 msgid "Remind the customer"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1163
+#: includes/admin/pro-teasers-snapshot.php:1208
 msgid "While a ticket waits for the customer’s reply."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1169
+#: includes/admin/pro-teasers-snapshot.php:1214
 msgid "Remind after"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1179
+#: includes/admin/pro-teasers-snapshot.php:1224
 msgid "Solve unanswered tickets"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1180
+#: includes/admin/pro-teasers-snapshot.php:1225
 msgid "Off: a ticket waiting for the customer stays there until someone acts."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1186
+#: includes/admin/pro-teasers-snapshot.php:1231
 msgid "Solve after"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1196
+#: includes/admin/pro-teasers-snapshot.php:1241
 msgid "Warn before solving"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1202
+#: includes/admin/pro-teasers-snapshot.php:1247
 msgid "Warn this long before"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1212
+#: includes/admin/pro-teasers-snapshot.php:1257
 msgid "Reopen window"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1213
+#: includes/admin/pro-teasers-snapshot.php:1258
 msgid "How long a solved ticket can be reopened by a reply. After that it closes, and a reply opens a follow-up ticket."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1223
+#: includes/admin/pro-teasers-snapshot.php:1268
 msgid "Keep trashed tickets"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1224
+#: includes/admin/pro-teasers-snapshot.php:1269
 msgid "Then they are deleted for good."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1241
+#: includes/admin/pro-teasers-snapshot.php:1286
 msgid "Who is told about what"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1242
+#: includes/admin/pro-teasers-snapshot.php:1287
 msgid "The panel’s own notices always go out. The words of every email and text are edited under Notifications → Templates."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1247
+#: includes/admin/pro-teasers-snapshot.php:1292
 msgid "To the customer"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1252
+#: includes/admin/pro-teasers-snapshot.php:1297
 msgid "Their ticket was received"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1263, includes/admin/pro-teasers-snapshot.php:1281, includes/admin/pro-teasers-snapshot.php:1312, includes/admin/pro-teasers-snapshot.php:1330, includes/admin/pro-teasers-snapshot.php:1348, includes/admin/pro-teasers-snapshot.php:1366, includes/admin/pro-teasers-snapshot.php:1388, includes/admin/pro-teasers-snapshot.php:1406, includes/admin/pro-teasers-snapshot.php:1424, includes/modules/authentication/views/options/auth-settings.php:293
+#: includes/admin/pro-teasers-snapshot.php:1308, includes/admin/pro-teasers-snapshot.php:1326, includes/admin/pro-teasers-snapshot.php:1357, includes/admin/pro-teasers-snapshot.php:1375, includes/admin/pro-teasers-snapshot.php:1393, includes/admin/pro-teasers-snapshot.php:1411, includes/admin/pro-teasers-snapshot.php:1433, includes/admin/pro-teasers-snapshot.php:1451, includes/admin/pro-teasers-snapshot.php:1469, includes/modules/authentication/views/options/auth-settings.php:317
 msgid "Text"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1270
+#: includes/admin/pro-teasers-snapshot.php:1315
 msgid "An agent replied, in any state"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1288
+#: includes/admin/pro-teasers-snapshot.php:1333
 msgid "The state changed without a reply"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1301
+#: includes/admin/pro-teasers-snapshot.php:1346
 msgid "Reminder: the ticket waits for them"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1319
+#: includes/admin/pro-teasers-snapshot.php:1364
 msgid "Warning before solving it automatically"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1337
+#: includes/admin/pro-teasers-snapshot.php:1382
 msgid "The ticket was solved"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1355
+#: includes/admin/pro-teasers-snapshot.php:1400
 msgid "Please rate the answer"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1372
+#: includes/admin/pro-teasers-snapshot.php:1417
 msgid "To agents"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1377
+#: includes/admin/pro-teasers-snapshot.php:1422
 msgid "A new ticket in my department"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1395
+#: includes/admin/pro-teasers-snapshot.php:1440
 msgid "A ticket was assigned to me"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1413
+#: includes/admin/pro-teasers-snapshot.php:1458
 msgid "The customer replied on my ticket"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1431
+#: includes/admin/pro-teasers-snapshot.php:1476
 msgid "I was mentioned in a note"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1444
+#: includes/admin/pro-teasers-snapshot.php:1489
 msgid "A ticket moved to my department"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1505
+#: includes/admin/pro-teasers-snapshot.php:1550
 msgid "Texts"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1510
+#: includes/admin/pro-teasers-snapshot.php:1555
 msgid "Text customers"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1511
+#: includes/admin/pro-teasers-snapshot.php:1556
 msgid "The master switch for every text to a customer. A text carries only the ticket number, a link and the site’s name."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1517
+#: includes/admin/pro-teasers-snapshot.php:1562
 msgid "Text agents"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1523
+#: includes/admin/pro-teasers-snapshot.php:1568
 msgid "Join texts about one ticket"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1524
+#: includes/admin/pro-teasers-snapshot.php:1569
 msgid "The first reply is texted at once; further replies within this time send no text of their own. 0 texts every reply."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1534
+#: includes/admin/pro-teasers-snapshot.php:1579
 msgid "Texts per ticket a day"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1535
+#: includes/admin/pro-teasers-snapshot.php:1580
 msgid "For each person. Past it, only the email and the panel notice go out."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1545
+#: includes/admin/pro-teasers-snapshot.php:1590
 msgid "Quiet hours"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1546
+#: includes/admin/pro-teasers-snapshot.php:1591
 msgid "Texts wait until the quiet hours end, in the site’s timezone. Email and panel notices are never held."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1552
+#: includes/admin/pro-teasers-snapshot.php:1597
 msgid "Quiet from"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1558
+#: includes/admin/pro-teasers-snapshot.php:1603
 msgid "Quiet until"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1564
+#: includes/admin/pro-teasers-snapshot.php:1609
 msgid "Short links in texts"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1565
+#: includes/admin/pro-teasers-snapshot.php:1610
 msgid "A short link on this site that leads to sign-in and then to the ticket. It grants nothing by itself."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1575
+#: includes/admin/pro-teasers-snapshot.php:1620
 msgid "Join emails about one ticket"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1576
+#: includes/admin/pro-teasers-snapshot.php:1621
 msgid "Further emails of the same kind within this time are held back. 0 sends every one."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1587
+#: includes/admin/pro-teasers-snapshot.php:1632
 msgid "Numbering"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1593
+#: includes/admin/pro-teasers-snapshot.php:1638
 msgid "Prefix"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1594
+#: includes/admin/pro-teasers-snapshot.php:1639
 msgid "One to six capital letters or digits. A new prefix applies to new tickets only; search finds a ticket under either prefix."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1600
+#: includes/admin/pro-teasers-snapshot.php:1645
 msgid "First ticket number"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1601
+#: includes/admin/pro-teasers-snapshot.php:1646
 msgid "The number the first ticket gets. It can change only until the first ticket is opened."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1610
+#: includes/admin/pro-teasers-snapshot.php:1655
 msgid "Year in the number"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1611
+#: includes/admin/pro-teasers-snapshot.php:1656
 msgid "Shows the year the ticket was opened, as in TK-1405-1024."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1613
+#: includes/admin/pro-teasers-snapshot.php:1658
 msgid "No year"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1614
+#: includes/admin/pro-teasers-snapshot.php:1659
 msgid "Solar Hijri (Jalali)"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1615
+#: includes/admin/pro-teasers-snapshot.php:1660
 msgid "Gregorian"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1623
+#: includes/admin/pro-teasers-snapshot.php:1668
 msgid "Rating"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1629
+#: includes/admin/pro-teasers-snapshot.php:1674
 msgid "Ask for a rating"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1630
+#: includes/admin/pro-teasers-snapshot.php:1675
 msgid "One to five stars, once per ticket, after it is solved."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1636
+#: includes/admin/pro-teasers-snapshot.php:1681
 msgid "Ask after"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1637
+#: includes/admin/pro-teasers-snapshot.php:1682
 msgid "It has to be shorter than the reopen window."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1647
+#: includes/admin/pro-teasers-snapshot.php:1692
 msgid "Allow a comment"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1654
+#: includes/admin/pro-teasers-snapshot.php:1699
 msgid "Data retention"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1659
+#: includes/admin/pro-teasers-snapshot.php:1704
 msgid "By default nothing is ever removed. Every rule here runs once a day and records what it did, never what the tickets said."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1664
+#: includes/admin/pro-teasers-snapshot.php:1709
 msgid "Archive closed tickets"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1665
+#: includes/admin/pro-teasers-snapshot.php:1710
 msgid "Archived tickets leave the everyday lists and stay searchable."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1671
+#: includes/admin/pro-teasers-snapshot.php:1716
 msgid "Archive after"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1681
+#: includes/admin/pro-teasers-snapshot.php:1726
 msgid "Delete the files of closed tickets"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1682
+#: includes/admin/pro-teasers-snapshot.php:1727
 msgid "The messages stay; their files are deleted for good."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1688
+#: includes/admin/pro-teasers-snapshot.php:1733
 msgid "Delete files after"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1698
+#: includes/admin/pro-teasers-snapshot.php:1743
 msgid "Remove closed tickets"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1704
+#: includes/admin/pro-teasers-snapshot.php:1749
 msgid "Remove after"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1714
+#: includes/admin/pro-teasers-snapshot.php:1759
 msgid "Remove by"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1715
+#: includes/admin/pro-teasers-snapshot.php:1760
 msgid "Anonymising keeps the ticket for statistics and removes the customer, their words and their files."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1717
+#: includes/admin/pro-teasers-snapshot.php:1762
 msgid "Anonymising"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1718
+#: includes/admin/pro-teasers-snapshot.php:1763
 msgid "Deleting everything"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1725
+#: includes/admin/pro-teasers-snapshot.php:1770
 msgid "Keep at least"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1726
+#: includes/admin/pro-teasers-snapshot.php:1771
 msgid "Nothing younger than this is removed by any rule, the trash or a personal-data erasure request. 0 sets no minimum."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1740
+#: includes/admin/pro-teasers-snapshot.php:1785
 msgid "Delete all ticket data on uninstall"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1741
+#: includes/admin/pro-teasers-snapshot.php:1786
 msgid "Off keeps the tickets, messages and files when Hubu Panel Pro is deleted, so a reinstall finds them again."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1754
+#: includes/admin/pro-teasers-snapshot.php:1799
 msgid "Orders that count as a purchase"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1755
+#: includes/admin/pro-teasers-snapshot.php:1800
 msgid "A customer who bought a product in one of these orders may ask for support on it."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1757
+#: includes/admin/pro-teasers-snapshot.php:1802
 msgid "Pending payment"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1758
+#: includes/admin/pro-teasers-snapshot.php:1803
 msgid "Processing"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1760
+#: includes/admin/pro-teasers-snapshot.php:1805
 msgid "Completed"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1761
+#: includes/admin/pro-teasers-snapshot.php:1806
 msgid "Cancelled"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1762
+#: includes/admin/pro-teasers-snapshot.php:1807
 msgid "Refunded"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1763
+#: includes/admin/pro-teasers-snapshot.php:1808
 msgid "Failed"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1764, includes/core/i18n/class-translation-admin.php:111
+#: includes/admin/pro-teasers-snapshot.php:1809, includes/core/i18n/class-translation-admin.php:111
 msgid "Draft"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1776
+#: includes/admin/pro-teasers-snapshot.php:1821
 msgid "Support period"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1777
+#: includes/admin/pro-teasers-snapshot.php:1822
 msgid "Days of support after a purchase, for every product that sets none of its own. 0 means support never ends."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1787
+#: includes/admin/pro-teasers-snapshot.php:1832
 msgid "The period starts"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1789
+#: includes/admin/pro-teasers-snapshot.php:1834
 msgid "When the order is paid"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1790
+#: includes/admin/pro-teasers-snapshot.php:1835
 msgid "When the order is completed"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1797
+#: includes/admin/pro-teasers-snapshot.php:1842
 msgid "Show the days left"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1798
+#: includes/admin/pro-teasers-snapshot.php:1843
 msgid "Customers see how long their support lasts when they choose a product."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1804
+#: includes/admin/pro-teasers-snapshot.php:1849
 msgid "When support has ended"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1805
+#: includes/admin/pro-teasers-snapshot.php:1850
 msgid "What a customer reads when they try to open a ticket about a product whose support has ended. Empty uses the words shown."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1810
+#: includes/admin/pro-teasers-snapshot.php:1855
 msgid "Renewal link"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1811
+#: includes/admin/pro-teasers-snapshot.php:1856
 msgid "Where a customer can extend their support, shown beside that message. Empty shows no link."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1816
+#: includes/admin/pro-teasers-snapshot.php:1861
 msgid "Help button on orders"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1817
+#: includes/admin/pro-teasers-snapshot.php:1862
 msgid "A “Get help with this order” button on the customer’s orders and order pages."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1830
+#: includes/admin/pro-teasers-snapshot.php:1875
 msgid "Panel styles"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1831
+#: includes/admin/pro-teasers-snapshot.php:1876
 msgid "Apply the Hubu design system to WooCommerce pages inside the user panel (orders, downloads, addresses, account details and other My Account endpoints)."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1838
+#: includes/admin/pro-teasers-snapshot.php:1883
 msgid "Templates · Auth Otp"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1844
+#: includes/admin/pro-teasers-snapshot.php:1889
 msgid "Login OTP (email) — Subject"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1850
+#: includes/admin/pro-teasers-snapshot.php:1895
 msgid "Login OTP (email) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1851, includes/admin/pro-teasers-snapshot.php:1872, includes/admin/pro-teasers-snapshot.php:1893, includes/admin/pro-teasers-snapshot.php:1914
+#: includes/admin/pro-teasers-snapshot.php:1896, includes/admin/pro-teasers-snapshot.php:1917, includes/admin/pro-teasers-snapshot.php:1938, includes/admin/pro-teasers-snapshot.php:1959
 msgid "{{otp_code}} — One-time code (required)<br>{{display_name}} — Display name<br>{{site_name}} — Site name"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1857
+#: includes/admin/pro-teasers-snapshot.php:1902
 msgid "Login OTP (SMS) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1858, includes/admin/pro-teasers-snapshot.php:1879, includes/admin/pro-teasers-snapshot.php:1900, includes/admin/pro-teasers-snapshot.php:1921
+#: includes/admin/pro-teasers-snapshot.php:1903, includes/admin/pro-teasers-snapshot.php:1924, includes/admin/pro-teasers-snapshot.php:1945, includes/admin/pro-teasers-snapshot.php:1966
 msgid "{{otp_code}} — One-time code (required)<br>{{site_name}} — Site name<br>{{site_url_simple}} — Site address"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1865
+#: includes/admin/pro-teasers-snapshot.php:1910
 msgid "Registration OTP (email) — Subject"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1871
+#: includes/admin/pro-teasers-snapshot.php:1916
 msgid "Registration OTP (email) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1878
+#: includes/admin/pro-teasers-snapshot.php:1923
 msgid "Registration OTP (SMS) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1886
+#: includes/admin/pro-teasers-snapshot.php:1931
 msgid "Password reset OTP (email) — Subject"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1892
+#: includes/admin/pro-teasers-snapshot.php:1937
 msgid "Password reset OTP (email) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1899
+#: includes/admin/pro-teasers-snapshot.php:1944
 msgid "Password reset OTP (SMS) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1907
+#: includes/admin/pro-teasers-snapshot.php:1952
 msgid "Verification code (email) — Subject"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1913
+#: includes/admin/pro-teasers-snapshot.php:1958
 msgid "Verification code (email) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1920
+#: includes/admin/pro-teasers-snapshot.php:1965
 msgid "Verification code (SMS) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1928
+#: includes/admin/pro-teasers-snapshot.php:1973
 msgid "Templates · Announcement"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1934
+#: includes/admin/pro-teasers-snapshot.php:1979
 msgid "Announcement published (email) — Subject"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1940
+#: includes/admin/pro-teasers-snapshot.php:1985
 msgid "Announcement published (email) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1941
+#: includes/admin/pro-teasers-snapshot.php:1986
 msgid "{{announcement_title}} — Announcement title (required)<br>{{announcement_content}} — Announcement content<br>{{announcement_url}} — Announcement link"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1949
+#: includes/admin/pro-teasers-snapshot.php:1994
 msgid "Announcement published (SMS) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1950
+#: includes/admin/pro-teasers-snapshot.php:1995
 msgid "{{announcement_title}} — Announcement title (required)<br>{{announcement_url}} — Announcement link"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1957
+#: includes/admin/pro-teasers-snapshot.php:2002
 msgid "Templates · Private Message"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1963
+#: includes/admin/pro-teasers-snapshot.php:2008
 msgid "Private message received (email) — Subject"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1969
+#: includes/admin/pro-teasers-snapshot.php:2014
 msgid "Private message received (email) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1970
+#: includes/admin/pro-teasers-snapshot.php:2015
 msgid "{{message_title}} — Message title (required)<br>{{message_url}} — Panel link (required)<br>{{attachment_count}} — Number of attached files"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1979
+#: includes/admin/pro-teasers-snapshot.php:2024
 msgid "Private message received (SMS) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1980
+#: includes/admin/pro-teasers-snapshot.php:2025
 msgid "{{message_url}} — Panel link (required)"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1987
+#: includes/admin/pro-teasers-snapshot.php:2032
 msgid "Templates · Ticket"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1993
+#: includes/admin/pro-teasers-snapshot.php:2038
 msgid "Ticket assigned to you (agents) — Subject"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1999
+#: includes/admin/pro-teasers-snapshot.php:2044
 msgid "Ticket assigned to you (agents) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2000, includes/admin/pro-teasers-snapshot.php:2020, includes/admin/pro-teasers-snapshot.php:2040, includes/admin/pro-teasers-snapshot.php:2053, includes/admin/pro-teasers-snapshot.php:2073
+#: includes/admin/pro-teasers-snapshot.php:2045, includes/admin/pro-teasers-snapshot.php:2065, includes/admin/pro-teasers-snapshot.php:2085, includes/admin/pro-teasers-snapshot.php:2098, includes/admin/pro-teasers-snapshot.php:2118
 msgid "{{ticket_number}} — Ticket number (required)<br>{{ticket_url}} — Ticket link (required)<br>{{ticket_subject}} — Ticket subject<br>{{department_name}} — Department<br>{{state_label}} — Status, as the customer sees it<br>{{agent_name}} — Agent<br>{{summary}} — What kind of message it was, such as “Voice message 0:42 · 3 files”<br>{{customer_name}} — Customer"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2006
+#: includes/admin/pro-teasers-snapshot.php:2051
 msgid "Ticket assigned to you (agents) (text) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2007, includes/admin/pro-teasers-snapshot.php:2027, includes/admin/pro-teasers-snapshot.php:2060, includes/admin/pro-teasers-snapshot.php:2093, includes/admin/pro-teasers-snapshot.php:2113, includes/admin/pro-teasers-snapshot.php:2133, includes/admin/pro-teasers-snapshot.php:2153, includes/admin/pro-teasers-snapshot.php:2173, includes/admin/pro-teasers-snapshot.php:2193
+#: includes/admin/pro-teasers-snapshot.php:2052, includes/admin/pro-teasers-snapshot.php:2072, includes/admin/pro-teasers-snapshot.php:2105, includes/admin/pro-teasers-snapshot.php:2138, includes/admin/pro-teasers-snapshot.php:2158, includes/admin/pro-teasers-snapshot.php:2178, includes/admin/pro-teasers-snapshot.php:2198, includes/admin/pro-teasers-snapshot.php:2218, includes/admin/pro-teasers-snapshot.php:2238
 msgid "{{ticket_number}} — Ticket number (required)<br>{{ticket_url}} — Ticket link (required)"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2013
+#: includes/admin/pro-teasers-snapshot.php:2058
 msgid "Customer replied (agents) — Subject"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2019
+#: includes/admin/pro-teasers-snapshot.php:2064
 msgid "Customer replied (agents) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2026
+#: includes/admin/pro-teasers-snapshot.php:2071
 msgid "Customer replied (agents) (text) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2033
+#: includes/admin/pro-teasers-snapshot.php:2078
 msgid "Mentioned in a note (agents) — Subject"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2039
+#: includes/admin/pro-teasers-snapshot.php:2084
 msgid "Mentioned in a note (agents) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2046
+#: includes/admin/pro-teasers-snapshot.php:2091
 msgid "New ticket (agents) — Subject"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2052
+#: includes/admin/pro-teasers-snapshot.php:2097
 msgid "New ticket (agents) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2059
+#: includes/admin/pro-teasers-snapshot.php:2104
 msgid "New ticket (agents) (text) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2066
+#: includes/admin/pro-teasers-snapshot.php:2111
 msgid "Ticket moved to your department (agents) — Subject"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2072
+#: includes/admin/pro-teasers-snapshot.php:2117
 msgid "Ticket moved to your department (agents) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2079
+#: includes/admin/pro-teasers-snapshot.php:2124
 msgid "Ticket about to be solved — Subject"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2085
+#: includes/admin/pro-teasers-snapshot.php:2130
 msgid "Ticket about to be solved — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2086, includes/admin/pro-teasers-snapshot.php:2106, includes/admin/pro-teasers-snapshot.php:2126, includes/admin/pro-teasers-snapshot.php:2146, includes/admin/pro-teasers-snapshot.php:2166, includes/admin/pro-teasers-snapshot.php:2186, includes/admin/pro-teasers-snapshot.php:2206
+#: includes/admin/pro-teasers-snapshot.php:2131, includes/admin/pro-teasers-snapshot.php:2151, includes/admin/pro-teasers-snapshot.php:2171, includes/admin/pro-teasers-snapshot.php:2191, includes/admin/pro-teasers-snapshot.php:2211, includes/admin/pro-teasers-snapshot.php:2231, includes/admin/pro-teasers-snapshot.php:2251
 msgid "{{ticket_number}} — Ticket number (required)<br>{{ticket_url}} — Ticket link (required)<br>{{ticket_subject}} — Ticket subject<br>{{department_name}} — Department<br>{{state_label}} — Status, as the customer sees it<br>{{agent_name}} — Agent<br>{{summary}} — What kind of message it was, such as “Voice message 0:42 · 3 files”"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2092
+#: includes/admin/pro-teasers-snapshot.php:2137
 msgid "Ticket about to be solved (text) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2099
+#: includes/admin/pro-teasers-snapshot.php:2144
 msgid "Rating request — Subject"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2105
+#: includes/admin/pro-teasers-snapshot.php:2150
 msgid "Rating request — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2112
+#: includes/admin/pro-teasers-snapshot.php:2157
 msgid "Rating request (text) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2119
+#: includes/admin/pro-teasers-snapshot.php:2164
 msgid "Ticket received — Subject"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2125
+#: includes/admin/pro-teasers-snapshot.php:2170
 msgid "Ticket received — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2132
+#: includes/admin/pro-teasers-snapshot.php:2177
 msgid "Ticket received (text) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2139
+#: includes/admin/pro-teasers-snapshot.php:2184
 msgid "Waiting for your reply — Subject"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2145
+#: includes/admin/pro-teasers-snapshot.php:2190
 msgid "Waiting for your reply — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2152
+#: includes/admin/pro-teasers-snapshot.php:2197
 msgid "Waiting for your reply (text) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2159
+#: includes/admin/pro-teasers-snapshot.php:2204
 msgid "New reply — Subject"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2165
+#: includes/admin/pro-teasers-snapshot.php:2210
 msgid "New reply — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2172
+#: includes/admin/pro-teasers-snapshot.php:2217
 msgid "New reply (text) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2179
+#: includes/admin/pro-teasers-snapshot.php:2224
 msgid "Ticket solved — Subject"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2185
+#: includes/admin/pro-teasers-snapshot.php:2230
 msgid "Ticket solved — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2192
+#: includes/admin/pro-teasers-snapshot.php:2237
 msgid "Ticket solved (text) — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2199
+#: includes/admin/pro-teasers-snapshot.php:2244
 msgid "Ticket status changed — Subject"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2205
+#: includes/admin/pro-teasers-snapshot.php:2250
 msgid "Ticket status changed — Body"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2216
+#: includes/admin/pro-teasers-snapshot.php:2261
 msgid "Plugin assets"
 msgstr ""
 
 #. translators: %s: plugin directory name.
-#: includes/admin/pro-teasers-snapshot.php:2223
+#: includes/admin/pro-teasers-snapshot.php:2268
 msgid "Remove all styles/scripts loaded from wp-content/plugins/%s on hubu pages."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2229
+#: includes/admin/pro-teasers-snapshot.php:2274
 msgid "Page scanner"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2234
+#: includes/admin/pro-teasers-snapshot.php:2279
 msgid "Save selections"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2236
+#: includes/admin/pro-teasers-snapshot.php:2281
 msgid "Scan panel page"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2237
+#: includes/admin/pro-teasers-snapshot.php:2282
 msgid "Scan auth page"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2242
+#: includes/admin/pro-teasers-snapshot.php:2287
 msgid "Advanced rules"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2247
+#: includes/admin/pro-teasers-snapshot.php:2292
 msgid "Rules"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2252
+#: includes/admin/pro-teasers-snapshot.php:2297
 msgid "Handle or URL fragment"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2257
+#: includes/admin/pro-teasers-snapshot.php:2302
 msgid "Type"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2259
+#: includes/admin/pro-teasers-snapshot.php:2304
 msgid "Style + Script"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2260
+#: includes/admin/pro-teasers-snapshot.php:2305
 msgid "Style"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2261
+#: includes/admin/pro-teasers-snapshot.php:2306
 msgid "Script"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2269
+#: includes/admin/pro-teasers-snapshot.php:2314
 msgid "Panel + Auth"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2270
+#: includes/admin/pro-teasers-snapshot.php:2315
 msgid "Panel only"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2271
+#: includes/admin/pro-teasers-snapshot.php:2316
 msgid "Auth only"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2277
+#: includes/admin/pro-teasers-snapshot.php:2322
 msgid "Removal"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2279
+#: includes/admin/pro-teasers-snapshot.php:2324
 msgid "Deregister (hard)"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2280
+#: includes/admin/pro-teasers-snapshot.php:2325
 msgid "Dequeue (soft)"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2290
+#: includes/admin/pro-teasers-snapshot.php:2335
 msgid "Reset pass with otp code"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2291
+#: includes/admin/pro-teasers-snapshot.php:2336
 msgid "Confirm password reset by sending code to email or mobile number"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2296, includes/admin/pro-teasers-snapshot.php:2324, includes/admin/pro-teasers-snapshot.php:2345
+#: includes/admin/pro-teasers-snapshot.php:2341, includes/admin/pro-teasers-snapshot.php:2369, includes/admin/pro-teasers-snapshot.php:2390
 msgid "Send verification code to:"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2311
+#: includes/admin/pro-teasers-snapshot.php:2356
 msgid "Login with OTP code"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2312
+#: includes/admin/pro-teasers-snapshot.php:2357
 msgid "User login by sending confirmation code to email or mobile number"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2317
+#: includes/admin/pro-teasers-snapshot.php:2362
 msgid "Login with password"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2318
+#: includes/admin/pro-teasers-snapshot.php:2363
 msgid "Possibility of login with password in addition to login with confirmation code"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2339
+#: includes/admin/pro-teasers-snapshot.php:2384
 msgid "Register with otp code"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2340
+#: includes/admin/pro-teasers-snapshot.php:2385
 msgid "Confirm registration by sending code to email or mobile number"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2360, includes/modules/panel/views/options/settings.php:58
+#: includes/admin/pro-teasers-snapshot.php:2405, includes/modules/panel/views/options/settings.php:58
 msgid "Dashboard boxes"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2361
+#: includes/admin/pro-teasers-snapshot.php:2406
 msgid "Drag to reorder, switch off to hide, and open a box to change what it shows. The order here is the order on the dashboard."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2362
+#: includes/admin/pro-teasers-snapshot.php:2407
 msgid "Boxes, top to bottom"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2363
+#: includes/admin/pro-teasers-snapshot.php:2408
 msgid "No dashboard boxes are available. Activate the User Panel module first."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2365, includes/admin/views/plugin-activation.php:101, includes/modules/panel/application/class-frontend.php:97
+#: includes/admin/pro-teasers-snapshot.php:2410, includes/admin/views/plugin-activation.php:102, includes/modules/panel/application/class-frontend.php:97
 msgid "Account"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2366
+#: includes/admin/pro-teasers-snapshot.php:2411
 msgid "Store"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2368, includes/modules/panel/views/options/endpoint.php:167, includes/modules/panel/views/options/endpoint.php:192
+#: includes/admin/pro-teasers-snapshot.php:2413, includes/modules/panel/views/options/endpoint.php:167, includes/modules/panel/views/options/endpoint.php:192
 msgid "Content"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2372
+#: includes/admin/pro-teasers-snapshot.php:2417
 msgid "Welcome banner"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2373
+#: includes/admin/pro-teasers-snapshot.php:2418
 msgid "Greeting, account standing and a call to action."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2379, includes/admin/pro-teasers-snapshot.php:2402, includes/admin/pro-teasers-snapshot.php:2417, includes/admin/pro-teasers-snapshot.php:2440, includes/admin/pro-teasers-snapshot.php:2466, includes/admin/pro-teasers-snapshot.php:2492, includes/admin/pro-teasers-snapshot.php:2508, includes/admin/pro-teasers-snapshot.php:2524, includes/admin/pro-teasers-snapshot.php:2550, includes/admin/pro-teasers-snapshot.php:2576, includes/admin/pro-teasers-snapshot.php:2602, includes/admin/pro-teasers-snapshot.php:2628, includes/admin/pro-teasers-snapshot.php:2643, includes/admin/pro-teasers-snapshot.php:2658, includes/admin/pro-teasers-snapshot.php:2705, includes/admin/pro-teasers-snapshot.php:2720, includes/admin/pro-teasers-snapshot.php:2735, includes/admin/pro-teasers-snapshot.php:2750, includes/admin/pro-teasers-snapshot.php:2775
+#: includes/admin/pro-teasers-snapshot.php:2424, includes/admin/pro-teasers-snapshot.php:2447, includes/admin/pro-teasers-snapshot.php:2462, includes/admin/pro-teasers-snapshot.php:2485, includes/admin/pro-teasers-snapshot.php:2511, includes/admin/pro-teasers-snapshot.php:2537, includes/admin/pro-teasers-snapshot.php:2553, includes/admin/pro-teasers-snapshot.php:2569, includes/admin/pro-teasers-snapshot.php:2595, includes/admin/pro-teasers-snapshot.php:2621, includes/admin/pro-teasers-snapshot.php:2647, includes/admin/pro-teasers-snapshot.php:2673, includes/admin/pro-teasers-snapshot.php:2688, includes/admin/pro-teasers-snapshot.php:2703, includes/admin/pro-teasers-snapshot.php:2750, includes/admin/pro-teasers-snapshot.php:2765, includes/admin/pro-teasers-snapshot.php:2780, includes/admin/pro-teasers-snapshot.php:2795, includes/admin/pro-teasers-snapshot.php:2820
 msgid "Full width"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2380, includes/admin/pro-teasers-snapshot.php:2403, includes/admin/pro-teasers-snapshot.php:2418, includes/admin/pro-teasers-snapshot.php:2441, includes/admin/pro-teasers-snapshot.php:2467, includes/admin/pro-teasers-snapshot.php:2493, includes/admin/pro-teasers-snapshot.php:2509, includes/admin/pro-teasers-snapshot.php:2525, includes/admin/pro-teasers-snapshot.php:2551, includes/admin/pro-teasers-snapshot.php:2577, includes/admin/pro-teasers-snapshot.php:2603, includes/admin/pro-teasers-snapshot.php:2629, includes/admin/pro-teasers-snapshot.php:2644, includes/admin/pro-teasers-snapshot.php:2659, includes/admin/pro-teasers-snapshot.php:2706, includes/admin/pro-teasers-snapshot.php:2721, includes/admin/pro-teasers-snapshot.php:2736, includes/admin/pro-teasers-snapshot.php:2751, includes/admin/pro-teasers-snapshot.php:2776
+#: includes/admin/pro-teasers-snapshot.php:2425, includes/admin/pro-teasers-snapshot.php:2448, includes/admin/pro-teasers-snapshot.php:2463, includes/admin/pro-teasers-snapshot.php:2486, includes/admin/pro-teasers-snapshot.php:2512, includes/admin/pro-teasers-snapshot.php:2538, includes/admin/pro-teasers-snapshot.php:2554, includes/admin/pro-teasers-snapshot.php:2570, includes/admin/pro-teasers-snapshot.php:2596, includes/admin/pro-teasers-snapshot.php:2622, includes/admin/pro-teasers-snapshot.php:2648, includes/admin/pro-teasers-snapshot.php:2674, includes/admin/pro-teasers-snapshot.php:2689, includes/admin/pro-teasers-snapshot.php:2704, includes/admin/pro-teasers-snapshot.php:2751, includes/admin/pro-teasers-snapshot.php:2766, includes/admin/pro-teasers-snapshot.php:2781, includes/admin/pro-teasers-snapshot.php:2796, includes/admin/pro-teasers-snapshot.php:2821
 msgid "Two thirds"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2381, includes/admin/pro-teasers-snapshot.php:2404, includes/admin/pro-teasers-snapshot.php:2419, includes/admin/pro-teasers-snapshot.php:2442, includes/admin/pro-teasers-snapshot.php:2468, includes/admin/pro-teasers-snapshot.php:2494, includes/admin/pro-teasers-snapshot.php:2510, includes/admin/pro-teasers-snapshot.php:2526, includes/admin/pro-teasers-snapshot.php:2552, includes/admin/pro-teasers-snapshot.php:2578, includes/admin/pro-teasers-snapshot.php:2604, includes/admin/pro-teasers-snapshot.php:2630, includes/admin/pro-teasers-snapshot.php:2645, includes/admin/pro-teasers-snapshot.php:2660, includes/admin/pro-teasers-snapshot.php:2707, includes/admin/pro-teasers-snapshot.php:2722, includes/admin/pro-teasers-snapshot.php:2737, includes/admin/pro-teasers-snapshot.php:2752, includes/admin/pro-teasers-snapshot.php:2777
+#: includes/admin/pro-teasers-snapshot.php:2426, includes/admin/pro-teasers-snapshot.php:2449, includes/admin/pro-teasers-snapshot.php:2464, includes/admin/pro-teasers-snapshot.php:2487, includes/admin/pro-teasers-snapshot.php:2513, includes/admin/pro-teasers-snapshot.php:2539, includes/admin/pro-teasers-snapshot.php:2555, includes/admin/pro-teasers-snapshot.php:2571, includes/admin/pro-teasers-snapshot.php:2597, includes/admin/pro-teasers-snapshot.php:2623, includes/admin/pro-teasers-snapshot.php:2649, includes/admin/pro-teasers-snapshot.php:2675, includes/admin/pro-teasers-snapshot.php:2690, includes/admin/pro-teasers-snapshot.php:2705, includes/admin/pro-teasers-snapshot.php:2752, includes/admin/pro-teasers-snapshot.php:2767, includes/admin/pro-teasers-snapshot.php:2782, includes/admin/pro-teasers-snapshot.php:2797, includes/admin/pro-teasers-snapshot.php:2822
 msgid "Half"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2382, includes/admin/pro-teasers-snapshot.php:2405, includes/admin/pro-teasers-snapshot.php:2420, includes/admin/pro-teasers-snapshot.php:2443, includes/admin/pro-teasers-snapshot.php:2469, includes/admin/pro-teasers-snapshot.php:2495, includes/admin/pro-teasers-snapshot.php:2511, includes/admin/pro-teasers-snapshot.php:2527, includes/admin/pro-teasers-snapshot.php:2553, includes/admin/pro-teasers-snapshot.php:2579, includes/admin/pro-teasers-snapshot.php:2605, includes/admin/pro-teasers-snapshot.php:2631, includes/admin/pro-teasers-snapshot.php:2646, includes/admin/pro-teasers-snapshot.php:2661, includes/admin/pro-teasers-snapshot.php:2708, includes/admin/pro-teasers-snapshot.php:2723, includes/admin/pro-teasers-snapshot.php:2738, includes/admin/pro-teasers-snapshot.php:2753, includes/admin/pro-teasers-snapshot.php:2778
+#: includes/admin/pro-teasers-snapshot.php:2427, includes/admin/pro-teasers-snapshot.php:2450, includes/admin/pro-teasers-snapshot.php:2465, includes/admin/pro-teasers-snapshot.php:2488, includes/admin/pro-teasers-snapshot.php:2514, includes/admin/pro-teasers-snapshot.php:2540, includes/admin/pro-teasers-snapshot.php:2556, includes/admin/pro-teasers-snapshot.php:2572, includes/admin/pro-teasers-snapshot.php:2598, includes/admin/pro-teasers-snapshot.php:2624, includes/admin/pro-teasers-snapshot.php:2650, includes/admin/pro-teasers-snapshot.php:2676, includes/admin/pro-teasers-snapshot.php:2691, includes/admin/pro-teasers-snapshot.php:2706, includes/admin/pro-teasers-snapshot.php:2753, includes/admin/pro-teasers-snapshot.php:2768, includes/admin/pro-teasers-snapshot.php:2783, includes/admin/pro-teasers-snapshot.php:2798, includes/admin/pro-teasers-snapshot.php:2823
 msgid "One third"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2383, includes/admin/pro-teasers-snapshot.php:2406, includes/admin/pro-teasers-snapshot.php:2421, includes/admin/pro-teasers-snapshot.php:2444, includes/admin/pro-teasers-snapshot.php:2470, includes/admin/pro-teasers-snapshot.php:2496, includes/admin/pro-teasers-snapshot.php:2512, includes/admin/pro-teasers-snapshot.php:2528, includes/admin/pro-teasers-snapshot.php:2554, includes/admin/pro-teasers-snapshot.php:2580, includes/admin/pro-teasers-snapshot.php:2606, includes/admin/pro-teasers-snapshot.php:2632, includes/admin/pro-teasers-snapshot.php:2647, includes/admin/pro-teasers-snapshot.php:2662, includes/admin/pro-teasers-snapshot.php:2709, includes/admin/pro-teasers-snapshot.php:2724, includes/admin/pro-teasers-snapshot.php:2739, includes/admin/pro-teasers-snapshot.php:2754, includes/admin/pro-teasers-snapshot.php:2779
+#: includes/admin/pro-teasers-snapshot.php:2428, includes/admin/pro-teasers-snapshot.php:2451, includes/admin/pro-teasers-snapshot.php:2466, includes/admin/pro-teasers-snapshot.php:2489, includes/admin/pro-teasers-snapshot.php:2515, includes/admin/pro-teasers-snapshot.php:2541, includes/admin/pro-teasers-snapshot.php:2557, includes/admin/pro-teasers-snapshot.php:2573, includes/admin/pro-teasers-snapshot.php:2599, includes/admin/pro-teasers-snapshot.php:2625, includes/admin/pro-teasers-snapshot.php:2651, includes/admin/pro-teasers-snapshot.php:2677, includes/admin/pro-teasers-snapshot.php:2692, includes/admin/pro-teasers-snapshot.php:2707, includes/admin/pro-teasers-snapshot.php:2754, includes/admin/pro-teasers-snapshot.php:2769, includes/admin/pro-teasers-snapshot.php:2784, includes/admin/pro-teasers-snapshot.php:2799, includes/admin/pro-teasers-snapshot.php:2824
 msgid "One quarter"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2389
+#: includes/admin/pro-teasers-snapshot.php:2434
 msgid "Message"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2390
+#: includes/admin/pro-teasers-snapshot.php:2435
 msgid "Leave empty for the default text."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2396
+#: includes/admin/pro-teasers-snapshot.php:2441
 msgid "A row of key figures for the account."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2410
+#: includes/admin/pro-teasers-snapshot.php:2455
 msgid "Profile completeness ring"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2411
+#: includes/admin/pro-teasers-snapshot.php:2456
 msgid "Completion percentage as a radial chart, with the checklist beside it."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2427
+#: includes/admin/pro-teasers-snapshot.php:2472
 msgid "Show the checklist"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2428
+#: includes/admin/pro-teasers-snapshot.php:2473
 msgid "Turn off for the ring on its own."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2433
+#: includes/admin/pro-teasers-snapshot.php:2478
 msgid "Activity timeline"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2434
+#: includes/admin/pro-teasers-snapshot.php:2479
 msgid "Comments, orders and sign-ins on one timeline."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2450, includes/admin/pro-teasers-snapshot.php:2760
+#: includes/admin/pro-teasers-snapshot.php:2495, includes/admin/pro-teasers-snapshot.php:2805
 msgid "Items to show"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2458
+#: includes/admin/pro-teasers-snapshot.php:2503
 msgid "Recent orders"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2459
+#: includes/admin/pro-teasers-snapshot.php:2504
 msgid "The customer's latest orders, with status and total."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2476
+#: includes/admin/pro-teasers-snapshot.php:2521
 msgid "Orders to show"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2484
+#: includes/admin/pro-teasers-snapshot.php:2529
 msgid "Current cart"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2485
+#: includes/admin/pro-teasers-snapshot.php:2530
 msgid "What is in the cart right now, with totals and a checkout button."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2500
+#: includes/admin/pro-teasers-snapshot.php:2545
 msgid "Order status breakdown"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2501
+#: includes/admin/pro-teasers-snapshot.php:2546
 msgid "How many orders sit at each stage."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2516, includes/admin/pro-teasers-snapshot.php:2932
+#: includes/admin/pro-teasers-snapshot.php:2561, includes/admin/pro-teasers-snapshot.php:2977
 msgid "Downloads"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2517
+#: includes/admin/pro-teasers-snapshot.php:2562
 msgid "Files the customer's purchases give them access to."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2534
+#: includes/admin/pro-teasers-snapshot.php:2579
 msgid "Files to show"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2542
+#: includes/admin/pro-teasers-snapshot.php:2587
 msgid "Recommended products"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2543
+#: includes/admin/pro-teasers-snapshot.php:2588
 msgid "Cross-sells from past purchases, falling back to featured then newest."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2560
+#: includes/admin/pro-teasers-snapshot.php:2605
 msgid "Products to show"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2568, includes/admin/pro-teasers-snapshot.php:2572, includes/admin/pro-teasers-snapshot.php:2934, includes/admin/pro-teasers-snapshot.php:3312, includes/module/class-manager.php:148
+#: includes/admin/pro-teasers-snapshot.php:2613, includes/admin/pro-teasers-snapshot.php:2617, includes/admin/pro-teasers-snapshot.php:2979, includes/admin/pro-teasers-snapshot.php:3357, includes/module/class-manager.php:148
 msgid "Announcements"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2569
+#: includes/admin/pro-teasers-snapshot.php:2614
 msgid "The newest announcements, with unread ones emphasised."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2586
+#: includes/admin/pro-teasers-snapshot.php:2631
 msgid "Announcements to show"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2595
+#: includes/admin/pro-teasers-snapshot.php:2640
 msgid "The newest private messages, with unread ones emphasised."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2598, includes/admin/pro-teasers-snapshot.php:2935, includes/module/class-manager.php:157
+#: includes/admin/pro-teasers-snapshot.php:2643, includes/admin/pro-teasers-snapshot.php:2980, includes/module/class-manager.php:157
 msgid "Private Messages"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2612
+#: includes/admin/pro-teasers-snapshot.php:2657
 msgid "Messages to show"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2620
+#: includes/admin/pro-teasers-snapshot.php:2665
 msgid "My tickets"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2621
+#: includes/admin/pro-teasers-snapshot.php:2666
 msgid "How many of the customer’s tickets are open, await their reply or are closed, with a button to open a new one."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2636
+#: includes/admin/pro-teasers-snapshot.php:2681
 msgid "Shortcuts grid"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2637
+#: includes/admin/pro-teasers-snapshot.php:2682
 msgid "A tile grid of panel destinations, in place of the plain link list."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2651
+#: includes/admin/pro-teasers-snapshot.php:2696
 msgid "Latest posts"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2652
+#: includes/admin/pro-teasers-snapshot.php:2697
 msgid "Recently published articles from this site."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2668
+#: includes/admin/pro-teasers-snapshot.php:2713
 msgid "Posts to show"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2676
+#: includes/admin/pro-teasers-snapshot.php:2721
 msgid "Welcome bar"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2677
+#: includes/admin/pro-teasers-snapshot.php:2722
 msgid "Plain greeting bar with the avatar and mini statistics."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2686, includes/modules/panel/views/options/settings.php:70
+#: includes/admin/pro-teasers-snapshot.php:2731, includes/modules/panel/views/options/settings.php:70
 msgid "Welcome message"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2687
+#: includes/admin/pro-teasers-snapshot.php:2732
 msgid "Shown under the greeting. Leave empty for the default text."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2692
+#: includes/admin/pro-teasers-snapshot.php:2737
 msgid "Show statistics"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2693
+#: includes/admin/pro-teasers-snapshot.php:2738
 msgid "Membership age, comment count and role beside the greeting."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2698, includes/modules/panel/views/endpoints/dashboard/profile-progress.php:33
+#: includes/admin/pro-teasers-snapshot.php:2743, includes/modules/panel/views/endpoints/dashboard/profile-progress.php:33
 msgid "Profile completeness"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2699
+#: includes/admin/pro-teasers-snapshot.php:2744
 msgid "Progress bar with the completion checklist."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2713, includes/modules/panel/views/endpoints/dashboard/security.php:32
+#: includes/admin/pro-teasers-snapshot.php:2758, includes/modules/panel/views/endpoints/dashboard/security.php:32
 msgid "Account security"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2714
+#: includes/admin/pro-teasers-snapshot.php:2759
 msgid "Active session count and a link to the security tab."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2728, includes/modules/panel/views/endpoints/dashboard/overview.php:28
+#: includes/admin/pro-teasers-snapshot.php:2773, includes/modules/panel/views/endpoints/dashboard/overview.php:28
 msgid "Account overview"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2729
+#: includes/admin/pro-teasers-snapshot.php:2774
 msgid "Username, email, role and registration date."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2743, includes/modules/panel/views/endpoints/dashboard/activity.php:32
+#: includes/admin/pro-teasers-snapshot.php:2788, includes/modules/panel/views/endpoints/dashboard/activity.php:32
 msgid "Recent activity"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2744
+#: includes/admin/pro-teasers-snapshot.php:2789
 msgid "The plain comment list."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2768, includes/modules/panel/views/endpoints/dashboard/quick-links.php:28
+#: includes/admin/pro-teasers-snapshot.php:2813, includes/modules/panel/views/endpoints/dashboard/quick-links.php:28
 msgid "Quick access"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2769
+#: includes/admin/pro-teasers-snapshot.php:2814
 msgid "Plain shortcut list. Superseded by the shortcuts grid."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2914
+#: includes/admin/pro-teasers-snapshot.php:2959
 msgid "Menu items"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2915
+#: includes/admin/pro-teasers-snapshot.php:2960
 msgid "Items of the dropdown that opens from the avatar in the panel header. Drag to reorder, toggle to hide without deleting."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2916
+#: includes/admin/pro-teasers-snapshot.php:2961
 msgid "Add item"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2920, includes/admin/overview/class-core-checks.php:187, includes/admin/overview/class-core-checks.php:192
+#: includes/admin/pro-teasers-snapshot.php:2965, includes/admin/overview/class-core-checks.php:187, includes/admin/overview/class-core-checks.php:192
 msgid "Panel page"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2926
+#: includes/admin/pro-teasers-snapshot.php:2971
 msgid "Destination"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2927
+#: includes/admin/pro-teasers-snapshot.php:2972
 msgid "Any endpoint registered on the Endpoints page. The link is built from the endpoint, so renaming the panel page never breaks it."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2930, includes/admin/pro-teasers-snapshot.php:3255, includes/modules/panel/application/class-endpoint-service.php:89, includes/modules/panel/application/class-user-menu.php:69
+#: includes/admin/pro-teasers-snapshot.php:2975, includes/admin/pro-teasers-snapshot.php:3300, includes/modules/panel/application/class-endpoint-service.php:89, includes/modules/panel/application/class-user-menu.php:69
 msgid "Account settings"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2933
+#: includes/admin/pro-teasers-snapshot.php:2978
 msgid "Addresses"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2938
+#: includes/admin/pro-teasers-snapshot.php:2983
 msgid "Select a panel page"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2944, includes/admin/pro-teasers-snapshot.php:3016, includes/admin/pro-teasers-snapshot.php:3084, includes/admin/pro-teasers-snapshot.php:3165
+#: includes/admin/pro-teasers-snapshot.php:2989, includes/admin/pro-teasers-snapshot.php:3061, includes/admin/pro-teasers-snapshot.php:3129, includes/admin/pro-teasers-snapshot.php:3210
 msgid "Label"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2945
+#: includes/admin/pro-teasers-snapshot.php:2990
 msgid "Leave empty to reuse the endpoint's own label."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2950, includes/admin/pro-teasers-snapshot.php:3022, includes/admin/pro-teasers-snapshot.php:3094, includes/admin/pro-teasers-snapshot.php:3171
+#: includes/admin/pro-teasers-snapshot.php:2995, includes/admin/pro-teasers-snapshot.php:3067, includes/admin/pro-teasers-snapshot.php:3139, includes/admin/pro-teasers-snapshot.php:3216
 msgid "Icon"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2951, includes/admin/pro-teasers-snapshot.php:3023, includes/admin/pro-teasers-snapshot.php:3095, includes/admin/pro-teasers-snapshot.php:3172
+#: includes/admin/pro-teasers-snapshot.php:2996, includes/admin/pro-teasers-snapshot.php:3068, includes/admin/pro-teasers-snapshot.php:3140, includes/admin/pro-teasers-snapshot.php:3217
 msgid "Shown before the label. Leave empty for no icon."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2956, includes/admin/pro-teasers-snapshot.php:3028, includes/admin/pro-teasers-snapshot.php:3100, includes/admin/pro-teasers-snapshot.php:3177
+#: includes/admin/pro-teasers-snapshot.php:3001, includes/admin/pro-teasers-snapshot.php:3073, includes/admin/pro-teasers-snapshot.php:3145, includes/admin/pro-teasers-snapshot.php:3222
 msgid "Badge"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2957, includes/admin/pro-teasers-snapshot.php:3029, includes/admin/pro-teasers-snapshot.php:3101, includes/admin/pro-teasers-snapshot.php:3178
+#: includes/admin/pro-teasers-snapshot.php:3002, includes/admin/pro-teasers-snapshot.php:3074, includes/admin/pro-teasers-snapshot.php:3146, includes/admin/pro-teasers-snapshot.php:3223
 msgid "Optional short text pinned to the right of the item, e.g. a count or \"New\"."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2962, includes/admin/pro-teasers-snapshot.php:3034, includes/admin/pro-teasers-snapshot.php:3106, includes/admin/pro-teasers-snapshot.php:3183
+#: includes/admin/pro-teasers-snapshot.php:3007, includes/admin/pro-teasers-snapshot.php:3079, includes/admin/pro-teasers-snapshot.php:3151, includes/admin/pro-teasers-snapshot.php:3228
 msgid "Badge color"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2964, includes/admin/pro-teasers-snapshot.php:3036, includes/admin/pro-teasers-snapshot.php:3108, includes/admin/pro-teasers-snapshot.php:3185
+#: includes/admin/pro-teasers-snapshot.php:3009, includes/admin/pro-teasers-snapshot.php:3081, includes/admin/pro-teasers-snapshot.php:3153, includes/admin/pro-teasers-snapshot.php:3230
 msgid "Red"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2965, includes/admin/pro-teasers-snapshot.php:3037, includes/admin/pro-teasers-snapshot.php:3109, includes/admin/pro-teasers-snapshot.php:3186
+#: includes/admin/pro-teasers-snapshot.php:3010, includes/admin/pro-teasers-snapshot.php:3082, includes/admin/pro-teasers-snapshot.php:3154, includes/admin/pro-teasers-snapshot.php:3231
 msgid "Primary"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2966, includes/admin/pro-teasers-snapshot.php:3038, includes/admin/pro-teasers-snapshot.php:3110, includes/admin/pro-teasers-snapshot.php:3187
+#: includes/admin/pro-teasers-snapshot.php:3011, includes/admin/pro-teasers-snapshot.php:3083, includes/admin/pro-teasers-snapshot.php:3155, includes/admin/pro-teasers-snapshot.php:3232
 msgid "Green"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2967, includes/admin/pro-teasers-snapshot.php:3039, includes/admin/pro-teasers-snapshot.php:3111, includes/admin/pro-teasers-snapshot.php:3188
+#: includes/admin/pro-teasers-snapshot.php:3012, includes/admin/pro-teasers-snapshot.php:3084, includes/admin/pro-teasers-snapshot.php:3156, includes/admin/pro-teasers-snapshot.php:3233
 msgid "Orange"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2968, includes/admin/pro-teasers-snapshot.php:3040, includes/admin/pro-teasers-snapshot.php:3112, includes/admin/pro-teasers-snapshot.php:3189
+#: includes/admin/pro-teasers-snapshot.php:3013, includes/admin/pro-teasers-snapshot.php:3085, includes/admin/pro-teasers-snapshot.php:3157, includes/admin/pro-teasers-snapshot.php:3234
 msgid "Blue"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2969, includes/admin/pro-teasers-snapshot.php:3041, includes/admin/pro-teasers-snapshot.php:3113, includes/admin/pro-teasers-snapshot.php:3190
+#: includes/admin/pro-teasers-snapshot.php:3014, includes/admin/pro-teasers-snapshot.php:3086, includes/admin/pro-teasers-snapshot.php:3158, includes/admin/pro-teasers-snapshot.php:3235
 msgid "Grey"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2975, includes/admin/pro-teasers-snapshot.php:3047, includes/admin/pro-teasers-snapshot.php:3119, includes/admin/pro-teasers-snapshot.php:3196
+#: includes/admin/pro-teasers-snapshot.php:3020, includes/admin/pro-teasers-snapshot.php:3092, includes/admin/pro-teasers-snapshot.php:3164, includes/admin/pro-teasers-snapshot.php:3241
 msgid "Show item to"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2977, includes/admin/pro-teasers-snapshot.php:3049, includes/admin/pro-teasers-snapshot.php:3121, includes/admin/pro-teasers-snapshot.php:3198, includes/modules/panel/views/options/endpoint.php:135, includes/modules/panel/views/options/endpoint.php:159
+#: includes/admin/pro-teasers-snapshot.php:3022, includes/admin/pro-teasers-snapshot.php:3094, includes/admin/pro-teasers-snapshot.php:3166, includes/admin/pro-teasers-snapshot.php:3243, includes/modules/panel/views/options/endpoint.php:135, includes/modules/panel/views/options/endpoint.php:159
 msgid "All users"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2978, includes/admin/pro-teasers-snapshot.php:3050, includes/admin/pro-teasers-snapshot.php:3122, includes/admin/pro-teasers-snapshot.php:3199, includes/modules/panel/views/options/endpoint.php:136, includes/modules/panel/views/options/endpoint.php:160
+#: includes/admin/pro-teasers-snapshot.php:3023, includes/admin/pro-teasers-snapshot.php:3095, includes/admin/pro-teasers-snapshot.php:3167, includes/admin/pro-teasers-snapshot.php:3244, includes/modules/panel/views/options/endpoint.php:136, includes/modules/panel/views/options/endpoint.php:160
 msgid "Only users with a specific role"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2984, includes/admin/pro-teasers-snapshot.php:3056, includes/admin/pro-teasers-snapshot.php:3128, includes/admin/pro-teasers-snapshot.php:3205, includes/modules/panel/views/options/endpoint.php:144, includes/modules/panel/views/options/endpoint.php:182
+#: includes/admin/pro-teasers-snapshot.php:3029, includes/admin/pro-teasers-snapshot.php:3101, includes/admin/pro-teasers-snapshot.php:3173, includes/admin/pro-teasers-snapshot.php:3250, includes/modules/panel/views/options/endpoint.php:144, includes/modules/panel/views/options/endpoint.php:182
 msgid "User roles"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2985, includes/admin/pro-teasers-snapshot.php:3057, includes/admin/pro-teasers-snapshot.php:3129, includes/admin/pro-teasers-snapshot.php:3206
+#: includes/admin/pro-teasers-snapshot.php:3030, includes/admin/pro-teasers-snapshot.php:3102, includes/admin/pro-teasers-snapshot.php:3174, includes/admin/pro-teasers-snapshot.php:3251
 msgid "Restrict visibility to the following user role(s)."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2987, includes/admin/pro-teasers-snapshot.php:3059, includes/admin/pro-teasers-snapshot.php:3131, includes/admin/pro-teasers-snapshot.php:3208, includes/modules/panel/views/options/endpoint.php:149, includes/modules/panel/views/options/endpoint.php:187
+#: includes/admin/pro-teasers-snapshot.php:3032, includes/admin/pro-teasers-snapshot.php:3104, includes/admin/pro-teasers-snapshot.php:3176, includes/admin/pro-teasers-snapshot.php:3253, includes/modules/panel/views/options/endpoint.php:149, includes/modules/panel/views/options/endpoint.php:187
 msgid "Select any role(s)"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2994, includes/admin/pro-teasers-snapshot.php:3066, includes/admin/pro-teasers-snapshot.php:3138, includes/admin/pro-teasers-snapshot.php:3215, includes/helpers/class-phone-config.php:404, includes/modules/authentication/views/options/auth-form.php:71, includes/modules/authentication/views/options/auth-form.php:124, includes/modules/authentication/views/options/auth-form.php:177, includes/modules/authentication/views/options/auth-form.php:230, includes/modules/authentication/views/options/auth-form.php:310, includes/modules/panel/views/options/account-form.php:99, includes/modules/panel/views/options/account-form.php:158, includes/modules/panel/views/options/account-form.php:196, includes/modules/panel/views/options/account-form.php:256, includes/modules/panel/views/options/endpoint.php:215
+#: includes/admin/pro-teasers-snapshot.php:3039, includes/admin/pro-teasers-snapshot.php:3111, includes/admin/pro-teasers-snapshot.php:3183, includes/admin/pro-teasers-snapshot.php:3260, includes/helpers/class-phone-config.php:404, includes/modules/authentication/views/options/auth-form.php:71, includes/modules/authentication/views/options/auth-form.php:124, includes/modules/authentication/views/options/auth-form.php:177, includes/modules/authentication/views/options/auth-form.php:230, includes/modules/authentication/views/options/auth-form.php:310, includes/modules/panel/views/options/account-form.php:99, includes/modules/panel/views/options/account-form.php:158, includes/modules/panel/views/options/account-form.php:196, includes/modules/panel/views/options/account-form.php:256, includes/modules/panel/views/options/endpoint.php:215
 msgid "CSS class"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:2995, includes/admin/pro-teasers-snapshot.php:3067, includes/admin/pro-teasers-snapshot.php:3139, includes/admin/pro-teasers-snapshot.php:3216
+#: includes/admin/pro-teasers-snapshot.php:3040, includes/admin/pro-teasers-snapshot.php:3112, includes/admin/pro-teasers-snapshot.php:3184, includes/admin/pro-teasers-snapshot.php:3261
 msgid "Additional CSS classes on this item."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3001
+#: includes/admin/pro-teasers-snapshot.php:3046
 msgid "Site page"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3007
+#: includes/admin/pro-teasers-snapshot.php:3052
 msgid "Page"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3008
+#: includes/admin/pro-teasers-snapshot.php:3053
 msgid "Any published page on this site."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3010
+#: includes/admin/pro-teasers-snapshot.php:3055
 msgid "Select a page"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3017
+#: includes/admin/pro-teasers-snapshot.php:3062
 msgid "Leave empty to reuse the page title."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3073
+#: includes/admin/pro-teasers-snapshot.php:3118
 msgid "Custom link"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3079
+#: includes/admin/pro-teasers-snapshot.php:3124
 msgid "URL"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3089
+#: includes/admin/pro-teasers-snapshot.php:3134
 msgid "Open in a new tab"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3145, includes/admin/pro-teasers-snapshot.php:3151
+#: includes/admin/pro-teasers-snapshot.php:3190, includes/admin/pro-teasers-snapshot.php:3196
 msgid "Action"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3152
+#: includes/admin/pro-teasers-snapshot.php:3197
 msgid "Built-in destinations. WordPress items hide themselves from users who cannot reach them."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3154, includes/admin/pro-teasers-snapshot.php:3265, includes/modules/panel/application/class-dashboard-service.php:365, includes/modules/panel/application/class-frontend.php:102, includes/modules/panel/application/class-user-menu.php:77, includes/modules/panel/application/class-user-menu.php:134, includes/modules/authentication/views/options/auth-settings.php:95
+#: includes/admin/pro-teasers-snapshot.php:3199, includes/admin/pro-teasers-snapshot.php:3310, includes/modules/panel/application/class-dashboard-service.php:365, includes/modules/panel/application/class-frontend.php:102, includes/modules/panel/application/class-user-menu.php:77, includes/modules/panel/application/class-user-menu.php:134, includes/modules/authentication/views/options/auth-settings.php:119
 msgid "Security"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3155, includes/admin/pro-teasers-snapshot.php:3283, includes/modules/panel/application/class-dashboard-service.php:372, includes/modules/panel/application/class-user-menu.php:91, includes/modules/panel/application/class-user-menu.php:139
+#: includes/admin/pro-teasers-snapshot.php:3200, includes/admin/pro-teasers-snapshot.php:3328, includes/modules/panel/application/class-dashboard-service.php:372, includes/modules/panel/application/class-user-menu.php:91, includes/modules/panel/application/class-user-menu.php:139
 msgid "Visit site"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3156, includes/modules/panel/application/class-user-menu.php:144
+#: includes/admin/pro-teasers-snapshot.php:3201, includes/modules/panel/application/class-user-menu.php:144
 msgid "WordPress profile"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3157, includes/modules/panel/application/class-user-menu.php:150
+#: includes/admin/pro-teasers-snapshot.php:3202, includes/modules/panel/application/class-user-menu.php:150
 msgid "WordPress dashboard"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3158, includes/modules/panel/application/class-dashboard-service.php:379, includes/modules/panel/application/class-user-menu.php:156
+#: includes/admin/pro-teasers-snapshot.php:3203, includes/modules/panel/application/class-dashboard-service.php:379, includes/modules/panel/application/class-user-menu.php:156
 msgid "Log out"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3166
+#: includes/admin/pro-teasers-snapshot.php:3211
 msgid "Leave empty to use the action's own label."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3222, includes/admin/pro-teasers-snapshot.php:3275, includes/modules/panel/application/class-user-menu.php:85
+#: includes/admin/pro-teasers-snapshot.php:3267, includes/admin/pro-teasers-snapshot.php:3320, includes/modules/panel/application/class-user-menu.php:85
 msgid "Divider"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3233
+#: includes/admin/pro-teasers-snapshot.php:3278
 msgid "<p class=\"description\">A separating line. Dividers that end up leading, trailing or doubled — because the items around them were hidden for that user — are dropped automatically.</p>"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3292
+#: includes/admin/pro-teasers-snapshot.php:3337
 msgid "Profile card"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3293
+#: includes/admin/pro-teasers-snapshot.php:3338
 msgid "Avatar, display name and role at the top of the dropdown, linking to the account page."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3299
+#: includes/admin/pro-teasers-snapshot.php:3344
 msgid "Log out button"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3300
+#: includes/admin/pro-teasers-snapshot.php:3345
 msgid "The red log-out button pinned to the bottom of the dropdown. Turn it off only if you added a log-out item of your own."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3306
+#: includes/admin/pro-teasers-snapshot.php:3351
 msgid "Header icons"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3307
+#: includes/admin/pro-teasers-snapshot.php:3352
 msgid "Icons beside the avatar in the panel header. Drag to reorder, switch off to hide, and open one to change what it shows."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3308
+#: includes/admin/pro-teasers-snapshot.php:3353
 msgid "Icons, left to right"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3309
+#: includes/admin/pro-teasers-snapshot.php:3354
 msgid "No header icons are available. Activate the Announcements, Private Messages or WooCommerce module to add one."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3313
+#: includes/admin/pro-teasers-snapshot.php:3358
 msgid "The newest announcements, with an unread badge."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3320, includes/admin/pro-teasers-snapshot.php:3336, includes/admin/pro-teasers-snapshot.php:3352
+#: includes/admin/pro-teasers-snapshot.php:3365, includes/admin/pro-teasers-snapshot.php:3381, includes/admin/pro-teasers-snapshot.php:3397
 msgid "Items in the dropdown"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3329
+#: includes/admin/pro-teasers-snapshot.php:3374
 msgid "The newest private messages, with an unread badge."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3345
+#: includes/admin/pro-teasers-snapshot.php:3390
 msgid "The newest tickets, with an unread badge."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3360
+#: includes/admin/pro-teasers-snapshot.php:3405
 msgid "Shopping cart"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3361
+#: includes/admin/pro-teasers-snapshot.php:3406
 msgid "Cart contents and totals, with a live item count."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3369
+#: includes/admin/pro-teasers-snapshot.php:3414
 msgid "Hide when the cart is empty"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3370
+#: includes/admin/pro-teasers-snapshot.php:3415
 msgid "Off shows the icon at all times, which keeps the header from shifting as items are added."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3410, includes/modules/panel/views/options/endpoint.php:78
+#: includes/admin/pro-teasers-snapshot.php:3455, includes/modules/panel/views/options/endpoint.php:78
 msgid "Add Endpoint"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3413
+#: includes/admin/pro-teasers-snapshot.php:3458
 msgid "Add Link"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3416
+#: includes/admin/pro-teasers-snapshot.php:3461
 msgid "Add Group"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3421, includes/admin/pro-teasers-snapshot.php:3479
+#: includes/admin/pro-teasers-snapshot.php:3466, includes/admin/pro-teasers-snapshot.php:3524
 msgid "User fields (Pro)"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3425, includes/admin/pro-teasers-snapshot.php:3483
+#: includes/admin/pro-teasers-snapshot.php:3470, includes/admin/pro-teasers-snapshot.php:3528
 msgid "Display Name"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3429, includes/admin/pro-teasers-snapshot.php:3487
+#: includes/admin/pro-teasers-snapshot.php:3474, includes/admin/pro-teasers-snapshot.php:3532
 msgid "User Bio"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3433, includes/admin/pro-teasers-snapshot.php:3491, includes/admin/views/plugin-activation.php:92, includes/modules/panel/application/class-dashboard-service.php:230
+#: includes/admin/pro-teasers-snapshot.php:3478, includes/admin/pro-teasers-snapshot.php:3536, includes/admin/views/plugin-activation.php:93, includes/modules/panel/application/class-dashboard-service.php:230
 msgid "Website"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3437, includes/admin/pro-teasers-snapshot.php:3495
+#: includes/admin/pro-teasers-snapshot.php:3482, includes/admin/pro-teasers-snapshot.php:3540
 msgid "Birth Date"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3441
+#: includes/admin/pro-teasers-snapshot.php:3486
 msgid "User Role"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3445, includes/admin/pro-teasers-snapshot.php:3499
+#: includes/admin/pro-teasers-snapshot.php:3490, includes/admin/pro-teasers-snapshot.php:3544
 msgid "Custom fields (Pro)"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3449, includes/admin/pro-teasers-snapshot.php:3503
+#: includes/admin/pro-teasers-snapshot.php:3494, includes/admin/pro-teasers-snapshot.php:3548
 msgid "Text input"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3453, includes/admin/pro-teasers-snapshot.php:3507
+#: includes/admin/pro-teasers-snapshot.php:3498, includes/admin/pro-teasers-snapshot.php:3552
 msgid "Textarea"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3457, includes/admin/pro-teasers-snapshot.php:3511
+#: includes/admin/pro-teasers-snapshot.php:3502, includes/admin/pro-teasers-snapshot.php:3556
 msgid "Select"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3461, includes/admin/pro-teasers-snapshot.php:3515
+#: includes/admin/pro-teasers-snapshot.php:3506, includes/admin/pro-teasers-snapshot.php:3560
 msgid "Checkbox"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3465, includes/admin/pro-teasers-snapshot.php:3519
+#: includes/admin/pro-teasers-snapshot.php:3510, includes/admin/pro-teasers-snapshot.php:3564
 msgid "Radio"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3469, includes/admin/pro-teasers-snapshot.php:3523
+#: includes/admin/pro-teasers-snapshot.php:3514, includes/admin/pro-teasers-snapshot.php:3568
 msgid "Datetime"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3473, includes/admin/pro-teasers-snapshot.php:3527
+#: includes/admin/pro-teasers-snapshot.php:3518, includes/admin/pro-teasers-snapshot.php:3572
 msgid "Custom Field"
 msgstr ""
 
@@ -2944,7 +3000,7 @@ msgstr ""
 msgid "Phone label"
 msgstr ""
 
-#: includes/helpers/class-phone-config.php:223, includes/core/i18n/class-form-translations.php:370, includes/modules/authentication/class-auth-common.php:450, includes/modules/authentication/admin/class-user-profile-fields.php:207, includes/modules/authentication/admin/class-user-verification-admin.php:608, includes/modules/authentication/application/class-response-service.php:805, includes/modules/authentication/application/class-user-lookup-service.php:519, includes/modules/authentication/views/options/auth-form.php:238, includes/modules/panel/views/options/account-form.php:264, includes/modules/panel/views/options/account-form.php:301
+#: includes/helpers/class-phone-config.php:223, includes/core/i18n/class-form-translations.php:370, includes/modules/authentication/class-auth-common.php:489, includes/modules/authentication/admin/class-user-profile-fields.php:207, includes/modules/authentication/admin/class-user-verification-admin.php:608, includes/modules/authentication/application/class-response-service.php:805, includes/modules/authentication/application/class-user-lookup-service.php:519, includes/modules/authentication/views/options/auth-form.php:238, includes/modules/panel/views/options/account-form.php:264, includes/modules/panel/views/options/account-form.php:301
 msgid "Phone number"
 msgstr ""
 
@@ -3128,7 +3184,7 @@ msgstr ""
 msgid "A complete front-end dashboard for your members: profile editing, custom endpoints, activity and security widgets, all styled to match your brand."
 msgstr ""
 
-#: includes/module/class-manager.php:111, includes/admin/overview/class-tiles.php:48, includes/modules/authentication/class-page.php:50, includes/modules/authentication/views/options/auth-settings.php:11
+#: includes/module/class-manager.php:111, includes/admin/overview/class-tiles.php:48, includes/modules/authentication/class-page.php:50, includes/modules/authentication/views/options/auth-settings.php:12
 msgid "Authentication"
 msgstr ""
 
@@ -3439,11 +3495,11 @@ msgstr ""
 msgid "Sign in or create a Hubu account on our secure website and approve this site. You return here connected. Only the site address, name, language and the WordPress, PHP and Hubu versions are shared, and only while connected."
 msgstr ""
 
-#: includes/admin/views/plugin-activation.php:74
+#: includes/admin/views/plugin-activation.php:75
 msgid "Connect Hubu Account"
 msgstr ""
 
-#: includes/admin/views/plugin-activation.php:78
+#: includes/admin/views/plugin-activation.php:79
 msgid "Compare Plans"
 msgstr ""
 
@@ -3455,73 +3511,73 @@ msgstr ""
 msgid "Activate Hubu Pro"
 msgstr ""
 
-#: includes/admin/views/plugin-activation.php:66
+#: includes/admin/views/plugin-activation.php:67
 msgid "Reconnect Site"
 msgstr ""
 
-#: includes/admin/views/plugin-activation.php:66
+#: includes/admin/views/plugin-activation.php:67
 msgid "Sync now"
 msgstr ""
 
-#: includes/admin/views/plugin-activation.php:69
+#: includes/admin/views/plugin-activation.php:70
 msgid "Disconnect"
 msgstr ""
 
-#: includes/admin/views/plugin-activation.php:84
+#: includes/admin/views/plugin-activation.php:85
 msgid "Connection status"
 msgstr ""
 
-#: includes/admin/views/plugin-activation.php:87
+#: includes/admin/views/plugin-activation.php:88
 msgid "Connected"
 msgstr ""
 
-#: includes/admin/views/plugin-activation.php:87
+#: includes/admin/views/plugin-activation.php:88
 msgid "Not Connected"
 msgstr ""
 
-#: includes/admin/views/plugin-activation.php:96
+#: includes/admin/views/plugin-activation.php:97
 msgid "Plan"
 msgstr ""
 
-#: includes/admin/views/plugin-activation.php:107
+#: includes/admin/views/plugin-activation.php:108
 msgid "Last sync"
 msgstr ""
 
 #. translators: %s: how long ago, for example "2 hours".
 #. translators: %s: human readable time difference
-#: includes/admin/views/plugin-activation.php:111, includes/modules/panel/application/class-dashboard-service.php:337
+#: includes/admin/views/plugin-activation.php:112, includes/modules/panel/application/class-dashboard-service.php:337
 msgid "%s ago"
 msgstr ""
 
-#: includes/admin/views/plugin-activation.php:153
+#: includes/admin/views/plugin-activation.php:154
 msgid "Your connection is active. Pro features and account services will stay in sync with your Hubu account."
 msgstr ""
 
-#: includes/admin/views/plugin-activation.php:121
+#: includes/admin/views/plugin-activation.php:122
 msgid "Connection steps"
 msgstr ""
 
-#: includes/admin/views/plugin-activation.php:127
+#: includes/admin/views/plugin-activation.php:128
 msgid "Sign in securely"
 msgstr ""
 
-#: includes/admin/views/plugin-activation.php:128
+#: includes/admin/views/plugin-activation.php:129
 msgid "Use Google, Facebook, or your email on the Hubu website."
 msgstr ""
 
-#: includes/admin/views/plugin-activation.php:136
+#: includes/admin/views/plugin-activation.php:137
 msgid "Approve this website"
 msgstr ""
 
-#: includes/admin/views/plugin-activation.php:137
+#: includes/admin/views/plugin-activation.php:138
 msgid "Hubu links this WordPress site to your account."
 msgstr ""
 
-#: includes/admin/views/plugin-activation.php:145
+#: includes/admin/views/plugin-activation.php:146
 msgid "Return connected"
 msgstr ""
 
-#: includes/admin/views/plugin-activation.php:146
+#: includes/admin/views/plugin-activation.php:147
 msgid "After authorization, this page updates with the connected status."
 msgstr ""
 
@@ -3744,11 +3800,11 @@ msgstr ""
 msgid "Last Name"
 msgstr ""
 
-#: includes/core/i18n/class-form-translations.php:367, includes/modules/authentication/class-auth-common.php:449, includes/modules/authentication/application/class-response-service.php:802, includes/modules/authentication/application/class-user-lookup-service.php:518, includes/modules/panel/application/class-dashboard-service.php:261, includes/modules/authentication/views/options/auth-form.php:132, includes/modules/authentication/views/options/auth-form.php:143, includes/modules/authentication/views/options/auth-form.php:328, includes/modules/panel/views/options/account-form.php:166, includes/modules/panel/views/options/account-form.php:182
+#: includes/core/i18n/class-form-translations.php:367, includes/modules/authentication/class-auth-common.php:488, includes/modules/authentication/application/class-response-service.php:802, includes/modules/authentication/application/class-user-lookup-service.php:518, includes/modules/panel/application/class-dashboard-service.php:261, includes/modules/authentication/views/options/auth-form.php:132, includes/modules/authentication/views/options/auth-form.php:143, includes/modules/authentication/views/options/auth-form.php:328, includes/modules/panel/views/options/account-form.php:166, includes/modules/panel/views/options/account-form.php:182
 msgid "Username"
 msgstr ""
 
-#: includes/core/i18n/class-form-translations.php:369, includes/modules/authentication/class-auth-common.php:314, includes/modules/authentication/application/class-password-verifier.php:75, includes/modules/authentication/application/class-response-service.php:804, includes/modules/authentication/views/options/auth-form.php:246, includes/modules/authentication/views/options/auth-form.php:257
+#: includes/core/i18n/class-form-translations.php:369, includes/modules/authentication/class-auth-common.php:353, includes/modules/authentication/application/class-password-verifier.php:75, includes/modules/authentication/application/class-response-service.php:804, includes/modules/authentication/views/options/auth-form.php:246, includes/modules/authentication/views/options/auth-form.php:257
 msgid "Password"
 msgstr ""
 
@@ -3779,11 +3835,11 @@ msgid "You are not allowed to do this."
 msgstr ""
 
 #. translators: %s: current language.
-#: includes/core/i18n/class-language-switch.php:435
+#: includes/core/i18n/class-language-switch.php:447
 msgid "Language: %s"
 msgstr ""
 
-#: includes/core/i18n/class-language-switch.php:472, includes/core/i18n/class-member-language.php:107, includes/core/i18n/class-member-language.php:134
+#: includes/core/i18n/class-language-switch.php:484, includes/core/i18n/class-member-language.php:107, includes/core/i18n/class-member-language.php:134
 msgid "Language"
 msgstr ""
 
@@ -4004,27 +4060,27 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-common.php:315, includes/modules/authentication/class-auth-common.php:383, includes/modules/authentication/class-auth-common.php:392, includes/modules/panel/views/endpoints/account.php:156, includes/modules/panel/views/endpoints/account.php:174, includes/modules/panel/views/endpoints/account.php:180
+#: includes/modules/authentication/class-auth-common.php:354, includes/modules/authentication/class-auth-common.php:422, includes/modules/authentication/class-auth-common.php:431, includes/modules/panel/views/endpoints/account.php:156, includes/modules/panel/views/endpoints/account.php:174, includes/modules/panel/views/endpoints/account.php:180
 msgid "············"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-common.php:331
+#: includes/modules/authentication/class-auth-common.php:370
 msgid "Remember Me"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-common.php:343
+#: includes/modules/authentication/class-auth-common.php:382
 msgid "Sign in"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-common.php:382, includes/modules/panel/views/endpoints/account.php:173
+#: includes/modules/authentication/class-auth-common.php:421, includes/modules/panel/views/endpoints/account.php:173
 msgid "New Password"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-common.php:391, includes/modules/authentication/views/options/auth-form.php:284
+#: includes/modules/authentication/class-auth-common.php:430, includes/modules/authentication/views/options/auth-form.php:284
 msgid "Confirm Password"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-common.php:434, includes/modules/authentication/class-auth-common.php:437
+#: includes/modules/authentication/class-auth-common.php:473, includes/modules/authentication/class-auth-common.php:476
 msgid " or "
 msgstr ""
 
@@ -4091,23 +4147,23 @@ msgid ""
 "If you did not receive the email in your inbox, check the spam folder"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:72, includes/modules/authentication/views/options/auth-settings.php:324, includes/modules/authentication/views/options/auth-settings.php:416
+#: includes/modules/authentication/class-auth-translatables.php:72, includes/modules/authentication/views/options/auth-settings.php:348, includes/modules/authentication/views/options/auth-settings.php:440
 msgid "Login"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:73, includes/modules/authentication/views/options/auth-settings.php:340, includes/modules/authentication/views/options/auth-settings.php:438
+#: includes/modules/authentication/class-auth-translatables.php:73, includes/modules/authentication/views/options/auth-settings.php:364, includes/modules/authentication/views/options/auth-settings.php:462
 msgid "Register"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:74, includes/modules/authentication/views/options/auth-settings.php:356
+#: includes/modules/authentication/class-auth-translatables.php:74, includes/modules/authentication/views/options/auth-settings.php:380
 msgid "Forgot password"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:75, includes/modules/authentication/class-authentication.php:344, includes/modules/authentication/views/forgot-password.php:72, includes/modules/authentication/views/options/auth-settings.php:372
+#: includes/modules/authentication/class-auth-translatables.php:75, includes/modules/authentication/class-authentication.php:344, includes/modules/authentication/views/forgot-password.php:72, includes/modules/authentication/views/options/auth-settings.php:396
 msgid "Reset password"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:76, includes/modules/authentication/views/options/auth-settings.php:388
+#: includes/modules/authentication/class-auth-translatables.php:76, includes/modules/authentication/views/options/auth-settings.php:412
 msgid "Forgot check email"
 msgstr ""
 
@@ -4116,11 +4172,11 @@ msgstr ""
 msgid "%1$s · %2$s"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:88, includes/modules/authentication/views/options/auth-settings.php:330, includes/modules/authentication/views/options/auth-settings.php:346, includes/modules/authentication/views/options/auth-settings.php:362, includes/modules/authentication/views/options/auth-settings.php:378, includes/modules/authentication/views/options/auth-settings.php:394
+#: includes/modules/authentication/class-auth-translatables.php:88, includes/modules/authentication/views/options/auth-settings.php:354, includes/modules/authentication/views/options/auth-settings.php:370, includes/modules/authentication/views/options/auth-settings.php:386, includes/modules/authentication/views/options/auth-settings.php:402, includes/modules/authentication/views/options/auth-settings.php:418
 msgid "Title"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:88, includes/modules/authentication/views/options/auth-settings.php:335, includes/modules/authentication/views/options/auth-settings.php:351, includes/modules/authentication/views/options/auth-settings.php:367, includes/modules/authentication/views/options/auth-settings.php:383, includes/modules/authentication/views/options/auth-settings.php:399
+#: includes/modules/authentication/class-auth-translatables.php:88, includes/modules/authentication/views/options/auth-settings.php:359, includes/modules/authentication/views/options/auth-settings.php:375, includes/modules/authentication/views/options/auth-settings.php:391, includes/modules/authentication/views/options/auth-settings.php:407, includes/modules/authentication/views/options/auth-settings.php:423
 msgid "Subtitle"
 msgstr ""
 
@@ -4128,31 +4184,31 @@ msgstr ""
 msgid "Logo text"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:105, includes/modules/authentication/views/options/auth-settings.php:223
+#: includes/modules/authentication/class-auth-translatables.php:105, includes/modules/authentication/views/options/auth-settings.php:247
 msgid "Message shown to a locked account"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:126, includes/modules/authentication/views/options/auth-settings.php:105
+#: includes/modules/authentication/class-auth-translatables.php:126, includes/modules/authentication/views/options/auth-settings.php:129
 msgid "Require strong passwords"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:127, includes/modules/authentication/views/options/auth-settings.php:112
+#: includes/modules/authentication/class-auth-translatables.php:127, includes/modules/authentication/views/options/auth-settings.php:136
 msgid "Minimum password length"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:128, includes/modules/authentication/views/options/auth-settings.php:146
+#: includes/modules/authentication/class-auth-translatables.php:128, includes/modules/authentication/views/options/auth-settings.php:170
 msgid "Sign-in attempts allowed"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:129, includes/modules/authentication/views/options/auth-settings.php:168
+#: includes/modules/authentication/class-auth-translatables.php:129, includes/modules/authentication/views/options/auth-settings.php:192
 msgid "Sign-ups allowed"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:130, includes/modules/authentication/views/options/auth-settings.php:189
+#: includes/modules/authentication/class-auth-translatables.php:130, includes/modules/authentication/views/options/auth-settings.php:213
 msgid "Recovery requests allowed"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:131, includes/modules/authentication/views/options/auth-settings.php:211
+#: includes/modules/authentication/class-auth-translatables.php:131, includes/modules/authentication/views/options/auth-settings.php:235
 msgid "Lockout after the allowance runs out"
 msgstr ""
 
@@ -4385,11 +4441,11 @@ msgstr ""
 msgid "Password accepted"
 msgstr ""
 
-#: includes/modules/authentication/application/class-register-handler.php:145, includes/modules/authentication/infrastructure/class-user-repository.php:60, includes/modules/authentication/infrastructure/class-user-repository.php:92
+#: includes/modules/authentication/application/class-register-handler.php:153, includes/modules/authentication/infrastructure/class-user-repository.php:60, includes/modules/authentication/infrastructure/class-user-repository.php:92
 msgid "User creation failed"
 msgstr ""
 
-#: includes/modules/authentication/application/class-register-handler.php:292
+#: includes/modules/authentication/application/class-register-handler.php:386
 msgid "User not found for auto-login."
 msgstr ""
 
@@ -4807,7 +4863,7 @@ msgstr ""
 msgid "Request again"
 msgstr ""
 
-#: includes/modules/authentication/views/forgot-password.php:77, includes/modules/authentication/views/reset-password.php:75
+#: includes/modules/authentication/views/forgot-password.php:77, includes/modules/authentication/views/reset-password.php:75, includes/modules/authentication/views/two-steps.php:282
 msgid "Back to login"
 msgstr ""
 
@@ -4835,41 +4891,41 @@ msgstr ""
 msgid "Set new Password"
 msgstr ""
 
-#: includes/modules/authentication/views/two-steps.php:103, includes/modules/authentication/views/two-steps.php:112
+#: includes/modules/authentication/views/two-steps.php:104, includes/modules/authentication/views/two-steps.php:113
 msgid "Two Step Verification "
 msgstr ""
 
-#: includes/modules/authentication/views/two-steps.php:104, includes/modules/authentication/views/two-steps.php:115
+#: includes/modules/authentication/views/two-steps.php:105, includes/modules/authentication/views/two-steps.php:116
 msgid "We sent a verification code to your:"
 msgstr ""
 
-#: includes/modules/authentication/views/two-steps.php:157
+#: includes/modules/authentication/views/two-steps.php:168
 msgid "You do not have access to this page!"
 msgstr ""
 
-#: includes/modules/authentication/views/two-steps.php:168
+#: includes/modules/authentication/views/two-steps.php:179
 msgid "Enter received code in the field below."
 msgstr ""
 
 #. translators: %s: number of digits in the security code.
-#: includes/modules/authentication/views/two-steps.php:220
+#: includes/modules/authentication/views/two-steps.php:231
 msgid "Type your %s digit security code"
 msgstr ""
 
 #. translators: 1: position of the digit, 2: number of digits in the code.
-#: includes/modules/authentication/views/two-steps.php:233
+#: includes/modules/authentication/views/two-steps.php:245
 msgid "Digit %1$d of %2$d"
 msgstr ""
 
-#: includes/modules/authentication/views/two-steps.php:253
+#: includes/modules/authentication/views/two-steps.php:266
 msgid "Submit"
 msgstr ""
 
-#: includes/modules/authentication/views/two-steps.php:261
+#: includes/modules/authentication/views/two-steps.php:274
 msgid "Didn't get the code?"
 msgstr ""
 
-#: includes/modules/authentication/views/two-steps.php:262
+#: includes/modules/authentication/views/two-steps.php:275
 msgid "Resend"
 msgstr ""
 
@@ -4889,7 +4945,7 @@ msgstr ""
 msgid "Email address for replies (optional)"
 msgstr ""
 
-#: includes/modules/notification/admin/class-admin.php:180, includes/modules/authentication/views/options/auth-settings.php:249
+#: includes/modules/notification/admin/class-admin.php:180, includes/modules/authentication/views/options/auth-settings.php:273
 msgid "Select graphic"
 msgstr ""
 
@@ -4913,7 +4969,7 @@ msgstr ""
 msgid "Shown in the header (when no logo is set), the copyright line and the default signature. Leave empty to use the site title."
 msgstr ""
 
-#: includes/modules/notification/admin/class-admin.php:211, includes/modules/authentication/views/options/auth-settings.php:268
+#: includes/modules/notification/admin/class-admin.php:211, includes/modules/authentication/views/options/auth-settings.php:292
 msgid "Logo"
 msgstr ""
 
@@ -5637,215 +5693,235 @@ msgstr ""
 msgid "Field maximum length"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:23
+#: includes/modules/authentication/views/options/auth-settings.php:24
 msgid "Sign in/up page"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:24
+#: includes/modules/authentication/views/options/auth-settings.php:25
 msgid "select the authentication page"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:25, includes/modules/authentication/views/options/auth-settings.php:453, includes/modules/panel/views/options/settings.php:27
+#: includes/modules/authentication/views/options/auth-settings.php:26, includes/modules/authentication/views/options/auth-settings.php:477, includes/modules/panel/views/options/settings.php:27
 msgid "select page"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:65
+#: includes/modules/authentication/views/options/auth-settings.php:66
 msgid "Allow registration"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:66
+#: includes/modules/authentication/views/options/auth-settings.php:67
 msgid "Turn this off and nobody can create a new account. Existing accounts are unaffected."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:73
+#: includes/modules/authentication/views/options/auth-settings.php:74
 msgid "Default user role"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:74
+#: includes/modules/authentication/views/options/auth-settings.php:75
 msgid "Select a role"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:100
-msgid "Password policy"
+#: includes/modules/authentication/views/options/auth-settings.php:96
+msgid "Create the username from"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:106
-msgid "Enforce password strength validation globally."
+#: includes/modules/authentication/views/options/auth-settings.php:97
+msgid "Used when the sign-up form has no username field, or it was left empty. A username the visitor types is always kept."
+msgstr ""
+
+#: includes/modules/authentication/views/options/auth-settings.php:99
+msgid "Email address: the part before the @, tidied. Uses the phone number if there is no email."
+msgstr ""
+
+#: includes/modules/authentication/views/options/auth-settings.php:100
+msgid "Phone number: its digits. Uses the email address if there is no phone number."
+msgstr ""
+
+#: includes/modules/authentication/views/options/auth-settings.php:101
+msgid "A unique ID made by the system (for example u48213907). Email and phone are ignored."
 msgstr ""
 
 #: includes/modules/authentication/views/options/auth-settings.php:124
-msgid "Strength requirements"
-msgstr ""
-
-#: includes/modules/authentication/views/options/auth-settings.php:125
-msgid "Select requirements"
-msgstr ""
-
-#: includes/modules/authentication/views/options/auth-settings.php:129
-msgid "Require uppercase"
+msgid "Password policy"
 msgstr ""
 
 #: includes/modules/authentication/views/options/auth-settings.php:130
+msgid "Enforce password strength validation globally."
+msgstr ""
+
+#: includes/modules/authentication/views/options/auth-settings.php:148
+msgid "Strength requirements"
+msgstr ""
+
+#: includes/modules/authentication/views/options/auth-settings.php:149
+msgid "Select requirements"
+msgstr ""
+
+#: includes/modules/authentication/views/options/auth-settings.php:153
+msgid "Require uppercase"
+msgstr ""
+
+#: includes/modules/authentication/views/options/auth-settings.php:154
 msgid "Require lowercase"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:131
+#: includes/modules/authentication/views/options/auth-settings.php:155
 msgid "Require numbers"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:132
+#: includes/modules/authentication/views/options/auth-settings.php:156
 msgid "Require special characters"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:141
+#: includes/modules/authentication/views/options/auth-settings.php:165
 msgid "Login, sign-up and password recovery are reachable without any credential. These limits are what stops them being used for credential stuffing, account enumeration, and making your site send mail or SMS on somebody else's behalf. A limit of 0 switches throttling off for that action."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:147
+#: includes/modules/authentication/views/options/auth-settings.php:171
 msgid "Per identifier and IP address, within the window below."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:157
+#: includes/modules/authentication/views/options/auth-settings.php:181
 msgid "Sign-in window"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:158, includes/modules/authentication/views/options/auth-settings.php:179, includes/modules/authentication/views/options/auth-settings.php:201, includes/modules/authentication/views/options/auth-settings.php:212
+#: includes/modules/authentication/views/options/auth-settings.php:182, includes/modules/authentication/views/options/auth-settings.php:203, includes/modules/authentication/views/options/auth-settings.php:225, includes/modules/authentication/views/options/auth-settings.php:236
 msgid "Seconds"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:178
+#: includes/modules/authentication/views/options/auth-settings.php:202
 msgid "Sign-up window"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:190
+#: includes/modules/authentication/views/options/auth-settings.php:214
 msgid "Each one sends an email or an SMS, so this is also a bill."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:200
+#: includes/modules/authentication/views/options/auth-settings.php:224
 msgid "Recovery window"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:213
+#: includes/modules/authentication/views/options/auth-settings.php:237
 msgid "How long a caller waits once they have used up the attempts above. Leave it empty to lock out for the length of that action's own window, which is what happens today. A value shorter than the window is raised to the window, since a shorter lockout would just hand out a fresh allowance early."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:224
+#: includes/modules/authentication/views/options/auth-settings.php:248
 msgid "Shown when somebody signs in with correct credentials to an account you have locked. Say nothing you would not want the person holding that password to read — leave it empty for a neutral default."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:236
+#: includes/modules/authentication/views/options/auth-settings.php:260
 msgid "Auth screens"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:254
+#: includes/modules/authentication/views/options/auth-settings.php:278
 msgid "Basic"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:262
+#: includes/modules/authentication/views/options/auth-settings.php:286
 msgid "Logo section"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:269
+#: includes/modules/authentication/views/options/auth-settings.php:293
 msgid "SVG, PNG or JPG. The size is set by the height below, so the original dimensions of the file do not matter."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:275
+#: includes/modules/authentication/views/options/auth-settings.php:299
 msgid "Logo height"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:276
+#: includes/modules/authentication/views/options/auth-settings.php:300
 msgid "The width follows the logo proportions and never exceeds the form. Between 16 and 80."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:277
+#: includes/modules/authentication/views/options/auth-settings.php:301
 msgid "px"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:288
+#: includes/modules/authentication/views/options/auth-settings.php:312
 msgid "Link"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:294
+#: includes/modules/authentication/views/options/auth-settings.php:318
 msgid "The text will be displayed next to your logo, something like your brand name"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:301
+#: includes/modules/authentication/views/options/auth-settings.php:325
 msgid "Background"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:320
+#: includes/modules/authentication/views/options/auth-settings.php:344
 msgid "Tabs"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:422
+#: includes/modules/authentication/views/options/auth-settings.php:446
 msgid "Login main field"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:423, includes/modules/authentication/views/options/auth-settings.php:474
+#: includes/modules/authentication/views/options/auth-settings.php:447, includes/modules/authentication/views/options/auth-settings.php:498
 msgid "An ID that can be used to identify the user when entering, such as email, phone number and more"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:426, includes/modules/authentication/views/options/auth-settings.php:477
+#: includes/modules/authentication/views/options/auth-settings.php:450, includes/modules/authentication/views/options/auth-settings.php:501
 msgid "select some method"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:444
+#: includes/modules/authentication/views/options/auth-settings.php:468
 msgid "Accept privacy policy"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:445
+#: includes/modules/authentication/views/options/auth-settings.php:469
 msgid "The option of privacy policy in the registration form and the requirement to accept it"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:451
+#: includes/modules/authentication/views/options/auth-settings.php:475
 msgid "Privacy page"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:452
+#: includes/modules/authentication/views/options/auth-settings.php:476
 msgid "select the privacy and policy page"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:467
+#: includes/modules/authentication/views/options/auth-settings.php:491
 msgid "Recovery"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:473
+#: includes/modules/authentication/views/options/auth-settings.php:497
 msgid "Recovery main field"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:492
+#: includes/modules/authentication/views/options/auth-settings.php:516
 msgid "Redirects"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:498
+#: includes/modules/authentication/views/options/auth-settings.php:522
 msgid "Redirect after login"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:503
+#: includes/modules/authentication/views/options/auth-settings.php:527
 msgid "Login redirect link"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:509
+#: includes/modules/authentication/views/options/auth-settings.php:533
 msgid "Redirect after register"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:514
+#: includes/modules/authentication/views/options/auth-settings.php:538
 msgid "Register redirect link"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:520
+#: includes/modules/authentication/views/options/auth-settings.php:544
 msgid "Redirect after reset password"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:525
+#: includes/modules/authentication/views/options/auth-settings.php:549
 msgid "Reset password redirect link"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:539
+#: includes/modules/authentication/views/options/auth-settings.php:563
 msgid "New registration notice"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:540
+#: includes/modules/authentication/views/options/auth-settings.php:564
 msgid "Sending an email to the admin when registering a new user (WordPress default email)"
 msgstr ""
 
@@ -6220,24 +6296,4 @@ msgstr ""
 
 #: includes/modules/panel/assets/src/panel.js:412
 msgid "The image you chose is larger than the allowed size."
-msgstr ""
-
-#: includes/modules/authentication/views/options/auth-settings.php:94
-msgid "Create the username from"
-msgstr ""
-
-#: includes/modules/authentication/views/options/auth-settings.php:94
-msgid "Used when the sign-up form has no username field, or it was left empty. A username the visitor types is always kept."
-msgstr ""
-
-#: includes/modules/authentication/views/options/auth-settings.php:94
-msgid "Email address: the part before the @, tidied. Uses the phone number if there is no email."
-msgstr ""
-
-#: includes/modules/authentication/views/options/auth-settings.php:94
-msgid "Phone number: its digits. Uses the email address if there is no phone number."
-msgstr ""
-
-#: includes/modules/authentication/views/options/auth-settings.php:94
-msgid "A unique ID made by the system (for example u48213907). Email and phone are ignored."
 msgstr ""

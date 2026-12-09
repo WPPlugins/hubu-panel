@@ -121,13 +121,13 @@ if ( ! array_key_exists( 'greeting_name', $vars ) && ( $vars['user'] ?? null ) i
 $dir   = $is_rtl ? 'rtl' : 'ltr';
 $align = $is_rtl ? 'right' : 'left';
 
-// System fonts only. RTL leads with fonts that carry good Persian/Arabic
-// glyphs (Vazirmatn when the reader has it installed, then Tahoma, which
-// ships with Windows and macOS); LTR uses each platform's UI font.
+// System fonts only, chosen by direction, never by language. RTL leads with
+// Tahoma, which ships with Windows and macOS and carries Arabic-script glyphs
+// (WordPress's admin makes the same choice); LTR uses each platform's UI font.
 // Multi-word family names are left unquoted on purpose (valid CSS): quotes
 // would be entity-encoded by esc_attr() inside the style attributes.
 $font     = $is_rtl
-	? 'Vazirmatn, Tahoma, Segoe UI, -apple-system, BlinkMacSystemFont, Arial, sans-serif'
+	? 'Tahoma, Segoe UI, -apple-system, BlinkMacSystemFont, Arial, sans-serif'
 	: '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif';
 $mso_font = $is_rtl ? 'Tahoma, Arial, sans-serif' : 'Arial, sans-serif';
 $mono     = 'ui-monospace, SFMono-Regular, Menlo, Consolas, Liberation Mono, Courier New, monospace';

@@ -4,7 +4,7 @@
  *
  * The plugin ships one translation per language, under the one locale that
  * language is usually written in: `hubu-panel-es_ES.mo`, `-de_DE.mo`,
- * `-fr_FR.mo`, `-ar.mo`, `-tr_TR.mo`. WordPress reads `{domain}-{locale}.mo`
+ * `-fr_FR.mo`, `-ar.mo`, `-tr_TR.mo`, `-pt_BR.mo`. WordPress reads `{domain}-{locale}.mo`
  * for the exact locale and nothing else, so a site in Mexican Spanish (es_MX),
  * Austrian German (de_AT), Canadian French (fr_CA) or Moroccan Arabic (ary)
  * found no file and showed English, although a translation of its language
@@ -39,7 +39,9 @@ final class Locale_Fallback {
 	 * The locale each language's bundled file is named for, by language code.
 	 *
 	 * `ary` (Moroccan Arabic) reads the Arabic file: it is Modern Standard
-	 * Arabic, the written language every Arabic locale shares.
+	 * Arabic, the written language every Arabic locale shares. Portuguese is
+	 * shipped as Brazilian Portuguese, the larger audience, so `pt_PT` and
+	 * `pt_AO` read it rather than English.
 	 *
 	 * @var array<string, string>
 	 */
@@ -50,6 +52,9 @@ final class Locale_Fallback {
 		'es'  => 'es_ES',
 		'fa'  => 'fa_IR',
 		'fr'  => 'fr_FR',
+		'it'  => 'it_IT',
+		'nl'  => 'nl_NL',
+		'pt'  => 'pt_BR',
 		'tr'  => 'tr_TR',
 	];
 
