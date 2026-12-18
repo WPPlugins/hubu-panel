@@ -35,7 +35,6 @@ use Hubu\Authentication\Domain\Auth_Method;
 use Hubu\Authentication\Domain\Credential_Verifier_Interface;
 use Hubu\Authentication\Domain\Dto\Account_Summary;
 use Hubu\Authentication\Domain\Dto\Login_Request;
-use Hubu\Core\Identity\Email_Address;
 use Hubu\Response;
 use Hubu\Traits\Hooker;
 use WP_User;
@@ -132,6 +131,15 @@ class Password_Verifier implements Credential_Verifier_Interface {
 		$user = $this->find_user( $this->identifier_for( $request ) );
 
 		if ( ! $user instanceof WP_User ) {
+			/*
+			 * Audit FA-04: spend what a password check would have spent, so
+			 * the response TIME does not say "no such account" when the
+			 * response body no longer does. `wp_hash_password()` costs what
+			 * `wp_check_password()` costs on this WordPress, whichever hash
+			 * it uses.
+			 */
+			wp_hash_password( (string) $request->get_password() );
+
 			return Response::error(
 				'user_not_found',
 				__( 'User not found', 'hubu-panel' ),
@@ -159,9 +167,14 @@ class Password_Verifier implements Credential_Verifier_Interface {
 		// name and started rewriting this site's login credentials.
 		$credentials = $this->do_filter( 'auth/login_credentials', $credentials, $user, $request );
 
-		$authenticated = wp_authenticate(
-			(string) ( $credentials['user_login'] ?? '' ),
-			(string) ( $credentials['user_password'] ?? '' )
+		// The account-status gate on `wp_authenticate_user` stands aside:
+		// the handler that called this asks the same question itself, with
+		// the answer it owes the client (audit FA-02).
+		$authenticated = Account_Status_Gate::while_hubu_verifies(
+			static fn () => wp_authenticate(
+				(string) ( $credentials['user_login'] ?? '' ),
+				(string) ( $credentials['user_password'] ?? '' )
+			)
 		);
 
 		if ( is_wp_error( $authenticated ) || ! $authenticated instanceof WP_User ) {
@@ -238,11 +251,9 @@ class Password_Verifier implements Credential_Verifier_Interface {
 	 * @return WP_User|false
 	 */
 	protected function find_user( string $identifier ) {
-		$user = $this->user_lookup_service->find_by_username( $identifier );
-
-		if ( ! $user && null !== Email_Address::try_from( $identifier ) ) {
-			$user = $this->user_lookup_service->find_by_email( $identifier );
-		}
+		// An address is looked up as an address first (audit FA-05); see
+		// `User_Lookup_Service::find_by_login_identifier()`.
+		$user = $this->user_lookup_service->find_by_login_identifier( $identifier );
 
 		return $user instanceof WP_User ? $user : false;
 	}

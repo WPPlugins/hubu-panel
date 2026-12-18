@@ -278,7 +278,9 @@ if ( ! class_exists( 'UPF_Fields' ) ) {
 
       // Array search by "term"
       if ( ! empty( $term ) && ! empty( $options ) && ! empty( $array_search ) ) {
-        $options = preg_grep( '/'. $term .'/i', $options );
+        // The search term is text, not a pattern: quoted, so a stray "(" or
+        // "/" cannot break the expression or make it backtrack.
+        $options = preg_grep( '/'. preg_quote( $term, '/' ) .'/i', $options );
       }
 
       // Make multidimensional array for ajax search

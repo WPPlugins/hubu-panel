@@ -89,7 +89,7 @@ class Profile_Service extends Base_Service {
 					return $this->error_response(
 						'custom_validation_failed',
 						esc_html__( 'Validation Failed', 'hubu-panel' ),
-						$custom_validation
+						esc_html( $custom_validation )
 					);
 				}
 				return $this->error_response(
@@ -123,23 +123,39 @@ class Profile_Service extends Base_Service {
 				}
 			}
 
+			/*
+			 * An email address or phone number that is written now, not held
+			 * for a code above, is a sign-in identifier changing with no proof
+			 * at all: whoever holds the session could take the account over
+			 * through a reset sent to the new one. So it needs the current
+			 * password (security audit FP-02).
+			 */
+			$confirmation = $this->confirm_identity_change( (int) $current_user_id, $user_data, $params );
+			if ( true !== $confirmation ) {
+				return $confirmation;
+			}
+
 			// Update core user fields
 			$update_result = $this->update_core_user_fields( $user_data, $current_user_id );
 			if ( is_wp_error( $update_result ) ) {
+				$this->log_error( 'Profile update failed', $update_result->get_error_message() );
+
 				return $this->error_response(
 					'update_failed',
 					esc_html__( 'Update Failed', 'hubu-panel' ),
-					$update_result->get_error_message()
+					$this->public_error_message( $update_result )
 				);
 			}
 
 			// Update user meta fields
 			$meta_update_result = $this->update_user_meta_fields( $user_data, $current_user_id );
 			if ( is_wp_error( $meta_update_result ) ) {
+				$this->log_error( 'Profile meta update failed', $meta_update_result->get_error_message() );
+
 				return $this->error_response(
 					'meta_update_failed',
-					esc_html__( 'Meta Update Failed', 'hubu-panel' ),
-					$meta_update_result->get_error_message()
+					esc_html__( 'Update Failed', 'hubu-panel' ),
+					esc_html__( 'The request could not be completed. Please try again.', 'hubu-panel' )
 				);
 			}
 
@@ -166,15 +182,166 @@ class Profile_Service extends Base_Service {
 			return $this->success_response( $success_title, $success_message );
 
 		} catch ( \Exception $e ) {
-			// Log error for debugging
+			// Log error for debugging; the member gets no internals (FP-06).
 			$this->log_error( 'Profile update error', $e->getMessage() );
 
 			return $this->error_response(
 				'unexpected_error',
 				esc_html__( 'Unexpected Error', 'hubu-panel' ),
-				$e->getMessage()
+				esc_html__( 'The request could not be completed. Please try again.', 'hubu-panel' )
 			);
 		}
+	}
+
+	/**
+	 * The words a member may see for a failed core update.
+	 *
+	 * WordPress's own validation messages ("that email address is already
+	 * used") help the member and say nothing about the server, so they are
+	 * passed on; anything else (a database error, a third-party filter's
+	 * text) is logged by the caller and replaced (security audit FP-06).
+	 *
+	 * @param \WP_Error $error The failure.
+	 * @return string
+	 */
+	private function public_error_message( \WP_Error $error ): string {
+		$explained = [
+			'existing_user_email',
+			'existing_user_login',
+			'empty_user_login',
+			'invalid_username',
+			'user_login_too_long',
+			'user_nicename_too_long',
+			'user_url_too_long',
+			'user_display_name_too_long',
+		];
+
+		if ( in_array( $error->get_error_code(), $explained, true ) ) {
+			return esc_html( $error->get_error_message() );
+		}
+
+		return esc_html__( 'The request could not be completed. Please try again.', 'hubu-panel' );
+	}
+
+	/**
+	 * Ask for the current password when a sign-in identifier is written now.
+	 *
+	 * "Now" means after `Identity_Change_Guard` took out what a gate (Pro's
+	 * verified change) holds for a code: proving the new address or number is
+	 * the stronger check, so those need no password. A change of letter case
+	 * in the address is not a change; clearing the phone number is.
+	 *
+	 * Not asked of a member who has no password of their own to give (see
+	 * `asks_password_for_identity_change()`), so an account made by code
+	 * sign-in can still change its address or number.
+	 *
+	 * @param int                  $user_id   The account.
+	 * @param array<string, mixed> $user_data The normalised save, held changes removed.
+	 * @param mixed                $params    The submitted form (reads `current_password`).
+	 * @return Response|true
+	 */
+	private function confirm_identity_change( int $user_id, array $user_data, $params ) {
+		$changed = $this->changed_identifiers( $user_id, $user_data );
+
+		if ( [] === $changed ) {
+			return true;
+		}
+
+		if ( ! self::asks_password_for_identity_change( $user_id, $changed ) ) {
+			return true;
+		}
+
+		$password = is_array( $params ) && isset( $params['current_password'] ) && is_string( $params['current_password'] ) ? $params['current_password'] : '';
+
+		if ( '' === $password ) {
+			return $this->error_response(
+				'current_password_required',
+				esc_html__( 'Invalid Password', 'hubu-panel' ),
+				esc_html__( 'Current password is required', 'hubu-panel' )
+			);
+		}
+
+		return $this->check_current_password( $user_id, $password );
+	}
+
+	/**
+	 * Whether changing these identifiers, without a code, asks this member
+	 * for the current password. Also read by the account form, to show the
+	 * box only when it is needed.
+	 *
+	 * Rule: asked, unless the member has no password of their own to give.
+	 * Free reads that from WordPress' own marker for a password the member
+	 * did not choose, `default_password_nag` (set by core when it generates
+	 * one, cleared when the member sets one); Pro and other sign-in plugins
+	 * report what they know through `hubu/panel/profile/member_knows_password`
+	 * (a code-only site, an account made by code sign-up). Such a member
+	 * changes the address or number as before, and Pro's verified change
+	 * still asks for a code to the new value when it is on.
+	 *
+	 * @since 1.3.1
+	 *
+	 * @param int      $user_id The account.
+	 * @param string[] $changed `email` and/or `phone`.
+	 * @return bool
+	 */
+	public static function asks_password_for_identity_change( int $user_id, array $changed ): bool {
+		/**
+		 * Filter whether changing an email address or phone number from the
+		 * panel, without a code, needs the current password at all.
+		 *
+		 * @since 1.3.1
+		 *
+		 * @param bool     $required Default true.
+		 * @param int      $user_id  The account.
+		 * @param string[] $changed  `email` and/or `phone`.
+		 */
+		if ( ! apply_filters( 'hubu/panel/profile/identity_change_requires_password', true, $user_id, $changed ) ) {
+			return false;
+		}
+
+		/**
+		 * Filter whether this member has a password of their own, one they
+		 * could type to confirm a change.
+		 *
+		 * @since 1.3.1
+		 *
+		 * @param bool $knows   Default: false when WordPress marks the account's
+		 *                      password as generated (`default_password_nag`).
+		 * @param int  $user_id The account.
+		 */
+		return (bool) apply_filters( 'hubu/panel/profile/member_knows_password', ! get_user_meta( $user_id, 'default_password_nag', true ), $user_id );
+	}
+
+	/**
+	 * Which sign-in identifiers this save writes with a different value.
+	 *
+	 * @param int                  $user_id   The account.
+	 * @param array<string, mixed> $user_data The normalised save.
+	 * @return string[] `email` and/or `phone`.
+	 */
+	private function changed_identifiers( int $user_id, array $user_data ): array {
+		$current = $this->current_identifiers( $user_id );
+		$changed = [];
+
+		if ( isset( $user_data['user_email'] ) ) {
+			$new = Email_Address::try_from( (string) $user_data['user_email'] );
+			$old = Email_Address::try_from( $current['email'] );
+
+			if ( null === $new ? null !== $old : ( null === $old || ! $new->equals( $old ) ) ) {
+				$changed[] = 'email';
+			}
+		}
+
+		if ( array_key_exists( User_Meta_Keys::phone(), $user_data ) ) {
+			$new = Phone_Number::try_from_meta( $user_data );
+			$old = Phone_Number::try_from( $current['phone'] );
+
+			if ( null === $new ? null !== $old : ( null === $old || ! $new->equals( $old ) ) ) {
+				$changed[] = 'phone';
+			}
+		}
+
+		return $changed;
 	}
 
 	/**
@@ -213,9 +380,11 @@ class Profile_Service extends Base_Service {
 				continue;
 			}
 
-			// Map field name to standard naming
+			// Map field name to standard naming. A custom field keeps its own
+			// meta key: one named `password` or `role` must not become
+			// `user_pass` or a role (security audit FP-05).
 			$input_key = $field_name;
-			if ( isset( $standard_naming[ $field_name ] ) ) {
+			if ( empty( $field_config['custom'] ) && isset( $standard_naming[ $field_name ] ) ) {
 				$storage_key = $standard_naming[ $field_name ];
 			} else {
 				$storage_key = $field_key;
@@ -232,10 +401,17 @@ class Profile_Service extends Base_Service {
 
 			// If data is provided, sanitize and store
 			if ( isset( $params[ $input_key ] ) ) {
+				// A choice is saved as the option the admin defined, matched
+				// with entities decoded on both sides; an unmatched value is
+				// refused by validate_field_value() below.
+				if ( in_array( $field_type, Account_Form_Service::CHOICE_TYPES, true ) && ! empty( $field_config['options'] ) ) {
+					$user_value = Account_Form_Service::match_choice( $user_value, $field_config['options'] ) ?? $user_value;
+				}
+
 				$sanitized_value = $this->sanitize_field_value( $user_value, $field_type, $field_config );
 
 				// Additional validation for different field types
-				$validation_result = $this->validate_field_value( $sanitized_value, $field_type, $field_name, $field_label );
+				$validation_result = $this->validate_field_value( $sanitized_value, $field_type, $field_name, $field_label, $field_config );
 
 				if ( $validation_result !== true ) {
 					$validation_errors['invalid'][] = $validation_result;
@@ -283,7 +459,7 @@ class Profile_Service extends Base_Service {
 				$error_messages[] = sprintf(
 					/* translators: %s: comma-separated list of the missing field labels. */
 					esc_html__( 'The following required fields are missing: %s', 'hubu-panel' ),
-					implode( ', ', $validation_errors['required'] )
+					esc_html( implode( ', ', array_map( 'strval', $validation_errors['required'] ) ) )
 				);
 			}
 
@@ -332,7 +508,7 @@ class Profile_Service extends Base_Service {
 			return $this->error_response(
 				'email_validation_failed',
 				esc_html__( 'Email Validation Failed', 'hubu-panel' ),
-				is_string( $custom_validation ) ? $custom_validation : esc_html__( 'Email validation failed.', 'hubu-panel' )
+				is_string( $custom_validation ) ? esc_html( $custom_validation ) : esc_html__( 'Email validation failed.', 'hubu-panel' )
 			);
 		}
 
@@ -399,7 +575,7 @@ class Profile_Service extends Base_Service {
 		$user = get_userdata( $user_id );
 
 		return [
-			'email' => $user instanceof \WP_User ? (string) $user->user_email : '',
+			'email' => is_object( $user ) && isset( $user->user_email ) ? (string) $user->user_email : '',
 			'phone' => (string) get_user_meta( $user_id, User_Meta_Keys::phone(), true ),
 		];
 	}
@@ -457,11 +633,8 @@ class Profile_Service extends Base_Service {
 			return true;
 
 		} catch ( \Exception $e ) {
-			return new \WP_Error(
-				'core_update_exception',
-				/* translators: %s: error message returned by WordPress. */
-				sprintf( esc_html__( 'Error updating user core fields: %s', 'hubu-panel' ), $e->getMessage() )
-			);
+			// Logged by the caller; never shown (public_error_message()).
+			return new \WP_Error( 'core_update_exception', $e->getMessage() );
 		}
 	}
 
@@ -487,6 +660,8 @@ class Profile_Service extends Base_Service {
 			'description',
 		];
 
+		$phone_keys = array_keys( Phone_Number::cleared_meta() );
+
 		try {
 			// Process meta fields
 			foreach ( $user_data as $field_key => $field_value ) {
@@ -506,6 +681,18 @@ class Profile_Service extends Base_Service {
 				// Allow filtering meta key and value before storage
 				$meta_key   = $this->do_filter( 'panel/profile/user_meta_key', $meta_key, $field_key );
 				$meta_value = $this->do_filter( 'panel/profile/user_meta_value', $field_value, $meta_key, $user_id );
+
+				/*
+				 * The last word on what a form may write (security audit
+				 * FP-05): a key WordPress or Hubu protects is skipped, however
+				 * it was reached (a custom field named `phone` gains the
+				 * `hubu_` prefix above). Only the phone element's own branch,
+				 * which validated the number, writes the phone key family.
+				 */
+				if ( User_Meta_Keys::is_protected( (string) $meta_key ) && ! in_array( $field_key, $phone_keys, true ) ) {
+					$this->log_error( 'Profile save skipped a protected meta key', (string) $meta_key );
+					continue;
+				}
 
 				// Update meta field
 				if ( $meta_value === '' || $meta_value === null ) {
@@ -567,12 +754,16 @@ class Profile_Service extends Base_Service {
 	 * @param string $type       Field type.
 	 * @param string $field_name Field name.
 	 * @param string $field_label Field label for error messages.
+	 * @param array  $field_config Field metadata (`options` for a choice field).
 	 * @return bool|string True if valid, error message otherwise.
 	 */
-	private function validate_field_value( $value, $type, $field_name, $field_label ) {
+	private function validate_field_value( $value, $type, $field_name, $field_label, $field_config = [] ) {
 		if ( empty( $value ) && $value !== '0' ) {
 			return true; // Empty fields already checked in required validation
 		}
+
+		// The label is admin-authored text inside a message (FP-04).
+		$label = esc_html( (string) $field_label );
 
 		switch ( $type ) {
 			case 'email':
@@ -580,7 +771,7 @@ class Profile_Service extends Base_Service {
 					return sprintf(
 						/* translators: %s: field label. */
 						esc_html__( '%s is not a valid email address.', 'hubu-panel' ),
-						$field_label
+						$label
 					);
 				}
 				break;
@@ -590,7 +781,7 @@ class Profile_Service extends Base_Service {
 					return sprintf(
 						/* translators: %s: field label. */
 						esc_html__( '%s is not a valid URL.', 'hubu-panel' ),
-						$field_label
+						$label
 					);
 				}
 				break;
@@ -600,7 +791,26 @@ class Profile_Service extends Base_Service {
 					return sprintf(
 						/* translators: %s: field label. */
 						esc_html__( '%s must be a number.', 'hubu-panel' ),
-						$field_label
+						$label
+					);
+				}
+				break;
+
+			case 'select':
+			case 'radio':
+			case 'checkbox':
+				// One of the options the field offers, and nothing else
+				// (security audit FP-05). A field declared with no options
+				// has nothing to check against and is left as it was.
+				// Compared as sanitised, since the submitted value was.
+				$options = $field_config['options'] ?? null;
+				$offered = is_array( $options ) ? array_map( static fn( $option ): string => sanitize_text_field( (string) $option ), $options ) : [];
+
+				if ( [] !== $offered && ( ! is_scalar( $value ) || ! in_array( (string) $value, $offered, true ) ) ) {
+					return sprintf(
+						/* translators: %s: field label. */
+						esc_html__( 'The %s is invalid', 'hubu-panel' ),
+						$label
 					);
 				}
 				break;
@@ -616,7 +826,7 @@ class Profile_Service extends Base_Service {
 			$field_label
 		);
 
-		return $custom_validation;
+		return is_string( $custom_validation ) ? esc_html( $custom_validation ) : $custom_validation;
 	}
 
 	/**

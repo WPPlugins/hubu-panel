@@ -2807,9 +2807,21 @@
       }
     });
 
+    // The label is set as text, never parsed as HTML. Entities in it (WordPress
+    // titles carry them, e.g. &#8217;) are decoded in an inert document first,
+    // so the label reads as it does in the options PHP renders.
+    var decode_entities = function( value ) {
+      value = ( value === null || value === undefined ) ? '' : String( value );
+      if ( value.indexOf('&') === -1 || typeof window.DOMParser !== 'function' ) {
+        return value;
+      }
+      return new window.DOMParser().parseFromString( '<!doctype html><body>' + value, 'text/html' ).body.textContent;
+    };
+
     $.each(items, function(i, item) {
-      if ( $.inArray( item.value + "-" + item.text, selected_values ) === -1 ) {
-        $('<option />').attr('value', item.value).html(item.text).appendTo(_this.element);
+      var text = decode_entities( item.text );
+      if ( $.inArray( item.value + "-" + text, selected_values ) === -1 ) {
+        $('<option />').attr('value', item.value).text(text).appendTo(_this.element);
       }
     });
 

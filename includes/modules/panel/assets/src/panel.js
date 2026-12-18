@@ -21,7 +21,9 @@ import { __ } from '@wordpress/i18n';
 		const isRtl = $('html').attr('data-textdirection') === 'rtl';
 		const alert = $('.alert');
 
-		// Initialize toastr options
+		// Initialize toastr options. `escapeHtml`: a toast prints text, never
+		// markup — its words come from the server, partly from admin-authored
+		// field labels and extensions' filters (security audit FP-04).
 		toastr.options = {
 			autoDismiss: true,
 			closeButton: true,
@@ -30,7 +32,25 @@ import { __ } from '@wordpress/i18n';
 			positionClass: 'toast-top-right',
 			onclick: null,
 			rtl: isRtl,
+			escapeHtml: true,
 		};
+
+		/**
+		 * A server message as plain text.
+		 *
+		 * The server escapes what it sends (`esc_html__`), and the toast now
+		 * escapes what it prints, so the entities are decoded first or an
+		 * apostrophe would show as `&#039;`. A `<textarea>` parses what it is
+		 * given as text, never as elements, so nothing in it can run.
+		 *
+		 * @param {*} text - Message text, possibly HTML-escaped.
+		 * @return {string} The text as a reader should see it.
+		 */
+		function plain(text) {
+			const box = document.createElement('textarea');
+			box.innerHTML = text === undefined || text === null ? '' : text;
+			return box.value;
+		}
 
 		// Initialize feather icons
 		// if (feather) {
@@ -58,13 +78,13 @@ import { __ } from '@wordpress/i18n';
 				return false;
 			}
 
-			alert.text(response.message.title);
+			alert.text(plain(response.message.title));
 			const alertType =
 				response.type === 'error' ? 'danger' : response.type;
 			alert.addClass(`alert alert-${alertType}`).removeClass('d-none');
 
 			const toast = toastr[response.type] || toastr.error;
-			toast(response.message.body, response.message.title);
+			toast(plain(response.message.body), plain(response.message.title));
 
 			return true;
 		}
@@ -373,8 +393,8 @@ import { __ } from '@wordpress/i18n';
 			const notify = function (response) {
 				if (response && response.message) {
 					toastr[response.success ? 'success' : 'error'](
-						response.message.body,
-						response.message.title
+						plain(response.message.body),
+						plain(response.message.title)
 					);
 					return;
 				}

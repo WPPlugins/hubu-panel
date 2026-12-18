@@ -173,6 +173,72 @@ function hubu_uninstall_drop_tables() {
 }
 
 /**
+ * Delete this plugin's folders in the current site's uploads: the members'
+ * profile pictures and the plugin's logs.
+ *
+ * Only the two folders the plugin writes, at their default places; a folder
+ * moved by a filter is left where it is, since the filter is not loaded
+ * here. The folders above them go too when nothing else is left in them.
+ * The pre-1.2 log folder in wp-content/hubu-logs is not touched.
+ *
+ * @return void
+ */
+function hubu_uninstall_remove_files() {
+	$uploads = wp_upload_dir( null, false );
+	$base    = isset( $uploads['basedir'] ) ? realpath( (string) $uploads['basedir'] ) : false;
+
+	if ( false === $base ) {
+		return;
+	}
+
+	foreach ( array( 'hubu/avatars', 'hubu-panel/logs' ) as $relative ) {
+		$path = realpath( $base . '/' . $relative );
+
+		// Only inside uploads, and never uploads itself (a link could point anywhere).
+		if ( false === $path || 0 !== strpos( $path, $base . DIRECTORY_SEPARATOR ) ) {
+			continue;
+		}
+
+		hubu_uninstall_delete_tree( $path );
+
+		$parent = dirname( $path );
+
+		if ( $parent !== $base && is_dir( $parent ) && array() === array_diff( (array) scandir( $parent ), array( '.', '..', 'index.php', 'index.html', '.htaccess' ) ) ) {
+			hubu_uninstall_delete_tree( $parent );
+		}
+	}
+}
+
+/**
+ * Delete a folder and everything in it, without following links out of it.
+ *
+ * @param string $path Folder.
+ * @return void
+ */
+function hubu_uninstall_delete_tree( $path ) {
+	if ( is_link( $path ) || ! is_dir( $path ) ) {
+		return;
+	}
+
+	foreach ( (array) scandir( $path ) as $name ) {
+		if ( '.' === $name || '..' === $name ) {
+			continue;
+		}
+
+		$item = $path . '/' . $name;
+
+		if ( is_dir( $item ) && ! is_link( $item ) ) {
+			hubu_uninstall_delete_tree( $item );
+		} else {
+			wp_delete_file( $item );
+		}
+	}
+
+	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- WP_Filesystem may need credentials, which an uninstall request cannot ask for; this is the plugin's own folder, emptied above.
+	rmdir( $path );
+}
+
+/**
  * Remove everything this plugin stored for the current site.
  *
  * @return void
@@ -181,6 +247,7 @@ function hubu_uninstall_remove_site_data() {
 	hubu_uninstall_delete_options();
 	hubu_uninstall_delete_site_meta();
 	hubu_uninstall_drop_tables();
+	hubu_uninstall_remove_files();
 }
 
 hubu_uninstall_clear_scheduled_actions();

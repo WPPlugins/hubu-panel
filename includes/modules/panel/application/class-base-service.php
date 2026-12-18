@@ -12,6 +12,7 @@
 
 namespace Hubu\Panel\Application;
 
+use Hubu\Authentication\Application\Rate_Limiter;
 use Hubu\Core\Identity\Phone_Number;
 use Hubu\Core\User_Meta_Keys;
 use Hubu\Response;
@@ -25,6 +26,11 @@ defined( 'ABSPATH' ) || exit;
 abstract class Base_Service {
 
 	use Hooker;
+
+	/**
+	 * The limiter action current-password checks count against.
+	 */
+	protected const PASSWORD_THROTTLE_ACTION = 'panel_password';
 
 	/**
 	 * Create a success outcome.
@@ -98,6 +104,66 @@ abstract class Base_Service {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Check the member's current password, throttled.
+	 *
+	 * Asked before a password change and before an email or phone change that
+	 * is saved at once. Without a limit, a hijacked session could guess the
+	 * password at REST speed (security audit FP-07). The authentication
+	 * module's limiter keeps the count, per account and per address; the
+	 * allowance is `hubu/auth/rate_limit` for `panel_password`.
+	 *
+	 * @param int    $user_id  The account.
+	 * @param string $password What the member typed.
+	 * @return Response|true True when it matches, an error outcome otherwise.
+	 */
+	protected function check_current_password( int $user_id, string $password ) {
+		$limiter = $this->password_limiter();
+		$subject = 'user:' . $user_id;
+
+		if ( ! $limiter->attempt( self::PASSWORD_THROTTLE_ACTION, $subject ) ) {
+			return $this->error_response(
+				'rate_limited',
+				esc_html__( 'Too many attempts!', 'hubu-panel' ),
+				esc_html__( 'Please wait before trying again', 'hubu-panel' )
+			);
+		}
+
+		if ( '' === $password || ! $this->password_matches( $user_id, $password ) ) {
+			return $this->error_response(
+				'invalid_current_password',
+				esc_html__( 'Invalid Password', 'hubu-panel' ),
+				esc_html__( 'Your current password is incorrect.', 'hubu-panel' )
+			);
+		}
+
+		$limiter->reset( self::PASSWORD_THROTTLE_ACTION, $subject );
+
+		return true;
+	}
+
+	/**
+	 * Whether a password is the account's. A seam, so a test can answer it.
+	 *
+	 * @param int    $user_id  The account.
+	 * @param string $password Plain password.
+	 * @return bool
+	 */
+	protected function password_matches( int $user_id, string $password ): bool {
+		$user = get_userdata( $user_id );
+
+		return is_object( $user ) && wp_check_password( $password, (string) $user->user_pass, $user_id );
+	}
+
+	/**
+	 * The limiter for current-password checks. A seam, so a test can count.
+	 *
+	 * @return Rate_Limiter
+	 */
+	protected function password_limiter(): Rate_Limiter {
+		return new Rate_Limiter();
 	}
 
 	protected function forms_standard_naming(): array {

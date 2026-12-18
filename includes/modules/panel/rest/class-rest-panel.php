@@ -134,10 +134,13 @@ class Panel_Rest_Controller extends WP_REST_Controller {
 			'validate_callback' => static fn( $value ): bool => is_string( $value ) && '' !== $value,
 		];
 
+		// The names the security form posts and Password_Service reads. The
+		// schema used to require `confirm_password`, a field nothing sends
+		// (security audit FP-14).
 		return [
-			'current_password' => $required_string,
-			'new_password'     => $required_string,
-			'confirm_password' => $required_string,
+			'current_password'     => $required_string,
+			'new_password'         => $required_string,
+			'confirm_new_password' => $required_string,
 		];
 	}
 

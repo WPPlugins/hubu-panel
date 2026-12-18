@@ -18,6 +18,7 @@ use Hubu\Authentication\Application\Register_Handler;
 use Hubu\Authentication\Application\Reset_Handler;
 use Hubu\Authentication\Application\Response_Service;
 use Hubu\Authentication\Application\Rate_Limiter;
+use Hubu\Authentication\Application\Request_Origin;
 use Hubu\Response;
 use Hubu\Rest\Rest_Helper;
 use Hubu\Traits\Hooker;
@@ -312,6 +313,57 @@ class Auth_Rest_Controller extends WP_REST_Controller {
 	}
 
 	/**
+	 * Refuse a request a page on another site made the visitor's browser send.
+	 *
+	 * AUDIT FA-10. These four routes are public, so WordPress asks for no
+	 * nonce on them, and a cross-site form could sign a visitor into an
+	 * account the attacker controls (whatever they then type in the panel is
+	 * the attacker's to read), or create an account in their browser. A
+	 * browser names the page that sent a request (`Origin`, `Sec-Fetch-Site`,
+	 * `Referer`); one that names another site is refused. A client that is not
+	 * a browser sends none of them and is unaffected, and a front end on
+	 * another domain is allowed through `hubu/auth/allowed_origins`.
+	 *
+	 * @param WP_REST_Request $request The request.
+	 * @return WP_REST_Response|null A 403 when refused, null to proceed.
+	 */
+	private function cross_site_refusal( WP_REST_Request $request ): ?WP_REST_Response {
+		$provenance = $this->provenance( $request );
+
+		if ( array() === array_filter( $provenance ) || ! Request_Origin::is_cross_site( $provenance, Request_Origin::own_hosts() ) ) {
+			return null;
+		}
+
+		return $this->to_wire(
+			$this->response_service->error(
+				'forbidden',
+				__( 'Access denied!', 'hubu-panel' ),
+				__( 'Please contact the system administrator', 'hubu-panel' )
+			)
+		);
+	}
+
+	/**
+	 * Where the request says it came from.
+	 *
+	 * @param WP_REST_Request $request The request.
+	 * @return array<string, string>
+	 */
+	private function provenance( WP_REST_Request $request ): array {
+		// Core's request always carries its headers; a stand-in that does not
+		// is read from the server variables they are built from.
+		if ( ! is_callable( array( $request, 'get_header' ) ) ) {
+			return Request_Origin::current_headers();
+		}
+
+		return array(
+			'origin'         => (string) $request->get_header( 'origin' ),
+			'sec_fetch_site' => (string) $request->get_header( 'sec_fetch_site' ),
+			'referer'        => (string) $request->get_header( 'referer' ),
+		);
+	}
+
+	/**
 	 * Derive the throttling subject from the request parameters.
 	 *
 	 * Pairing the address with the submitted identity means one attacker
@@ -347,6 +399,11 @@ class Auth_Rest_Controller extends WP_REST_Controller {
 			);
 		}
 
+		$cross_site = $this->cross_site_refusal( $request );
+		if ( null !== $cross_site ) {
+			return $cross_site;
+		}
+
 		$throttle = $this->throttle( 'login', $params );
 		if ( null !== $throttle ) {
 			return $throttle;
@@ -367,6 +424,10 @@ class Auth_Rest_Controller extends WP_REST_Controller {
 		// A legitimate user should not stay throttled after proving who they are.
 		if ( $result->is_success() ) {
 			$this->rate_limiter->reset( 'login', $this->get_subject( $params ) );
+		} elseif ( in_array( $result->get_code(), array( Response_Service::CODE_INVALID_PASSWORD, Response_Service::CODE_INVALID_USER ), true ) ) {
+			// Only a refused credential fills the address-wide bucket; a
+			// validation error or an intermediate step is not a guess.
+			$this->rate_limiter->record_failure( 'login', $this->get_subject( $params ) );
 		}
 
 		/**
@@ -398,6 +459,11 @@ class Auth_Rest_Controller extends WP_REST_Controller {
 				__( 'Request data is required.', 'hubu-panel' ),
 				[ 'status' => 400 ]
 			);
+		}
+
+		$cross_site = $this->cross_site_refusal( $request );
+		if ( null !== $cross_site ) {
+			return $cross_site;
 		}
 
 		$throttle = $this->throttle( 'register', $params );
@@ -448,6 +514,11 @@ class Auth_Rest_Controller extends WP_REST_Controller {
 			);
 		}
 
+		$cross_site = $this->cross_site_refusal( $request );
+		if ( null !== $cross_site ) {
+			return $cross_site;
+		}
+
 		$throttle = $this->throttle( 'forgot', $params );
 		if ( null !== $throttle ) {
 			return $throttle;
@@ -494,6 +565,11 @@ class Auth_Rest_Controller extends WP_REST_Controller {
 				__( 'Request data is required.', 'hubu-panel' ),
 				[ 'status' => 400 ]
 			);
+		}
+
+		$cross_site = $this->cross_site_refusal( $request );
+		if ( null !== $cross_site ) {
+			return $cross_site;
 		}
 
 		$throttle = $this->throttle( 'reset', $params );

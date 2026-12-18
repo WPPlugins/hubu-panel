@@ -78,7 +78,7 @@ defined( 'ABSPATH' ) || exit; ?>
 				<?php endif; ?>
 				<?php echo esc_attr( $field->required ); ?>
 				equalTo="#<?php echo esc_attr( $field->name ); ?>"
-				<?php if ( $field->autofocus++ ) : ?>
+				<?php if ( ! empty( $field->autofocus ) ) : ?>
 				autofocus
 				<?php endif; ?> />
 		<span class="input-group-text cursor-pointer"><i class="icon-base ti tabler-eye-off"></i></span>

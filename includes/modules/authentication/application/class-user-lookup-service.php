@@ -219,6 +219,40 @@ class User_Lookup_Service {
 	}
 
 	/**
+	 * The account a sign-in or recovery identifier names: a login name or an
+	 * email address.
+	 *
+	 * AUDIT FA-05 / HUBU-07. This used to try the login name first and the
+	 * address second, so anybody could register the LOGIN NAME
+	 * `victim@example.com` and from then on own every sign-in and recovery
+	 * attempt made with that address: the victim was told their password was
+	 * wrong, and their reset link went to the attacker's account.
+	 *
+	 * Something that parses as an address is now looked up as an address
+	 * first, as WordPress's own `wp_authenticate_email_password()` does, and
+	 * only then as a login name -- so an account whose login merely LOOKS like
+	 * an address it does not own still signs in with it, unless that address
+	 * belongs to someone else, who wins. Anything else is a login name only.
+	 * Phone numbers are not tried; see `Password_Verifier::find_user()`.
+	 *
+	 * @param string $identifier What the visitor typed.
+	 * @return WP_User|false The account, or false when none matches.
+	 */
+	public function find_by_login_identifier( string $identifier ) {
+		if ( null !== Email_Address::try_from( $identifier ) ) {
+			$user = $this->find_by_email( $identifier );
+
+			if ( $user instanceof WP_User ) {
+				return $user;
+			}
+		}
+
+		$user = $this->find_by_username( $identifier );
+
+		return $user instanceof WP_User ? $user : false;
+	}
+
+	/**
 	 * Auto-detect the lookup type based on identifier format
 	 *
 	 * Returns one of the TYPE_* constants. Those literals reach third-party

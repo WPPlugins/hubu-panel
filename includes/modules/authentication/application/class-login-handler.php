@@ -17,7 +17,6 @@ use Hubu\Authentication\Domain\Dto\Account_Summary;
 use Hubu\Authentication\Domain\Dto\Login_Request;
 use Hubu\Authentication\Domain\Session_Issuer_Interface;
 use Hubu\Authentication\Domain\User_Repository_Interface;
-use Hubu\Core\Identity\Email_Address;
 use Hubu\Core\User_Meta_Keys;
 use Hubu\Helper;
 use Hubu\Response;
@@ -353,20 +352,16 @@ class Login_Handler extends Abstract_Auth_Handler {
 	/**
 	 * Resolve the account the request is about.
 	 *
-	 * Username first, then email but only when the string actually parses as
-	 * one. Phone numbers are deliberately not tried: widening this changes who
+	 * Email first when the string parses as one, then username (audit FA-05).
+	 * Phone numbers are deliberately not tried: widening this changes who
 	 * can sign in, which is finding B-5 and belongs with `Identifier_Resolver`.
 	 *
 	 * @param Login_Request $request The validated request.
 	 * @return Account_Summary|null Null when no account matches.
 	 */
 	protected function resolve_account( Login_Request $request ): ?Account_Summary {
-		$identifier = $request->get_username();
-		$user       = $this->user_lookup_service->find_by_username( $identifier );
-
-		if ( ! $user && null !== Email_Address::try_from( $identifier ) ) {
-			$user = $this->user_lookup_service->find_by_email( $identifier );
-		}
+		// An address is looked up as an address first (audit FA-05).
+		$user = $this->user_lookup_service->find_by_login_identifier( (string) $request->get_username() );
 
 		return $user instanceof WP_User ? User_Lookup_Service::summarize( $user ) : null;
 	}
@@ -374,11 +369,33 @@ class Login_Handler extends Abstract_Auth_Handler {
 	/**
 	 * The response when no account matches the identifier.
 	 *
+	 * Reached only at the identifier-first stages (`offer`, `begin`): the
+	 * verify stage never resolves an account up front, and a password for an
+	 * unknown account is answered by `verification_failed()`.
+	 *
+	 * AUDIT FA-04, residual by design. An identifier-first flow has to know
+	 * whether the account exists before any credential is asked for -- it
+	 * offers the methods that can reach THIS account, or sends a stranger to
+	 * sign up -- so it cannot answer a known and an unknown identifier alike.
+	 * It therefore discloses by default (`discloses_unknown_accounts(
+	 * 'identifier' )`), throttled by the rate limiter. A site that prefers
+	 * not to can switch it off; the answer is then a neutral refusal, which
+	 * no longer names the account but still differs from a known account's
+	 * method list.
+	 *
 	 * @param Login_Request $request The validated request.
 	 * @param string        $stage   The stage that needed the account.
 	 * @return array
 	 */
 	protected function account_not_found( Login_Request $request, string $stage ): Response {
+		if ( self::STAGE_VERIFY === $stage || ! $this->discloses_unknown_accounts( self::DISCLOSURE_IDENTIFIER ) ) {
+			return $this->response_service->error(
+				'login_failed',
+				__( 'Sign-in failed', 'hubu-panel' ),
+				__( 'Please check what you entered and try again.', 'hubu-panel' )
+			);
+		}
+
 		return $this->response_service->error(
 			'user_not_found',
 			__( 'User not found', 'hubu-panel' ),
@@ -389,9 +406,10 @@ class Login_Handler extends Abstract_Auth_Handler {
 	/**
 	 * The response when a credential did not check out.
 	 *
-	 * Free reports a wrong password and a missing account differently, which
-	 * is a deliberate product decision (ADR-0004 decision 10: existence is
-	 * disclosed, and throttling is the control that makes that safe).
+	 * A password submitted for an account that does not exist gets the answer
+	 * a wrong password gets (audit FA-04), unless the site opts back into
+	 * disclosing it (`discloses_unknown_accounts()`; ADR-0004 decision 10 made
+	 * disclosure the default, the security audit reversed it).
 	 *
 	 * @param string   $method_id The method that rejected the credential.
 	 * @param Response $outcome   The verifier's failure outcome.
@@ -399,7 +417,9 @@ class Login_Handler extends Abstract_Auth_Handler {
 	 */
 	protected function verification_failed( string $method_id, Response $outcome ): Response {
 		if ( 'user_not_found' === $outcome->get_code() ) {
-			return $this->account_not_found_for_credential();
+			return Auth_Method::PASSWORD === $method_id && ! $this->discloses_unknown_accounts()
+				? $this->response_service->login_invalid_password()
+				: $this->account_not_found_for_credential();
 		}
 
 		/*

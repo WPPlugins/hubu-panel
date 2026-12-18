@@ -1305,7 +1305,7 @@
         $this.find('.upf--text').val(text);
         $this.find('.upf--target').val(target);
 
-        $result.html('{url:"'+href+'", text:"'+text+'", target:"'+target+'"}');
+        $result.text('{url:"'+href+'", text:"'+text+'", target:"'+target+'"}');
 
         $add.addClass('hidden');
         $edit.removeClass('hidden');
@@ -1788,7 +1788,9 @@
 
         $select.find('option').not(':first').remove();
 
-        var opts = '';
+        // Build the options as elements, not as an HTML string, so a font,
+        // style or subset name is always text and never markup.
+        var opts = [];
 
         $.each( options, function( key, value ) {
 
@@ -1797,9 +1799,9 @@
 
           // is_multi
           if ( is_multi ) {
-            selected = ( condition && condition.indexOf(value) !== -1 ) ? ' selected' : '';
+            selected = ( condition && condition.indexOf(value) !== -1 );
           } else {
-            selected = ( condition && condition === value ) ? ' selected' : '';
+            selected = ( condition && condition === value );
           }
 
           if ( type === 'subset' ) {
@@ -1808,7 +1810,7 @@
             name = base.sanitize_style( value );
           }
 
-          opts += '<option value="'+ value +'"'+ selected +'>'+ name +'</option>';
+          opts.push( $('<option>', { value: value, text: name, selected: !! selected }) );
 
         });
 
@@ -3052,7 +3054,7 @@
         $this.on('change', function(obj, result) {
 
           if ( result && result.selected ) {
-            $hidden_select.append( '<option value="'+ result.selected +'" selected="selected">'+ result.selected +'</option>' );
+            $hidden_select.append( $('<option>', { value: result.selected, text: result.selected, selected: true }) );
           } else if ( result && result.deselected ) {
             $hidden_select.find('option[value="'+ result.deselected +'"]').remove();
           }
@@ -3094,7 +3096,7 @@
           },
           update: function( e, ui ) {
 
-            var select_options = '';
+            var select_options = [];
             var chosen_object  = $this.data('chosen');
             var $prev_select   = $this.parent().find('.upf-hide-select');
 
@@ -3102,7 +3104,7 @@
               var option_array_index = $(this).data('option-array-index');
               $.each(chosen_object.results_data, function(index, data) {
                 if ( data.array_index === option_array_index ){
-                  select_options += '<option value="'+ data.value +'" selected>'+ data.value +'</option>';
+                  select_options.push( $('<option>', { value: data.value, text: data.value, selected: true }) );
                 }
               });
             });

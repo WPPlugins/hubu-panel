@@ -16,8 +16,8 @@
  * @version 0.9.0
  */
 
-use MyThemeShop\Helpers\Param;
 use Hubu\Authentication\Auth_Common;
+use Hubu\Authentication\Frontend\Auth_Page_Guard;
 use Hubu\Helper;
 
 defined( 'ABSPATH' ) || exit;
@@ -63,9 +63,14 @@ defined( 'ABSPATH' ) || exit;
 		}
 		?>
 	</div>
-	<?php // Carried from the reset link to the REST request, which validates both. ?>
-	<input type="hidden" name="token" value="<?php echo esc_attr( sanitize_text_field( (string) ( Param::get( 'key' ) ?: Param::post( 'token' ) ) ) ); ?>">
-	<input type="hidden" name="user" value="<?php echo esc_attr( sanitize_text_field( (string) ( Param::get( 'user' ) ?: Param::post( 'user' ) ) ) ); ?>">
+	<?php
+	// Carried from the reset link to the REST request, which validates both.
+	// The link's key is moved out of the address into a cookie before this
+	// page renders (audit FA-07), so it is read back through the guard.
+	$reset = Auth_Page_Guard::reset_credentials();
+	?>
+	<input type="hidden" name="token" value="<?php echo esc_attr( $reset['key'] ); ?>">
+	<input type="hidden" name="user" value="<?php echo esc_attr( $reset['user'] ); ?>">
 	<button type="submit"
 			class="btn btn-primary d-grid w-100 mb-3"
 			tabindex="3"><?php esc_html_e( 'Set new Password', 'hubu-panel' ); ?></button>

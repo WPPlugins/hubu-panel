@@ -10,6 +10,7 @@
 
 namespace Hubu\Authentication;
 
+use Hubu\Authentication\Application\Request_Origin;
 use Hubu\Core\Redirect_Target;
 use Hubu\Template_Loader;
 use Hubu\Traits\Hooker;
@@ -115,6 +116,13 @@ class Template {
 	private function handed_off_values( array $fields ): array {
 		$nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
 		if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
+			return [];
+		}
+
+		// A signed-out visitor's REST nonce is the same for every signed-out
+		// visitor, so it does not show the POST came from this site; where the
+		// browser says it came from does (audit FA-18).
+		if ( Request_Origin::current_is_cross_site() ) {
 			return [];
 		}
 

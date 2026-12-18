@@ -13,6 +13,7 @@ namespace Hubu\Authentication;
 
 use Hubu\Authentication\Admin\User_Profile_Fields;
 use Hubu\Authentication\Admin\User_Verification_Admin;
+use Hubu\Authentication\Application\Account_Status_Gate;
 use Hubu\Authentication\Application\Validation_Service;
 use Hubu\Authentication\Application\Response_Service;
 use Hubu\Authentication\Application\Login_Handler;
@@ -25,9 +26,11 @@ use Hubu\Authentication\Application\User_Lookup_Service;
 use Hubu\Authentication\Auth_Form;
 use Hubu\Authentication\Domain\Session_Issuer_Interface;
 use Hubu\Authentication\Domain\User_Repository_Interface;
+use Hubu\Authentication\Frontend\Auth_Page_Guard;
 use Hubu\Authentication\Frontend\Signed_In_Redirect;
 use Hubu\Authentication\Infrastructure\Wp_Session_Issuer;
 use Hubu\Core\Container;
+use Hubu\Core\User_Cache;
 use Hubu\Authentication\Infrastructure\User_Repository;
 use Hubu\Authentication\Rest\Auth_Rest_Controller;
 use Hubu\Notification\Domain\Value_Objects\Template_Definition;
@@ -269,8 +272,25 @@ class Authentication {
 		// (multilingual layer, hubu/i18n/settings). Read lazily.
 		Auth_Translatables::register();
 
+		// Decide, once and before the upgrade routine moves `hubu_version`
+		// forward on `admin_init`, whether this site predates the FA-06
+		// registration rule (Registration_Default).
+		Registration_Default::resolve();
+
+		// The account status applies at wp-login.php, XML-RPC and
+		// application passwords too, not only at Hubu's own sign-in (FA-02).
+		( new Account_Status_Gate() )->register();
+
+		// The account cache forgets an account whenever WordPress changes it,
+		// not only when Hubu does (FA-08).
+		User_Cache::listen();
+
 		if ( ! is_admin() ) {
 			add_action( 'parse_query', [ $this, 'maybe_enqueue_frontend_assets' ] );
+
+			// Frame, cache and referrer headers for the auth page, and the
+			// reset key kept out of its address (FA-07, FA-09).
+			( new Auth_Page_Guard() )->register();
 		}
 	}
 

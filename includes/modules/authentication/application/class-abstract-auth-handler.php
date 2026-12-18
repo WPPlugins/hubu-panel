@@ -37,6 +37,16 @@ abstract class Abstract_Auth_Handler {
 	use Hooker;
 
 	/**
+	 * Disclosure context: a credential (or a recovery request) was submitted.
+	 */
+	public const DISCLOSURE_CREDENTIAL = 'credential';
+
+	/**
+	 * Disclosure context: an identifier-first step, before any credential.
+	 */
+	public const DISCLOSURE_IDENTIFIER = 'identifier';
+
+	/**
 	 * Response service instance.
 	 *
 	 * @var Response_Service
@@ -183,5 +193,49 @@ abstract class Abstract_Auth_Handler {
 	 */
 	protected function requested_redirect_to( array $request_data = array() ): string {
 		return Redirect_Target::requested( $request_data );
+	}
+
+	/**
+	 * Whether a sign-in or recovery attempt may say that no account matched.
+	 *
+	 * AUDIT FA-04 / HUBU-11. Telling "no such account" apart from "wrong
+	 * password", and "no such account" apart from "email sent", let anybody
+	 * test which usernames and addresses are registered, one request each.
+	 * By default an unknown account now gets exactly the answer a known one
+	 * gets. A site that prefers the old, more helpful wording -- accepting that
+	 * it discloses membership -- can return true here.
+	 *
+	 * Registration still says an address or phone is taken: an account cannot
+	 * be created without saying so, and the rate limiter bounds how fast that
+	 * can be asked.
+	 *
+	 * @return bool
+	 */
+	protected function discloses_unknown_accounts( string $context = self::DISCLOSURE_CREDENTIAL ): bool {
+		/**
+		 * Filters whether sign-in and password recovery say that no account
+		 * matched what was typed.
+		 *
+		 * `$context` says which step is asking:
+		 *
+		 * - `credential` -- a password was submitted with the identifier, or a
+		 *   recovery mail was asked for. Default false: the answer is the one
+		 *   a known account gets.
+		 * - `identifier` -- an identifier-first step (Pro's) that must choose
+		 *   between methods, or offer registration, before any credential is
+		 *   asked for. Default true, because that flow cannot continue without
+		 *   knowing; return false to answer with a neutral refusal instead, at
+		 *   the cost of the "you should register" hand-off.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param bool   $disclose Whether to disclose it.
+		 * @param string $context  `credential` or `identifier`.
+		 */
+		return (bool) $this->do_filter(
+			'auth/disclose_unknown_accounts',
+			self::DISCLOSURE_IDENTIFIER === $context,
+			$context
+		);
 	}
 }

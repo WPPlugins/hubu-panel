@@ -20,6 +20,7 @@ use Hubu\Notification\Application\Recipient_Resolver;
 use Hubu\Notification\Application\Template_Renderer;
 use Hubu\Notification\Domain\Channel_Registry_Interface;
 use Hubu\Notification\Domain\Delivery_Log_Repository_Interface;
+use Hubu\Notification\Domain\Dto\Delivery_Record;
 use Hubu\Notification\Domain\Queue_Interface;
 use Hubu\Notification\Domain\Recipient_Language_Interface;
 use Hubu\Notification\Domain\Template_Registry_Interface;
@@ -31,6 +32,7 @@ use Hubu\Notification\Infrastructure\Delivery_Log_Repository;
 use Hubu\Notification\Infrastructure\Email_Channel;
 use Hubu\Notification\Infrastructure\I18n_Recipient_Language;
 use Hubu\Notification\Infrastructure\Notification_Table_Manager;
+use Hubu\Notification\Infrastructure\Retry_Payload_Vault;
 use Hubu\Notification\Infrastructure\Template_Registry;
 use Hubu\Traits\Hooker;
 
@@ -610,17 +612,32 @@ final class Notification {
 	/**
 	 * Action Scheduler: re-attempt one failed delivery.
 	 *
+	 * The action carries a reference to the payload, not the payload
+	 * (`Retry_Payload_Vault`, security audit FP-03); one scheduled before
+	 * 1.3.1 still carries the payload itself, and is sent as it was. A
+	 * payload that expired before Action Scheduler ran the retry ends the
+	 * delivery as failed rather than leaving it `retrying` for ever.
+	 *
 	 * @param int                 $log_id            Delivery-log row being retried.
-	 * @param array<string,mixed> $payload           Serialized Notification_Data.
+	 * @param array<string,mixed> $payload           Payload reference (or, from before 1.3.1, the serialized Notification_Data).
 	 * @param string              $channel_id        Channel to retry on.
 	 * @param string              $recipient_storage Serialized recipient.
 	 * @param int                 $attempt           Attempt number this retry represents.
 	 * @return void
 	 */
 	public function handle_retry_delivery( $log_id, $payload, $channel_id, $recipient_storage, $attempt ): void {
+		$opened = ( new Retry_Payload_Vault() )->open( (array) $payload );
+
+		if ( null === $opened ) {
+			$this->do_action( 'notification/log_error', 'A retry payload expired before the retry ran.', array( 'log_id' => (int) $log_id ) ); // Real tag: hubu/notification/log_error. INTERNAL SPI — see README.
+			$this->container->get( Delivery_Log_Repository_Interface::class )->mark( (int) $log_id, Delivery_Record::STATUS_FAILED, array( 'error_code' => 'retry_payload_expired' ) );
+
+			return;
+		}
+
 		$this->container->get( Notification_Service::class )->process_retry(
 			(int) $log_id,
-			(array) $payload,
+			$opened,
 			(string) $channel_id,
 			(string) $recipient_storage,
 			(int) $attempt
@@ -655,5 +672,8 @@ final class Notification {
 		}
 
 		$this->container->get( Delivery_Log_Repository_Interface::class )->purge_older_than( $days );
+
+		// Retry payloads whose retry never ran (FP-03).
+		( new Retry_Payload_Vault() )->sweep();
 	}
 }

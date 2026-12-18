@@ -16,6 +16,10 @@ if ( ! function_exists( 'upf_get_icons' ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'upf' ) ) );
     }
 
+    if ( ! current_user_can( apply_filters( 'upf_get_icons_capability', 'edit_posts' ) ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'upf' ) ), 403 );
+    }
+
     ob_start();
 
     UPF::include_plugin_file( 'fields/icon/tabler-icons.php' );
@@ -56,18 +60,65 @@ if ( ! function_exists( 'upf_get_icons' ) ) {
  * @version 1.0.0
  *
  */
+if ( ! function_exists( 'upf_backup_nonce_action' ) ) {
+  /**
+   * The backup nonce action for one options panel.
+   *
+   * @param string $unique The panel's option name.
+   * @return string
+   */
+  function upf_backup_nonce_action( $unique ) {
+    return 'upf_backup_nonce_' . $unique;
+  }
+}
+
+if ( ! function_exists( 'upf_backup_allowed' ) ) {
+  /**
+   * Whether the current request may back up, restore or reset this option.
+   *
+   * Only an option that is a registered UPF options panel qualifies (the
+   * handlers used to accept ANY option name, `wp_user_roles` included), the
+   * user needs both `manage_options` and the panel's own capability, and the
+   * nonce must have been issued for this panel.
+   *
+   * @param string $unique The option name from the request.
+   * @param string $nonce  The nonce from the request.
+   * @return bool
+   */
+  function upf_backup_allowed( $unique, $nonce ) {
+
+    if ( ! is_string( $unique ) || '' === $unique || ! is_string( $nonce ) || '' === $nonce ) {
+      return false;
+    }
+
+    if ( ! class_exists( 'UPF' ) || empty( UPF::$args['admin_options'][ $unique ] ) ) {
+      return false;
+    }
+
+    $panel      = UPF::$args['admin_options'][ $unique ];
+    $capability = ( ! empty( $panel['menu_capability'] ) && is_string( $panel['menu_capability'] ) ) ? $panel['menu_capability'] : 'manage_options';
+    $capability = apply_filters( 'upf_backup_capability', $capability, $unique );
+
+    if ( ! current_user_can( 'manage_options' ) || ! current_user_can( $capability ) ) {
+      return false;
+    }
+
+    return false !== wp_verify_nonce( $nonce, upf_backup_nonce_action( $unique ) );
+  }
+}
+
 if ( ! function_exists( 'upf_export' ) ) {
   function upf_export() {
 
     $nonce  = ( ! empty( $_GET[ 'nonce' ] ) ) ? sanitize_text_field( wp_unslash( $_GET[ 'nonce' ] ) ) : '';
     $unique = ( ! empty( $_GET[ 'unique' ] ) ) ? sanitize_text_field( wp_unslash( $_GET[ 'unique' ] ) ) : '';
 
-    if ( ! wp_verify_nonce( $nonce, 'upf_backup_nonce' ) ) {
-      die( esc_html__( 'Error: Invalid nonce verification.', 'upf' ) );
-    }
-
     if ( empty( $unique ) ) {
       die( esc_html__( 'Error: Invalid key.', 'upf' ) );
+    }
+
+    if ( ! upf_backup_allowed( $unique, $nonce ) ) {
+      wp_die( esc_html__( 'Error: Invalid nonce verification.', 'upf' ), '', array( 'response' => 403 ) );
     }
 
     // Export
@@ -98,14 +149,14 @@ if ( ! function_exists( 'upf_import_ajax' ) ) {
 
     $nonce  = ( ! empty( $_POST[ 'nonce' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'nonce' ] ) ) : '';
     $unique = ( ! empty( $_POST[ 'unique' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'unique' ] ) ) : '';
-    $data   = ( ! empty( $_POST[ 'data' ] ) ) ? wp_kses_post_deep( json_decode( wp_unslash( trim( $_POST[ 'data' ] ) ), true ) ) : array();
-
-    if ( ! wp_verify_nonce( $nonce, 'upf_backup_nonce' ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'upf' ) ) );
-    }
+    $data   = ( ! empty( $_POST[ 'data' ] ) && is_string( $_POST[ 'data' ] ) ) ? wp_kses_post_deep( json_decode( wp_unslash( trim( $_POST[ 'data' ] ) ), true ) ) : array();
 
     if ( empty( $unique ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid key.', 'upf' ) ) );
+    }
+
+    if ( ! upf_backup_allowed( $unique, $nonce ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'upf' ) ), 403 );
     }
 
     if ( empty( $data ) || ! is_array( $data ) ) {
@@ -135,8 +186,8 @@ if ( ! function_exists( 'upf_reset_ajax' ) ) {
     $nonce  = ( ! empty( $_POST[ 'nonce' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'nonce' ] ) ) : '';
     $unique = ( ! empty( $_POST[ 'unique' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'unique' ] ) ) : '';
 
-    if ( ! wp_verify_nonce( $nonce, 'upf_backup_nonce' ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'upf' ) ) );
+    if ( empty( $unique ) || ! upf_backup_allowed( $unique, $nonce ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'upf' ) ), 403 );
     }
 
     // Success
@@ -156,6 +207,24 @@ if ( ! function_exists( 'upf_reset_ajax' ) ) {
  * @version 1.0.0
  *
  */
+if ( ! function_exists( 'upf_chosen_nonce_action' ) ) {
+  /**
+   * The AJAX-select nonce action, bound to the data source it was issued for.
+   *
+   * `type` names the source and, when it is not a built-in one, a PHP
+   * callable that is called with the request's term. A nonce shared by every
+   * select let a request swap in any callable the PHP process knows; binding
+   * the nonce to the rendered `type` keeps the call to the one the field
+   * declared.
+   *
+   * @param mixed $type The field's `options` value.
+   * @return string
+   */
+  function upf_chosen_nonce_action( $type ) {
+    return 'upf_chosen_ajax_nonce_' . md5( is_string( $type ) ? $type : wp_json_encode( $type ) );
+  }
+}
+
 if ( ! function_exists( 'upf_chosen_ajax' ) ) {
   function upf_chosen_ajax() {
 
@@ -164,7 +233,7 @@ if ( ! function_exists( 'upf_chosen_ajax' ) ) {
     $term  = ( ! empty( $_POST[ 'term' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'term' ] ) ) : '';
     $query = ( ! empty( $_POST[ 'query_args' ] ) ) ? wp_kses_post_deep( $_POST[ 'query_args' ] ) : array();
 
-    if ( ! wp_verify_nonce( $nonce, 'upf_chosen_ajax_nonce' ) ) {
+    if ( ! wp_verify_nonce( $nonce, upf_chosen_nonce_action( $type ) ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'upf' ) ) );
     }
 
@@ -175,11 +244,11 @@ if ( ! function_exists( 'upf_chosen_ajax' ) ) {
     $capability = apply_filters( 'upf_chosen_ajax_capability', 'manage_options' );
 
     if ( ! current_user_can( $capability ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'upf' ) ) );
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'upf' ) ), 403 );
     }
 
     // Success
-    $options = UPF_Fields::field_data( $type, $term, $query );
+    $options = UPF_Fields::field_data( $type, $term, is_array( $query ) ? $query : array() );
 
     wp_send_json_success( $options );
 

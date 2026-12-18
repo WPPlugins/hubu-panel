@@ -800,6 +800,14 @@ if ( ! class_exists( 'UPF_Setup' ) ) {
     // Add typography enqueue styles to front page
     public static function add_typography_enqueue_styles() {
 
+      // A Google font chosen in a typography field is fetched from Google's
+      // servers, which hands every visitor's IP address to Google. Sites that
+      // must not (GDPR) can return false and serve fonts locally instead,
+      // e.g. through the `custom_fonts` field. On by default: unchanged.
+      if ( ! apply_filters( 'upf_load_google_fonts', true ) ) {
+        return;
+      }
+
       if ( ! empty( self::$webfonts ) ) {
 
         if ( ! empty( self::$webfonts['enqueue'] ) ) {

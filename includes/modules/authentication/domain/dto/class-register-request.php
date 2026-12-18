@@ -17,6 +17,7 @@ use WP_Error;
 use Hubu\Authentication\Auth_Form;
 use Hubu\Response;
 use Hubu\Core\Identity\Phone_Number;
+use Hubu\Core\Role_Policy;
 use Hubu\Core\User_Meta_Keys;
 use Hubu\Authentication\Application\Validation_Service;
 
@@ -49,6 +50,13 @@ class Register_Request {
 	 * @var string|null
 	 */
 	public ?string $user_pass = null;
+
+	/**
+	 * Whether the password was generated here, because the form sent none.
+	 *
+	 * @var bool
+	 */
+	private bool $password_generated = false;
 
 	/**
 	 * First name
@@ -204,6 +212,16 @@ class Register_Request {
 				continue;
 			}
 
+			// The role a visitor picks is never taken on trust: only a role the
+			// admin offered on this field AND that hands out no elevated
+			// capability is kept. Anything else falls back to the default role
+			// in `ensure_role()`. (A posted `role=administrator` used to create
+			// an administrator.)
+			if ( 'role' === $name ) {
+				$this->role = $field_exists ? $this->offered_role( $value ) : null;
+				continue;
+			}
+
 			// Handle standard fields
 			if ( isset( $this->standard_mapping[ $name ] ) && $field_exists ) {
 				$standard_field  = $this->standard_mapping[ $name ];
@@ -217,8 +235,10 @@ class Register_Request {
 				continue;
 			}
 
-			// Handle custom fields only if they exist in form_fields
-			if ( $field_exists ) {
+			// Handle custom fields only if they exist in form_fields, and never
+			// under a key that would rewrite privileges, sessions or Hubu's own
+			// identity records (`wp_capabilities`, `session_tokens`, …).
+			if ( $field_exists && ! User_Meta_Keys::is_protected( (string) $name ) && ! User_Meta_Keys::is_protected( (string) ( $this->form_fields[ $name ]['key'] ?? $name ) ) ) {
 				$this->meta_input[ $name ] = $this->sanitize_value( $name, $value );
 			}
 			// Fields not in form_fields are dropped
@@ -226,6 +246,23 @@ class Register_Request {
 
 		// Ensure password is set
 		$this->ensure_password();
+	}
+
+	/**
+	 * The posted role, if the form offers it and a visitor may hold it.
+	 *
+	 * @param mixed $value The posted value.
+	 * @return string|null The role slug, or null to use the default role.
+	 */
+	private function offered_role( $value ): ?string {
+		if ( ! is_string( $value ) ) {
+			return null;
+		}
+
+		$role    = sanitize_key( $value );
+		$offered = Role_Policy::filter_self_assignable( $this->form_fields['role']['roles'] ?? array() );
+
+		return in_array( $role, $offered, true ) ? $role : null;
 	}
 
 	/**
@@ -391,8 +428,18 @@ class Register_Request {
 	 */
 	public function ensure_password(): void {
 		if ( empty( $this->user_pass ) ) {
-			$this->user_pass = wp_generate_password( 15, true, true );
+			$this->user_pass          = wp_generate_password( 15, true, true );
+			$this->password_generated = true;
 		}
+	}
+
+	/**
+	 * Whether the account gets a password its owner never chose or saw.
+	 *
+	 * @return bool
+	 */
+	public function password_was_generated(): bool {
+		return $this->password_generated;
 	}
 
 	/**

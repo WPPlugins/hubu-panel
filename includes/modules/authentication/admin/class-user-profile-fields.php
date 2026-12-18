@@ -12,6 +12,9 @@ namespace Hubu\Authentication\Admin;
 
 use Hubu\Authentication\Application\Validation_Service;
 use Hubu\Authentication\Domain\Account_Status;
+use Hubu\Core\Identity\Identity_Change_Gate_Interface;
+use Hubu\Core\Identity\Identity_Hooks;
+use Hubu\Core\Identity\Identity_Verification;
 use Hubu\Core\Identity\Phone_Number;
 use Hubu\Core\Identity\Phone_Uniqueness;
 use Hubu\Core\User_Meta_Keys;
@@ -207,7 +210,7 @@ class User_Profile_Fields {
 				'label'       => __( 'Phone number', 'hubu-panel' ),
 				'type'        => self::TYPE_PHONE,
 				'description' => __( 'In full international form, including the country code — for example +447700900123. This is the number sign-in and password reset look up, so it must match exactly.', 'hubu-panel' ),
-				'self_edit'   => true,
+				'self_edit'   => $this->phone_is_self_editable(),
 			),
 			'account_status' => array(
 				'label'       => __( 'Sign-in', 'hubu-panel' ),
@@ -250,6 +253,31 @@ class User_Profile_Fields {
 		$fields = $this->do_filter( 'auth/profile_fields', $fields );
 
 		return is_array( $fields ) ? $fields : array();
+	}
+
+	/**
+	 * Whether an account holder may change their own phone number here.
+	 *
+	 * AUDIT FA-11. With Pro's "prove the new value first" gate on, the panel
+	 * holds a new phone number until a code sent to it comes back -- but this
+	 * screen wrote it straight away, so any member could put an unproven
+	 * number on their account (and keep its real owner from registering it)
+	 * through wp-admin's profile page. When the gate guards phone numbers, the
+	 * change is made where it is proven -- the panel -- and this screen does
+	 * not offer it to the account holder. Somebody who can edit users can
+	 * already set anyone's number, their own included, so nothing changes for
+	 * them; nor for any site without the gate.
+	 *
+	 * @return bool
+	 */
+	private function phone_is_self_editable(): bool {
+		if ( current_user_can( 'edit_users' ) ) {
+			return true;
+		}
+
+		$gate = Identity_Hooks::filter( Identity_Hooks::CHANGE_GATE, null );
+
+		return ! ( $gate instanceof Identity_Change_Gate_Interface && $gate->guards( Identity_Verification::CHANNEL_PHONE ) );
 	}
 
 	/**

@@ -222,7 +222,33 @@ if ( ! class_exists( 'UPF_Options' ) ) {
 
     }
 
+    /**
+     * The nonce action for one options panel.
+     *
+     * @param string $unique The panel's option name.
+     * @return string
+     */
+    public static function nonce_action( $unique ) {
+      return 'upf_options_nonce_' . $unique;
+    }
+
+    /**
+     * Whether the current user may save this panel: the capability its menu
+     * page requires.
+     *
+     * @return bool
+     */
+    public function can_save() {
+      $capability = ( ! empty( $this->args['menu_capability'] ) && is_string( $this->args['menu_capability'] ) ) ? $this->args['menu_capability'] : 'manage_options';
+
+      return current_user_can( $capability );
+    }
+
     public function ajax_save() {
+
+      if ( ! $this->can_save() ) {
+        wp_send_json_error( array( 'error' => esc_html__( 'You are not allowed to change these settings.', 'upf' ) ), 403 );
+      }
 
       $result = $this->set_options( true );
 
@@ -271,14 +297,19 @@ if ( ! class_exists( 'UPF_Options' ) ) {
       // Set variables.
       $data      = array();
       $noncekey  = 'upf_options_nonce'. $this->unique;
-      $nonce     = ( ! empty( $response[$noncekey] ) ) ? $response[$noncekey] : '';
+      $nonce     = ( ! empty( $response[$noncekey] ) && is_string( $response[$noncekey] ) ) ? $response[$noncekey] : '';
       $options   = ( ! empty( $response[$this->unique] ) ) ? $response[$this->unique] : array();
       $transient = ( ! empty( $response['upf_transient'] ) ) ? $response['upf_transient'] : array();
 
-      if ( wp_verify_nonce( $nonce, 'upf_options_nonce' ) ) {
+      // The nonce is bound to THIS panel and the user must hold the panel's
+      // capability. One shared nonce action used to unlock every panel, so a
+      // nonce printed on a lower-capability screen could rewrite any of them.
+      if ( $this->can_save() && wp_verify_nonce( $nonce, self::nonce_action( $this->unique ) ) ) {
 
         $importing  = false;
-        $section_id = ( ! empty( $transient['section'] ) ) ? $transient['section'] : '';
+        // A 1-based section index (the form writes `$section.index()+1`).
+        // Cast, so a crafted value cannot reach `$section_id-1` as a string.
+        $section_id = ( ! empty( $transient['section'] ) && is_scalar( $transient['section'] ) ) ? absint( $transient['section'] ) : 0;
 
         if ( ! $ajax && ! empty( $response[ 'upf_import_data' ] ) ) {
 
@@ -327,6 +358,15 @@ if ( ! class_exists( 'UPF_Options' ) ) {
               $field_id    = $field['id'];
               $field_value = isset( $options[$field_id] ) ? $options[$field_id] : '';
 
+              // A Pro-locked field renders inert, but a crafted request (or an
+              // import) could still carry a value for it. Keep what is stored.
+              if ( self::is_locked( $field ) ) {
+                if ( is_array( $this->options ) && array_key_exists( $field_id, $this->options ) ) {
+                  $data[$field_id] = $this->options[$field_id];
+                }
+                continue;
+              }
+
               // Ajax and Importing doing wp_unslash already.
               if ( ! $ajax && ! $importing ) {
                 $field_value = wp_unslash( $field_value );
@@ -352,6 +392,27 @@ if ( ! class_exists( 'UPF_Options' ) ) {
               } else {
 
                 $data[$field_id] = $field_value;
+
+              }
+
+              // A container's children may declare their own sanitize,
+              // validate and Pro lock. They run on the value the container
+              // produced above, so a child that declares none keeps exactly
+              // the value it had before. One failing child keeps the whole
+              // container as it was stored, as a failing top-level validate
+              // does, rather than mixing old and new rows.
+              if ( is_array( $data[$field_id] ) ) {
+
+                $previous      = ( is_array( $this->options ) && isset( $this->options[$field_id] ) ) ? $this->options[$field_id] : null;
+                $nested_errors = array();
+                $nested_value  = self::apply_nested_rules( $field, $data[$field_id], $previous, $nested_errors );
+
+                if ( empty( $nested_errors ) ) {
+                  $data[$field_id] = $nested_value;
+                } else {
+                  $data[$field_id] = ( null !== $previous ) ? $previous : '';
+                  $this->errors    = $this->errors + $nested_errors;
+                }
 
               }
 
@@ -395,6 +456,252 @@ if ( ! class_exists( 'UPF_Options' ) ) {
 
       return false;
 
+    }
+
+    /**
+     * Is this field Pro-locked? Mirrors the render path in `UPF::field()`,
+     * which locks a field whenever `UPF_Pro_Lock::resolve()` is truthy, i.e.
+     * whenever `pro` is set and the lock class is loaded.
+     *
+     * @param array $field Field arguments.
+     * @return bool
+     */
+    public static function is_locked( $field ) {
+      return ( is_array( $field ) && ! empty( $field['pro'] ) && class_exists( 'UPF_Pro_Lock' ) );
+    }
+
+    /**
+     * Run the `sanitize`, `validate` and `pro` rules declared by the children
+     * of a container field, at any depth.
+     *
+     * The save loop only walks a section's top-level fields, so before this a
+     * child's rules were never applied. Each child is matched to its value the
+     * way the container's renderer matches them:
+     *
+     * - fieldset, sortable: `fields`, values keyed by child id;
+     * - accordion, tabbed: the `fields` of each panel in `accordions`/`tabs`,
+     *   values keyed by child id;
+     * - group, repeater: rows, each keyed by the ids in `fields`;
+     * - group_extend: rows whose `_id` names one of `tabs` (by its `id`);
+     * - form_builder: rows whose `_type` names one of `elements` (by `type`).
+     *
+     * A child's `sanitize` receives the value the container already produced
+     * (the container's own sanitize, or the framework's kses default), so it
+     * can only narrow it. A child that declares no rule is left untouched. A
+     * child's `validate` sees the sanitized value; a non-empty return is
+     * collected in `$errors` under the child's id.
+     *
+     * A locked child keeps its stored value, looked up by a stable key: the
+     * child id inside keyed containers (fieldset, sortable, accordion,
+     * tabbed), and inside rows only a row identity that survives reordering
+     * and deleting (group_extend: `_id` plus a non-empty `_key`, matching
+     * exactly one stored row). Never by row position: rows move, and a
+     * position would copy another row's value. With no match the child falls
+     * back to its `default`, or is dropped.
+     *
+     * @param array $field    Container field arguments.
+     * @param mixed $value    The container's value after its own sanitizing.
+     * @param mixed $previous The container's previously saved value, or null.
+     * @param array $errors   Receives child id => message for failed validates.
+     * @return mixed The value with the children's sanitizers applied.
+     */
+    public static function apply_nested_rules( $field, $value, $previous, &$errors ) {
+
+      if ( ! is_array( $value ) || ! is_array( $field ) || empty( $field['type'] ) ) {
+        return $value;
+      }
+
+      switch ( $field['type'] ) {
+
+        case 'fieldset':
+        case 'sortable':
+          return self::apply_children_rules( self::field_list( $field, 'fields' ), $value, $previous, $errors );
+
+        case 'accordion':
+          return self::apply_children_rules( self::panel_children( $field, 'accordions' ), $value, $previous, $errors );
+
+        case 'tabbed':
+          return self::apply_children_rules( self::panel_children( $field, 'tabs' ), $value, $previous, $errors );
+
+        case 'group':
+        case 'repeater':
+
+          $children = self::field_list( $field, 'fields' );
+
+          // Rows carry no identity of their own, so no stored row is
+          // matched to them (see the note on locked children above).
+          foreach ( $value as $index => $row ) {
+            if ( is_array( $row ) ) {
+              $value[$index] = self::apply_children_rules( $children, $row, null, $errors );
+            }
+          }
+
+          return $value;
+
+        case 'group_extend':
+          return self::apply_typed_rows_rules( self::field_list( $field, 'tabs' ), 'id', '_id', $value, $previous, $errors, array( '_id', '_key' ) );
+
+        case 'form_builder':
+          // A form_builder row has only its `_type`, which many rows share.
+          return self::apply_typed_rows_rules( self::field_list( $field, 'elements' ), 'type', '_type', $value, $previous, $errors, array() );
+
+      }
+
+      return $value;
+
+    }
+
+    // Rows that pick their children by a type key (group_extend, form_builder).
+    protected static function apply_typed_rows_rules( $definitions, $definition_key, $row_key, $value, $previous, &$errors, $identity ) {
+
+      $types = array();
+
+      foreach ( $definitions as $definition ) {
+        if ( is_array( $definition ) && isset( $definition[$definition_key] ) && is_scalar( $definition[$definition_key] ) && ! isset( $types[ (string) $definition[$definition_key] ] ) ) {
+          $types[ (string) $definition[$definition_key] ] = self::field_list( $definition, 'fields' );
+        }
+      }
+
+      foreach ( $value as $index => $row ) {
+
+        // A row of a type nothing here describes (an add-on that is no
+        // longer active) is kept as it is, as the renderer keeps it.
+        if ( ! is_array( $row ) || ! isset( $row[$row_key] ) || ! is_scalar( $row[$row_key] ) || ! isset( $types[ (string) $row[$row_key] ] ) ) {
+          continue;
+        }
+
+        $value[$index] = self::apply_children_rules( $types[ (string) $row[$row_key] ], $row, self::stored_row( $previous, $row, $identity ), $errors );
+
+      }
+
+      return $value;
+
+    }
+
+    // One level of children whose values are keyed by their ids.
+    protected static function apply_children_rules( $children, $values, $previous, &$errors ) {
+
+      foreach ( $children as $child ) {
+
+        if ( ! is_array( $child ) || empty( $child['id'] ) || ! ( is_string( $child['id'] ) || is_int( $child['id'] ) ) ) {
+          continue;
+        }
+
+        $child_id = $child['id'];
+        $before   = self::nested_value( $previous, $child_id );
+
+        if ( self::is_locked( $child ) ) {
+          if ( null !== $before ) {
+            $values[$child_id] = $before;
+          } else if ( array_key_exists( 'default', $child ) ) {
+            $values[$child_id] = $child['default'];
+          } else {
+            unset( $values[$child_id] );
+          }
+          continue;
+        }
+
+        if ( ! array_key_exists( $child_id, $values ) ) {
+          continue;
+        }
+
+        $child_value = $values[$child_id];
+
+        if ( isset( $child['sanitize'] ) && is_callable( $child['sanitize'] ) ) {
+          $child_value = call_user_func( $child['sanitize'], $child_value );
+        }
+
+        $child_value = self::apply_nested_rules( $child, $child_value, $before, $errors );
+
+        if ( isset( $child['validate'] ) && is_callable( $child['validate'] ) ) {
+
+          $message = call_user_func( $child['validate'], $child_value );
+
+          if ( ! empty( $message ) && ! isset( $errors[$child_id] ) ) {
+            $errors[$child_id] = $message;
+          }
+
+        }
+
+        $values[$child_id] = $child_value;
+
+      }
+
+      return $values;
+
+    }
+
+    /**
+     * The one stored row with the same identity as a submitted row, or null.
+     *
+     * Every key in `$identity` must be a non-empty scalar on the submitted
+     * row and equal on the stored one, and exactly one stored row may match:
+     * an ambiguous identity is treated as no identity.
+     *
+     * @param mixed $previous Stored rows.
+     * @param array $row      Submitted row.
+     * @param array $identity Row keys that together identify a row.
+     * @return array|null
+     */
+    protected static function stored_row( $previous, $row, $identity ) {
+
+      if ( empty( $identity ) || ! is_array( $previous ) ) {
+        return null;
+      }
+
+      foreach ( $identity as $key ) {
+        if ( ! isset( $row[$key] ) || ! is_scalar( $row[$key] ) || '' === (string) $row[$key] ) {
+          return null;
+        }
+      }
+
+      $found = null;
+
+      foreach ( $previous as $stored ) {
+
+        if ( ! is_array( $stored ) ) {
+          continue;
+        }
+
+        foreach ( $identity as $key ) {
+          if ( ! isset( $stored[$key] ) || ! is_scalar( $stored[$key] ) || (string) $stored[$key] !== (string) $row[$key] ) {
+            continue 2;
+          }
+        }
+
+        if ( null !== $found ) {
+          return null;
+        }
+
+        $found = $stored;
+
+      }
+
+      return $found;
+
+    }
+
+    // The children of every panel of an accordion or tabbed field.
+    protected static function panel_children( $field, $key ) {
+
+      $children = array();
+
+      foreach ( self::field_list( $field, $key ) as $panel ) {
+        if ( is_array( $panel ) ) {
+          $children = array_merge( $children, self::field_list( $panel, 'fields' ) );
+        }
+      }
+
+      return $children;
+
+    }
+
+    protected static function field_list( $field, $key ) {
+      return ( isset( $field[$key] ) && is_array( $field[$key] ) ) ? $field[$key] : array();
+    }
+
+    protected static function nested_value( $value, $key ) {
+      return ( is_array( $value ) && ( is_int( $key ) || is_string( $key ) ) && array_key_exists( $key, $value ) ) ? $value[$key] : null;
     }
 
     // save options database
@@ -551,7 +858,7 @@ if ( ! class_exists( 'UPF_Options' ) ) {
 
         echo '<input type="hidden" class="upf-section-id" name="upf_transient[section]" value="1">';
 
-        wp_nonce_field( 'upf_options_nonce', 'upf_options_nonce'. $this->unique );
+        wp_nonce_field( self::nonce_action( $this->unique ), 'upf_options_nonce'. $this->unique );
 
         echo '<div class="upf-header'. esc_attr( $sticky_class ) .'">';
         echo '<div class="upf-header-inner">';

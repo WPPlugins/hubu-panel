@@ -87,6 +87,43 @@ class Avatar {
 	 */
 	public function register(): void {
 		$this->resolver()->register();
+
+		// A deleted account's picture used to stay in uploads/ for good
+		// (security audit FP-11). On a network, `delete_user` only means
+		// "removed from this site", so there the files go with the account.
+		if ( is_multisite() ) {
+			add_action( 'wpmu_delete_user', [ $this, 'forget' ] );
+		} else {
+			add_action( 'delete_user', [ $this, 'forget' ] );
+		}
+	}
+
+	/**
+	 * Remove a user's uploaded picture: its files and its record.
+	 *
+	 * Runs whether or not uploads are switched on now, since the files may
+	 * be from when they were.
+	 *
+	 * @since 1.3.1
+	 *
+	 * @param int|string $user_id User ID.
+	 * @return void
+	 */
+	public function forget( $user_id ): void {
+		$user_id = (int) $user_id;
+
+		if ( $user_id <= 0 ) {
+			return;
+		}
+
+		try {
+			$this->storage()->purge( $user_id );
+		} catch ( \Throwable $e ) {
+			// An unusable uploads directory has no files to remove.
+			unset( $e );
+		}
+
+		$this->repository()->delete( $user_id );
 	}
 
 	/**

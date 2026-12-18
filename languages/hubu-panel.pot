@@ -1,14 +1,14 @@
-# Copyright (C) 2026 Hubu Panel 1.2.1
-# This file is distributed under the same license as the Hubu Panel 1.2.1 package.
+# Copyright (C) 2026 Hubu Panel 1.3.0
+# This file is distributed under the same license as the Hubu Panel 1.3.0 package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Hubu Panel 1.2.1\n"
+"Project-Id-Version: Hubu Panel 1.3.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language-Team: Hubu <support@hubu.pro>\n"
 "Last-Translator: Hubu <support@hubu.pro>\n"
-"POT-Creation-Date: 2026-12-09 12:26+0000\n"
+"POT-Creation-Date: 2026-12-18 16:38+0000\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hubu-panel/\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
@@ -18,53 +18,53 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. translators: %s: minimum WordPress version, e.g. "6.5".
-#: hubu.php:204
+#: hubu.php:211
 msgid "Hubu Panel requires WordPress %s or higher. Please update WordPress to run this plugin."
 msgstr ""
 
 #. translators: %s: minimum PHP version, e.g. "8.0".
-#: hubu.php:210
+#: hubu.php:217
 msgid "Hubu Panel requires PHP %s or higher. Please update PHP to run this plugin."
 msgstr ""
 
-#: hubu.php:279
+#: hubu.php:286
 msgid "Hubu cannot start: its dependencies are not installed."
 msgstr ""
 
-#: hubu.php:280
+#: hubu.php:287
 msgid "vendor/autoload.php is missing. It is not tracked in Git, so it has to be installed:"
 msgstr ""
 
-#: hubu.php:485, includes/admin/class-option-center.php:85, includes/module/class-module.php:124
+#: hubu.php:492, includes/admin/class-option-center.php:85, includes/module/class-module.php:124
 msgid "Settings"
 msgstr ""
 
-#: hubu.php:490
+#: hubu.php:497
 msgid "Go Pro"
 msgstr ""
 
 #. translators: 1. Bold text 2. Bold text
-#: hubu.php:518
+#: hubu.php:525
 msgid "%1$s A filter to remove the Hubu data from the database is present. Deactivating & Deleting this plugin will remove everything related to the Hubu plugin. %2$s"
 msgstr ""
 
-#: hubu.php:519
+#: hubu.php:526
 msgid "CAUTION:"
 msgstr ""
 
-#: hubu.php:520
+#: hubu.php:527
 msgid "This action is IRREVERSIBLE."
 msgstr ""
 
-#: hubu.php:542
+#: hubu.php:549
 msgid "Getting Started"
 msgstr ""
 
-#: hubu.php:547
+#: hubu.php:554
 msgid "Documentation"
 msgstr ""
 
-#: hubu.php:655
+#: hubu.php:662
 msgid "Once Weekly"
 msgstr ""
 
@@ -118,7 +118,7 @@ msgstr ""
 msgid "WordPress General Settings"
 msgstr ""
 
-#: includes/admin/class-admin-menu.php:68, includes/admin/class-assets.php:192, includes/modules/authentication/admin/class-user-profile-fields.php:355, includes/modules/panel/views/footer.php:41
+#: includes/admin/class-admin-menu.php:68, includes/admin/class-assets.php:192, includes/modules/authentication/admin/class-user-profile-fields.php:383, includes/modules/panel/views/footer.php:41
 msgid "Hubu"
 msgstr ""
 
@@ -399,7 +399,7 @@ msgstr ""
 msgid "A user proves an email address or phone number by entering a code sent to it. Hubu records each proof on the user's profile, where an administrator can also verify or unverify by hand. Everything here is off by default except recording."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:113, includes/modules/authentication/application/class-register-handler.php:407
+#: includes/admin/pro-teasers-snapshot.php:113, includes/modules/authentication/application/class-register-handler.php:507
 msgid "Registration"
 msgstr ""
 
@@ -419,7 +419,7 @@ msgstr ""
 msgid "Leave both unticked to keep registration as it is. An item the registration form does not ask for, or that no code can reach on this site, is not required."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:131, includes/admin/pro-teasers-snapshot.php:164, includes/admin/pro-teasers-snapshot.php:1303, includes/admin/pro-teasers-snapshot.php:1321, includes/admin/pro-teasers-snapshot.php:1339, includes/admin/pro-teasers-snapshot.php:1352, includes/admin/pro-teasers-snapshot.php:1370, includes/admin/pro-teasers-snapshot.php:1388, includes/admin/pro-teasers-snapshot.php:1406, includes/admin/pro-teasers-snapshot.php:1428, includes/admin/pro-teasers-snapshot.php:1446, includes/admin/pro-teasers-snapshot.php:1464, includes/admin/pro-teasers-snapshot.php:1482, includes/admin/pro-teasers-snapshot.php:1495, includes/admin/pro-teasers-snapshot.php:1615, includes/admin/pro-teasers-snapshot.php:2343, includes/admin/pro-teasers-snapshot.php:2371, includes/admin/pro-teasers-snapshot.php:2392, includes/core/i18n/class-form-translations.php:368, includes/modules/authentication/class-auth-common.php:487, includes/modules/authentication/admin/class-user-verification-admin.php:607, includes/modules/authentication/application/class-response-service.php:803, includes/modules/authentication/application/class-user-lookup-service.php:517, includes/modules/notification/admin/class-admin.php:127, includes/modules/notification/admin/class-admin.php:174, includes/modules/notification/infrastructure/class-email-channel.php:161, includes/modules/panel/application/class-dashboard-service.php:266, includes/modules/authentication/views/options/auth-form.php:185, includes/modules/authentication/views/options/auth-form.php:196, includes/modules/authentication/views/options/auth-form.php:333, includes/modules/panel/views/options/account-form.php:204, includes/modules/panel/views/options/account-form.php:215, includes/modules/panel/views/options/account-form.php:294
+#: includes/admin/pro-teasers-snapshot.php:131, includes/admin/pro-teasers-snapshot.php:164, includes/admin/pro-teasers-snapshot.php:1303, includes/admin/pro-teasers-snapshot.php:1321, includes/admin/pro-teasers-snapshot.php:1339, includes/admin/pro-teasers-snapshot.php:1352, includes/admin/pro-teasers-snapshot.php:1370, includes/admin/pro-teasers-snapshot.php:1388, includes/admin/pro-teasers-snapshot.php:1406, includes/admin/pro-teasers-snapshot.php:1428, includes/admin/pro-teasers-snapshot.php:1446, includes/admin/pro-teasers-snapshot.php:1464, includes/admin/pro-teasers-snapshot.php:1482, includes/admin/pro-teasers-snapshot.php:1495, includes/admin/pro-teasers-snapshot.php:1615, includes/admin/pro-teasers-snapshot.php:2343, includes/admin/pro-teasers-snapshot.php:2371, includes/admin/pro-teasers-snapshot.php:2392, includes/core/i18n/class-form-translations.php:368, includes/modules/authentication/class-auth-common.php:508, includes/modules/authentication/admin/class-user-verification-admin.php:607, includes/modules/authentication/application/class-response-service.php:803, includes/modules/authentication/application/class-user-lookup-service.php:551, includes/modules/notification/admin/class-admin.php:127, includes/modules/notification/admin/class-admin.php:174, includes/modules/notification/infrastructure/class-email-channel.php:161, includes/modules/panel/application/class-dashboard-service.php:266, includes/modules/authentication/views/options/auth-form.php:185, includes/modules/authentication/views/options/auth-form.php:196, includes/modules/authentication/views/options/auth-form.php:333, includes/modules/panel/views/options/account-form.php:204, includes/modules/panel/views/options/account-form.php:215, includes/modules/panel/views/options/account-form.php:294
 msgid "Email"
 msgstr ""
 
@@ -1363,7 +1363,7 @@ msgstr ""
 msgid "Their ticket was received"
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:1308, includes/admin/pro-teasers-snapshot.php:1326, includes/admin/pro-teasers-snapshot.php:1357, includes/admin/pro-teasers-snapshot.php:1375, includes/admin/pro-teasers-snapshot.php:1393, includes/admin/pro-teasers-snapshot.php:1411, includes/admin/pro-teasers-snapshot.php:1433, includes/admin/pro-teasers-snapshot.php:1451, includes/admin/pro-teasers-snapshot.php:1469, includes/modules/authentication/views/options/auth-settings.php:317
+#: includes/admin/pro-teasers-snapshot.php:1308, includes/admin/pro-teasers-snapshot.php:1326, includes/admin/pro-teasers-snapshot.php:1357, includes/admin/pro-teasers-snapshot.php:1375, includes/admin/pro-teasers-snapshot.php:1393, includes/admin/pro-teasers-snapshot.php:1411, includes/admin/pro-teasers-snapshot.php:1433, includes/admin/pro-teasers-snapshot.php:1451, includes/admin/pro-teasers-snapshot.php:1469, includes/modules/authentication/views/options/auth-settings.php:320
 msgid "Text"
 msgstr ""
 
@@ -2504,7 +2504,7 @@ msgstr ""
 msgid "Built-in destinations. WordPress items hide themselves from users who cannot reach them."
 msgstr ""
 
-#: includes/admin/pro-teasers-snapshot.php:3199, includes/admin/pro-teasers-snapshot.php:3310, includes/modules/panel/application/class-dashboard-service.php:365, includes/modules/panel/application/class-frontend.php:102, includes/modules/panel/application/class-user-menu.php:77, includes/modules/panel/application/class-user-menu.php:134, includes/modules/authentication/views/options/auth-settings.php:119
+#: includes/admin/pro-teasers-snapshot.php:3199, includes/admin/pro-teasers-snapshot.php:3310, includes/modules/panel/application/class-dashboard-service.php:365, includes/modules/panel/application/class-frontend.php:102, includes/modules/panel/application/class-user-menu.php:77, includes/modules/panel/application/class-user-menu.php:134, includes/modules/authentication/views/options/auth-settings.php:122
 msgid "Security"
 msgstr ""
 
@@ -2984,7 +2984,7 @@ msgstr ""
 msgid "This field is required."
 msgstr ""
 
-#: includes/frontend/class-assets.php:113, includes/modules/authentication/application/class-validation-service.php:341, includes/modules/panel/application/class-profile-service.php:322
+#: includes/frontend/class-assets.php:113, includes/modules/authentication/application/class-validation-service.php:341, includes/modules/panel/application/class-profile-service.php:498
 msgid "Please enter a valid email address."
 msgstr ""
 
@@ -3000,7 +3000,7 @@ msgstr ""
 msgid "Phone label"
 msgstr ""
 
-#: includes/helpers/class-phone-config.php:223, includes/core/i18n/class-form-translations.php:370, includes/modules/authentication/class-auth-common.php:489, includes/modules/authentication/admin/class-user-profile-fields.php:207, includes/modules/authentication/admin/class-user-verification-admin.php:608, includes/modules/authentication/application/class-response-service.php:805, includes/modules/authentication/application/class-user-lookup-service.php:519, includes/modules/authentication/views/options/auth-form.php:238, includes/modules/panel/views/options/account-form.php:264, includes/modules/panel/views/options/account-form.php:301
+#: includes/helpers/class-phone-config.php:223, includes/core/i18n/class-form-translations.php:370, includes/modules/authentication/class-auth-common.php:510, includes/modules/authentication/admin/class-user-profile-fields.php:210, includes/modules/authentication/admin/class-user-verification-admin.php:608, includes/modules/authentication/application/class-response-service.php:805, includes/modules/authentication/application/class-user-lookup-service.php:553, includes/modules/panel/application/class-personal-data.php:121, includes/modules/authentication/views/options/auth-form.php:238, includes/modules/panel/views/options/account-form.php:264, includes/modules/panel/views/options/account-form.php:301
 msgid "Phone number"
 msgstr ""
 
@@ -3184,7 +3184,7 @@ msgstr ""
 msgid "A complete front-end dashboard for your members: profile editing, custom endpoints, activity and security widgets, all styled to match your brand."
 msgstr ""
 
-#: includes/module/class-manager.php:111, includes/admin/overview/class-tiles.php:48, includes/modules/authentication/class-page.php:50, includes/modules/authentication/views/options/auth-settings.php:12
+#: includes/module/class-manager.php:111, includes/admin/overview/class-tiles.php:48, includes/modules/authentication/class-page.php:50, includes/modules/authentication/views/options/auth-settings.php:13
 msgid "Authentication"
 msgstr ""
 
@@ -3709,72 +3709,72 @@ msgstr ""
 msgid "System Info"
 msgstr ""
 
-#: includes/core/connection/class-connection.php:273
+#: includes/core/connection/class-connection.php:302
 msgid "Your site was disconnected from Hubu."
 msgstr ""
 
 #. translators: %s: the Hubu account's email address.
-#: includes/core/connection/class-connection.php:329
+#: includes/core/connection/class-connection.php:358
 msgid "Your site is connected to the Hubu account %s."
 msgstr ""
 
-#: includes/core/connection/class-connection.php:377
+#: includes/core/connection/class-connection.php:406
 msgid "Your site was synced with Hubu."
 msgstr ""
 
-#: includes/core/connection/class-connection.php:378
+#: includes/core/connection/class-connection.php:407
 msgid "This site was disconnected from your Hubu account. Connect it again to continue."
 msgstr ""
 
-#: includes/core/connection/class-connection.php:379
+#: includes/core/connection/class-connection.php:408
 msgid "This site's address changed since it was connected. Connect it again to update the account."
 msgstr ""
 
-#: includes/core/connection/class-connection.php:380
+#: includes/core/connection/class-connection.php:409
 msgid "Hubu was contacted a moment ago. Try again in a few seconds."
 msgstr ""
 
-#: includes/core/connection/class-connection.php:381
+#: includes/core/connection/class-connection.php:410
 msgid "Hubu could not be reached. Try again later."
 msgstr ""
 
-#: includes/core/connection/class-connection.php:397
+#: includes/core/connection/class-connection.php:426
 msgid "Hubu could not be reached, so the site was not connected. Try again later."
 msgstr ""
 
-#: includes/core/connection/class-connection.php:398
+#: includes/core/connection/class-connection.php:427
 msgid "Your Hubu account has reached its limit of connected sites. Disconnect one from your account first."
 msgstr ""
 
-#: includes/core/connection/class-connection.php:399
+#: includes/core/connection/class-connection.php:428
 msgid "The connection did not start from this site, so it was refused. Please start again."
 msgstr ""
 
-#: includes/core/connection/class-connection.php:402
+#: includes/core/connection/class-connection.php:431
 msgid "The site could not be connected. Please try again."
 msgstr ""
 
-#: includes/core/connection/class-connection.php:413
+#: includes/core/connection/class-connection.php:442
 msgid "Every site on that licence is already in use, so it was not activated. Free a site in your Hubu account and connect again."
 msgstr ""
 
-#: includes/core/connection/class-connection.php:414
+#: includes/core/connection/class-connection.php:443
 msgid "That licence is not active, so it was not activated."
 msgstr ""
 
-#: includes/core/connection/class-connection.php:415
+#: includes/core/connection/class-connection.php:444
 msgid "No active licence was found on your account, so none was activated."
 msgstr ""
 
-#: includes/core/connection/class-connection.php:416, includes/core/connection/class-connection.php:417
+#: includes/core/connection/class-connection.php:445, includes/core/connection/class-connection.php:446
 msgid "Licences could not be checked just now. Connect again in a few minutes to activate one."
 msgstr ""
 
-#: includes/core/connection/class-connection.php:420
+#: includes/core/connection/class-connection.php:449
 msgid "The site is connected, but"
 msgstr ""
 
-#: includes/core/connection/class-connection.php:431
+#: includes/core/connection/class-connection.php:460
 msgid "You are not allowed to do that."
 msgstr ""
 
@@ -3800,11 +3800,11 @@ msgstr ""
 msgid "Last Name"
 msgstr ""
 
-#: includes/core/i18n/class-form-translations.php:367, includes/modules/authentication/class-auth-common.php:488, includes/modules/authentication/application/class-response-service.php:802, includes/modules/authentication/application/class-user-lookup-service.php:518, includes/modules/panel/application/class-dashboard-service.php:261, includes/modules/authentication/views/options/auth-form.php:132, includes/modules/authentication/views/options/auth-form.php:143, includes/modules/authentication/views/options/auth-form.php:328, includes/modules/panel/views/options/account-form.php:166, includes/modules/panel/views/options/account-form.php:182
+#: includes/core/i18n/class-form-translations.php:367, includes/modules/authentication/class-auth-common.php:509, includes/modules/authentication/application/class-register-handler.php:418, includes/modules/authentication/application/class-response-service.php:802, includes/modules/authentication/application/class-user-lookup-service.php:552, includes/modules/panel/application/class-dashboard-service.php:261, includes/modules/authentication/views/options/auth-form.php:132, includes/modules/authentication/views/options/auth-form.php:143, includes/modules/authentication/views/options/auth-form.php:328, includes/modules/panel/views/options/account-form.php:166, includes/modules/panel/views/options/account-form.php:182
 msgid "Username"
 msgstr ""
 
-#: includes/core/i18n/class-form-translations.php:369, includes/modules/authentication/class-auth-common.php:353, includes/modules/authentication/application/class-password-verifier.php:75, includes/modules/authentication/application/class-response-service.php:804, includes/modules/authentication/views/options/auth-form.php:246, includes/modules/authentication/views/options/auth-form.php:257
+#: includes/core/i18n/class-form-translations.php:369, includes/modules/authentication/class-auth-common.php:374, includes/modules/authentication/application/class-password-verifier.php:74, includes/modules/authentication/application/class-response-service.php:804, includes/modules/authentication/views/options/auth-form.php:246, includes/modules/authentication/views/options/auth-form.php:257
 msgid "Password"
 msgstr ""
 
@@ -3830,7 +3830,7 @@ msgstr ""
 msgid "Hubu still keeps translations for languages the site no longer has: %s. They are not used, and are kept in case the language comes back."
 msgstr ""
 
-#: includes/core/i18n/class-language-health.php:141, includes/core/i18n/class-translation-backup.php:177
+#: includes/core/i18n/class-language-health.php:141, includes/core/i18n/class-translation-backup.php:306
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -3994,35 +3994,35 @@ msgstr ""
 msgid "You have unsaved changes in this language. Leave anyway?"
 msgstr ""
 
-#: includes/core/i18n/class-translation-backup.php:138
+#: includes/core/i18n/class-translation-backup.php:267
 msgid "Translations"
 msgstr ""
 
-#: includes/core/i18n/class-translation-backup.php:140
+#: includes/core/i18n/class-translation-backup.php:269
 msgid "The backup above holds the main settings only. Translations, per-language settings and per-language forms are kept here: export them with the settings, and import them after restoring."
 msgstr ""
 
-#: includes/core/i18n/class-translation-backup.php:145
+#: includes/core/i18n/class-translation-backup.php:274
 msgid "That is not a Hubu translations export."
 msgstr ""
 
-#: includes/core/i18n/class-translation-backup.php:143
+#: includes/core/i18n/class-translation-backup.php:272
 msgid "Translations imported."
 msgstr ""
 
-#: includes/core/i18n/class-translation-backup.php:147
+#: includes/core/i18n/class-translation-backup.php:276
 msgid "Export"
 msgstr ""
 
-#: includes/core/i18n/class-translation-backup.php:149
+#: includes/core/i18n/class-translation-backup.php:278
 msgid "Import"
 msgstr ""
 
-#: includes/core/i18n/class-translation-backup.php:152
+#: includes/core/i18n/class-translation-backup.php:281
 msgid "Import translations"
 msgstr ""
 
-#: includes/core/i18n/class-translation-rest.php:174, includes/modules/panel/rest/class-rest-panel.php:236
+#: includes/core/i18n/class-translation-rest.php:174, includes/modules/panel/rest/class-rest-panel.php:239
 msgid "Nothing to save"
 msgstr ""
 
@@ -4060,27 +4060,27 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-common.php:354, includes/modules/authentication/class-auth-common.php:422, includes/modules/authentication/class-auth-common.php:431, includes/modules/panel/views/endpoints/account.php:156, includes/modules/panel/views/endpoints/account.php:174, includes/modules/panel/views/endpoints/account.php:180
+#: includes/modules/authentication/class-auth-common.php:375, includes/modules/authentication/class-auth-common.php:443, includes/modules/authentication/class-auth-common.php:452, includes/modules/panel/views/endpoints/account.php:158, includes/modules/panel/views/endpoints/account.php:191, includes/modules/panel/views/endpoints/account.php:209, includes/modules/panel/views/endpoints/account.php:215
 msgid "············"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-common.php:370
+#: includes/modules/authentication/class-auth-common.php:391
 msgid "Remember Me"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-common.php:382
+#: includes/modules/authentication/class-auth-common.php:403
 msgid "Sign in"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-common.php:421, includes/modules/panel/views/endpoints/account.php:173
+#: includes/modules/authentication/class-auth-common.php:442, includes/modules/panel/views/endpoints/account.php:208
 msgid "New Password"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-common.php:430, includes/modules/authentication/views/options/auth-form.php:284
+#: includes/modules/authentication/class-auth-common.php:451, includes/modules/authentication/views/options/auth-form.php:284
 msgid "Confirm Password"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-common.php:473, includes/modules/authentication/class-auth-common.php:476
+#: includes/modules/authentication/class-auth-common.php:494, includes/modules/authentication/class-auth-common.php:497
 msgid " or "
 msgstr ""
 
@@ -4097,11 +4097,11 @@ msgid "Management of hubu Sign-up and Profile Form"
 msgstr ""
 
 #. translators: %s: link to the privacy policy page.
-#: includes/modules/authentication/class-auth-form.php:223
+#: includes/modules/authentication/class-auth-form.php:229
 msgid "I agree to %s"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-form.php:223
+#: includes/modules/authentication/class-auth-form.php:229
 msgid "privacy policy & terms"
 msgstr ""
 
@@ -4147,23 +4147,23 @@ msgid ""
 "If you did not receive the email in your inbox, check the spam folder"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:72, includes/modules/authentication/views/options/auth-settings.php:348, includes/modules/authentication/views/options/auth-settings.php:440
+#: includes/modules/authentication/class-auth-translatables.php:72, includes/modules/authentication/views/options/auth-settings.php:351, includes/modules/authentication/views/options/auth-settings.php:443
 msgid "Login"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:73, includes/modules/authentication/views/options/auth-settings.php:364, includes/modules/authentication/views/options/auth-settings.php:462
+#: includes/modules/authentication/class-auth-translatables.php:73, includes/modules/authentication/views/options/auth-settings.php:367, includes/modules/authentication/views/options/auth-settings.php:465
 msgid "Register"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:74, includes/modules/authentication/views/options/auth-settings.php:380
+#: includes/modules/authentication/class-auth-translatables.php:74, includes/modules/authentication/views/options/auth-settings.php:383
 msgid "Forgot password"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:75, includes/modules/authentication/class-authentication.php:344, includes/modules/authentication/views/forgot-password.php:72, includes/modules/authentication/views/options/auth-settings.php:396
+#: includes/modules/authentication/class-auth-translatables.php:75, includes/modules/authentication/class-authentication.php:364, includes/modules/authentication/views/forgot-password.php:72, includes/modules/authentication/views/options/auth-settings.php:399
 msgid "Reset password"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:76, includes/modules/authentication/views/options/auth-settings.php:412
+#: includes/modules/authentication/class-auth-translatables.php:76, includes/modules/authentication/views/options/auth-settings.php:415
 msgid "Forgot check email"
 msgstr ""
 
@@ -4172,11 +4172,11 @@ msgstr ""
 msgid "%1$s · %2$s"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:88, includes/modules/authentication/views/options/auth-settings.php:354, includes/modules/authentication/views/options/auth-settings.php:370, includes/modules/authentication/views/options/auth-settings.php:386, includes/modules/authentication/views/options/auth-settings.php:402, includes/modules/authentication/views/options/auth-settings.php:418
+#: includes/modules/authentication/class-auth-translatables.php:88, includes/modules/authentication/views/options/auth-settings.php:357, includes/modules/authentication/views/options/auth-settings.php:373, includes/modules/authentication/views/options/auth-settings.php:389, includes/modules/authentication/views/options/auth-settings.php:405, includes/modules/authentication/views/options/auth-settings.php:421
 msgid "Title"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:88, includes/modules/authentication/views/options/auth-settings.php:359, includes/modules/authentication/views/options/auth-settings.php:375, includes/modules/authentication/views/options/auth-settings.php:391, includes/modules/authentication/views/options/auth-settings.php:407, includes/modules/authentication/views/options/auth-settings.php:423
+#: includes/modules/authentication/class-auth-translatables.php:88, includes/modules/authentication/views/options/auth-settings.php:362, includes/modules/authentication/views/options/auth-settings.php:378, includes/modules/authentication/views/options/auth-settings.php:394, includes/modules/authentication/views/options/auth-settings.php:410, includes/modules/authentication/views/options/auth-settings.php:426
 msgid "Subtitle"
 msgstr ""
 
@@ -4184,126 +4184,126 @@ msgstr ""
 msgid "Logo text"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:105, includes/modules/authentication/views/options/auth-settings.php:247
+#: includes/modules/authentication/class-auth-translatables.php:105, includes/modules/authentication/views/options/auth-settings.php:250
 msgid "Message shown to a locked account"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:126, includes/modules/authentication/views/options/auth-settings.php:129
+#: includes/modules/authentication/class-auth-translatables.php:126, includes/modules/authentication/views/options/auth-settings.php:132
 msgid "Require strong passwords"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:127, includes/modules/authentication/views/options/auth-settings.php:136
+#: includes/modules/authentication/class-auth-translatables.php:127, includes/modules/authentication/views/options/auth-settings.php:139
 msgid "Minimum password length"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:128, includes/modules/authentication/views/options/auth-settings.php:170
+#: includes/modules/authentication/class-auth-translatables.php:128, includes/modules/authentication/views/options/auth-settings.php:173
 msgid "Sign-in attempts allowed"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:129, includes/modules/authentication/views/options/auth-settings.php:192
+#: includes/modules/authentication/class-auth-translatables.php:129, includes/modules/authentication/views/options/auth-settings.php:195
 msgid "Sign-ups allowed"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:130, includes/modules/authentication/views/options/auth-settings.php:213
+#: includes/modules/authentication/class-auth-translatables.php:130, includes/modules/authentication/views/options/auth-settings.php:216
 msgid "Recovery requests allowed"
 msgstr ""
 
-#: includes/modules/authentication/class-auth-translatables.php:131, includes/modules/authentication/views/options/auth-settings.php:235
+#: includes/modules/authentication/class-auth-translatables.php:131, includes/modules/authentication/views/options/auth-settings.php:238
 msgid "Lockout after the allowance runs out"
 msgstr ""
 
-#: includes/modules/authentication/class-authentication.php:328
+#: includes/modules/authentication/class-authentication.php:348
 msgid "Password Reset Email"
 msgstr ""
 
-#: includes/modules/authentication/class-authentication.php:334
+#: includes/modules/authentication/class-authentication.php:354
 msgid "We received a request to reset the password for your account. Use the button below to choose a new password."
 msgstr ""
 
-#: includes/modules/authentication/class-authentication.php:336
+#: includes/modules/authentication/class-authentication.php:356
 msgid "Reset link"
 msgstr ""
 
-#: includes/modules/authentication/class-authentication.php:337
+#: includes/modules/authentication/class-authentication.php:357
 msgid "Subject line"
 msgstr ""
 
-#: includes/modules/authentication/class-authentication.php:339, includes/modules/authentication/application/class-reset-handler.php:228
+#: includes/modules/authentication/class-authentication.php:359, includes/modules/authentication/application/class-reset-handler.php:258
 msgid "Password Reset"
 msgstr ""
 
-#: includes/modules/authentication/class-authentication.php:345
+#: includes/modules/authentication/class-authentication.php:365
 msgid "If you did not ask to reset your password, you can ignore this email. Your password will not change."
 msgstr ""
 
-#: includes/modules/authentication/class-authentication.php:352
+#: includes/modules/authentication/class-authentication.php:372
 msgid "Click the link to reset your password: {{link}}"
 msgstr ""
 
-#: includes/modules/authentication/class-template.php:54, includes/modules/authentication/views/authentication.php:3
+#: includes/modules/authentication/class-template.php:55, includes/modules/authentication/views/authentication.php:3
 msgid "UP Authentication page"
 msgstr ""
 
 #. translators: %s: template name.
-#: includes/modules/notification/class-notification.php:483
+#: includes/modules/notification/class-notification.php:485
 msgid "%s · Body"
 msgstr ""
 
 #. translators: %s: template name.
-#: includes/modules/notification/class-notification.php:501
+#: includes/modules/notification/class-notification.php:503
 msgid "%s · Subject"
 msgstr ""
 
-#: includes/modules/notification/class-notification.php:527, includes/modules/notification/admin/class-admin.php:140
+#: includes/modules/notification/class-notification.php:529, includes/modules/notification/admin/class-admin.php:140
 msgid "Sender name"
 msgstr ""
 
-#: includes/modules/authentication/admin/class-user-profile-fields.php:209
+#: includes/modules/authentication/admin/class-user-profile-fields.php:212
 msgid "In full international form, including the country code — for example +447700900123. This is the number sign-in and password reset look up, so it must match exactly."
 msgstr ""
 
-#: includes/modules/authentication/admin/class-user-profile-fields.php:213
+#: includes/modules/authentication/admin/class-user-profile-fields.php:216
 msgid "Sign-in"
 msgstr ""
 
-#: includes/modules/authentication/admin/class-user-profile-fields.php:215
+#: includes/modules/authentication/admin/class-user-profile-fields.php:218
 msgid "A locked account cannot sign in, whatever credential it presents. The person is told to contact an administrator and nothing more."
 msgstr ""
 
-#: includes/modules/authentication/admin/class-user-profile-fields.php:481
+#: includes/modules/authentication/admin/class-user-profile-fields.php:509
 msgid "Allowed to sign in"
 msgstr ""
 
-#: includes/modules/authentication/admin/class-user-profile-fields.php:482
+#: includes/modules/authentication/admin/class-user-profile-fields.php:510
 msgid "Locked"
 msgstr ""
 
-#: includes/modules/authentication/admin/class-user-profile-fields.php:488
+#: includes/modules/authentication/admin/class-user-profile-fields.php:516
 msgid "Waiting for email or phone verification"
 msgstr ""
 
 #. translators: %s: the status value stored for this account.
-#: includes/modules/authentication/admin/class-user-profile-fields.php:493
+#: includes/modules/authentication/admin/class-user-profile-fields.php:521
 msgid "Locked — %s"
 msgstr ""
 
-#: includes/modules/authentication/admin/class-user-profile-fields.php:630, includes/modules/authentication/admin/class-user-profile-fields.php:718
+#: includes/modules/authentication/admin/class-user-profile-fields.php:658, includes/modules/authentication/admin/class-user-profile-fields.php:746
 msgid "That value could not be saved."
 msgstr ""
 
-#: includes/modules/authentication/admin/class-user-profile-fields.php:620
+#: includes/modules/authentication/admin/class-user-profile-fields.php:648
 msgid "That is not a phone number this site can use to sign anybody in."
 msgstr ""
 
-#: includes/modules/authentication/admin/class-user-profile-fields.php:637
+#: includes/modules/authentication/admin/class-user-profile-fields.php:665
 msgid "That is not one of the available choices."
 msgstr ""
 
-#: includes/modules/authentication/admin/class-user-profile-fields.php:645
+#: includes/modules/authentication/admin/class-user-profile-fields.php:673
 msgid "That is not a usable account status."
 msgstr ""
 
-#: includes/modules/authentication/admin/class-user-profile-fields.php:695, includes/modules/panel/application/class-profile-service.php:376
+#: includes/modules/authentication/admin/class-user-profile-fields.php:723, includes/modules/panel/application/class-profile-service.php:552
 msgid "This phone number is already registered to another account."
 msgstr ""
 
@@ -4393,80 +4393,94 @@ msgstr ""
 msgid "import"
 msgstr ""
 
-#: includes/modules/authentication/application/class-login-handler.php:318
-msgid "We cannot verify this account"
-msgstr ""
-
-#: includes/modules/authentication/application/class-login-handler.php:319
-msgid "No sign-in method can reach this account. Please contact the site administrator."
-msgstr ""
-
-#: includes/modules/authentication/application/class-login-handler.php:384, includes/modules/authentication/application/class-login-handler.php:488, includes/modules/authentication/application/class-password-verifier.php:137
-msgid "User not found"
-msgstr ""
-
-#: includes/modules/authentication/application/class-login-handler.php:385, includes/modules/authentication/application/class-login-handler.php:489, includes/modules/authentication/application/class-password-verifier.php:138
-msgid "User not found. Please check your credentials."
-msgstr ""
-
-#: includes/modules/authentication/application/class-login-handler.php:521
-msgid "Sign-in unavailable"
-msgstr ""
-
-#: includes/modules/authentication/application/class-login-handler.php:522
-msgid "This account cannot sign in at the moment. Please contact the site administrator."
-msgstr ""
-
-#: includes/modules/authentication/application/class-login-handler.php:658
+#: includes/modules/authentication/application/class-account-status-gate.php:292, includes/modules/authentication/application/class-account-status-gate.php:308, includes/modules/authentication/application/class-login-handler.php:678
 msgid "This account cannot sign in"
 msgstr ""
 
-#: includes/modules/authentication/application/class-login-handler.php:661
+#: includes/modules/authentication/application/class-account-status-gate.php:309, includes/modules/authentication/application/class-login-handler.php:681
 msgid "Please contact the site administrator."
 msgstr ""
 
-#: includes/modules/authentication/application/class-password-verifier.php:120, includes/modules/authentication/application/class-response-service.php:340
+#: includes/modules/authentication/application/class-login-handler.php:317
+msgid "We cannot verify this account"
+msgstr ""
+
+#: includes/modules/authentication/application/class-login-handler.php:318
+msgid "No sign-in method can reach this account. Please contact the site administrator."
+msgstr ""
+
+#: includes/modules/authentication/application/class-login-handler.php:394
+msgid "Sign-in failed"
+msgstr ""
+
+#: includes/modules/authentication/application/class-login-handler.php:395
+msgid "Please check what you entered and try again."
+msgstr ""
+
+#: includes/modules/authentication/application/class-login-handler.php:401, includes/modules/authentication/application/class-login-handler.php:508, includes/modules/authentication/application/class-password-verifier.php:145
+msgid "User not found"
+msgstr ""
+
+#: includes/modules/authentication/application/class-login-handler.php:402, includes/modules/authentication/application/class-login-handler.php:509, includes/modules/authentication/application/class-password-verifier.php:146
+msgid "User not found. Please check your credentials."
+msgstr ""
+
+#: includes/modules/authentication/application/class-login-handler.php:541
+msgid "Sign-in unavailable"
+msgstr ""
+
+#: includes/modules/authentication/application/class-login-handler.php:542
+msgid "This account cannot sign in at the moment. Please contact the site administrator."
+msgstr ""
+
+#: includes/modules/authentication/application/class-password-verifier.php:119, includes/modules/authentication/application/class-response-service.php:340
 msgid "Enter your password"
 msgstr ""
 
-#: includes/modules/authentication/application/class-password-verifier.php:121
+#: includes/modules/authentication/application/class-password-verifier.php:120
 msgid "Please enter your password to continue."
 msgstr ""
 
-#: includes/modules/authentication/application/class-password-verifier.php:181
+#: includes/modules/authentication/application/class-password-verifier.php:194
 msgid "Authentication failed"
 msgstr ""
 
-#: includes/modules/authentication/application/class-password-verifier.php:188
+#: includes/modules/authentication/application/class-password-verifier.php:201
 msgid "Password accepted"
 msgstr ""
 
-#: includes/modules/authentication/application/class-register-handler.php:153, includes/modules/authentication/infrastructure/class-user-repository.php:60, includes/modules/authentication/infrastructure/class-user-repository.php:92
+#: includes/modules/authentication/application/class-register-handler.php:155, includes/modules/authentication/infrastructure/class-user-repository.php:60, includes/modules/authentication/infrastructure/class-user-repository.php:92
 msgid "User creation failed"
 msgstr ""
 
-#: includes/modules/authentication/application/class-register-handler.php:386
+#. translators: %s: field name.
+#. translators: %s: field label.
+#: includes/modules/authentication/application/class-register-handler.php:418, includes/modules/authentication/application/class-validation-service.php:323
+msgid "The %s field has an invalid format."
+msgstr ""
+
+#: includes/modules/authentication/application/class-register-handler.php:486
 msgid "User not found for auto-login."
 msgstr ""
 
-#: includes/modules/authentication/application/class-reset-handler.php:83, includes/modules/authentication/infrastructure/class-user-repository.php:485
+#: includes/modules/authentication/application/class-reset-handler.php:100, includes/modules/authentication/infrastructure/class-user-repository.php:485
 msgid "Password update failed"
 msgstr ""
 
-#: includes/modules/authentication/application/class-reset-handler.php:121
+#: includes/modules/authentication/application/class-reset-handler.php:145
 msgid "User lookup failed"
 msgstr ""
 
-#: includes/modules/authentication/application/class-reset-handler.php:136
+#: includes/modules/authentication/application/class-reset-handler.php:164
 msgid "Email sending failed"
 msgstr ""
 
 #. translators: 1: filter array key, 2: notification template id.
-#: includes/modules/authentication/application/class-reset-handler.php:348
+#: includes/modules/authentication/application/class-reset-handler.php:378
 msgid "A callback set $email_data['%1$s'], which is no longer read. The password-reset email body now comes from the \"%2$s\" notification template (filter it on hubu/notification/templates, or edit it in the notification settings panel)."
 msgstr ""
 
-#: includes/modules/authentication/application/class-response-service.php:154, includes/modules/panel/application/class-password-service.php:43, includes/modules/panel/application/class-profile-service.php:57
+#: includes/modules/authentication/application/class-response-service.php:154, includes/modules/panel/application/class-password-service.php:44, includes/modules/panel/application/class-profile-service.php:57
 msgid "Complete the form"
 msgstr ""
 
@@ -4490,7 +4504,7 @@ msgstr ""
 msgid "If you do not remember the password, click Forgot password"
 msgstr ""
 
-#: includes/modules/authentication/application/class-response-service.php:175, includes/modules/authentication/application/class-response-service.php:743
+#: includes/modules/authentication/application/class-response-service.php:175, includes/modules/authentication/application/class-response-service.php:743, includes/modules/authentication/rest/class-auth-rest-controller.php:340
 msgid "Access denied!"
 msgstr ""
 
@@ -4510,15 +4524,15 @@ msgstr ""
 msgid "An error has occurred!"
 msgstr ""
 
-#: includes/modules/authentication/application/class-response-service.php:190
+#: includes/modules/authentication/application/class-response-service.php:190, includes/modules/authentication/rest/class-auth-rest-controller.php:341
 msgid "Please contact the system administrator"
 msgstr ""
 
-#: includes/modules/authentication/application/class-response-service.php:196
+#: includes/modules/authentication/application/class-response-service.php:196, includes/modules/panel/application/class-base-service.php:129
 msgid "Too many attempts!"
 msgstr ""
 
-#: includes/modules/authentication/application/class-response-service.php:197
+#: includes/modules/authentication/application/class-response-service.php:197, includes/modules/panel/application/class-base-service.php:130
 msgid "Please wait before trying again"
 msgstr ""
 
@@ -4635,7 +4649,7 @@ msgid "You must enter at least one of the unique registration fields"
 msgstr ""
 
 #. translators: %s: field label.
-#: includes/modules/authentication/application/class-response-service.php:655
+#: includes/modules/authentication/application/class-response-service.php:655, includes/modules/panel/application/class-profile-service.php:812
 msgid "The %s is invalid"
 msgstr ""
 
@@ -4675,23 +4689,23 @@ msgstr ""
 msgid "Invalid lookup type."
 msgstr ""
 
-#: includes/modules/authentication/application/class-user-lookup-service.php:308
+#: includes/modules/authentication/application/class-user-lookup-service.php:342
 msgid "Invalid email address."
 msgstr ""
 
-#: includes/modules/authentication/application/class-user-lookup-service.php:342
+#: includes/modules/authentication/application/class-user-lookup-service.php:376
 msgid "Phone number cannot be empty."
 msgstr ""
 
-#: includes/modules/authentication/application/class-user-lookup-service.php:351, includes/modules/authentication/application/class-validation-service.php:354, includes/modules/authentication/application/class-validation-service.php:358
+#: includes/modules/authentication/application/class-user-lookup-service.php:385, includes/modules/authentication/application/class-validation-service.php:354, includes/modules/authentication/application/class-validation-service.php:358
 msgid "Please enter a valid phone number."
 msgstr ""
 
-#: includes/modules/authentication/application/class-user-lookup-service.php:382
+#: includes/modules/authentication/application/class-user-lookup-service.php:416
 msgid "Meta key and value cannot be empty."
 msgstr ""
 
-#: includes/modules/authentication/application/class-user-lookup-service.php:405
+#: includes/modules/authentication/application/class-user-lookup-service.php:439
 msgid "Invalid user ID."
 msgstr ""
 
@@ -4709,50 +4723,45 @@ msgstr ""
 msgid "The %1$s field must not exceed %2$d characters."
 msgstr ""
 
-#. translators: %s: field label.
-#: includes/modules/authentication/application/class-validation-service.php:323
-msgid "The %s field has an invalid format."
-msgstr ""
-
 #. translators: %d: minimum password length.
-#: includes/modules/authentication/application/class-validation-service.php:415
+#: includes/modules/authentication/application/class-validation-service.php:436
 msgid "Password must be at least %d characters long."
 msgstr ""
 
-#: includes/modules/authentication/application/class-validation-service.php:431
+#: includes/modules/authentication/application/class-validation-service.php:452
 msgid "an uppercase letter (A-Z)"
 msgstr ""
 
-#: includes/modules/authentication/application/class-validation-service.php:434
+#: includes/modules/authentication/application/class-validation-service.php:455
 msgid "a lowercase letter (a-z)"
 msgstr ""
 
-#: includes/modules/authentication/application/class-validation-service.php:437
+#: includes/modules/authentication/application/class-validation-service.php:458
 msgid "a number (0-9)"
 msgstr ""
 
-#: includes/modules/authentication/application/class-validation-service.php:440
+#: includes/modules/authentication/application/class-validation-service.php:461
 msgid "a special character (e.g. !@#$)"
 msgstr ""
 
-#: includes/modules/authentication/application/class-validation-service.php:453
+#: includes/modules/authentication/application/class-validation-service.php:474
 msgid ", and "
 msgstr ""
 
-#: includes/modules/authentication/application/class-validation-service.php:450
+#: includes/modules/authentication/application/class-validation-service.php:471
 msgid " and "
 msgstr ""
 
-#: includes/modules/authentication/application/class-validation-service.php:458
+#: includes/modules/authentication/application/class-validation-service.php:479
 msgid "Password is not strong enough"
 msgstr ""
 
 #. translators: %s: comma-separated list of required character types, e.g. "an uppercase letter, a number".
-#: includes/modules/authentication/application/class-validation-service.php:460
+#: includes/modules/authentication/application/class-validation-service.php:481
 msgid "It must contain %s."
 msgstr ""
 
-#: includes/modules/authentication/application/class-validation-service.php:476
+#: includes/modules/authentication/application/class-validation-service.php:497
 msgid "Passwords do not match."
 msgstr ""
 
@@ -4803,51 +4812,51 @@ msgstr ""
 msgid "Signed in"
 msgstr ""
 
-#: includes/modules/authentication/rest/class-auth-rest-controller.php:345, includes/modules/authentication/rest/class-auth-rest-controller.php:398, includes/modules/authentication/rest/class-auth-rest-controller.php:446, includes/modules/authentication/rest/class-auth-rest-controller.php:494
+#: includes/modules/authentication/rest/class-auth-rest-controller.php:397, includes/modules/authentication/rest/class-auth-rest-controller.php:459, includes/modules/authentication/rest/class-auth-rest-controller.php:512, includes/modules/authentication/rest/class-auth-rest-controller.php:565
 msgid "Request data is required."
 msgstr ""
 
-#: includes/modules/authentication/rest/class-auth-rest-controller.php:540, includes/modules/authentication/rest/class-auth-rest-controller.php:644, includes/modules/authentication/rest/class-auth-rest-controller.php:674
+#: includes/modules/authentication/rest/class-auth-rest-controller.php:616, includes/modules/authentication/rest/class-auth-rest-controller.php:720, includes/modules/authentication/rest/class-auth-rest-controller.php:750
 msgid "Username or email address."
 msgstr ""
 
-#: includes/modules/authentication/rest/class-auth-rest-controller.php:549, includes/modules/authentication/rest/class-auth-rest-controller.php:617
+#: includes/modules/authentication/rest/class-auth-rest-controller.php:625, includes/modules/authentication/rest/class-auth-rest-controller.php:693
 msgid "User password."
 msgstr ""
 
-#: includes/modules/authentication/rest/class-auth-rest-controller.php:557
+#: includes/modules/authentication/rest/class-auth-rest-controller.php:633
 msgid "Remember user login."
 msgstr ""
 
-#: includes/modules/authentication/rest/class-auth-rest-controller.php:605
+#: includes/modules/authentication/rest/class-auth-rest-controller.php:681
 msgid "Username."
 msgstr ""
 
-#: includes/modules/authentication/rest/class-auth-rest-controller.php:611
+#: includes/modules/authentication/rest/class-auth-rest-controller.php:687
 msgid "Email address."
 msgstr ""
 
-#: includes/modules/authentication/rest/class-auth-rest-controller.php:622
+#: includes/modules/authentication/rest/class-auth-rest-controller.php:698
 msgid "First name."
 msgstr ""
 
-#: includes/modules/authentication/rest/class-auth-rest-controller.php:628
+#: includes/modules/authentication/rest/class-auth-rest-controller.php:704
 msgid "Last name."
 msgstr ""
 
-#: includes/modules/authentication/rest/class-auth-rest-controller.php:681
+#: includes/modules/authentication/rest/class-auth-rest-controller.php:757
 msgid "Password reset key."
 msgstr ""
 
-#: includes/modules/authentication/rest/class-auth-rest-controller.php:688
+#: includes/modules/authentication/rest/class-auth-rest-controller.php:764
 msgid "Username for password reset."
 msgstr ""
 
-#: includes/modules/authentication/rest/class-auth-rest-controller.php:695
+#: includes/modules/authentication/rest/class-auth-rest-controller.php:771
 msgid "New password."
 msgstr ""
 
-#: includes/modules/authentication/rest/class-auth-rest-controller.php:701
+#: includes/modules/authentication/rest/class-auth-rest-controller.php:777
 msgid "Confirm new password."
 msgstr ""
 
@@ -4863,7 +4872,7 @@ msgstr ""
 msgid "Request again"
 msgstr ""
 
-#: includes/modules/authentication/views/forgot-password.php:77, includes/modules/authentication/views/reset-password.php:75, includes/modules/authentication/views/two-steps.php:282
+#: includes/modules/authentication/views/forgot-password.php:77, includes/modules/authentication/views/reset-password.php:80, includes/modules/authentication/views/two-steps.php:290
 msgid "Back to login"
 msgstr ""
 
@@ -4887,45 +4896,45 @@ msgstr ""
 msgid "Already have an account?"
 msgstr ""
 
-#: includes/modules/authentication/views/reset-password.php:71
+#: includes/modules/authentication/views/reset-password.php:76
 msgid "Set new Password"
 msgstr ""
 
-#: includes/modules/authentication/views/two-steps.php:104, includes/modules/authentication/views/two-steps.php:113
+#: includes/modules/authentication/views/two-steps.php:112, includes/modules/authentication/views/two-steps.php:121
 msgid "Two Step Verification "
 msgstr ""
 
-#: includes/modules/authentication/views/two-steps.php:105, includes/modules/authentication/views/two-steps.php:116
+#: includes/modules/authentication/views/two-steps.php:113, includes/modules/authentication/views/two-steps.php:124
 msgid "We sent a verification code to your:"
 msgstr ""
 
-#: includes/modules/authentication/views/two-steps.php:168
+#: includes/modules/authentication/views/two-steps.php:176
 msgid "You do not have access to this page!"
 msgstr ""
 
-#: includes/modules/authentication/views/two-steps.php:179
+#: includes/modules/authentication/views/two-steps.php:187
 msgid "Enter received code in the field below."
 msgstr ""
 
 #. translators: %s: number of digits in the security code.
-#: includes/modules/authentication/views/two-steps.php:231
+#: includes/modules/authentication/views/two-steps.php:239
 msgid "Type your %s digit security code"
 msgstr ""
 
 #. translators: 1: position of the digit, 2: number of digits in the code.
-#: includes/modules/authentication/views/two-steps.php:245
+#: includes/modules/authentication/views/two-steps.php:253
 msgid "Digit %1$d of %2$d"
 msgstr ""
 
-#: includes/modules/authentication/views/two-steps.php:266
+#: includes/modules/authentication/views/two-steps.php:274
 msgid "Submit"
 msgstr ""
 
-#: includes/modules/authentication/views/two-steps.php:274
+#: includes/modules/authentication/views/two-steps.php:282
 msgid "Didn't get the code?"
 msgstr ""
 
-#: includes/modules/authentication/views/two-steps.php:275
+#: includes/modules/authentication/views/two-steps.php:283
 msgid "Resend"
 msgstr ""
 
@@ -4945,7 +4954,7 @@ msgstr ""
 msgid "Email address for replies (optional)"
 msgstr ""
 
-#: includes/modules/notification/admin/class-admin.php:180, includes/modules/authentication/views/options/auth-settings.php:273
+#: includes/modules/notification/admin/class-admin.php:180, includes/modules/authentication/views/options/auth-settings.php:276
 msgid "Select graphic"
 msgstr ""
 
@@ -4969,7 +4978,7 @@ msgstr ""
 msgid "Shown in the header (when no logo is set), the copyright line and the default signature. Leave empty to use the site title."
 msgstr ""
 
-#: includes/modules/notification/admin/class-admin.php:211, includes/modules/authentication/views/options/auth-settings.php:292
+#: includes/modules/notification/admin/class-admin.php:211, includes/modules/authentication/views/options/auth-settings.php:295
 msgid "Logo"
 msgstr ""
 
@@ -5198,7 +5207,7 @@ msgid "The uploaded file could not be verified. Please try again."
 msgstr ""
 
 #: includes/modules/panel/application/class-avatar-service.php:93, includes/modules/panel/application/class-avatar-service.php:267
-#: includes/modules/panel/assets/src/panel.js:416
+#: includes/modules/panel/assets/src/panel.js:436
 msgid "File Too Large"
 msgstr ""
 
@@ -5286,7 +5295,7 @@ msgid "Your profile picture may be at most %d pixels on each side."
 msgstr ""
 
 #: includes/modules/panel/application/class-avatar-service.php:432
-#: includes/modules/panel/assets/src/panel.js:404
+#: includes/modules/panel/assets/src/panel.js:424
 msgid "Invalid Image"
 msgstr ""
 
@@ -5303,12 +5312,20 @@ msgstr ""
 msgid "Profile pictures are not enabled on this site."
 msgstr ""
 
-#: includes/modules/panel/application/class-base-service.php:95
+#: includes/modules/panel/application/class-base-service.php:101
 msgid "Authentication Required"
 msgstr ""
 
-#: includes/modules/panel/application/class-base-service.php:96
+#: includes/modules/panel/application/class-base-service.php:102
 msgid "You must be logged in to perform this action."
+msgstr ""
+
+#: includes/modules/panel/application/class-base-service.php:137, includes/modules/panel/application/class-profile-service.php:259
+msgid "Invalid Password"
+msgstr ""
+
+#: includes/modules/panel/application/class-base-service.php:138
+msgid "Your current password is incorrect."
 msgstr ""
 
 #: includes/modules/panel/application/class-dashboard-service.php:100, includes/modules/panel/views/options/settings.php:72
@@ -5335,7 +5352,7 @@ msgstr ""
 msgid "Full name"
 msgstr ""
 
-#: includes/modules/panel/application/class-dashboard-service.php:222
+#: includes/modules/panel/application/class-dashboard-service.php:222, includes/modules/panel/application/class-personal-data.php:135
 msgid "Profile picture"
 msgstr ""
 
@@ -5384,63 +5401,75 @@ msgstr ""
 msgid "You are not allowed to view this content"
 msgstr ""
 
-#: includes/modules/panel/application/class-password-service.php:44
+#: includes/modules/panel/application/class-password-service.php:45
 msgid "Password form data not provided."
 msgstr ""
 
-#: includes/modules/panel/application/class-password-service.php:56
-msgid "Invalid Password"
-msgstr ""
-
-#: includes/modules/panel/application/class-password-service.php:57
-msgid "Your current password is incorrect."
-msgstr ""
-
-#: includes/modules/panel/application/class-password-service.php:86, includes/modules/panel/application/class-profile-service.php:131
+#: includes/modules/panel/application/class-password-service.php:86, includes/modules/panel/application/class-profile-service.php:145, includes/modules/panel/application/class-profile-service.php:157
 msgid "Update Failed"
 msgstr ""
 
-#: includes/modules/panel/application/class-password-service.php:95
+#: includes/modules/panel/application/class-password-service.php:87, includes/modules/panel/application/class-profile-service.php:158, includes/modules/panel/application/class-profile-service.php:191, includes/modules/panel/application/class-profile-service.php:223, includes/modules/panel/rest/class-rest-panel.php:265
+msgid "The request could not be completed. Please try again."
+msgstr ""
+
+#: includes/modules/panel/application/class-password-service.php:97
 msgid "Password Updated"
 msgstr ""
 
-#: includes/modules/panel/application/class-password-service.php:96
+#: includes/modules/panel/application/class-password-service.php:98
 msgid "Your password has been successfully changed."
 msgstr ""
 
-#: includes/modules/panel/application/class-password-service.php:138
+#: includes/modules/panel/application/class-password-service.php:160
 msgid "Passwords Do Not Match"
 msgstr ""
 
-#: includes/modules/panel/application/class-password-service.php:139
+#: includes/modules/panel/application/class-password-service.php:161
 msgid "Your new password and confirmation do not match."
 msgstr ""
 
-#: includes/modules/panel/application/class-password-service.php:163
+#: includes/modules/panel/application/class-password-service.php:185
 msgid "Password Too Short"
 msgstr ""
 
-#: includes/modules/panel/application/class-password-service.php:164
+#: includes/modules/panel/application/class-password-service.php:186
 msgid "Your password must be at least 8 characters long."
 msgstr ""
 
-#: includes/modules/panel/application/class-password-service.php:172, includes/modules/panel/application/class-password-service.php:181
+#: includes/modules/panel/application/class-password-service.php:194, includes/modules/panel/application/class-password-service.php:203
 msgid "Password Too Weak"
 msgstr ""
 
-#: includes/modules/panel/application/class-password-service.php:173
+#: includes/modules/panel/application/class-password-service.php:195
 msgid "Your password must include at least one lowercase letter."
 msgstr ""
 
-#: includes/modules/panel/application/class-password-service.php:182
+#: includes/modules/panel/application/class-password-service.php:204
 msgid "Your password must include at least one number or symbol."
+msgstr ""
+
+#: includes/modules/panel/application/class-personal-data.php:78, includes/modules/panel/application/class-personal-data.php:94, includes/modules/panel/application/class-personal-data.php:153
+msgid "Hubu Panel"
+msgstr ""
+
+#: includes/modules/panel/application/class-personal-data.php:129
+msgid "Phone number verified on"
+msgstr ""
+
+#: includes/modules/panel/application/class-personal-data.php:130
+msgid "Email address verified on"
+msgstr ""
+
+#: includes/modules/panel/application/class-personal-data.php:198
+msgid "The phone number was kept, with its verification record, because the account signs in with it. It is removed when the account is deleted."
 msgstr ""
 
 #: includes/modules/panel/application/class-profile-service.php:58
 msgid "No valid data provided for profile update."
 msgstr ""
 
-#: includes/modules/panel/application/class-profile-service.php:91, includes/modules/panel/application/class-profile-service.php:97, includes/modules/panel/application/class-profile-service.php:297
+#: includes/modules/panel/application/class-profile-service.php:91, includes/modules/panel/application/class-profile-service.php:97, includes/modules/panel/application/class-profile-service.php:473
 msgid "Validation Failed"
 msgstr ""
 
@@ -5448,77 +5477,73 @@ msgstr ""
 msgid "Profile update validation failed."
 msgstr ""
 
-#: includes/modules/panel/application/class-profile-service.php:141
-msgid "Meta Update Failed"
-msgstr ""
-
-#: includes/modules/panel/application/class-profile-service.php:157
+#: includes/modules/panel/application/class-profile-service.php:173
 msgid "Profile Updated"
 msgstr ""
 
-#: includes/modules/panel/application/class-profile-service.php:162
+#: includes/modules/panel/application/class-profile-service.php:178
 msgid "Your profile has been successfully updated."
 msgstr ""
 
-#: includes/modules/panel/application/class-profile-service.php:174
+#: includes/modules/panel/application/class-profile-service.php:190
 msgid "Unexpected Error"
 msgstr ""
 
+#: includes/modules/panel/application/class-profile-service.php:260
+#: includes/modules/panel/assets/src/panel.js:244
+msgid "Current password is required"
+msgstr ""
+
 #. translators: %s: comma-separated list of the missing field labels.
-#: includes/modules/panel/application/class-profile-service.php:285
+#: includes/modules/panel/application/class-profile-service.php:461
 msgid "The following required fields are missing: %s"
 msgstr ""
 
-#: includes/modules/panel/application/class-profile-service.php:321
+#: includes/modules/panel/application/class-profile-service.php:497
 msgid "Invalid Email"
 msgstr ""
 
-#: includes/modules/panel/application/class-profile-service.php:334
+#: includes/modules/panel/application/class-profile-service.php:510
 msgid "Email Validation Failed"
 msgstr ""
 
-#: includes/modules/panel/application/class-profile-service.php:335
+#: includes/modules/panel/application/class-profile-service.php:511
 msgid "Email validation failed."
 msgstr ""
 
-#: includes/modules/panel/application/class-profile-service.php:344
+#: includes/modules/panel/application/class-profile-service.php:520
 msgid "Email Already in Use"
 msgstr ""
 
-#: includes/modules/panel/application/class-profile-service.php:345
+#: includes/modules/panel/application/class-profile-service.php:521
 msgid "This email address is already registered to another account."
 msgstr ""
 
-#: includes/modules/panel/application/class-profile-service.php:375
+#: includes/modules/panel/application/class-profile-service.php:551
 msgid "Phone Number Already in Use"
 msgstr ""
 
-#. translators: %s: error message returned by WordPress.
-#: includes/modules/panel/application/class-profile-service.php:463
-msgid "Error updating user core fields: %s"
-msgstr ""
-
 #. translators: %s: meta field key.
-#: includes/modules/panel/application/class-profile-service.php:526
+#: includes/modules/panel/application/class-profile-service.php:713
 msgid "Failed to update meta field: %s"
 msgstr ""
 
-#: includes/modules/panel/application/class-profile-service.php:517
+#: includes/modules/panel/application/class-profile-service.php:704
 msgid "Failed to delete meta field: %s"
 msgstr ""
 
 #. translators: %s: field label.
-#: includes/modules/panel/application/class-profile-service.php:582
+#: includes/modules/panel/application/class-profile-service.php:773
 msgid "%s is not a valid email address."
 msgstr ""
 
 #. translators: %s: field label.
-#: includes/modules/panel/application/class-profile-service.php:592
+#: includes/modules/panel/application/class-profile-service.php:783
 msgid "%s is not a valid URL."
 msgstr ""
 
 #. translators: %s: field label.
-#: includes/modules/panel/application/class-profile-service.php:602
+#: includes/modules/panel/application/class-profile-service.php:793
 msgid "%s must be a number."
 msgstr ""
 
@@ -5545,16 +5570,12 @@ msgstr ""
 msgid "%s · Content"
 msgstr ""
 
-#: includes/modules/panel/rest/class-rest-panel.php:237
+#: includes/modules/panel/rest/class-rest-panel.php:240
 msgid "Sorry, no data found."
 msgstr ""
 
-#: includes/modules/panel/rest/class-rest-panel.php:261
+#: includes/modules/panel/rest/class-rest-panel.php:264
 msgid "Something Went Wrong"
-msgstr ""
-
-#: includes/modules/panel/rest/class-rest-panel.php:262
-msgid "The request could not be completed. Please try again."
 msgstr ""
 
 #. translators: %s: link to the Hubu website, with "Hubu" as the anchor text.
@@ -5693,235 +5714,235 @@ msgstr ""
 msgid "Field maximum length"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:24
+#: includes/modules/authentication/views/options/auth-settings.php:25
 msgid "Sign in/up page"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:25
+#: includes/modules/authentication/views/options/auth-settings.php:26
 msgid "select the authentication page"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:26, includes/modules/authentication/views/options/auth-settings.php:477, includes/modules/panel/views/options/settings.php:27
+#: includes/modules/authentication/views/options/auth-settings.php:27, includes/modules/authentication/views/options/auth-settings.php:480, includes/modules/panel/views/options/settings.php:27
 msgid "select page"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:66
+#: includes/modules/authentication/views/options/auth-settings.php:69
 msgid "Allow registration"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:67
+#: includes/modules/authentication/views/options/auth-settings.php:70
 msgid "Turn this off and nobody can create a new account. Existing accounts are unaffected."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:74
+#: includes/modules/authentication/views/options/auth-settings.php:77
 msgid "Default user role"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:75
+#: includes/modules/authentication/views/options/auth-settings.php:78
 msgid "Select a role"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:96
+#: includes/modules/authentication/views/options/auth-settings.php:99
 msgid "Create the username from"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:97
+#: includes/modules/authentication/views/options/auth-settings.php:100
 msgid "Used when the sign-up form has no username field, or it was left empty. A username the visitor types is always kept."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:99
+#: includes/modules/authentication/views/options/auth-settings.php:102
 msgid "Email address: the part before the @, tidied. Uses the phone number if there is no email."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:100
+#: includes/modules/authentication/views/options/auth-settings.php:103
 msgid "Phone number: its digits. Uses the email address if there is no phone number."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:101
+#: includes/modules/authentication/views/options/auth-settings.php:104
 msgid "A unique ID made by the system (for example u48213907). Email and phone are ignored."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:124
+#: includes/modules/authentication/views/options/auth-settings.php:127
 msgid "Password policy"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:130
+#: includes/modules/authentication/views/options/auth-settings.php:133
 msgid "Enforce password strength validation globally."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:148
+#: includes/modules/authentication/views/options/auth-settings.php:151
 msgid "Strength requirements"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:149
+#: includes/modules/authentication/views/options/auth-settings.php:152
 msgid "Select requirements"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:153
+#: includes/modules/authentication/views/options/auth-settings.php:156
 msgid "Require uppercase"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:154
+#: includes/modules/authentication/views/options/auth-settings.php:157
 msgid "Require lowercase"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:155
+#: includes/modules/authentication/views/options/auth-settings.php:158
 msgid "Require numbers"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:156
+#: includes/modules/authentication/views/options/auth-settings.php:159
 msgid "Require special characters"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:165
+#: includes/modules/authentication/views/options/auth-settings.php:168
 msgid "Login, sign-up and password recovery are reachable without any credential. These limits are what stops them being used for credential stuffing, account enumeration, and making your site send mail or SMS on somebody else's behalf. A limit of 0 switches throttling off for that action."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:171
+#: includes/modules/authentication/views/options/auth-settings.php:174
 msgid "Per identifier and IP address, within the window below."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:181
+#: includes/modules/authentication/views/options/auth-settings.php:184
 msgid "Sign-in window"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:182, includes/modules/authentication/views/options/auth-settings.php:203, includes/modules/authentication/views/options/auth-settings.php:225, includes/modules/authentication/views/options/auth-settings.php:236
+#: includes/modules/authentication/views/options/auth-settings.php:185, includes/modules/authentication/views/options/auth-settings.php:206, includes/modules/authentication/views/options/auth-settings.php:228, includes/modules/authentication/views/options/auth-settings.php:239
 msgid "Seconds"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:202
+#: includes/modules/authentication/views/options/auth-settings.php:205
 msgid "Sign-up window"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:214
+#: includes/modules/authentication/views/options/auth-settings.php:217
 msgid "Each one sends an email or an SMS, so this is also a bill."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:224
+#: includes/modules/authentication/views/options/auth-settings.php:227
 msgid "Recovery window"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:237
+#: includes/modules/authentication/views/options/auth-settings.php:240
 msgid "How long a caller waits once they have used up the attempts above. Leave it empty to lock out for the length of that action's own window, which is what happens today. A value shorter than the window is raised to the window, since a shorter lockout would just hand out a fresh allowance early."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:248
+#: includes/modules/authentication/views/options/auth-settings.php:251
 msgid "Shown when somebody signs in with correct credentials to an account you have locked. Say nothing you would not want the person holding that password to read — leave it empty for a neutral default."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:260
+#: includes/modules/authentication/views/options/auth-settings.php:263
 msgid "Auth screens"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:278
+#: includes/modules/authentication/views/options/auth-settings.php:281
 msgid "Basic"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:286
+#: includes/modules/authentication/views/options/auth-settings.php:289
 msgid "Logo section"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:293
+#: includes/modules/authentication/views/options/auth-settings.php:296
 msgid "SVG, PNG or JPG. The size is set by the height below, so the original dimensions of the file do not matter."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:299
+#: includes/modules/authentication/views/options/auth-settings.php:302
 msgid "Logo height"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:300
+#: includes/modules/authentication/views/options/auth-settings.php:303
 msgid "The width follows the logo proportions and never exceeds the form. Between 16 and 80."
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:301
+#: includes/modules/authentication/views/options/auth-settings.php:304
 msgid "px"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:312
+#: includes/modules/authentication/views/options/auth-settings.php:315
 msgid "Link"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:318
+#: includes/modules/authentication/views/options/auth-settings.php:321
 msgid "The text will be displayed next to your logo, something like your brand name"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:325
+#: includes/modules/authentication/views/options/auth-settings.php:328
 msgid "Background"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:344
+#: includes/modules/authentication/views/options/auth-settings.php:347
 msgid "Tabs"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:446
+#: includes/modules/authentication/views/options/auth-settings.php:449
 msgid "Login main field"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:447, includes/modules/authentication/views/options/auth-settings.php:498
+#: includes/modules/authentication/views/options/auth-settings.php:450, includes/modules/authentication/views/options/auth-settings.php:501
 msgid "An ID that can be used to identify the user when entering, such as email, phone number and more"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:450, includes/modules/authentication/views/options/auth-settings.php:501
+#: includes/modules/authentication/views/options/auth-settings.php:453, includes/modules/authentication/views/options/auth-settings.php:504
 msgid "select some method"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:468
+#: includes/modules/authentication/views/options/auth-settings.php:471
 msgid "Accept privacy policy"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:469
+#: includes/modules/authentication/views/options/auth-settings.php:472
 msgid "The option of privacy policy in the registration form and the requirement to accept it"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:475
+#: includes/modules/authentication/views/options/auth-settings.php:478
 msgid "Privacy page"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:476
+#: includes/modules/authentication/views/options/auth-settings.php:479
 msgid "select the privacy and policy page"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:491
+#: includes/modules/authentication/views/options/auth-settings.php:494
 msgid "Recovery"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:497
+#: includes/modules/authentication/views/options/auth-settings.php:500
 msgid "Recovery main field"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:516
+#: includes/modules/authentication/views/options/auth-settings.php:519
 msgid "Redirects"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:522
+#: includes/modules/authentication/views/options/auth-settings.php:525
 msgid "Redirect after login"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:527
+#: includes/modules/authentication/views/options/auth-settings.php:530
 msgid "Login redirect link"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:533
+#: includes/modules/authentication/views/options/auth-settings.php:536
 msgid "Redirect after register"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:538
+#: includes/modules/authentication/views/options/auth-settings.php:541
 msgid "Register redirect link"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:544
+#: includes/modules/authentication/views/options/auth-settings.php:547
 msgid "Redirect after reset password"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:549
+#: includes/modules/authentication/views/options/auth-settings.php:552
 msgid "Reset password redirect link"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:563
+#: includes/modules/authentication/views/options/auth-settings.php:566
 msgid "New registration notice"
 msgstr ""
 
-#: includes/modules/authentication/views/options/auth-settings.php:564
+#: includes/modules/authentication/views/options/auth-settings.php:567
 msgid "Sending an email to the admin when registering a new user (WordPress default email)"
 msgstr ""
 
@@ -5946,11 +5967,15 @@ msgstr ""
 msgid "Allowed %1$s. Maximum size %2$s, at least %3$dpx on each side."
 msgstr ""
 
-#: includes/modules/panel/views/endpoints/account.php:155
+#: includes/modules/panel/views/endpoints/account.php:157, includes/modules/panel/views/endpoints/account.php:190
 msgid "Current Password"
 msgstr ""
 
-#: includes/modules/panel/views/endpoints/account.php:179
+#: includes/modules/panel/views/endpoints/account.php:166
+msgid "Needed only to change your email address or phone number."
+msgstr ""
+
+#: includes/modules/panel/views/endpoints/account.php:214
 msgid "Confirm New Password"
 msgstr ""
 
@@ -6258,42 +6283,38 @@ msgstr ""
 msgid "Welcome back,"
 msgstr ""
 
-#: includes/modules/authentication/assets/src/auth.js:310
-#: includes/modules/panel/assets/src/panel.js:172
-#: includes/modules/panel/assets/src/panel.js:384
+#: includes/modules/authentication/assets/src/auth.js:314
+#: includes/modules/panel/assets/src/panel.js:192
+#: includes/modules/panel/assets/src/panel.js:404
 msgid "An internal error has occurred"
 msgstr ""
 
-#: includes/modules/authentication/assets/src/auth.js:314
-#: includes/modules/panel/assets/src/panel.js:176
-#: includes/modules/panel/assets/src/panel.js:383
+#: includes/modules/authentication/assets/src/auth.js:318
+#: includes/modules/panel/assets/src/panel.js:196
+#: includes/modules/panel/assets/src/panel.js:403
 msgid "Contact the website administrator"
 msgstr ""
 
-#: includes/modules/panel/assets/src/panel.js:224
-msgid "Current password is required"
-msgstr ""
-
-#: includes/modules/panel/assets/src/panel.js:230
+#: includes/modules/panel/assets/src/panel.js:250
 msgid "New password is required"
 msgstr ""
 
-#: includes/modules/panel/assets/src/panel.js:234
+#: includes/modules/panel/assets/src/panel.js:254
 msgid "Password must be at least 8 characters"
 msgstr ""
 
-#: includes/modules/panel/assets/src/panel.js:243
+#: includes/modules/panel/assets/src/panel.js:263
 msgid "Confirm password is required"
 msgstr ""
 
-#: includes/modules/panel/assets/src/panel.js:247
+#: includes/modules/panel/assets/src/panel.js:267
 msgid "Passwords do not match"
 msgstr ""
 
-#: includes/modules/panel/assets/src/panel.js:400
+#: includes/modules/panel/assets/src/panel.js:420
 msgid "Please choose an image in one of the allowed formats."
 msgstr ""
 
-#: includes/modules/panel/assets/src/panel.js:412
+#: includes/modules/panel/assets/src/panel.js:432
 msgid "The image you chose is larger than the allowed size."
 msgstr ""

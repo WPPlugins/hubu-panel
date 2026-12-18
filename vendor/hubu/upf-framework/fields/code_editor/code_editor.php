@@ -30,7 +30,7 @@ if ( ! class_exists( 'UPF_Field_code_editor' ) ) {
       $settings = wp_parse_args( $settings, $default_settings );
 
       echo $this->field_before();
-      echo '<textarea name="'. esc_attr( $this->field_name() ) .'"'. $this->field_attributes() .' data-editor="'. esc_attr( json_encode( $settings ) ) .'">'. $this->value .'</textarea>';
+      echo '<textarea name="'. esc_attr( $this->field_name() ) .'"'. $this->field_attributes() .' data-editor="'. esc_attr( json_encode( $settings ) ) .'">'. esc_textarea( is_scalar( $this->value ) ? (string) $this->value : '' ) .'</textarea>';
       echo $this->field_after();
 
     }

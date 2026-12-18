@@ -80,7 +80,7 @@ if ( ! class_exists( 'UPF_Field_checkbox' ) ) {
       } else {
 
         echo '<label class="upf-checkbox">';
-        echo '<input type="hidden" name="'. esc_attr( $this->field_name() ) .'" value="'. $this->value .'" class="upf--input"'. $this->field_attributes() .'/>';
+        echo '<input type="hidden" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( is_scalar( $this->value ) ? (string) $this->value : '' ) .'" class="upf--input"'. $this->field_attributes() .'/>';
         echo '<input type="checkbox" name="_pseudo" class="upf--checkbox"'. esc_attr( checked( $this->value, 1, false ) ) . $this->field_attributes() .'/>';
         echo ( ! empty( $this->field['label'] ) ) ? '<span class="upf--text">'. esc_attr( $this->field['label'] ) .'</span>' : '';
         echo '</label>';

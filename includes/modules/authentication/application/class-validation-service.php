@@ -401,8 +401,29 @@ class Validation_Service {
 	 * @return true|Response True if strong enough, Response if weak
 	 */
 	public function validate_password_strength( string $password ): bool|Response {
-		$strong_enabled = Helper::get_settings( 'general.auth_password_policy_enabled', false );
+		$configured     = Helper::get_settings( 'general.auth_password_policy_enabled', null );
+		$strong_enabled = (bool) $configured;
 		$min_length     = $strong_enabled ? (int) Helper::get_settings( 'general.auth_password_min_length', 6 ) : 1;
+
+		/*
+		 * Audit FA-13. With the policy never configured, a one-character
+		 * password was accepted for a new account and for a reset. A site that
+		 * never saved the policy now gets the NIST SP 800-63B floor of eight
+		 * characters (and nothing else); a policy the administrator saved --
+		 * on or off -- is honoured exactly as before. Only NEW passwords are
+		 * measured: signing in with an existing one never comes here.
+		 */
+		if ( null === $configured ) {
+			/**
+			 * Filters the minimum length of a new password on a site that never
+			 * configured Hubu's password policy.
+			 *
+			 * @since 1.2.0
+			 *
+			 * @param int $min_length Minimum length. Default 8.
+			 */
+			$min_length = (int) $this->do_filter( 'auth/default_password_min_length', 8 );
+		}
 		if ( $min_length < 1 ) {
 			$min_length = 1; }
 		if ( $min_length > 128 ) {

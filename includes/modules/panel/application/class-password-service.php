@@ -12,6 +12,7 @@
 
 namespace Hubu\Panel\Application;
 
+use Hubu\Logger;
 use Hubu\Response;
 
 defined( 'ABSPATH' ) || exit;
@@ -46,16 +47,12 @@ class Password_Service extends Base_Service {
 		}
 
 		// Get current user
-		$current_user_id = $this->get_current_user_id();
-		$user            = get_user_by( 'ID', $current_user_id );
+		$current_user_id = (int) $this->get_current_user_id();
 
-		// Verify current password
-		if ( ! wp_check_password( $password_data['current_password'], $user->data->user_pass, $current_user_id ) ) {
-			return $this->error_response(
-				'invalid_current_password',
-				esc_html__( 'Invalid Password', 'hubu-panel' ),
-				esc_html__( 'Your current password is incorrect.', 'hubu-panel' )
-			);
+		// Verify current password, throttled (security audit FP-07).
+		$password_check = $this->check_current_password( $current_user_id, (string) $password_data['current_password'] );
+		if ( true !== $password_check ) {
+			return $password_check;
 		}
 
 		// Validate new password
@@ -81,12 +78,17 @@ class Password_Service extends Base_Service {
 
 		// Handle update errors
 		if ( is_wp_error( $update_result ) ) {
+			// The detail is for the log; a member gets the generic outcome (FP-06).
+			Logger::log( 'Password update failed: ' . $update_result->get_error_message(), Logger::ERROR, 'panel' );
+
 			return $this->error_response(
 				'update_failed',
 				esc_html__( 'Update Failed', 'hubu-panel' ),
-				$update_result->get_error_message()
+				esc_html__( 'The request could not be completed. Please try again.', 'hubu-panel' )
 			);
 		}
+
+		self::chose_password( $current_user_id );
 
 		// Allow actions after password update
 		do_action( 'hubu_after_password_update', $current_user_id );
@@ -95,6 +97,26 @@ class Password_Service extends Base_Service {
 			esc_html__( 'Password Updated', 'hubu-panel' ),
 			esc_html__( 'Your password has been successfully changed.', 'hubu-panel' )
 		);
+	}
+
+	/**
+	 * Record that the member now has a password of their own: clears
+	 * WordPress' "generated password" marker, which
+	 * `Profile_Service::asks_password_for_identity_change()` reads. Core
+	 * clears it on its own reset and in wp-admin; this covers the panel and
+	 * Hubu's reset form (`hubu_auth_user_password_set`).
+	 *
+	 * @since 1.3.1
+	 *
+	 * @param int|string $user_id The account.
+	 * @return void
+	 */
+	public static function chose_password( $user_id ): void {
+		$user_id = (int) $user_id;
+
+		if ( $user_id > 0 && get_user_meta( $user_id, 'default_password_nag', true ) ) {
+			delete_user_meta( $user_id, 'default_password_nag' );
+		}
 	}
 
 	/**

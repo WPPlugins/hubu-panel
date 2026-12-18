@@ -17,7 +17,7 @@ if ( ! class_exists( 'UPF_Field_backup' ) ) {
     public function render() {
 
       $unique = $this->unique;
-      $nonce  = wp_create_nonce( 'upf_backup_nonce' );
+      $nonce  = wp_create_nonce( upf_backup_nonce_action( $unique ) );
       $export = add_query_arg( array( 'action' => 'upf-export', 'unique' => $unique, 'nonce' => $nonce ), admin_url( 'admin-ajax.php' ) );
 
       echo $this->field_before();

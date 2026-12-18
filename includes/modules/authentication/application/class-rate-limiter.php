@@ -88,6 +88,29 @@ class Rate_Limiter {
 			return true;
 		}
 
+		/*
+		 * The address-wide bucket (security audit HUBU-03 / HUBU-08). The
+		 * (address, identifier) bucket alone let one address try a password
+		 * against a new account on every request and never fill anything.
+		 *
+		 * It is filled ONLY by failures (`record_failure()`), never by a
+		 * successful attempt: many people behind one address -- an office
+		 * NAT, a carrier's CGNAT, a CDN that does not restore the visitor's
+		 * address -- must be able to register, recover and sign in without
+		 * throttling each other. And there is deliberately no bucket per
+		 * identifier across addresses: it would refuse the real owner's
+		 * correct password whenever someone else had been guessing it, which
+		 * is a lockout anyone could trigger against any known account.
+		 */
+		foreach ( $this->wide_buckets( $action, $max ) as $bucket ) {
+			if ( (int) get_transient( $bucket['key'] ) >= $bucket['max'] ) {
+				/** This action is documented below. */
+				do_action( 'hubu/auth/rate_limited', $action, $identifier );
+
+				return false;
+			}
+		}
+
 		$key   = $this->build_key( $action, $identifier );
 		$count = (int) get_transient( $key );
 
@@ -142,6 +165,79 @@ class Rate_Limiter {
 		set_transient( $key, $next, $ttl );
 
 		return true;
+	}
+
+	/**
+	 * Count a failed attempt (a wrong password) against the address-wide
+	 * bucket.
+	 *
+	 * Call it after the credential check failed. Successful attempts are
+	 * never counted there, see `attempt()`.
+	 *
+	 * @since 1.3.1
+	 *
+	 * @param string $action     Action key.
+	 * @param string $identifier The submitted identifier (unused today; kept
+	 *                           so callers pass the same subject they pass
+	 *                           to `attempt()`).
+	 * @return void
+	 */
+	public function record_failure( string $action, string $identifier = '' ): void {
+		unset( $identifier );
+
+		list($max, $window) = $this->get_limit( $action );
+
+		if ( $max <= 0 ) {
+			return;
+		}
+
+		foreach ( $this->wide_buckets( $action, $max ) as $bucket ) {
+			$next = (int) get_transient( $bucket['key'] ) + 1;
+
+			set_transient( $bucket['key'], $next, $next >= $bucket['max'] ? $this->get_lockout( $action, $window ) : $window );
+		}
+	}
+
+	/**
+	 * The address-wide bucket for an action, unless a site switched it off.
+	 *
+	 * @param string $action Action key.
+	 * @param int    $max    The configured allowance.
+	 * @return array<int, array{key: string, max: int}>
+	 */
+	private function wide_buckets( string $action, int $max ): array {
+		/**
+		 * Filters how many times the configured allowance of FAILED attempts
+		 * one address may make across all identifiers in a window.
+		 *
+		 * @since 1.3.1
+		 *
+		 * @param int    $factor Multiple of the allowance (0 switches it off).
+		 * @param string $action Action key.
+		 */
+		$factor = (int) apply_filters( 'hubu/auth/rate_limit_address_factor', 10, $action );
+
+		if ( $factor <= 0 ) {
+			return array();
+		}
+
+		return array(
+			array(
+				'key' => self::PREFIX . $action . '_' . substr( hash_hmac( 'sha256', 'ip:' . $this->get_client_ip(), Site_Secret::derive( 'rate-limit' ) ), 0, 32 ),
+				'max' => $max * $factor,
+			),
+		);
+	}
+
+	/**
+	 * One spelling per identifier: case, surrounding and inner white space do
+	 * not make a new subject.
+	 *
+	 * @param string $identifier The submitted identifier.
+	 * @return string
+	 */
+	private function normalise_identifier( string $identifier ): string {
+		return strtolower( (string) preg_replace( '/\s+/u', '', $identifier ) );
 	}
 
 	/**
@@ -290,7 +386,7 @@ class Rate_Limiter {
 	 * @return string
 	 */
 	private function build_key( string $action, string $identifier ): string {
-		$subject = $this->get_client_ip() . '|' . strtolower( trim( $identifier ) );
+		$subject = $this->get_client_ip() . '|' . $this->normalise_identifier( $identifier );
 
 		// Transient keys are capped at 172 chars; hashing also keeps the raw
 		// address and the submitted username out of the options table. The

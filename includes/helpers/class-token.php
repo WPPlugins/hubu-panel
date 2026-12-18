@@ -8,8 +8,9 @@
  * @author     Hubu <support@hubu.pro>
  */
 
-
 namespace Hubu\Helpers;
+
+defined( 'ABSPATH' ) || exit;
 
 /**
  * Class Token

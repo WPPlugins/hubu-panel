@@ -112,8 +112,7 @@
             var $content = $item.find('> .upf-group-extend-content');
 
             $content.find('[data-depend-id="'+ $title.data('title-by') +'"]:input').on('change keyup upf.keyup', function() {
-              $title.html( $(this).val() );
-              console.log('here');
+              $title.text( $(this).val() );
             });
 
             $panel.upf_reload_script();
@@ -211,7 +210,7 @@
 
         var $clonedContent = $clonedItem.find('> .upf-group-extend-content');
 
-        $clonedTitle.html($clonedContent.find('[data-depend-id="'+ $clonedTitle.data('title-by') +'"]:input').val());
+        $clonedTitle.text($clonedContent.find('[data-depend-id="'+ $clonedTitle.data('title-by') +'"]:input').val());
 
         $wrapper.append($clonedItem);
 
@@ -353,7 +352,7 @@
             var $content = $item.find('> .upf-form-builder-item-content');
 
             $content.find('[data-depend-id="'+ $title.data('title-by') +'"]:input').on('change keyup upf.keyup', function() {
-              $title.html( $(this).val() );
+              $title.text( $(this).val() );
             }).trigger('upf.keyup');
 
             $content.upf_reload_script();

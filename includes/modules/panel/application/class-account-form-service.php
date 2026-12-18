@@ -46,6 +46,51 @@ class Account_Form_Service {
 	private const VERIFIABLE_TYPES = [ 'email', 'phone' ];
 
 	/**
+	 * Field types whose value must be one of the field's declared options.
+	 */
+	public const CHOICE_TYPES = [ 'select', 'radio', 'checkbox' ];
+
+	/**
+	 * What a field type may look like. The type names a template
+	 * (`fields/{type}.php`), so it must never carry a path (security audit
+	 * FP-10); a theme can still add a type of its own under this shape.
+	 */
+	private const TYPE_PATTERN = '/^[a-z][a-z0-9_-]{0,31}$/';
+
+	/**
+	 * What a custom field's meta key may look like (security audit FP-05).
+	 * Leading underscores are WordPress's "protected meta" convention.
+	 */
+	private const META_KEY_PATTERN = '/^[A-Za-z][A-Za-z0-9_-]{0,63}$/';
+
+	/**
+	 * Keys a custom field may never write, besides `User_Meta_Keys::is_protected()`:
+	 * the users-table columns a member cannot edit on their own WordPress
+	 * profile either (the email address has its own checked element), what
+	 * `wp_update_user()` reads as a role, and the avatar record, which has its
+	 * own validated path.
+	 */
+	private const DENIED_META_KEYS = [
+		'id',
+		'user_login',
+		'user_pass',
+		'user_email',
+		'user_nicename',
+		'user_registered',
+		'user_activation_key',
+		'user_status',
+		'role',
+		'roles',
+		'user_role',
+		'hubu_panel_avatar',
+		// The password boxes' names: a field under one of them would store the
+		// typed password in plain text.
+		'current_password',
+		'new_password',
+		'confirm_new_password',
+	];
+
+	/**
 	 * The user whose values populate the form, once resolved.
 	 *
 	 * @var \WP_User|null
@@ -210,7 +255,7 @@ class Account_Form_Service {
 			 * `test_the_two_readings_of_a_row_agree_on_which_rows_SURVIVE`
 			 * pins them together.
 			 */
-			if ( empty( $field['meta_key'] ) ) {
+			if ( empty( $field['meta_key'] ) || ! self::is_custom_field_usable( $field['meta_key'], $type ) ) {
 				continue;
 			}
 
@@ -223,6 +268,45 @@ class Account_Form_Service {
 		}
 
 		return $this->do_filter( 'panel/account_form_fields', $normalized );
+	}
+
+	/**
+	 * The meta keys custom fields store members' answers under, with their
+	 * labels: what the personal data exporter and eraser cover.
+	 *
+	 * Built from the stored rows, so it reads no user and is safe to call
+	 * from a privacy request about someone else.
+	 *
+	 * @since 1.3.1
+	 *
+	 * @return array<string, string> Meta key => label.
+	 */
+	public function custom_fields(): array {
+		$defaults = $this->default_elements_types();
+		$keys     = [];
+
+		foreach ( $this->rows() as $row ) {
+			$type     = (string) ( $row['_type'] ?? '' );
+			$meta_key = (string) ( $row['meta_key'] ?? '' );
+
+			if ( in_array( $type, $defaults, true ) || '' === $meta_key || ! self::is_custom_field_usable( $meta_key, $type ) ) {
+				continue;
+			}
+
+			$keys[ $meta_key ] = wp_strip_all_tags( (string) ( $row['label'] ?? '' ) ) ?: $meta_key;
+		}
+
+		return $keys;
+	}
+
+	/**
+	 * The built-in field types (the keys of `default_elements()`), without
+	 * reading a user.
+	 *
+	 * @return string[]
+	 */
+	private function default_elements_types(): array {
+		return [ 'firstname', 'lastname', 'username', 'email', 'phone' ];
 	}
 
 	/**
@@ -243,7 +327,9 @@ class Account_Form_Service {
 					'label'    => $field['label'] ?? '',
 					'type'     => $defaults[ $type ]['type'],
 					'required' => $field['required'] ?? false,
-					'disable'  => $field['disable'] ?? false,
+					// The username is shown, never saved: an empty one made the
+					// whole save fail (security audit FP-14).
+					'disable'  => 'username' === $type ? true : ( $field['disable'] ?? false ),
 				];
 
 				if ( in_array( $type, self::VERIFIABLE_TYPES, true ) ) {
@@ -252,7 +338,7 @@ class Account_Form_Service {
 				continue;
 			}
 
-			if ( empty( $field['meta_key'] ) ) {
+			if ( empty( $field['meta_key'] ) || ! self::is_custom_field_usable( $field['meta_key'], $type ) ) {
 				continue;
 			}
 
@@ -262,7 +348,14 @@ class Account_Form_Service {
 				'type'     => $type,
 				'required' => $field['required'] ?? false,
 				'disable'  => $field['disable'] ?? false,
+				// Stored under its own meta key, never mapped onto a built-in
+				// name (`password` would otherwise become `user_pass`).
+				'custom'   => true,
 			];
+
+			if ( in_array( $type, self::CHOICE_TYPES, true ) ) {
+				$data[ $field['meta_key'] ]['options'] = self::option_values( $field['options'] ?? [] );
+			}
 		}
 
 		/**
@@ -288,5 +381,121 @@ class Account_Form_Service {
 		$value = $row[ self::CHANGE_VERIFICATION_KEY ] ?? null;
 
 		return null === $value || (bool) $value;
+	}
+
+	/**
+	 * Whether a field type can name a template: a plain name, never a path.
+	 *
+	 * @param mixed $type Field type.
+	 * @return bool
+	 */
+	public static function is_valid_type( $type ): bool {
+		return is_string( $type ) && 1 === preg_match( self::TYPE_PATTERN, $type );
+	}
+
+	/**
+	 * Whether a member may write this meta key through a custom field.
+	 *
+	 * Refuses anything that is not a plain key, starts with an underscore, is
+	 * a users-table column or role, or is a key Hubu or WordPress protects
+	 * (`User_Meta_Keys::is_protected()`: capabilities, sessions, phone,
+	 * account status, verification records, and `hubu/user_meta/protected_keys`).
+	 *
+	 * @param mixed $meta_key Meta key.
+	 * @return bool
+	 */
+	public static function is_writable_meta_key( $meta_key ): bool {
+		if ( ! is_string( $meta_key ) || 1 !== preg_match( self::META_KEY_PATTERN, $meta_key ) ) {
+			return false;
+		}
+
+		return ! in_array( strtolower( $meta_key ), self::DENIED_META_KEYS, true ) && ! User_Meta_Keys::is_protected( $meta_key );
+	}
+
+	/**
+	 * Whether a custom field row can be rendered and saved at all.
+	 *
+	 * A row failing this is dropped from both readings, as a row with no meta
+	 * key always was: it has nowhere safe to read from or save to.
+	 *
+	 * @param mixed $meta_key Meta key.
+	 * @param mixed $type     Field type.
+	 * @return bool
+	 */
+	private static function is_custom_field_usable( $meta_key, $type ): bool {
+		return self::is_valid_type( $type ) && self::is_writable_meta_key( $meta_key );
+	}
+
+	/**
+	 * The offered option a submitted choice stands for, as the option is
+	 * stored, or null when it is none of them.
+	 *
+	 * Compared with every layer of HTML entities decoded on both sides: the
+	 * settings screen stores "Sales & Marketing" as "Sales &amp;amp;
+	 * Marketing" while the browser submits the plain text, so an exact
+	 * comparison refused a valid option every time. The stored form is what
+	 * is returned, and saved, so the form shows it selected again.
+	 *
+	 * @since 1.3.1
+	 *
+	 * @param mixed $submitted What the member submitted.
+	 * @param mixed $options   Option values, as `fields_data()` lists them.
+	 * @return string|null
+	 */
+	public static function match_choice( $submitted, $options ): ?string {
+		if ( ! is_scalar( $submitted ) || ! is_array( $options ) ) {
+			return null;
+		}
+
+		$wanted = self::plain_text( (string) $submitted );
+
+		foreach ( $options as $option ) {
+			if ( is_scalar( $option ) && self::plain_text( (string) $option ) === $wanted ) {
+				return (string) $option;
+			}
+		}
+
+		return null;
+	}
+
+	/**
+	 * Text with every layer of HTML entities decoded, so `&`, `&amp;` and
+	 * `&amp;amp;` read as the same character.
+	 *
+	 * @param string $text Text.
+	 * @return string
+	 */
+	private static function plain_text( string $text ): string {
+		// Bounded: each pass removes one layer, and no real value has more
+		// than a few.
+		for ( $pass = 0; $pass < 5; $pass++ ) {
+			$decoded = html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+
+			if ( $decoded === $text ) {
+				break;
+			}
+
+			$text = $decoded;
+		}
+
+		return trim( $text );
+	}
+
+	/**
+	 * The values a choice field offers, as strings.
+	 *
+	 * @param mixed $options The row's `options` repeater: `[ [ 'text' => …, 'value' => … ], … ]`.
+	 * @return string[]
+	 */
+	private static function option_values( $options ): array {
+		$values = [];
+
+		foreach ( is_array( $options ) ? $options : [] as $option ) {
+			if ( is_array( $option ) && isset( $option['value'] ) && is_scalar( $option['value'] ) ) {
+				$values[] = (string) $option['value'];
+			}
+		}
+
+		return $values;
 	}
 }

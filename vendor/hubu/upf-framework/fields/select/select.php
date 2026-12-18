@@ -34,7 +34,7 @@ if ( ! class_exists( 'UPF_Field_select' ) ) {
 
         if ( ! empty( $args['ajax'] ) ) {
           $args['settings']['data']['type']  = $args['options'];
-          $args['settings']['data']['nonce'] = wp_create_nonce( 'upf_chosen_ajax_nonce' );
+          $args['settings']['data']['nonce'] = wp_create_nonce( upf_chosen_nonce_action( $args['options'] ) );
           if ( ! empty( $args['query_args'] ) ) {
             $args['settings']['data']['query_args'] = $args['query_args'];
           }

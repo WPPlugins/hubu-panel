@@ -56,13 +56,21 @@ $hubu_allowed_auth_ways = is_array( $hubu_allowed_auth_ways )
 	? array_values( array_filter( $hubu_allowed_auth_ways, 'is_string' ) )
 	: [ 'email', 'phone' ];
 
-$hubu_two_steps_token = ( isset( $_POST['token'] ) && is_scalar( $_POST['token'] ) )
+/*
+ * Audit FA-18. A page on another site could POST here and have this site say
+ * "We sent a verification code to your: <any text>" -- phishing copy on the
+ * site's own address. The hand-off from the auth scripts is a same-site POST;
+ * one sent by another site is treated as no hand-off at all.
+ */
+$hubu_two_steps_foreign = \Hubu\Authentication\Application\Request_Origin::current_is_cross_site();
+
+$hubu_two_steps_token = ( ! $hubu_two_steps_foreign && isset( $_POST['token'] ) && is_scalar( $_POST['token'] ) )
 	? sanitize_text_field( wp_unslash( $_POST['token'] ) )
 	: '';
 
 $hubu_auth_destinations = [];
 $hubu_auth_channels     = [];
-if ( ! empty( $_POST['auth_by'] ) && is_scalar( $_POST['auth_by'] ) ) {
+if ( ! $hubu_two_steps_foreign && ! empty( $_POST['auth_by'] ) && is_scalar( $_POST['auth_by'] ) ) {
 	$hubu_requested_ways = explode( ',', sanitize_text_field( wp_unslash( $_POST['auth_by'] ) ) );
 
 	foreach ( $hubu_requested_ways as $hubu_auth_way ) {

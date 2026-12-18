@@ -9,7 +9,7 @@
  *
  * @wordpress-plugin
  * Plugin Name:       Hubu Panel
- * Version:           1.3.0
+ * Version:           1.3.1
  * Description:       Hubu is a special product that creates a beautiful user dashboard for your WordPress site.
  * Author:            HUBU Team
  * Author URI:        https://hubu.pro
@@ -35,7 +35,7 @@ final class Hubu {
 	 *
 	 * @var string
 	 */
-	public $version = '1.3.0';
+	public $version = '1.3.1';
 
 	/**
 	 * Hubu database version.
@@ -123,11 +123,16 @@ final class Hubu {
 	}
 
 	/**
-	 * Magic call method.
+	 * Magic call method: the plugin's path and URL accessors.
+	 *
+	 * Only the names below answer. This used to fall through to
+	 * `call_user_func_array( $name, $arguments )`, so `hubu()->anything()`
+	 * ran any global PHP function of that name; nothing in either plugin
+	 * relies on that, and it is not a door worth leaving open.
 	 *
 	 * @param  string $name      Method to call.
-	 * @param  array  $arguments Arguments to pass when calling.
-	 * @return mixed Return value of the callback.
+	 * @param  array  $arguments Arguments to pass when calling (unused).
+	 * @return string|null The path or URL, or null for an unknown name.
 	 */
 	public function __call( $name, $arguments ) {
 		$hash = [
@@ -142,7 +147,9 @@ final class Hubu {
 			return $hash[ $name ];
 		}
 
-		return call_user_func_array( $name, $arguments );
+		_doing_it_wrong( __METHOD__, esc_html( sprintf( 'Hubu::%s() does not exist.', (string) $name ) ), '1.3.1' );
+
+		return null;
 	}
 
 	/**

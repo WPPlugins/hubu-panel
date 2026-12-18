@@ -16,7 +16,6 @@ namespace Hubu\Authentication\Application;
 use Hubu\Authentication\Domain\Dto\Reset_Request;
 use Hubu\Helper;
 use Hubu\Notification\Notifier;
-use Hubu\Core\Identity\Email_Address;
 use Hubu\Response;
 use WP_User;
 
@@ -69,14 +68,32 @@ class Reset_Handler extends Abstract_Auth_Handler {
 			return $this->response_service->reset_invalid_key();
 		}
 
-		// Get user
-		$user = $this->user_lookup_service->find_by_username( $reset_request->get_reset_user() );
-		if ( ! $user ) {
+		/*
+		 * The account the KEY was issued to, as `check_password_reset_key()`
+		 * returned it (audit FA-16). A second, cached lookup by the submitted
+		 * login could only ever disagree with it.
+		 */
+		$user = $key_check instanceof WP_User
+			? $key_check
+			: $this->user_lookup_service->find_by_username( $reset_request->get_reset_user() );
+
+		if ( ! $user instanceof WP_User ) {
 			return $this->response_service->reset_invalid_user();
 		}
 
+		$new_password = $reset_request->get_password();
+
+		/*
+		 * WordPress's own reset events, fired as core's `reset_password()`
+		 * fires them (audit FA-16): security and audit plugins hear about a
+		 * Hubu reset, and core's `wp_password_change_notification()` -- hooked
+		 * to `after_password_reset` -- tells the administrator, as it does for
+		 * a reset made on wp-login.php.
+		 */
+		do_action( 'password_reset', $user, $new_password ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core's own action.
+
 		// Update password
-		$password_update = $this->user_repository->update_password( $user->ID, $reset_request->get_password() );
+		$password_update = $this->user_repository->update_password( $user->ID, $new_password );
 		if ( $password_update instanceof Response && $password_update->is_error() ) {
 			return $this->response_service->error(
 				'password_update_failed',
@@ -85,6 +102,13 @@ class Reset_Handler extends Abstract_Auth_Handler {
 				$password_update->get_data()
 			);
 		}
+
+		do_action( 'after_password_reset', $user, $new_password ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core's own action.
+
+		// The new password already invalidates every cookie (their hash
+		// fragment changes); this also removes the stored session tokens, so
+		// whoever knew the old password is not left with a session either.
+		Account_Status_Gate::end_sessions( (int) $user->ID );
 
 		// Trigger hooks
 		$this->trigger_password_reset_hooks( $user );
@@ -125,7 +149,11 @@ class Reset_Handler extends Abstract_Auth_Handler {
 		}
 
 		if ( ! $user ) {
-			return $this->response_service->forgot_invalid_user();
+			// Audit FA-04: the answer an existing account gets, and nothing
+			// sent, so this form cannot be used to test who is registered.
+			return $this->discloses_unknown_accounts()
+				? $this->response_service->forgot_invalid_user()
+				: $this->response_service->forgot_success( $this->get_login_redirect_url() );
 		}
 
 		// Generate and send reset email
@@ -152,21 +180,15 @@ class Reset_Handler extends Abstract_Auth_Handler {
 	 * @return WP_User|Response|null User object, Response on error, null if not found.
 	 */
 	protected function find_user_for_reset( string $identifier ): WP_User|Response|null {
-		// Try username first
-		$user = $this->user_lookup_service->find_by_username( $identifier );
-
 		/*
-		 * Then email, but only for something that IS an address.
-		 *
-		 * `find_by_email()` answers a non-address with an `invalid_email`
-		 * Response, which is truthy, so an unknown LOGIN NAME fell out of this
-		 * method as a Response and was reported as "User lookup failed" with no
-		 * reason (N-8), while the "User not found" answer written for exactly
-		 * this case could never run.
+		 * An address is looked up as an address first, then as a login name
+		 * (audit FA-05): a login name equal to somebody else's address must not
+		 * capture that person's recovery link. A non-address is a login name
+		 * only -- `find_by_email()` would answer it with a truthy
+		 * `invalid_email` Response (N-8), which is why the lookup service
+		 * never asks it.
 		 */
-		if ( ! $user instanceof WP_User && null !== Email_Address::try_from( $identifier ) ) {
-			$user = $this->user_lookup_service->find_by_email( $identifier );
-		}
+		$user = $this->user_lookup_service->find_by_login_identifier( $identifier );
 
 		// Anything that is not an account is "not found" to a recovery form: it
 		// must not say more than that about why.
@@ -209,6 +231,14 @@ class Reset_Handler extends Abstract_Auth_Handler {
 	 * @return Response Success or error, as reported by the notification module.
 	 */
 	protected function send_reset_email( WP_User $user ): Response {
+		/*
+		 * The account as WordPress holds it NOW, not as Hubu's lookup cache
+		 * remembered it (audit FA-08): a reset link must go to the current
+		 * address, never to one the account changed away from minutes ago.
+		 */
+		$current = get_userdata( (int) $user->ID );
+		$user    = $current instanceof WP_User ? $current : $user;
+
 		// Generate reset key
 		$reset_key = $this->user_repository->generate_password_reset_key( $user->ID );
 		if ( $reset_key instanceof Response && $reset_key->is_error() ) {

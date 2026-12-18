@@ -280,15 +280,22 @@ class Installer {
 	/**
 	 * Get cron jobs.
 	 *
-	 * Empty on purpose. The license refresh (`hubu/license_check`) belongs to
-	 * Hubu Pro, which schedules it itself: the free plugin makes no license
-	 * checks, and WordPress.org does not allow it to contact a server without
-	 * the site owner's consent.
+	 * Local housekeeping only. The license refresh (`hubu/license_check`)
+	 * belongs to Hubu Pro, which schedules it itself: the free plugin makes no
+	 * license checks, and WordPress.org does not allow it to contact a server
+	 * without the site owner's consent.
+	 *
+	 * `logger/cleanup` keeps the log folder to its retention period and the
+	 * legacy log folder private (`Logger::cleanup()`, security audit FP-12).
+	 * It is scheduled on `wp` like every job here, so a site that updates
+	 * without reactivating gets it too, and is cleared on deactivation.
 	 *
 	 * @return array
 	 */
 	private function get_cron_jobs() {
-		return [];
+		return [
+			'logger/cleanup' => 'daily',
+		];
 	}
 
 	/**

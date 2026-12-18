@@ -157,7 +157,7 @@ class Frontend {
 			return '';
 		}
 
-		$content = stripslashes( $this->endpoints->content_for_current_user( $endpoint ) );
+		$content = Kses::authored_endpoint_content( stripslashes( $this->endpoints->content_for_current_user( $endpoint ) ) );
 		$row     = $endpoint->to_array();
 
 		if ( $this->do_filter( 'panel/wpautop_content', true, $row ) ) {

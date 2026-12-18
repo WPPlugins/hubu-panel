@@ -323,6 +323,11 @@ if ( ! class_exists( 'UPF_Metabox' ) ) {
         return $post_id;
       }
 
+      // A nonce proves intent, not permission.
+      if ( ! current_user_can( 'edit_post', $post_id ) ) {
+        return $post_id;
+      }
+
       // XSS ok.
       // No worries, This "POST" requests is sanitizing in the below foreach.
       $request = ( ! empty( $_POST[ $this->unique ] ) ) ? $_POST[ $this->unique ] : array();

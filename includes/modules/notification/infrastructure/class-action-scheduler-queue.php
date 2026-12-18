@@ -75,13 +75,22 @@ final class Action_Scheduler_Queue implements Queue_Interface {
 	private $action_scheduler_class_loaded;
 
 	/**
+	 * Where a retry's payload waits instead of the action's arguments.
+	 *
+	 * @var Retry_Payload_Vault
+	 */
+	private Retry_Payload_Vault $vault;
+
+	/**
 	 * Constructor.
 	 *
-	 * @param callable(): bool|null $action_scheduler_class_loaded Returns whether `\ActionScheduler` is loaded; defaults to the real `class_exists()` check.
+	 * @param callable(): bool|null    $action_scheduler_class_loaded Returns whether `\ActionScheduler` is loaded; defaults to the real `class_exists()` check.
+	 * @param Retry_Payload_Vault|null $vault                         Where retry payloads wait; a new one by default.
 	 */
-	public function __construct( ?callable $action_scheduler_class_loaded = null ) {
+	public function __construct( ?callable $action_scheduler_class_loaded = null, ?Retry_Payload_Vault $vault = null ) {
 		$this->action_scheduler_class_loaded = $action_scheduler_class_loaded
 			?? static fn(): bool => class_exists( '\ActionScheduler' );
+		$this->vault                         = $vault ?? new Retry_Payload_Vault();
 	}
 
 	/**
@@ -170,10 +179,13 @@ final class Action_Scheduler_Queue implements Queue_Interface {
 			throw Queue_Exception::unavailable();
 		}
 
+		// The payload (a reset link, a code) is not stored in the action's
+		// arguments, only a reference to it (security audit FP-03); the
+		// retry handler opens it with the same vault.
 		$action_id = as_schedule_single_action(
 			$timestamp,
 			self::HOOK_RETRY,
-			array( $log_id, $notification->to_array(), $channel_id, $recipient->to_storage(), $attempt ),
+			array( $log_id, $this->vault->seal( $notification->to_array(), $timestamp ), $channel_id, $recipient->to_storage(), $attempt ),
 			self::GROUP
 		);
 

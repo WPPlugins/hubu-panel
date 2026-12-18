@@ -45,6 +45,11 @@ final class Connection_Store {
 			return null;
 		}
 
+		// Both formats decrypt. A token saved before the authenticated format
+		// (security audit FA-15) is deliberately NOT rewritten on read: a site
+		// rolled back to an earlier release could no longer read it and would
+		// lose its connection. It moves to the new format the next time the
+		// connection is saved for its own reasons.
 		$data['token'] = (string) Data_Encryption::decrypt( $data['token'] );
 
 		return $data;
@@ -92,8 +97,11 @@ final class Connection_Store {
 	/**
 	 * The verifier for a returning customer, once; null if the state is not the one started.
 	 *
-	 * Consumed whether or not it matches: a state that was guessed wrongly is
-	 * not worth keeping alive.
+	 * Consumed only when the state matches. The return URL carries no nonce
+	 * (it comes back from another site), so a forged link with any wrong state
+	 * used to cancel an administrator's connection in progress (security audit
+	 * FA-19). Keeping it costs nothing: the state is 128 random bits, so it
+	 * cannot be guessed, and the pending connection still expires.
 	 *
 	 * @param string $state The state that came back.
 	 * @return string|null
@@ -101,11 +109,11 @@ final class Connection_Store {
 	public function take_verifier( string $state ): ?string {
 		$pending = get_transient( $this->pending_key() );
 
-		delete_transient( $this->pending_key() );
-
-		if ( ! is_array( $pending ) || ! hash_equals( (string) ( $pending['state'] ?? '' ), $state ) ) {
+		if ( ! is_array( $pending ) || '' === $state || ! hash_equals( (string) ( $pending['state'] ?? '' ), $state ) ) {
 			return null;
 		}
+
+		delete_transient( $this->pending_key() );
 
 		return (string) $pending['verifier'];
 	}

@@ -508,8 +508,8 @@ if ( ! class_exists( 'UPF_Resource_Manager' ) ) {
 			}
 
 			$page     = max( 1, (int) ( $_POST['page'] ?? 1 ) );
-			$per_page = (int) ( $_POST['per_page'] ?? $this->args['per_page'] );
-			$search   = sanitize_text_field( $_POST['search'] ?? '' );
+			$per_page = $this->clamp_per_page( $_POST['per_page'] ?? $this->args['per_page'] );
+			$search   = sanitize_text_field( wp_unslash( $_POST['search'] ?? '' ) );
 			$orderby  = sanitize_key( $_POST['orderby'] ?? '' );
 			$order    = sanitize_key( $_POST['order'] ?? 'DESC' );
 			$filter   = sanitize_key( $_POST['filter'] ?? '' );
@@ -608,6 +608,32 @@ if ( ! class_exists( 'UPF_Resource_Manager' ) ) {
 		/**
 		 * AJAX: Save (create or update) a record.
 		 */
+		/**
+		 * A page size the list query can use: at least 1 (0 divided by zero
+		 * further down, a negative one broke the SQL) and at most a ceiling,
+		 * so one request cannot pull the whole table.
+		 *
+		 * The ceiling is 100, or the screen's own `per_page` if that is larger,
+		 * and can be changed with the `upf_rm_max_per_page` filter.
+		 *
+		 * @param mixed $requested The submitted page size.
+		 * @return int
+		 */
+		protected function clamp_per_page( $requested ): int {
+
+			$default = max( 1, (int) $this->args['per_page'] );
+			$max     = (int) apply_filters( 'upf_rm_max_per_page', max( 100, $default ), $this->args['option_id'] );
+			$max     = max( 1, $max );
+
+			$per_page = is_scalar( $requested ) ? (int) $requested : $default;
+
+			if ( $per_page < 1 ) {
+				$per_page = $default;
+			}
+
+			return min( $per_page, $max );
+		}
+
 		public function ajax_save(): void {
 
 			check_ajax_referer( 'upf_rm_nonce', 'nonce' );
@@ -622,7 +648,9 @@ if ( ! class_exists( 'UPF_Resource_Manager' ) ) {
 			}
 
 			$id   = (int) ( $_POST['id'] ?? 0 );
-			$data = isset( $_POST['data'] ) ? (array) $_POST['data'] : array();
+			// WordPress slashes every request; unslash before sanitizing, or a
+			// quote is stored as \' and comes back with its backslash.
+			$data = ( isset( $_POST['data'] ) && is_array( $_POST['data'] ) ) ? wp_unslash( $_POST['data'] ) : array();
 
 			// Sanitize data based on field definitions.
 			$sanitized = $this->sanitize_data( $data );
@@ -749,9 +777,10 @@ if ( ! class_exists( 'UPF_Resource_Manager' ) ) {
 
 				case 'select':
 					if ( ! empty( $field['multiple'] ) ) {
-						return is_array( $value ) ? array_map( 'sanitize_key', $value ) : array();
+						$value = is_array( $value ) ? array_map( 'sanitize_key', $value ) : array();
+						return $this->keep_offered_options( $value, $field, true );
 					}
-					return sanitize_key( $value );
+					return $this->keep_offered_options( sanitize_key( $value ), $field, false );
 
 				case 'switcher':
 					return ! empty( $value ) ? 1 : 0;
@@ -760,7 +789,7 @@ if ( ! class_exists( 'UPF_Resource_Manager' ) ) {
 					return ! empty( $value ) ? 1 : 0;
 
 				case 'radio':
-					return sanitize_key( $value );
+					return $this->keep_offered_options( sanitize_key( $value ), $field, false );
 
 				case 'number':
 					return (float) $value;
@@ -777,6 +806,47 @@ if ( ! class_exists( 'UPF_Resource_Manager' ) ) {
 					}
 					return sanitize_text_field( $value );
 			}
+		}
+
+		/**
+		 * Drop a select or radio value the field does not offer.
+		 *
+		 * Only when the field lists its options as an array: a provider name
+		 * ('users', 'roles'), a callback or an AJAX search builds them at render
+		 * time, and the list seen here may not be the one the form showed.
+		 * Keys are compared the way values are sanitized (sanitize_key), and
+		 * option groups are looked into.
+		 *
+		 * @param mixed $value    Sanitized value (an array when multiple).
+		 * @param array $field    Field definition.
+		 * @param bool  $multiple Whether the value is a list.
+		 * @return mixed
+		 */
+		protected function keep_offered_options( $value, array $field, bool $multiple ) {
+
+			if ( ! isset( $field['options'] ) || ! is_array( $field['options'] ) || ! empty( $field['ajax'] ) ) {
+				return $value;
+			}
+
+			$offered = array( '' );
+
+			foreach ( $field['options'] as $key => $label ) {
+				if ( is_array( $label ) ) {
+					foreach ( array_keys( $label ) as $group_key ) {
+						$offered[] = sanitize_key( (string) $group_key );
+					}
+				} else {
+					$offered[] = sanitize_key( (string) $key );
+				}
+			}
+
+			if ( $multiple ) {
+				return array_values( array_filter( (array) $value, static function ( $item ) use ( $offered ) {
+					return in_array( $item, $offered, true );
+				} ) );
+			}
+
+			return in_array( $value, $offered, true ) ? $value : '';
 		}
 
 		// ─── Form Rendering ─────────────────────────────────────────

@@ -14,6 +14,7 @@ namespace Hubu\Authentication;
 use MyThemeShop\Helpers\Param;
 use Hubu\Authentication\Application\Username_Generator;
 use Hubu\Core\Redirect_Target;
+use Hubu\Core\Role_Policy;
 use Hubu\Helper;
 use Hubu\Helpers\Endpoint_URL;
 
@@ -126,20 +127,37 @@ class Auth_Common {
 	 * reading the option and casting it their own way is precisely how
 	 * `up_phone`/`hubu_phone` killed reset-by-SMS for months.
 	 *
-	 * THE DEFAULT IS `true`, AND THAT IS THE WHOLE CARE HERE. The field has
-	 * declared `'default' => true` since it was registered, but nothing ever
-	 * read it, so no site was ever obliged to store a value -- and UPF only
-	 * writes defaults for a screen somebody has saved. A `false` fallback
-	 * would therefore close registration on every site that has not visited
-	 * Setup > Access, the moment this ships. Wiring a dead switch must not
-	 * itself be the behaviour change.
+	 * THE UNSAVED CASE IS THE WHOLE CARE HERE. UPF only writes defaults for a
+	 * screen somebody has saved, so many sites store no value at all. Such a
+	 * site now follows WordPress's own "Anyone can register" (audit FA-06)
+	 * rather than a hard-coded `true`, which opened sites that had closed
+	 * registration. The one site that changes is one that never saved Setup >
+	 * Access AND keeps WordPress registration off -- which is the site that
+	 * did not want strangers creating accounts. Saving the Hubu switch on
+	 * reopens it.
 	 *
 	 * @since 1.0.0
 	 *
 	 * @return bool True when new registrations are accepted.
 	 */
 	public static function registration_is_open(): bool {
-		$is_open = (bool) Helper::get_settings( 'general.auth_registration_enabled', true );
+		$configured = Helper::get_settings( 'general.auth_registration_enabled', null );
+
+		/*
+		 * AUDIT FA-06 / HUBU-15. "Never saved" used to mean OPEN, whatever the
+		 * site's own Settings › General › "Anyone can register" said, so a
+		 * site that had closed registration opened it the moment Hubu was
+		 * activated. Now:
+		 *
+		 *     Hubu's setting saved (on or off)  -> it decides, as before
+		 *     never saved, site predates this   -> open, as before
+		 *     never saved, fresh install         -> WordPress's own choice
+		 *
+		 * No existing site sees a change; see Registration_Default.
+		 */
+		$is_open = null === $configured
+			? Registration_Default::unsaved_value()
+			: (bool) $configured;
 
 		/**
 		 * Filters whether the site accepts new registrations.
@@ -208,7 +226,10 @@ class Auth_Common {
 		$role       = is_array( $configured ) ? reset( $configured ) : $configured;
 		$role       = is_string( $role ) ? $role : '';
 
-		if ( '' === $role || 'administrator' === $role || null === get_role( $role ) ) {
+		// Any role that hands over the site (manages users, plugins or options)
+		// is refused here as well, not only `administrator`: a setting written
+		// by anything other than an administrator must not mint one.
+		if ( '' === $role || 'administrator' === $role || null === get_role( $role ) || Role_Policy::grants_site_control( $role ) ) {
 			return 'subscriber';
 		}
 

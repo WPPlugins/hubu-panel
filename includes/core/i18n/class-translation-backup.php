@@ -114,7 +114,7 @@ final class Translation_Backup {
 			$autoload = Translation_Store::META_OPTION === $name;
 
 			delete_option( $name );
-			add_option( $name, $value, '', $autoload );
+			add_option( $name, $this->clean( $name, $value ), '', $autoload );
 			++$written;
 		}
 
@@ -122,6 +122,135 @@ final class Translation_Backup {
 		$this->layer->overlay()->flush();
 
 		return $written;
+	}
+
+	/**
+	 * An imported option, sanitised the way the translation screens sanitise
+	 * what they save (security audit FP-09).
+	 *
+	 * A pasted file used to be written exactly as it came, so on a network a
+	 * site administrator without unfiltered HTML could store script in a
+	 * translation that the REST path would have refused. Now:
+	 *
+	 * - a translated setting the registry knows goes through
+	 *   `Translation_Layer::sanitize()` (texts) or `sanitize_override()`
+	 *   (other values; a select value that is not a choice is dropped);
+	 * - a setting it does not know (a module that is off right now) keeps its
+	 *   value, held to post HTML, so switching a module off does not lose a
+	 *   restore;
+	 * - the "original changed" hashes must be hashes;
+	 * - the meta option holds plain text, and a per-language form copy post HTML.
+	 *
+	 * @param string $name  Option name (already allowed by `is_ours()`).
+	 * @param array  $value Option value as imported.
+	 * @return array
+	 */
+	private function clean( string $name, array $value ): array {
+		if ( Translation_Store::META_OPTION === $name ) {
+			return self::deep_clean( $value, 'sanitize_text_field' );
+		}
+
+		if ( 0 !== strpos( $name, Translation_Store::OPTION_PREFIX ) ) {
+			return self::deep_clean( $value, 'wp_kses_post' );
+		}
+
+		$entries = $this->layer->registry()->entries();
+		$clean   = array();
+
+		foreach ( $value as $key => $group ) {
+			if ( is_string( $key ) && 0 === strpos( $key, 'settings/' ) && is_array( $group ) ) {
+				$paths         = $entries[ substr( $key, strlen( 'settings/' ) ) ] ?? array();
+				$clean[ $key ] = $this->clean_group( is_array( $paths ) ? $paths : array(), $group );
+				continue;
+			}
+
+			$clean[ $key ] = is_array( $group ) ? self::deep_clean( $group, 'wp_kses_post' ) : self::clean_leaf( $group, 'wp_kses_post' );
+		}
+
+		return $clean;
+	}
+
+	/**
+	 * One settings group of a language: its value branches and its hashes.
+	 *
+	 * @param array<string, array> $paths Registry entries of the group's option, by path.
+	 * @param array                $group `[ 'values' => …, 'hash' => … ]` (or the legacy `text` / `override` branches).
+	 * @return array
+	 */
+	private function clean_group( array $paths, array $group ): array {
+		$clean = array();
+
+		foreach ( $group as $branch => $items ) {
+			if ( ! is_array( $items ) ) {
+				continue;
+			}
+
+			if ( 'hash' === $branch ) {
+				$clean['hash'] = array_filter(
+					$items,
+					static fn( $hash ): bool => is_string( $hash ) && 1 === preg_match( '/^[a-f0-9]{32}$/', $hash )
+				);
+				continue;
+			}
+
+			$values = array();
+
+			foreach ( $items as $path => $item ) {
+				$entry = $paths[ (string) $path ] ?? null;
+
+				if ( ! is_array( $entry ) ) {
+					$values[ $path ] = is_array( $item ) ? self::deep_clean( $item, 'wp_kses_post' ) : self::clean_leaf( $item, 'wp_kses_post' );
+					continue;
+				}
+
+				if ( Setting_Class_Registry::is_text( $entry ) ) {
+					$values[ $path ] = Translation_Layer::sanitize( (string) ( $entry['type'] ?? 'text' ), is_scalar( $item ) ? (string) $item : '' );
+					continue;
+				}
+
+				$item = Translation_Layer::sanitize_override( $entry, $item );
+
+				if ( null !== $item ) {
+					$values[ $path ] = $item;
+				}
+			}
+
+			$clean[ $branch ] = $values;
+		}
+
+		return $clean;
+	}
+
+	/**
+	 * Every string of a nested array through one sanitiser.
+	 *
+	 * @param array    $data     Data.
+	 * @param callable $sanitise `string => string`.
+	 * @return array
+	 */
+	private static function deep_clean( array $data, callable $sanitise ): array {
+		$clean = array();
+
+		foreach ( $data as $key => $item ) {
+			$clean[ $key ] = is_array( $item ) ? self::deep_clean( $item, $sanitise ) : self::clean_leaf( $item, $sanitise );
+		}
+
+		return $clean;
+	}
+
+	/**
+	 * One value: a string sanitised, another scalar kept, anything else dropped.
+	 *
+	 * @param mixed    $item     Value.
+	 * @param callable $sanitise `string => string`.
+	 * @return mixed
+	 */
+	private static function clean_leaf( $item, callable $sanitise ) {
+		if ( is_string( $item ) ) {
+			return $sanitise( $item );
+		}
+
+		return is_scalar( $item ) || null === $item ? $item : null;
 	}
 
 	/**

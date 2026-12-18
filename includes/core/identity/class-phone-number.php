@@ -253,7 +253,7 @@ final class Phone_Number {
 			throw new InvalidArgumentException( sprintf( '"%s" is not a valid phone number.', $full ) );
 		}
 
-		return new self( self::canonical( $full ), self::companion( $main ), self::companion( $country ) );
+		return new self( self::canonical( $full ), self::national_part( $main ), self::dial_code_part( $country ) );
 	}
 
 	/**
@@ -421,6 +421,40 @@ final class Phone_Number {
 	 */
 	private static function companion( $value ): string {
 		return is_string( $value ) ? trim( $value ) : '';
+	}
+
+	/**
+	 * The `main` companion, reduced to what a phone number can contain.
+	 *
+	 * AUDIT FA-12. The companions arrive from the sign-up form -- an
+	 * unauthenticated request -- and are stored as user meta. They were only
+	 * trimmed, so `phone[main]=<svg onload=…>` was stored verbatim, waiting
+	 * for any screen that printed it unescaped. The widget only ever produces
+	 * digits here; the characters `PATTERN` allows in a number (spaces,
+	 * parentheses, hyphens, `+`) are kept so an older stored value reads back
+	 * unchanged, and anything else is dropped.
+	 *
+	 * @param mixed $value Candidate companion value.
+	 * @return string
+	 */
+	private static function national_part( $value ): string {
+		return trim( (string) preg_replace( '/[^0-9 ()+\-]/', '', self::companion( $value ) ) );
+	}
+
+	/**
+	 * The `country` companion: a dial code, digits only, at most four of them.
+	 *
+	 * Every reader treats it as digits already (`Phone_Uniqueness`, Pro's
+	 * send guard); a value that cannot be a dial code is unknown, not a
+	 * reason to reject the number (audit FA-12).
+	 *
+	 * @param mixed $value Candidate companion value.
+	 * @return string
+	 */
+	private static function dial_code_part( $value ): string {
+		$digits = (string) preg_replace( '/\D/', '', self::companion( $value ) );
+
+		return strlen( $digits ) <= 4 ? $digits : '';
 	}
 
 	/**

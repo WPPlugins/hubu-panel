@@ -188,6 +188,12 @@ class Auth_Form {
 					'type'     => $default_elements[ $field['_type'] ]['type'],
 					'required' => $field['required'],
 				];
+
+				// A role picker's offered roles travel with it: the server only
+				// accepts a posted role from this list (`Register_Request`).
+				if ( isset( $field['roles'] ) ) {
+					$data[ $default_elements[ $field['_type'] ]['name'] ]['roles'] = (array) $field['roles'];
+				}
 				continue;
 			}
 			$data[ $field['name'] ] = [

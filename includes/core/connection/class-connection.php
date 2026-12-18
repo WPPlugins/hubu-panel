@@ -102,10 +102,16 @@ final class Connection {
 	/**
 	 * The store's address. Overridable for development and staging.
 	 *
+	 * Must be https: the connection token and the PKCE verifier travel to it.
+	 * Plain http is accepted only on a site whose environment type is `local`
+	 * or `development`; anything else falls back to the real store (security
+	 * audit FA-19).
+	 *
 	 * @return string
 	 */
 	public static function store_url(): string {
-		$url = defined( 'HUBU_CONNECT_URL' ) ? (string) HUBU_CONNECT_URL : 'https://hubu.pro';
+		$default = 'https://hubu.pro';
+		$url     = defined( 'HUBU_CONNECT_URL' ) ? (string) HUBU_CONNECT_URL : $default;
 
 		/**
 		 * Filter the address of the store this site connects to.
@@ -114,7 +120,30 @@ final class Connection {
 		 *
 		 * @param string $url Address without a trailing slash.
 		 */
-		return untrailingslashit( (string) apply_filters( 'hubu/connection/store_url', $url ) );
+		$url = untrailingslashit( (string) apply_filters( 'hubu/connection/store_url', $url ) );
+
+		return self::is_allowed_store_url( $url ) ? $url : $default;
+	}
+
+	/**
+	 * Whether a store address may be used: https, or http on a development site.
+	 *
+	 * @param string $url Store address.
+	 * @return bool
+	 */
+	public static function is_allowed_store_url( string $url ): bool {
+		$scheme = strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) );
+		$host   = (string) wp_parse_url( $url, PHP_URL_HOST );
+
+		if ( '' === $host ) {
+			return false;
+		}
+
+		if ( 'https' === $scheme ) {
+			return true;
+		}
+
+		return 'http' === $scheme && in_array( wp_get_environment_type(), array( 'local', 'development' ), true );
 	}
 
 	/**

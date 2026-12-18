@@ -43,7 +43,7 @@ if ( ! class_exists( 'UPF_Field_wp_editor' ) ) {
 
       echo ( upf_wp_editor_api() ) ? '<div class="upf-wp-editor" data-editor-settings="'. esc_attr( json_encode( $editor_settings ) ) .'">' : '';
 
-      echo '<textarea name="'. esc_attr( $this->field_name() ) .'"'. $this->field_attributes( $attributes ) . $editor_height .'>'. $this->value .'</textarea>';
+      echo '<textarea name="'. esc_attr( $this->field_name() ) .'"'. $this->field_attributes( $attributes ) . $editor_height .'>'. esc_textarea( is_scalar( $this->value ) ? (string) $this->value : '' ) .'</textarea>';
 
       echo ( upf_wp_editor_api() ) ? '</div>' : '';
 

@@ -121,7 +121,8 @@ defined( 'ABSPATH' ) || exit;
 								 * empty `col-md-6` left behind pushed
 								 * everything after it half a row sideways.
 								 */
-								if ( empty( $field['type'] ) ) {
+								if ( empty( $field['type'] ) || ! \Hubu\Panel\Application\Account_Form_Service::is_valid_type( $field['type'] ) ) {
+									// The type names a template file, so it is never a path (FP-10).
 									continue;
 								}
 								?>
@@ -131,6 +132,40 @@ defined( 'ABSPATH' ) || exit;
 								</div>
 								<?php ++$autofocus; ?>
 							<?php endforeach; ?>
+							<?php
+							/*
+							 * Changing the email address or phone number without
+							 * a code needs the current password (security audit
+							 * FP-02), so the form offers the box whenever one of
+							 * them can be edited. It is left empty for any other
+							 * change.
+							 */
+							$identity_fields = array_values(
+								array_filter(
+									(array) $account->form,
+									static fn( $row ): bool => is_array( $row ) && in_array( $row['type'] ?? '', [ 'email', 'phone' ], true ) && empty( $row['disable'] )
+								)
+							);
+							if ( $identity_fields && \Hubu\Panel\Application\Profile_Service::asks_password_for_identity_change( get_current_user_id(), array_column( $identity_fields, 'type' ) ) ) :
+								?>
+								<div class="mb-3 col-md-6">
+									<?php
+									$panel->template->set_template_data(
+										[
+											'type'        => 'password',
+											'name'        => 'current_password',
+											'label'       => esc_html__( 'Current Password', 'hubu-panel' ),
+											'placeholder' => esc_html__( '············', 'hubu-panel' ),
+											'required'    => '',
+											'class'       => '',
+											'forgot'      => false,
+										],
+										'field'
+									)->get_template_part( 'fields/password' );
+									?>
+									<div class="form-text"><?php esc_html_e( 'Needed only to change your email address or phone number.', 'hubu-panel' ); ?></div>
+								</div>
+							<?php endif; ?>
 							<div class="col-12">
 								<button type="submit" class="btn btn-primary mt-1 me-1">Save changes</button>
 							</div>

@@ -3,6 +3,7 @@
 use Hubu\Admin\Admin_Settings;
 use Hubu\Authentication\Application\Username_Generator;
 use Hubu\Authentication\Auth_Common;
+use Hubu\Authentication\Registration_Default;
 
 defined( 'ABSPATH' ) || exit;
 // Main auth section
@@ -54,18 +55,20 @@ add_filter(
 		 * so it carries its own guard), Pro's login hand-off, and the views
 		 * that decide whether to offer the form at all.
 		 *
-		 * That reader defaults to `true` rather than to this field's default,
-		 * and deliberately: UPF only writes defaults for a screen somebody has
-		 * saved, so a site that never opened this tab has no stored value, and
-		 * a `false` fallback would have closed registration everywhere on
-		 * upgrade.
+		 * UPF only writes defaults for a screen somebody has saved, so a site
+		 * that never opened this tab has no stored value. On a fresh install
+		 * that reader follows WordPress's own "Anyone can register" (audit
+		 * FA-06); a site that ran Hubu before keeps registration open, as it
+		 * always was (Registration_Default). The default shown here is that
+		 * same value, so the switch shows what the site actually does, and
+		 * saving this screen for any other reason changes nothing.
 		 */
 		$fields[] = [
 			'id'      => 'auth_registration_enabled',
 			'type'    => 'switcher',
 			'title'   => esc_html__( 'Allow registration', 'hubu-panel' ),
 			'desc'    => esc_html__( 'Turn this off and nobody can create a new account. Existing accounts are unaffected.', 'hubu-panel' ),
-			'default' => true,
+			'default' => Registration_Default::unsaved_value(),
 		];
 
 		$fields[] = [

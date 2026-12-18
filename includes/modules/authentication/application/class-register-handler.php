@@ -24,6 +24,8 @@ use Hubu\Authentication\Application\Validation_Service;
 use Hubu\Authentication\Domain\Auth_Method;
 use Hubu\Authentication\Domain\Session_Issuer_Interface;
 use Hubu\Authentication\Domain\User_Repository_Interface;
+use Hubu\Core\Identity\Email_Address;
+use Hubu\Core\Identity\Phone_Number;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -156,6 +158,14 @@ class Register_Handler extends Abstract_Auth_Handler {
 			);
 		}
 
+		// A form without a password field gives the account a password its
+		// owner never sees. WordPress' own marker says so, and the panel reads
+		// it: it does not ask this member for a "current password" before an
+		// email or phone change, and clears it once they choose one.
+		if ( $register_request->password_was_generated() ) {
+			update_user_meta( (int) $user_id, 'default_password_nag', true );
+		}
+
 		// Trigger registration hooks
 		$this->trigger_registration_hooks( $user_id, $register_request );
 
@@ -277,6 +287,31 @@ class Register_Handler extends Abstract_Auth_Handler {
 					$user_data['display_name'] = $full_name;
 				}
 			}
+
+			/*
+			 * Audit FA-20. In the `email` and `phone` modes the login is made
+			 * from the address's local part or the number's digits, and
+			 * WordPress publishes `user_nicename` -- which defaults to the login
+			 * -- in author URLs, `?author=N` redirects and the REST users list.
+			 * The login stays what the site chose (people sign in with it); the
+			 * public slug of a NEW account is made non-identifying instead.
+			 * Existing accounts are not touched.
+			 */
+			if ( empty( $user_data['user_nicename'] )
+				&& Username_Generator::MODE_GENERATED !== Auth_Common::registration_username_mode()
+				/**
+				 * Filters whether a new account whose username was made from its
+				 * email address or phone number gets a non-identifying public
+				 * profile slug (`user_nicename`).
+				 *
+				 * @since 1.2.0
+				 *
+				 * @param bool $private Whether to. Default true.
+				 */
+				&& $this->do_filter( 'auth/private_profile_slug', true )
+			) {
+				$user_data['user_nicename'] = $this->username_generator()->generate();
+			}
 		}
 
 		$filtered_data = $this->do_filter( 'auth/prepare_user_data', $user_data );
@@ -292,6 +327,12 @@ class Register_Handler extends Abstract_Auth_Handler {
 	 * @return bool|array True if user doesn't exist, error response array if exists.
 	 */
 	protected function check_user_exists( Register_Request $register_request ): bool|Response {
+		$shadowing = $this->shadowing_refusal( $register_request );
+
+		if ( null !== $shadowing ) {
+			return $shadowing;
+		}
+
 		// Check username
 		if ( $register_request->get_username() ) {
 			$user = $this->user_lookup_service->find_by_username( $register_request->get_username() );
@@ -317,6 +358,73 @@ class Register_Handler extends Abstract_Auth_Handler {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Refuse a username that is somebody else's sign-in identifier.
+	 *
+	 * AUDIT FA-05 / HUBU-07. WordPress accepts `victim@example.com` as a login
+	 * name, and a login name was looked up before an address, so registering
+	 * that name captured the victim's sign-in and password recovery. The
+	 * lookup now prefers the address; this stops the name being taken at all:
+	 *
+	 * - a username that is an email address must be the registrant's OWN
+	 *   address (a site whose form asks for both may well get the same
+	 *   value twice);
+	 * - a username that is a phone number must be the registrant's own number
+	 *   or a number no account holds. Purely numeric usernames (a national ID,
+	 *   a member number) stay allowed -- only one that IS another account's
+	 *   phone is refused.
+	 *
+	 * Generated usernames never reach this: they are made after it, and the
+	 * generator keeps them out of both shapes.
+	 *
+	 * @param Register_Request $register_request Register request DTO.
+	 * @return Response|null A refusal, or null when the username is fine.
+	 */
+	protected function shadowing_refusal( Register_Request $register_request ): ?Response {
+		$login = trim( (string) $register_request->get_username() );
+
+		if ( '' === $login ) {
+			return null;
+		}
+
+		$as_address = Email_Address::try_from( $login );
+
+		if ( null !== $as_address ) {
+			$own = Email_Address::try_from( (string) $register_request->get_email() );
+
+			return null !== $own && $own->equals( $as_address ) ? null : $this->invalid_username();
+		}
+
+		$as_phone = Phone_Number::try_from( $login );
+
+		if ( null === $as_phone ) {
+			return null;
+		}
+
+		$own = Phone_Number::try_from( (string) $register_request->get_phone() );
+
+		if ( null !== $own && $own->equals( $as_phone ) ) {
+			return null;
+		}
+
+		return $this->user_lookup_service->find_by_phone( $as_phone->full() ) instanceof WP_User
+			? $this->invalid_username()
+			: null;
+	}
+
+	/**
+	 * The refusal for a username that cannot be used.
+	 *
+	 * @return Response
+	 */
+	private function invalid_username(): Response {
+		return $this->response_service->field_error(
+			'username',
+			/* translators: %s: field name. */
+			sprintf( __( 'The %s field has an invalid format.', 'hubu-panel' ), __( 'Username', 'hubu-panel' ) )
+		);
 	}
 
 	/**

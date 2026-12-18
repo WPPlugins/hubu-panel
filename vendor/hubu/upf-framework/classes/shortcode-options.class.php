@@ -209,9 +209,15 @@ if ( ! class_exists( 'UPF_Shortcoder' ) ) {
       ob_start();
 
       $nonce         = ( ! empty( $_POST[ 'nonce' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'nonce' ] ) ) : '';
-      $shortcode_key = ( ! empty( $_POST[ 'shortcode_key' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'shortcode_key' ] ) ) : '';
+      $shortcode_key = ( ! empty( $_POST[ 'shortcode_key' ] ) ) ? absint( wp_unslash( $_POST[ 'shortcode_key' ] ) ) : 0;
 
-      if ( ! empty( $shortcode_key ) && wp_verify_nonce( $nonce, 'upf_shortcode_nonce' ) ) {
+      // The shortcode builder lives in the post editor: same capability.
+      if ( ! current_user_can( 'edit_posts' ) ) {
+        ob_end_clean();
+        wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'upf' ) ), 403 );
+      }
+
+      if ( ! empty( $shortcode_key ) && ! empty( $this->pre_sections[$shortcode_key-1] ) && wp_verify_nonce( $nonce, 'upf_shortcode_nonce' ) ) {
 
         $unallows  = array( 'group', 'repeater', 'sorter' );
         $section   = $this->pre_sections[$shortcode_key-1];

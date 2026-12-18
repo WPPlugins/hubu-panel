@@ -207,9 +207,33 @@ class Helper {
 	 * Without that filter, every visitor behind such a proxy is seen as the
 	 * proxy's own address and therefore shares one rate-limit bucket.
 	 *
+	 * AUDIT FA-17 / PA-12. An `X-Forwarded-For` chain is appended to, never
+	 * overwritten: a proxy adds the address it saw to whatever the client
+	 * sent. The LEFT-most hop -- what this method used to return -- is
+	 * therefore the client's own claim, and a new fake one on every request
+	 * walked past every per-address limit even on a site that opted in. The
+	 * chain is now read from the RIGHT, the end the site's own proxies wrote:
+	 *
+	 * - with `hubu/trusted_proxies` naming the proxies (addresses or CIDR
+	 *   ranges), a header is believed only when the request really arrived
+	 *   from one of them, and the hops they added are skipped -- the first
+	 *   one that is not a trusted proxy is the client;
+	 * - without it, the right-most hop is taken: the address the one proxy in
+	 *   front of the site saw. A single-value header such as
+	 *   `CF-Connecting-IP` reads exactly as before.
+	 *
+	 * A site behind more than one proxy (a CDN in front of a load balancer)
+	 * names them in `hubu/trusted_proxies`; otherwise every visitor is seen as
+	 * the CDN's edge address, which is safe but coarse.
+	 *
 	 * @return string A valid IP address, or '' when none could be determined.
 	 */
 	public static function get_user_ip() {
+		$remote_addr = isset( $_SERVER['REMOTE_ADDR'] )
+			? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) )
+			: '';
+		$remote_addr = filter_var( $remote_addr, FILTER_VALIDATE_IP ) ? $remote_addr : '';
+
 		/**
 		 * Request headers to read the client IP from, in priority order.
 		 *
@@ -220,28 +244,95 @@ class Helper {
 		 */
 		$trusted_headers = (array) apply_filters( 'hubu/trusted_proxy_headers', [] );
 
+		if ( empty( $trusted_headers ) ) {
+			return $remote_addr;
+		}
+
+		/**
+		 * The reverse proxies in front of this site: addresses or CIDR ranges.
+		 *
+		 * When set, the headers above are only believed on a request that
+		 * came from one of them, and the hops they appended are skipped.
+		 *
+		 * @since 1.2.0
+		 *
+		 * @param string[] $proxies E.g. array( '10.0.0.0/8', '2001:db8::/32' ).
+		 */
+		$trusted_proxies = array_values( array_filter( array_map( 'strval', (array) apply_filters( 'hubu/trusted_proxies', [] ) ) ) );
+
+		if ( ! empty( $trusted_proxies ) && ! self::ip_in_ranges( $remote_addr, $trusted_proxies ) ) {
+			return $remote_addr;
+		}
+
 		foreach ( $trusted_headers as $header ) {
-			if ( empty( $_SERVER[ $header ] ) ) {
+			if ( ! is_string( $header ) || empty( $_SERVER[ $header ] ) || ! is_string( $_SERVER[ $header ] ) ) {
 				continue;
 			}
 
-			// X-Forwarded-For style headers carry a comma-separated chain of
-			// hops; the left-most entry is the original client.
-			$chain = explode( ',', sanitize_text_field( wp_unslash( $_SERVER[ $header ] ) ) );
+			// Right to left: the end the site's own proxies wrote.
+			$chain = array_reverse( explode( ',', sanitize_text_field( wp_unslash( $_SERVER[ $header ] ) ) ) );
 
 			foreach ( $chain as $hop ) {
 				$hop = trim( $hop );
 
-				if ( filter_var( $hop, FILTER_VALIDATE_IP ) ) {
-					return $hop;
+				if ( ! filter_var( $hop, FILTER_VALIDATE_IP ) ) {
+					continue;
 				}
+
+				if ( ! empty( $trusted_proxies ) && self::ip_in_ranges( $hop, $trusted_proxies ) ) {
+					continue;
+				}
+
+				return $hop;
 			}
 		}
 
-		$remote_addr = isset( $_SERVER['REMOTE_ADDR'] )
-			? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) )
-			: '';
+		return $remote_addr;
+	}
 
-		return filter_var( $remote_addr, FILTER_VALIDATE_IP ) ? $remote_addr : '';
+	/**
+	 * Whether an address falls in any of a list of addresses / CIDR ranges.
+	 *
+	 * @param string   $ip     The address.
+	 * @param string[] $ranges Addresses or CIDR ranges, IPv4 or IPv6.
+	 * @return bool
+	 */
+	public static function ip_in_ranges( string $ip, array $ranges ): bool {
+		$packed = filter_var( $ip, FILTER_VALIDATE_IP ) ? inet_pton( $ip ) : false;
+
+		if ( false === $packed ) {
+			return false;
+		}
+
+		foreach ( $ranges as $range ) {
+			$parts  = explode( '/', trim( (string) $range ), 2 );
+			$subnet = filter_var( $parts[0], FILTER_VALIDATE_IP ) ? inet_pton( $parts[0] ) : false;
+
+			if ( false === $subnet || strlen( $subnet ) !== strlen( $packed ) ) {
+				continue;
+			}
+
+			$bits = strlen( $packed ) * 8;
+			$mask = isset( $parts[1] ) && ctype_digit( $parts[1] ) ? min( (int) $parts[1], $bits ) : $bits;
+
+			$whole = intdiv( $mask, 8 );
+			$rest  = $mask % 8;
+
+			if ( substr( $packed, 0, $whole ) !== substr( $subnet, 0, $whole ) ) {
+				continue;
+			}
+
+			if ( 0 === $rest ) {
+				return true;
+			}
+
+			$byte_mask = ( 0xFF << ( 8 - $rest ) ) & 0xFF;
+
+			if ( ( ord( $packed[ $whole ] ) & $byte_mask ) === ( ord( $subnet[ $whole ] ) & $byte_mask ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 }

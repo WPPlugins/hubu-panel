@@ -128,4 +128,36 @@ final class Kses {
 		 */
 		return (array) apply_filters( 'hubu/panel/endpoint_content_allowed_html', $allowed );
 	}
+
+	/**
+	 * An endpoint body as its author typed it, before shortcodes and oEmbed run.
+	 *
+	 * The output allow-list above admits iframes and form controls because
+	 * oEmbed and shortcodes produce them. Typed by hand, they are only trusted
+	 * where the site's administrators are trusted with unfiltered HTML. On a
+	 * network, or with `DISALLOW_UNFILTERED_HTML`, an administrator is not, so
+	 * the typed body is held to post HTML first: an embed still works through
+	 * its URL or shortcode, but a hand-written `<iframe>` or `<form>` does not
+	 * reach members (security audit FP-13). A single site keeps today's
+	 * behaviour.
+	 *
+	 * @param string $content The endpoint body as stored.
+	 * @return string
+	 */
+	public static function authored_endpoint_content( string $content ): string {
+		$trusted = ! is_multisite() && ! ( defined( 'DISALLOW_UNFILTERED_HTML' ) && DISALLOW_UNFILTERED_HTML );
+
+		/**
+		 * Filters whether a panel endpoint's hand-written HTML is printed as typed.
+		 *
+		 * @since 1.3.1
+		 *
+		 * @param bool $trusted True on a single site that allows unfiltered HTML.
+		 */
+		if ( (bool) apply_filters( 'hubu/panel/endpoint_authored_html_trusted', $trusted ) ) {
+			return $content;
+		}
+
+		return wp_kses_post( $content );
+	}
 }

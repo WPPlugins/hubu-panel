@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 $hubu_pro_teaser_assets = defined( 'HUBU_URL' ) ? HUBU_URL . 'assets/' : '';
 
 return array(
-	'fingerprint' => 'a68b3827fc4f2a0a1a57540ddd6d16a9f0ce1b05',
+	'fingerprint' => '1ba9719dfc949032d96200887776abea3e571974',
 	'sections'    => array(
 		'messaging'                              => array(
 			'title'  => esc_html__( 'Messaging', 'hubu-panel' ),
@@ -291,7 +291,7 @@ return array(
 					'content' => wp_kses_post( __( '<div class="hubu-studio-callout"><p><strong>Colors, theme and layout are now set in Design Studio</strong></p><p>Change the look of the panel and the sign-in pages with a live preview, keep a draft, and publish when it is ready. Every published design is kept in History.</p><p><a class="button button-primary" href="#">Open Design Studio</a></p></div>', 'hubu-panel' ) ),
 				),
 				array(
-					'source'        => 'appearance_classic_fields',
+					'source'        => 'appearance_classic_fields_enabled',
 					'type'          => 'switcher',
 					'title'         => esc_html__( 'Show the classic fields', 'hubu-panel' ),
 					'desc'          => esc_html__( 'Edit the same settings here as a form, for example on a phone, where Design Studio does not open.', 'hubu-panel' ),

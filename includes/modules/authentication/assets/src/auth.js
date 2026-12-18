@@ -29,6 +29,10 @@ import { __ } from '@wordpress/i18n';
 			positionClass: 'toast-top-right',
 			onclick: null,
 			rtl: isRtl,
+			// Messages are text. A server message can carry a value the
+			// visitor typed, and toastr inserts title and body as HTML
+			// unless told otherwise (audit FA-14).
+			escapeHtml: true,
 		};
 
 		const alert = $('.alert');

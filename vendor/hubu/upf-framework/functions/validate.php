@@ -57,14 +57,31 @@ if ( ! function_exists( 'upf_validate_required' ) ) {
  *
  * URL validate
  *
+ * Refuses a link that esc_url() would drop: a protocol outside
+ * wp_allowed_protocols() such as `javascript:`, `data:` or `vbscript:`.
+ * Accepts everything a link field is used for: absolute URLs, `mailto:` and
+ * `tel:`, site-relative paths, anchors and non-ASCII (e.g. Persian) paths,
+ * which FILTER_VALIDATE_URL refused. An empty value passes: pair it with
+ * upf_validate_required when the field must be filled.
+ *
  * @since 1.0.0
- * @version 1.0.0
+ * @version 1.1.0
  *
  */
 if ( ! function_exists( 'upf_validate_url' ) ) {
   function upf_validate_url( $value ) {
 
-    if ( ! filter_var( $value, FILTER_VALIDATE_URL ) ) {
+    if ( null === $value ) {
+      return;
+    }
+
+    if ( ! is_string( $value ) && ! is_numeric( $value ) ) {
+      return esc_html__( 'Please enter a valid URL.', 'upf' );
+    }
+
+    $value = trim( (string) $value );
+
+    if ( '' !== $value && '' === esc_url_raw( $value ) ) {
       return esc_html__( 'Please enter a valid URL.', 'upf' );
     }
 

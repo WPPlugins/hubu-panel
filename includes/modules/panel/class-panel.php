@@ -253,6 +253,13 @@ class Panel {
 		$this->template = $this->container->get( Template_Router::class );
 		$this->template->hooks();
 
+		// Tools ▸ Export / Erase Personal Data (security audit FP-11).
+		( new \Hubu\Panel\Application\Personal_Data() )->register();
+
+		// A password set from Hubu's reset form is one the member chose, so
+		// a change of email or phone asks for it from then on (FP-02).
+		add_action( 'hubu_auth_user_password_set', [ \Hubu\Panel\Application\Password_Service::class, 'chose_password' ] );
+
 		if ( is_admin() ) {
 			$this->action( 'init', 'init_admin', 7 );
 			return;

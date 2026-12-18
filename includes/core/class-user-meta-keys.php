@@ -231,6 +231,66 @@ final class User_Meta_Keys {
 	}
 
 	/**
+	 * Whether a form must never write this user-meta key.
+	 *
+	 * Registration and profile forms let an administrator name the meta key a
+	 * custom field is stored under. A key such as `wp_capabilities` or
+	 * `session_tokens` would let the user rewrite their own privileges or
+	 * sessions, and Hubu's own keys (phone, account status, verification) have
+	 * dedicated, validated paths. Those keys are refused for any form-driven
+	 * write; `hubu/user_meta/protected_keys` adds more (exact keys only).
+	 *
+	 * @since 1.3.1
+	 *
+	 * @param string $key A meta key.
+	 * @return bool
+	 */
+	public static function is_protected( string $key ): bool {
+		$key = strtolower( trim( $key ) );
+
+		if ( '' === $key ) {
+			return true;
+		}
+
+		// `{prefix}capabilities` / `{prefix}user_level` on any site of a network.
+		if ( 1 === preg_match( '/(^|_)(capabilities|user_level)$/', $key ) ) {
+			return true;
+		}
+
+		$protected = array(
+			'session_tokens',
+			'default_password_nag',
+			'primary_blog',
+			'source_domain',
+			self::ACCOUNT_STATUS,
+			self::EMAIL_VERIFIED_AT,
+			self::EMAIL_VERIFIED_VALUE,
+			self::EMAIL_VERIFIED_SOURCE,
+			self::PHONE,
+			self::PHONE . '_main',
+			self::PHONE . '_country',
+			self::PHONE_VERIFIED_AT,
+			self::PHONE_VERIFIED_VALUE,
+			self::PHONE_VERIFIED_SOURCE,
+			strtolower( self::phone() ),
+			strtolower( self::phone_main() ),
+			strtolower( self::phone_country() ),
+		);
+
+		$extra = self::hooks()->do_filter( 'user_meta/protected_keys', array() );
+
+		if ( is_array( $extra ) ) {
+			foreach ( $extra as $item ) {
+				if ( is_string( $item ) ) {
+					$protected[] = strtolower( $item );
+				}
+			}
+		}
+
+		return in_array( $key, $protected, true );
+	}
+
+	/**
 	 * Apply the override filter, refusing anything that is not a usable key.
 	 *
 	 * A filter returning `''`, null or an array must not be allowed through:
